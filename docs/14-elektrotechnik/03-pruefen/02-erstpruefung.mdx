@@ -1,0 +1,148 @@
+---
+title: Erstprüfung
+description: Erstprüfung nach DIN VDE 0100-600 vor der Inbetriebnahme, Besichtigen mit Checkliste, Messen in der richtigen Reihenfolge mit Durchgängigkeit der Schutzleiter, Isolationswiderstand mit Prüfspannungen und Grenzwerten, Schleifenimpedanz, Erdungswiderstand, Prüfung der Fehlerstrom-Schutzeinrichtungen mit Auslösezeit und Auslösestrom, Drehfeld und Erproben sowie das Prüfprotokoll.
+tags: [elektrotechnik, pruefung, erstpruefung, isolationswiderstand, schleifenimpedanz, rcd]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './02-erstpruefung.fragen.yaml';
+
+# Erstprüfung
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- eine Anlage nach DIN VDE 0100-600 **vollständig prüfen** – Besichtigen, Erproben, Messen,
+- die **Messungen in der richtigen Reihenfolge** durchführen und begründen,
+- Messwerte mit den **Grenzwerten** vergleichen,
+- ein aussagekräftiges **Prüfprotokoll** erstellen.
+:::
+
+## Wann und warum? \{#wann}
+
+Jede **neue** Anlage und jede **Änderung oder Erweiterung** wird vor der Inbetriebnahme von einer **Elektrofachkraft**
+geprüft. Die Prüfung zeigt, dass die Anlage den Errichtungsnormen entspricht – und sie ist der Nachweis für den Errichter,
+wenn später etwas passiert. Bei Erweiterungen muss man zusätzlich prüfen, ob die **bestehende** Anlage die Änderung
+verträgt (z. B. Schutzorgan, Potentialausgleich, Kurzschlussstrom).
+
+Die Prüfung besteht aus drei Teilen: **Besichtigen**, **Erproben** und **Messen** – das Besichtigen kommt zuerst und bei
+abgeschalteter Anlage.
+
+## Besichtigen \{#besichtigen}
+
+Prüfen mit den Augen, bevor Spannung angelegt wird. Auszug aus einer Checkliste:
+
+- Betriebsmittel richtig **ausgewählt** (Schutzart, Umgebung, Bemessungswerte, Kennzeichnung)?
+- **Basisschutz** vollständig: Abdeckungen, Gehäuse geschlossen, keine blanken Teile?
+- **Schutzorgane** passen zu Leitungen (Ib ≤ In ≤ Iz), Charakteristik und Schaltvermögen?
+- **Leitungen** richtig verlegt, in Installationszonen, Querschnitte und Farben korrekt?
+- **Schutzleiter, PEN und Potentialausgleich** vorhanden, Querschnitte richtig, Aufteilungspunkt korrekt?
+- **RCDs** dort, wo gefordert (Zusatzschutz, Bad, Außen) – mit passendem Typ?
+- Klemmstellen fest, keine Aderendhülsen-Pfusch, Zugentlastungen?
+- **Brandabschottungen** bei Durchführungen durch Brandwände?
+- **Kennzeichnung** von Stromkreisen, Verteilern, Schaltplänen und Stromkreisverzeichnis vorhanden?
+- **Bad, Außenbereich, Sonderräume**: Anforderungen der Teile 7xx erfüllt?
+
+## Messen – die Reihenfolge \{#reihenfolge}
+
+Die Reihenfolge ist kein Zufall: Jede Messung setzt die vorherige voraus. Wer z. B. den RCD prüft, bevor der Schutzleiter
+gemessen wurde, legt im Fehlerfall Spannung auf Gehäuse.
+
+1. **Durchgängigkeit der Schutzleiter** und Potentialausgleichsleiter (spannungsfrei)
+2. **Isolationswiderstand** (spannungsfrei)
+3. Schutz durch **SELV, PELV** oder **Schutztrennung** (Trennung der Stromkreise)
+4. **Automatische Abschaltung**: Schleifenimpedanz (TN) bzw. Erdungswiderstand (TT)
+5. **Fehlerstrom-Schutzeinrichtungen**
+6. **Drehfeld** an Drehstromsteckdosen und -anschlüssen
+7. **Erproben**: Funktion von Schaltern, Steuerungen, Not-Aus, Verriegelungen, Prüftasten
+8. bei Bedarf **Spannungsfall**
+
+## Durchgängigkeit der Schutzleiter \{#schutzleiter}
+
+Gemessen wird der Widerstand jedes Schutzleiters von der Haupterdungsschiene bzw. PE-Schiene bis zu jedem Körper und jedem
+Schutzkontakt sowie der Potentialausgleichsleiter.
+
+- Messgerät nach DIN EN 61557-4: Prüfstrom mindestens **0,2 A**, Leerlaufspannung 4–24 V.
+- Widerstand der **Messleitungen** vorher abgleichen (nullen).
+- Einen festen Grenzwert nennt die Norm nicht – der Wert muss **plausibel** zu Länge und Querschnitt passen
+  (25 m PE 1,5 mm²: $$25 / (56 \cdot 1{,}5) = 0{,}3\ \Omega$$). Ein deutlich höherer Wert deutet auf eine lose Klemme hin.
+
+## Isolationswiderstand \{#isolation}
+
+Gemessen zwischen den aktiven Leitern untereinander und gegen den Schutzleiter, bei abgeschalteter Anlage:
+
+| Nennspannung des Stromkreises | Prüfspannung DC | Mindestwert |
+|---|---|---|
+| SELV, PELV | 250 V | 0,5 MΩ |
+| bis 500 V (also 230/400 V) | **500 V** | **1,0 MΩ** |
+| über 500 V | 1000 V | 1,0 MΩ |
+
+Praxis:
+
+- **Verbraucher abschalten** bzw. abklemmen; empfindliche Betriebsmittel (Dimmer, Bewegungsmelder, elektronische
+  Vorschaltgeräte, Überspannungsableiter, RCDs mit Elektronik) können die Messung verfälschen oder Schaden nehmen.
+- Wenn elektronische Geräte nicht abgeklemmt werden können: **L und N verbinden** und gemeinsam gegen PE messen.
+- Überspannungsableiter vor der Messung **herausnehmen** – sie würden bei 500 V ansprechen oder den Wert verfälschen.
+- Neuanlagen liegen typisch bei mehreren hundert MΩ. Ein Wert knapp über 1 MΩ ist formal in Ordnung, deutet aber auf
+  Feuchtigkeit oder eine beschädigte Leitung hin.
+
+## Automatische Abschaltung \{#schleifenimpedanz}
+
+Im **TN-System** misst der Installationstester die **Schleifenimpedanz** $$Z_s$$ (L–PE) am Ende jedes Stromkreises – an der
+entferntesten Steckdose, am Festanschluss. Er belastet die Leitung kurz und berechnet die Impedanz aus dem Spannungseinbruch
+([Ersatzspannungsquelle](../01-grundlagen/01-gleichstrom.mdx#ersatzquelle)). Hinter einem RCD nutzt man das Verfahren ohne
+Auslösung („no trip“).
+
+Bewertung: $$Z_s \le \tfrac23 \cdot U_0 / I_a$$ ([2/3-Regel](../02-errichten/04-kurzschluss-selektivitaet.mdx#zwei-drittel)).
+Zusätzlich die **Netzimpedanz** L–N messen: Sie zeigt den größten Kurzschlussstrom für den Vergleich mit dem Schaltvermögen.
+
+Im **TT-System** misst man den **Erdungswiderstand** $$R_A$$ des Anlagenerders und prüft $$R_A \cdot I_{\Delta n} \le 50$$ V
+([TT-System](../02-errichten/01-netzsysteme.mdx#tt)).
+
+## Fehlerstrom-Schutzeinrichtungen \{#rcd}
+
+Für jeden RCD:
+
+| Messung | Anforderung (RCD ohne Verzögerung) |
+|---|---|
+| **Auslösezeit** bei $$I_{\Delta n}$$ | höchstens **300 ms** (Typ S: 130–500 ms) |
+| **Auslösestrom** (Rampe) | zwischen **50 % und 100 %** von $$I_{\Delta n}$$ |
+| **Berührungsspannung** bei $$I_{\Delta n}$$ | höchstens **50 V** |
+| Prüftaste | löst aus |
+
+Gemessen wird an einer Steckdose hinter dem RCD; bei Typ B zusätzlich mit glattem Gleichstrom. Löst ein RCD weit unter
+50 % aus, sind meist schon **Ableitströme** im Stromkreis vorhanden (viele Netzteile, Filter) – ein Hinweis, die Aufteilung
+zu überdenken.
+
+## Drehfeld und Erproben \{#erproben}
+
+- **Drehfeld:** An jeder CEE-Steckdose und jedem Drehstromanschluss ein **Rechtsdrehfeld** (L1-L2-L3) nachweisen.
+- **Erproben:** Schalter, Wechsel- und Kreuzschaltungen, Taster und Stromstoßschalter, Zeitrelais, Not-Aus, Verriegelungen,
+  Melde- und Kontrollleuchten, Prüftasten der RCDs und AFDDs.
+
+## Prüfprotokoll \{#protokoll}
+
+Das Protokoll (z. B. nach dem Muster des ZVEH) enthält mindestens: Auftraggeber und Anlage, Netzsystem, Prüfer, Datum,
+verwendete **Messgeräte** mit Seriennummer und Kalibrierstand, die Ergebnisse von Besichtigung und Erprobung, **alle
+Messwerte je Stromkreis** und das Gesamturteil. Es wird dem Betreiber übergeben – zusammen mit Schaltplänen,
+Stromkreisverzeichnis und Bedienungsanleitungen.
+
+Ein Protokoll mit lauter identischen Werten oder „i. O.“ ohne Zahlen ist nichts wert: Wer nicht gemessen hat, darf nicht
+unterschreiben.
+
+## Typische Fehler \{#typische-fehler}
+
+- RCD prüfen, bevor die Durchgängigkeit des Schutzleiters gemessen ist.
+- Isolationsmessung mit angeschlossenem Überspannungsschutz oder eingesteckten Elektronikgeräten.
+- Schleifenimpedanz nur an der nächstgelegenen Steckdose messen.
+- Messwerte ohne 2/3-Regel bewerten.
+- Messleitungen bei der Niederohmmessung nicht nullen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Erstprüfung = Besichtigen (zuerst, spannungsfrei) + Erproben + Messen – vor jeder Inbetriebnahme.
+- Reihenfolge: Schutzleiter → Isolation → SELV/Trennung → Abschaltung → RCD → Drehfeld → Erproben.
+- Isolation: 500 V DC, mindestens 1 MΩ; SELV 250 V, 0,5 MΩ.
+- RCD: höchstens 300 ms bei IΔn, Auslösung zwischen 50 und 100 %, UB höchstens 50 V.
+- Protokoll mit allen Messwerten und Messgeräten.
+
+<Quiz fragen={fragen} titel="Quiz: Erstprüfung" />

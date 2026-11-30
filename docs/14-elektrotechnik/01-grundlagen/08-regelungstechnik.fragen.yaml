@@ -1,0 +1,107 @@
+# Fragen zur Lektion "Regelungstechnik"
+
+- id: et-rt-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Was unterscheidet eine Regelung von einer Steuerung?"
+  optionen:
+    - "Eine Regelung ist immer elektronisch."
+    - "Eine Regelung misst die Ausgangsgröße und führt sie im geschlossenen Kreis nach."
+    - "Eine Steuerung kann Störungen ausgleichen."
+    - "Es gibt keinen Unterschied."
+  richtig: [1]
+  erklaerung: "Die Rückführung der Regelgröße schließt den Kreis – nur so werden Störungen ausgeglichen."
+  artikel: "#steuerung-regelung"
+  tags: [elektrotechnik, regelung]
+
+- id: et-rt-002
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die Größen einer Raumtemperaturregelung zu."
+  paare:
+    - ["Führungsgröße w", "eingestellte Solltemperatur"]
+    - ["Regelgröße x", "gemessene Raumtemperatur"]
+    - ["Stellgröße y", "Ventilstellung am Heizkörper"]
+    - ["Störgröße z", "geöffnetes Fenster"]
+  erklaerung: "Die Regelabweichung ist e = w − x."
+  artikel: "#regelkreis"
+  tags: [elektrotechnik, regelkreis]
+
+- id: et-rt-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Welcher Regler hinterlässt bei einer Strecke mit Ausgleich eine bleibende Regelabweichung?"
+  optionen:
+    - "P-Regler"
+    - "PI-Regler"
+    - "PID-Regler"
+    - "I-Regler"
+  richtig: [0]
+  erklaerung: "Der P-Regler stellt nur, solange eine Abweichung besteht. Der I-Anteil beseitigt sie."
+  artikel: "#regler"
+  tags: [elektrotechnik, regler]
+
+- id: et-rt-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Füllstand steigt ständig weiter, solange das Zulaufventil offen ist. Welche Streckenart ist das?"
+  optionen:
+    - "P-Strecke"
+    - "I-Strecke"
+    - "PT1-Strecke"
+    - "Totzeitstrecke"
+  richtig: [1]
+  erklaerung: "Die Strecke integriert den Zufluss – sie hat keinen Ausgleich."
+  artikel: "#strecken"
+  tags: [elektrotechnik, regelstrecke]
+
+- id: et-rt-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Wozu hat ein Zweipunktregler eine Hysterese?"
+  optionen:
+    - "Damit er genauer regelt"
+    - "Damit er nicht ständig ein- und ausschaltet"
+    - "Damit er schneller reagiert"
+    - "Damit keine Störgrößen auftreten"
+  richtig: [1]
+  erklaerung: "Die Schaltdifferenz verringert die Schaltspiele – auf Kosten der Genauigkeit."
+  artikel: "#zweipunkt"
+  tags: [elektrotechnik, zweipunktregler]
+
+- id: et-rt-006
+  typ: single
+  schwierigkeit: 3
+  frage: "Eine Druckregelung mit Umrichter schwingt dauernd. Was ist der sinnvollste erste Schritt?"
+  optionen:
+    - "P-Anteil verkleinern"
+    - "I-Anteil vergrößern"
+    - "D-Anteil bei verrauschtem Signal hinzufügen"
+    - "Sollwert erhöhen"
+  richtig: [0]
+  erklaerung: "Zu hohe Verstärkung ist die häufigste Ursache für Schwingen. Ein stärkerer I-Anteil würde das Schwingen eher verstärken."
+  artikel: "#einstellen"
+  tags: [elektrotechnik, regler, praxis]
+
+- id: et-rt-007
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Totzeit in einer Regelstrecke erleichtert die Regelung, weil der Regler mehr Zeit hat."
+  richtig: [1]
+  erklaerung: "Falsch. Der Regler sieht die Wirkung seines Eingriffs erst spät und neigt zum Schwingen."
+  artikel: "#strecken"
+  tags: [elektrotechnik, totzeit]
+
+- id: et-rt-008
+  typ: reihenfolge
+  schwierigkeit: 3
+  frage: "Bringe die Schritte der Einstellung nach Ziegler-Nichols in die richtige Reihenfolge."
+  elemente:
+    - "I- und D-Anteil abschalten"
+    - "KP erhöhen, bis der Kreis dauerhaft schwingt"
+    - "Kritische Verstärkung und Schwingungsdauer notieren"
+    - "Reglerparameter aus den Tabellenfaktoren berechnen"
+    - "Mit Sollwertsprüngen testen und nachjustieren"
+  erklaerung: "Ziegler-Nichols liefert einen Startwert, der in der Praxis meist weicher eingestellt wird."
+  artikel: "#einstellen"
+  tags: [elektrotechnik, regler]

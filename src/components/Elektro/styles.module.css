@@ -1,0 +1,135 @@
+.rechner {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-left: 4px solid var(--ifm-color-primary);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+}
+
+.titel {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.6rem 0.9rem;
+}
+
+.feld {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.eingabe {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.feld input,
+.feld select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.4rem 0.5rem;
+  font-size: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 8px;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+}
+
+.einheit {
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+  white-space: nowrap;
+}
+
+.hinweis {
+  font-size: 0.75rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.ergebnis {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--ifm-color-emphasis-300);
+}
+
+.ergebnis p {
+  margin-bottom: 0.4rem;
+}
+
+.ok {
+  color: var(--ifm-color-success-darker);
+  font-weight: 600;
+}
+
+.nichtOk,
+.fehler {
+  color: var(--ifm-color-danger-dark);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .ok {
+  color: var(--ifm-color-success-light);
+}
+
+[data-theme='dark'] .nichtOk,
+[data-theme='dark'] .fehler {
+  color: var(--ifm-color-danger-light);
+}
+
+.klein {
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+/* Netzsystem-Grafik */
+.netz {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.reiter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+  margin-bottom: 0.6rem;
+}
+
+.reiter button {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.reiter button[aria-pressed='true'] {
+  background: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  color: #fff;
+}
+
+.unterschrift {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+  margin-top: 0.5rem;
+}

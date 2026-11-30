@@ -1,0 +1,122 @@
+---
+title: Erdung und Potentialausgleich
+description: Begriffe Erder, Erdungsleiter und Haupterdungsschiene, Fundament- und Ringerder nach DIN 18014 mit Werkstoffen, Maschenweite und Anschlussfahnen, Schutzpotentialausgleich mit einzubeziehenden Teilen und Mindestquerschnitten, zusätzlicher Schutzpotentialausgleich, Funktionspotentialausgleich und Messung des Erdungswiderstands.
+tags: [elektrotechnik, erdung, potentialausgleich, fundamenterder, haupterdungsschiene]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './05-erdung-potentialausgleich.fragen.yaml';
+
+# Erdung und Potentialausgleich
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- den Zweck von **Erdung** und **Potentialausgleich** unterscheiden,
+- einen **Fundament- bzw. Ringerder** nach DIN 18014 planen,
+- die Teile des **Schutzpotentialausgleichs** und ihre **Querschnitte** angeben,
+- den **Erdungswiderstand** messen.
+:::
+
+## Wozu das Ganze? \{#zweck}
+
+- **Erdung** verbindet die Anlage leitend mit dem Erdreich – für den Fehlerstromweg im TT-System, für Blitzströme und als
+  Bezugspotential.
+- **Potentialausgleich** verbindet alle leitfähigen Teile untereinander. Er sorgt dafür, dass im Fehlerfall zwischen
+  gleichzeitig berührbaren Teilen (Heizkörper und Gerätegehäuse, Wasserhahn und Steckdose) **keine gefährliche
+  Spannungsdifferenz** entsteht – auch wenn das gemeinsame Potential gegenüber ferner Erde angehoben ist.
+
+Wer im Bad Heizkörper und Waschmaschinengehäuse gleichzeitig berührt, ist durch den Potentialausgleich geschützt – nicht
+durch die Erdung.
+
+## Begriffe \{#begriffe}
+
+| Begriff | Bedeutung |
+|---|---|
+| Erder | leitfähiges Teil im Erdreich oder Beton (Fundamenterder, Ringerder, Tiefenerder) |
+| Erdungsleiter | Verbindung zwischen Erder und Haupterdungsschiene |
+| Haupterdungsschiene (HES) | zentraler Sammelpunkt im Hausanschlussraum, früher Potentialausgleichsschiene |
+| Schutzpotentialausgleichsleiter | verbindet fremde leitfähige Teile mit der HES |
+| fremdes leitfähiges Teil | gehört nicht zur Elektroanlage, kann aber ein Potential einführen: Wasser-, Gas-, Heizungsrohre, Stahlkonstruktion |
+| Körper | leitfähiges Gehäuse eines Betriebsmittels, im Fehlerfall unter Spannung |
+
+## Fundament- und Ringerder \{#fundamenterder}
+
+Für Neubauten verlangt DIN 18014 einen Erder, der über die **Haupterdungsschiene** in den Schutzpotentialausgleich
+eingebunden wird. Die TAB der Netzbetreiber setzen ihn als Anschlussvoraussetzung voraus.
+
+| Anforderung | Ausführung |
+|---|---|
+| Werkstoff im Beton | Bandstahl 30 × 3,5 mm oder Rundstahl 10 mm, verzinkt oder blank |
+| Werkstoff im Erdreich | **nichtrostender Stahl V4A** (z. B. Werkstoff 1.4571) – verzinkter Stahl korrodiert im Erdreich |
+| Lage | geschlossener Ring in den Außenfundamenten |
+| Maschenweite | höchstens **20 m × 20 m**, bei Blitzschutz kleiner |
+| Verbindung | Bewehrung etwa alle 2 m anschließen (bei Verbund mit der Bewehrung) |
+| Anschlussfahnen | mindestens eine im Hausanschlussraum, mindestens 1,5 m lang; weitere für Blitzschutz, PV, Aufzug |
+| Dokumentation | Planung, Fotos vor dem Betonieren, **Durchgangsmessung** – durch eine Elektrofachkraft oder Blitzschutzfachkraft |
+
+**Wasserundurchlässiger Beton** („weiße Wanne“), **Perimeterdämmung** unter der Bodenplatte oder Kunststoff-Noppenbahnen
+isolieren das Fundament vom Erdreich. Dann wirkt ein Fundamenterder nicht als Erder. Stattdessen verlegt man einen
+**Ringerder** aus V4A **außerhalb** der Dämmung im Erdreich und zusätzlich im Fundament einen **Funktionspotentialausgleichsleiter**,
+verbunden mit dem Ringerder in Abständen von höchstens 20 m.
+
+## Schutzpotentialausgleich \{#schutzpotentialausgleich}
+
+In jedem Gebäude werden an der Haupterdungsschiene zusammengeführt:
+
+- Erdungsleiter (Fundament- oder Ringerder),
+- Schutzleiter bzw. PEN der Hauptleitung,
+- metallene Wasser-, Abwasser- und Heizungsrohre,
+- **Gas**-Innenleitung (hinter dem Isolierstück am Hausanschluss),
+- metallene Konstruktionsteile, Lüftungskanäle, Aufzugsschienen,
+- Schirme von Telekommunikations- und Antennenleitungen (Antennenerdung nach DIN EN 60728-11),
+- Blitzschutzanlage (über Blitzschutzpotentialausgleich mit Überspannungs-Schutzeinrichtungen).
+
+**Querschnitte** des Schutzpotentialausgleichsleiters zur HES: mindestens **halb so groß** wie der größte Schutzleiter der
+Anlage, mindestens **6 mm² Cu**, mehr als **25 mm² Cu** sind nicht gefordert.
+
+Verbindungen müssen **dauerhaft** und **prüfbar** sein: Rohrschellen aus geeignetem Werkstoff auf blankem Metall, nicht
+auf Farbe oder Isolierung, Kunststoff-Zwischenstücke (z. B. an Wasserzählern) mit Brücken überbrücken, wo nötig.
+
+## Zusätzlicher Schutzpotentialausgleich \{#zusaetzlich}
+
+Wo die Abschaltzeit nicht eingehalten werden kann oder die Teile 7xx es fordern, werden gleichzeitig berührbare Körper und
+fremde leitfähige Teile **direkt vor Ort** verbunden. Mindestquerschnitte: **2,5 mm² Cu** mit mechanischem Schutz,
+**4 mm² Cu** ohne. Er ersetzt **nicht** die Abschaltung, sondern senkt die Berührungsspannung bis dahin.
+
+Typische Orte: landwirtschaftliche Betriebsstätten (Stallboden-Gitter), Schwimmbäder, Saunen, medizinisch genutzte
+Räume, enge leitfähige Räume. Ob er im **Bad** gefordert ist, regelt DIN VDE 0100-701 in Abhängigkeit von den eingeführten
+fremden leitfähigen Teilen – nachlesen statt raten.
+
+## Funktionspotentialausgleich \{#funktion}
+
+Er dient nicht dem Personenschutz, sondern der **Funktion**: EMV in IT-Räumen, Bezugspotential für Messtechnik, Schirmung.
+Ausgeführt meist als Maschennetz oder Ringleitung mit kurzen, flachen Verbindungen. Gekennzeichnet nicht grün-gelb, wenn er
+ausschließlich Funktionszwecken dient.
+
+## Erdungswiderstand messen \{#messung}
+
+| Verfahren | Prinzip | Hinweise |
+|---|---|---|
+| Strom-Spannungs-Methode mit Sonden | Hilfserder und Sonde in ausreichendem Abstand (mehrere 10 m), Messstrom einspeisen | Referenzverfahren; Erder vom Netz trennen bzw. Messgerät für Messung ohne Auftrennen nutzen |
+| Zangenmethode | zwei Zangen am Erdungsleiter, eine speist ein, eine misst | ohne Hilfserder, nur in vermaschten Erdungssystemen aussagekräftig |
+| Schleifenmessung L–PE im TT-System | Installationstester misst $$R_A + R_B$$ | einfach, liefert einen Wert auf der sicheren Seite |
+
+Erdungswiderstände schwanken mit Bodenfeuchte und Frost. Werte im **Protokoll** mit Datum und Witterung notieren.
+
+## Typische Fehler \{#typische-fehler}
+
+- Verzinkten Bandstahl direkt im Erdreich verlegen – er korrodiert in wenigen Jahren.
+- Bei weißer Wanne oder Perimeterdämmung trotzdem nur einen Fundamenterder einbauen.
+- Rohrschellen auf lackierten Rohren oder Kunststoffrohr-Abschnitten montieren.
+- Den Gas-Hausanschluss **vor** dem Isolierstück einbinden.
+- Anschlussfahnen beim Betonieren vergessen oder abschneiden.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Erdung führt Ströme ins Erdreich; Potentialausgleich verhindert Spannung zwischen berührbaren Teilen.
+- DIN 18014: geschlossener Ring, Maschen bis 20 m × 20 m, im Erdreich V4A, Dokumentation mit Fotos und Messung.
+- Isoliertes Fundament → Ringerder außerhalb + Funktionspotentialausgleichsleiter im Fundament.
+- Schutzpotentialausgleich an der HES: halber größter PE, mindestens 6 mm², höchstens 25 mm² Cu gefordert.
+- Zusätzlicher Schutzpotentialausgleich: 2,5 mm² geschützt, 4 mm² ungeschützt.
+
+<Quiz fragen={fragen} titel="Quiz: Erdung und Potentialausgleich" />

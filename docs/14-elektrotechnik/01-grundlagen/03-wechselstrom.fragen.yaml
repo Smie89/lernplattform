@@ -1,0 +1,134 @@
+# Fragen zur Lektion "Wechselstromtechnik"
+
+- id: et-ws-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Welchen Scheitelwert hat die Netzspannung 230 V (Sinus)?"
+  optionen:
+    - "230 V"
+    - "325 V"
+    - "400 V"
+    - "460 V"
+  richtig: [1]
+  erklaerung: "230 V · √2 ≈ 325 V. 230 V ist der Effektivwert."
+  artikel: "#sinus"
+  tags: [elektrotechnik, effektivwert]
+
+- id: et-ws-002
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jedem Bauteil die Phasenlage des Stroms zur Spannung zu."
+  paare:
+    - ["Ohmscher Widerstand", "Strom und Spannung in Phase"]
+    - ["Ideale Spule", "Strom eilt 90° nach"]
+    - ["Idealer Kondensator", "Strom eilt 90° vor"]
+  erklaerung: "Merkhilfe: Bei Induktivitäten kommt der Strom zu spät."
+  artikel: "#rlc"
+  tags: [elektrotechnik, phasenlage]
+
+- id: et-ws-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie ändert sich der Blindwiderstand eines Kondensators, wenn die Frequenz verdoppelt wird?"
+  optionen:
+    - "Er verdoppelt sich."
+    - "Er halbiert sich."
+    - "Er bleibt gleich."
+    - "Er vervierfacht sich."
+  richtig: [1]
+  erklaerung: "XC = 1 / (2πfC) – doppelte Frequenz, halber Blindwiderstand. Deshalb leiten Kondensatoren hohe Frequenzen ab."
+  artikel: "#rlc"
+  tags: [elektrotechnik, kondensator]
+
+- id: et-ws-004
+  typ: single
+  schwierigkeit: 3
+  frage: "Eine Spule hat R = 30 Ω und XL = 40 Ω. Wie groß sind Z und cos φ?"
+  optionen:
+    - "Z = 70 Ω, cos φ = 0,43"
+    - "Z = 50 Ω, cos φ = 0,6"
+    - "Z = 50 Ω, cos φ = 0,8"
+    - "Z = 10 Ω, cos φ = 1"
+  richtig: [1]
+  erklaerung: "Z = √(30² + 40²) = 50 Ω; cos φ = R / Z = 30 / 50 = 0,6. Widerstände werden geometrisch, nicht einfach addiert."
+  artikel: "#reihe-rl"
+  tags: [elektrotechnik, impedanz]
+
+- id: et-ws-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Nach welcher Leistung werden Leitungen, Transformatoren und Schutzorgane bemessen?"
+  optionen:
+    - "Wirkleistung P"
+    - "Blindleistung Q"
+    - "Scheinleistung S"
+    - "Nur nach der Spannung"
+  richtig: [2]
+  erklaerung: "Die Scheinleistung bestimmt den Strom – und der Strom erwärmt Leitungen und Wicklungen, egal ob er Arbeit verrichtet."
+  artikel: "#leistung"
+  tags: [elektrotechnik, leistung]
+
+- id: et-ws-006
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein Betrieb hat P = 10 kW bei cos φ = 0,7 und soll auf 0,95 kompensiert werden. Welche Blindleistung muss die Anlage liefern?"
+  optionen:
+    - "etwa 3,3 kvar"
+    - "etwa 6,9 kvar"
+    - "etwa 10,2 kvar"
+    - "etwa 14,3 kvar"
+  richtig: [1]
+  erklaerung: "QC = P · (tan φ1 − tan φ2) = 10 kW · (1,020 − 0,329) = 6,9 kvar."
+  artikel: "#kompensation"
+  tags: [elektrotechnik, kompensation]
+
+- id: et-ws-007
+  typ: single
+  schwierigkeit: 3
+  frage: "Kompensationskondensatoren für Drehstrom: Wie verhält sich die nötige Kapazität in Stern zu der in Dreieck?"
+  optionen:
+    - "Gleich groß"
+    - "In Stern dreimal so groß"
+    - "In Stern ein Drittel"
+    - "In Stern √3-mal so groß"
+  richtig: [1]
+  erklaerung: "Im Stern liegt jeder Kondensator nur an 230 V statt 400 V. Da Q ~ U² · C, braucht er die dreifache Kapazität."
+  artikel: "#kompensation"
+  tags: [elektrotechnik, kompensation, drehstrom]
+
+- id: et-ws-008
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was gilt im Reihenschwingkreis bei Resonanz?"
+  optionen:
+    - "XL und XC sind gleich groß."
+    - "Die Impedanz ist minimal."
+    - "An L und C können Spannungen über der Netzspannung auftreten."
+    - "Es fließt kein Strom."
+  richtig: [0, 1, 2]
+  erklaerung: "Die Blindwiderstände heben sich auf, nur R begrenzt den Strom – er wird maximal, nicht null."
+  artikel: "#resonanz"
+  tags: [elektrotechnik, resonanz]
+
+- id: et-ws-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum werden Kompensationsanlagen in Netzen mit vielen Frequenzumrichtern verdrosselt?"
+  optionen:
+    - "Um die Kapazität zu erhöhen"
+    - "Damit die Kondensatoren mit der Netzinduktivität nicht bei Oberschwingungen in Resonanz geraten"
+    - "Damit sie leiser sind"
+    - "Weil Umrichter keine Blindleistung brauchen"
+  richtig: [1]
+  erklaerung: "Die Drossel verschiebt die Resonanzfrequenz unter die 5. Oberschwingung (250 Hz) und schützt die Kondensatoren vor Überlast."
+  artikel: "#kompensation"
+  tags: [elektrotechnik, kompensation, oberschwingungen]
+
+- id: et-ws-010
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Bei Oberschwingungen ist der Leistungsfaktor λ kleiner als cos φ der Grundschwingung."
+  richtig: [0]
+  erklaerung: "Wahr. Auch die Verzerrungsleistung erhöht den Strom, ohne Arbeit zu verrichten."
+  artikel: "#leistung"
+  tags: [elektrotechnik, leistungsfaktor]

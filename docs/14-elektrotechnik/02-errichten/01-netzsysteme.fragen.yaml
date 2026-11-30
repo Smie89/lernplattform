@@ -1,0 +1,121 @@
+# Fragen zur Lektion "Netzsysteme"
+
+- id: et-ns-001
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne jedem Kennbuchstaben seine Bedeutung zu."
+  paare:
+    - ["T an erster Stelle", "Sternpunkt der Quelle direkt geerdet"]
+    - ["I an erster Stelle", "Quelle isoliert oder hochohmig geerdet"]
+    - ["N an zweiter Stelle", "Körper über Leiter mit dem Betriebserder verbunden"]
+    - ["C", "Neutral- und Schutzleiter kombiniert als PEN"]
+  erklaerung: "T kommt von terre (Erde), C von combined, S von separated."
+  artikel: "#kennzeichnung"
+  tags: [elektrotechnik, netzsysteme]
+
+- id: et-ns-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Welches Netzsystem liegt in deutschen Wohngebäuden mit Anschluss an ein TN-Netz typischerweise vor?"
+  optionen:
+    - "TN-C"
+    - "TN-C-S"
+    - "IT"
+    - "TT"
+  richtig: [1]
+  erklaerung: "Der Netzbetreiber liefert einen PEN, im Haus wird er in N und PE aufgeteilt."
+  artikel: "#ueberblick"
+  tags: [elektrotechnik, netzsysteme]
+
+- id: et-ns-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum ist im TT-System praktisch immer ein RCD als Fehlerschutz nötig?"
+  optionen:
+    - "Weil es dort keinen Neutralleiter gibt"
+    - "Weil der Fehlerstrom über das Erdreich fließt und zu klein ist, um LS-Schalter schnell auszulösen"
+    - "Weil die Spannung höher ist"
+    - "Weil LS-Schalter dort verboten sind"
+  richtig: [1]
+  erklaerung: "IF = U0 / (RA + RB) liegt typisch bei wenigen Ampere – viel zu wenig für die magnetische Auslösung."
+  artikel: "#tt"
+  tags: [elektrotechnik, tt-system, rcd]
+
+- id: et-ns-004
+  typ: single
+  schwierigkeit: 3
+  frage: "Wie groß darf der Anlagenerder im TT-System bei einem RCD mit IΔn = 300 mA höchstens sein?"
+  optionen:
+    - "50 Ω"
+    - "167 Ω"
+    - "1667 Ω"
+    - "300 Ω"
+  richtig: [1]
+  erklaerung: "RA · IΔn ≤ 50 V → RA ≤ 50 V / 0,3 A ≈ 167 Ω."
+  artikel: "#tt"
+  tags: [elektrotechnik, tt-system, erder]
+
+- id: et-ns-005
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Regeln gelten für den PEN-Leiter?"
+  optionen:
+    - "Nur fest verlegt"
+    - "Mindestens 10 mm² Kupfer"
+    - "Darf nicht geschaltet werden"
+    - "Darf über einen RCD geführt werden"
+  richtig: [0, 1, 2]
+  erklaerung: "Ein RCD kann im PEN nicht funktionieren: Der Fehlerstrom über PE fließt durch den Wandler zurück."
+  artikel: "#pen"
+  tags: [elektrotechnik, pen]
+
+- id: et-ns-006
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein neu gesetzter RCD in einer Unterverteilung löst sofort beim Einschalten der Last aus. In der Verteilung ist N mit der PE-Schiene gebrückt. Was ist das Problem?"
+  optionen:
+    - "Der RCD ist defekt."
+    - "Ein Teil des Betriebsstroms fließt über PE am RCD vorbei – N und PE dürfen hinter dem Aufteilungspunkt nicht verbunden werden."
+    - "Die Leitung ist zu lang."
+    - "Das Drehfeld stimmt nicht."
+  richtig: [1]
+  erklaerung: "Die Brücke macht aus dem TN-S-Teil wieder ein TN-C. Der RCD sieht einen Differenzstrom."
+  artikel: "#aufteilung"
+  tags: [elektrotechnik, aufteilungspunkt, fehlersuche]
+
+- id: et-ns-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Was passiert im IT-System beim ersten Körperschluss?"
+  optionen:
+    - "Sofortige Abschaltung durch den LS-Schalter"
+    - "Es fließt kaum Strom; die Isolationsüberwachung meldet den Fehler, der Betrieb läuft weiter."
+    - "Der Trafo brennt durch."
+    - "Der RCD löst aus."
+  richtig: [1]
+  erklaerung: "Genau deshalb nutzt man IT-Systeme in OP-Sälen. Der Fehler muss trotzdem schnell beseitigt werden."
+  artikel: "#it"
+  tags: [elektrotechnik, it-system]
+
+- id: et-ns-008
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Das Netzsystem eines Hausanschlusses legt der Netzbetreiber in seinen Technischen Anschlussbedingungen fest."
+  richtig: [0]
+  erklaerung: "Wahr. Deshalb klärt man vor der Planung Netzsystem, Vorsicherung und Kurzschlussleistung."
+  artikel: "#netzbetreiber"
+  tags: [elektrotechnik, tab]
+
+- id: et-ns-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Was passiert, wenn in einem TN-C-System der PEN-Leiter unterbrochen wird und ein Verbraucher eingeschaltet ist?"
+  optionen:
+    - "Nichts, der Strom fließt über den Neutralleiter."
+    - "Die Körper der angeschlossenen Geräte nehmen über den Verbraucher Außenleiterpotential an."
+    - "Die Sicherung löst sofort aus."
+    - "Die Spannung sinkt auf null."
+  richtig: [1]
+  erklaerung: "Ohne Verbindung zum Sternpunkt liegt der PEN hinter der Unterbrechung über den Verbraucher an 230 V – und mit ihm alle Gehäuse."
+  artikel: "#pen"
+  tags: [elektrotechnik, pen, gefahr]

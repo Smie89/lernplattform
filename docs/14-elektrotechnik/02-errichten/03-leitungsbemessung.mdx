@@ -1,0 +1,168 @@
+---
+title: Leitungsbemessung
+description: Kriterien für die Auswahl von Kabeln und Leitungen, gängige Leitungstypen, Verlegearten nach DIN VDE 0298-4, Strombelastbarkeit Iz mit Umrechnungsfaktoren für Umgebungstemperatur und Häufung, Schutz bei Überlast mit Ib ≤ In ≤ Iz und I2 ≤ 1,45 Iz, Schutz bei Kurzschluss mit k²S², Spannungsfall und seine Grenzwerte, durchgerechnete Beispiele und interaktive Rechner.
+tags: [elektrotechnik, leitungsbemessung, strombelastbarkeit, spannungsfall, ueberlastschutz]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import {LeiterRechner, SpannungsfallRechner} from '@site/src/components/Elektro/Rechner';
+import fragen from './03-leitungsbemessung.fragen.yaml';
+
+# Leitungsbemessung
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die **Kriterien** für die Querschnittswahl in der richtigen Reihenfolge prüfen,
+- die **Strombelastbarkeit** mit Verlegeart, Temperatur und Häufung bestimmen,
+- den **Überlastschutz** nach $$I_b \le I_n \le I_z$$ nachweisen,
+- den **Spannungsfall** berechnen und bewerten.
+:::
+
+## Die Kriterien \{#kriterien}
+
+Ein Querschnitt ist erst dann richtig, wenn **alle** Bedingungen erfüllt sind – der größte geforderte Querschnitt gewinnt:
+
+1. **Strombelastbarkeit** – die Leitung darf im Dauerbetrieb nicht zu heiß werden.
+2. **Schutz bei Überlast** – das Schutzorgan passt zur Leitung.
+3. **Schutz bei Kurzschluss** – die Leitung übersteht den Kurzschluss bis zur Abschaltung.
+4. **Fehlerschutz** – die Abschaltbedingung wird eingehalten ([Kurzschluss und Selektivität](./04-kurzschluss-selektivitaet.mdx#abschaltbedingung)).
+5. **Spannungsfall** – am Verbraucher kommt genug Spannung an.
+6. **Mechanische Festigkeit** – fest verlegte Leistungsstromkreise mindestens 1,5 mm² Cu.
+
+## Leitungstypen \{#leitungstypen}
+
+| Bezeichnung | Aufbau | Einsatz |
+|---|---|---|
+| NYM-J | Mantelleitung, PVC | Innenräume, auf, in und unter Putz; nicht im Erdreich |
+| NYY-J | Kabel, PVC-Mantel | Erdreich, außen, Beton |
+| NHXH | halogenfrei, Funktionserhalt | Sicherheitsstromkreise, Rettungswege |
+| H07V-U / -K | Aderleitung | in Rohren, Verteilern, Schaltanlagen |
+| H07RN-F | Gummischlauchleitung | Baustelle, mechanisch beansprucht, außen |
+| H05VV-F | PVC-Schlauchleitung | Geräteanschluss in trockenen Räumen |
+
+Das **„-J“** bedeutet: mit grün-gelber Ader; **„-O“**: ohne. Aderfarben: Außenleiter braun, schwarz, grau; Neutralleiter
+blau; Schutzleiter grün-gelb.
+
+## Strombelastbarkeit \{#strombelastbarkeit}
+
+Wie viel Strom eine Leitung dauerhaft führen darf, hängt davon ab, wie gut sie ihre Wärme loswird – also von der
+**Verlegeart**. Die Tabellen der DIN VDE 0298-4 gelten für 30 °C Umgebung und eine einzelne Leitung.
+
+**Richtwerte** für Kupfer, PVC-Isolierung, 30 °C (nach IEC 60364-5-52, der Grundlage der DIN VDE 0298-4):
+
+| Verlegeart | Beispiel | 1,5 mm² | 2,5 mm² | 4 mm² | 6 mm² | 10 mm² |
+|---|---|---|---|---|---|---|
+| A1 | Aderleitungen im Rohr in wärmegedämmter Wand | 14,5 / 13,5 | 19,5 / 18 | 26 / 24 | 34 / 31 | 46 / 42 |
+| B1 | Aderleitungen im Rohr auf der Wand | 17,5 / 15,5 | 24 / 21 | 32 / 28 | 41 / 36 | 57 / 50 |
+| B2 | Mantelleitung im Rohr auf der Wand | 16,5 / 15 | 23 / 20 | 30 / 27 | 38 / 34 | 52 / 46 |
+| C | Mantelleitung direkt auf oder in der Wand | 19,5 / 17,5 | 27 / 24 | 36 / 32 | 46 / 41 | 63 / 57 |
+
+Werte in A: **zwei belastete Adern** (Wechselstrom) / **drei belastete Adern** (Drehstrom). Für die Planung gilt die
+aktuelle Norm; die deutsche Tabelle weicht in Einzelwerten leicht ab.
+
+### Umrechnungsfaktoren \{#umrechnung}
+
+$$
+I_z = I_{z,\text{Tabelle}} \cdot f_1 \cdot f_2
+$$
+
+| Umgebung | 25 °C | 30 °C | 35 °C | 40 °C | 45 °C | 50 °C |
+|---|---|---|---|---|---|---|
+| $$f_1$$ (PVC) | 1,06 | 1,00 | 0,94 | 0,87 | 0,79 | 0,71 |
+
+| Gehäufte Stromkreise (gebündelt) | 1 | 2 | 3 | 4 | 6 | 9 |
+|---|---|---|---|---|---|---|
+| $$f_2$$ | 1,00 | 0,80 | 0,70 | 0,65 | 0,57 | 0,50 |
+
+**Häufung** entsteht schnell: fünf NYM in einem Kabelkanal, gebündelt im Dachboden, mehrere Leitungen dicht an dicht unter
+einer Dämmung. Warme Umgebungen sind Dachböden, Heizungsräume, Leitungen neben Heizungsrohren oder in der Sonne.
+
+## Schutz bei Überlast \{#ueberlast}
+
+$$
+I_b \le I_n \le I_z \qquad I_2 \le 1{,}45 \cdot I_z
+$$
+
+- $$I_b$$: Betriebsstrom des Stromkreises
+- $$I_n$$: Bemessungsstrom des Schutzorgans
+- $$I_z$$: Strombelastbarkeit der Leitung unter den tatsächlichen Bedingungen
+- $$I_2$$: Strom, bei dem das Schutzorgan sicher auslöst (großer Prüfstrom)
+
+Für **LS-Schalter** und **gG-Sicherungen** ist $$I_2 = 1{,}45 \cdot I_n$$ – die zweite Bedingung ist also automatisch erfüllt,
+wenn $$I_n \le I_z$$. Bei anderen Schutzorganen (z. B. alte Schmelzsicherungen ohne gG-Kennlinie) muss man sie getrennt
+nachweisen.
+
+**Klassiker:** NYM 3×1,5 mm² direkt in der Wand (C) mit 19,5 A Belastbarkeit → 16 A passt. Dieselbe Leitung als
+Aderleitungen im Rohr in einer **wärmegedämmten** Wand (A1) mit drei belasteten Adern: nur 13,5 A → höchstens **13 A**.
+
+### Durchgerechnet: Durchlauferhitzer \{#leiterauswahl}
+
+21 kW, 400 V, Verlegung C, drei belastete Adern, 35 °C im Installationsschacht, gebündelt mit drei weiteren Stromkreisen:
+
+1. $$I_b = 21\,000 / (\sqrt3 \cdot 400) = 30{,}3$$ A → $$I_n = 32$$ A.
+2. Faktoren: $$f_1 = 0{,}94$$, $$f_2 = 0{,}65$$ (vier Stromkreise).
+3. 6 mm²: $$41 \cdot 0{,}94 \cdot 0{,}65 = 25{,}1$$ A – **zu wenig**.
+4. 10 mm²: $$57 \cdot 0{,}94 \cdot 0{,}65 = 34{,}8$$ A ≥ 32 A – **passt**.
+
+Frei verlegt (ohne Häufung, 30 °C) hätten 4 mm² mit 32 A genügt. Die Verlegebedingungen kosten hier zwei
+Querschnittsstufen – ein häufiger Planungsfehler.
+
+<LeiterRechner />
+
+## Schutz bei Kurzschluss \{#kurzschlussschutz}
+
+Im Kurzschluss erwärmt sich die Leitung adiabatisch (die Wärme kann nicht abfließen). Sie übersteht den Strom $$I$$ nur
+eine begrenzte Zeit:
+
+$$
+t \le \left(\frac{k \cdot S}{I}\right)^2 \qquad k = 115\ \text{für Cu/PVC}, \quad 143\ \text{für Cu/VPE}
+$$
+
+1,5 mm² Cu/PVC bei 500 A: $$t \le (115 \cdot 1{,}5 / 500)^2 = 0{,}12$$ s. Ein LS-Schalter schaltet bei diesem Strom in
+wenigen Millisekunden ab – kein Problem. Kritisch wird es bei **Sicherungen** mit langen Schmelzzeiten im Bereich kleiner
+Kurzschlussströme und bei **reduzierten Querschnitten** hinter einem großen Schutzorgan.
+
+## Spannungsfall \{#spannungsfall}
+
+$$
+\Delta U_{1\sim} = \frac{2 \cdot l \cdot I \cdot \cos\varphi}{\kappa \cdot A} \qquad
+\Delta U_{3\sim} = \frac{\sqrt{3} \cdot l \cdot I \cdot \cos\varphi}{\kappa \cdot A} \qquad
+\Delta u = \frac{\Delta U}{U} \cdot 100\,\%
+$$
+
+($$l$$ = einfache Leitungslänge; Blindwiderstand der Leitung vernachlässigt – üblich bis etwa 16 mm².)
+
+| Abschnitt | Grenze | Grundlage |
+|---|---|---|
+| Hausanschluss bis Zähler | 0,5 % (bei Leistungen bis 100 kVA) | VDE-AR-N 4100 (TAR Niederspannung) |
+| Zähler bis Verbraucher (Wohngebäude) | 3 % | DIN 18015-1 |
+| Anlage insgesamt | 4 % empfohlen | DIN VDE 0100-520, Anhang |
+
+**Beispiel:** Gartenhaus, 45 m NYY-J 3×2,5 mm², 16 A, cos φ = 1:
+
+$$
+\Delta U = \frac{2 \cdot 45 \cdot 16}{56 \cdot 2{,}5} = 10{,}3\ \text{V} = 4{,}5\,\% \quad \Rightarrow \quad \text{zu viel – 4 oder 6 } \text{mm}^2 \text{ wählen}
+$$
+
+<SpannungsfallRechner />
+
+Lange Leitungen scheitern übrigens oft nicht nur am Spannungsfall, sondern auch an der **Abschaltbedingung** – beides
+zusammen prüfen.
+
+## Typische Fehler \{#typische-fehler}
+
+- Querschnitt nur nach „16 A = 1,5 mm²“ wählen, ohne Verlegeart, Temperatur und Häufung.
+- Mit drei belasteten Adern rechnen, wo zwei richtig wären – oder umgekehrt.
+- Doppelte statt einfache Länge in die Spannungsfallformel einsetzen (der Faktor 2 steckt schon drin).
+- Den Spannungsfall nur bis zur Unterverteilung prüfen und den Endstromkreis vergessen.
+- Leitungsschutzschalter „größer machen“, weil er auslöst – statt die Ursache zu suchen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Sechs Kriterien; der größte geforderte Querschnitt gilt.
+- $$I_z = I_{z,\text{Tab}} \cdot f_1 \cdot f_2$$ – Verlegeart, Temperatur und Häufung entscheiden.
+- $$I_b \le I_n \le I_z$$; bei LS und gG ist $$I_2 \le 1{,}45\,I_z$$ damit erfüllt.
+- Kurzschluss: $$t \le (kS/I)^2$$.
+- Spannungsfall: 0,5 % bis Zähler, 3 % ab Zähler im Wohnbau, 4 % Empfehlung gesamt.
+
+<Quiz fragen={fragen} titel="Quiz: Leitungsbemessung" />

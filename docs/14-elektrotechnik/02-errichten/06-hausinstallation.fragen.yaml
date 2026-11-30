@@ -1,0 +1,134 @@
+# Fragen zur Lektion "Hausinstallation"
+
+- id: et-hi-001
+  typ: reihenfolge
+  schwierigkeit: 1
+  frage: "Bringe die Teile der Anlage in die Reihenfolge vom Netz zum Verbraucher."
+  elemente:
+    - "Hausanschlusskasten"
+    - "Hauptleitung"
+    - "Zählerplatz"
+    - "Stromkreisverteiler"
+    - "Endstromkreis"
+  erklaerung: "Der Hausanschlusskasten ist die Eigentumsgrenze zum Netzbetreiber."
+  artikel: "#aufbau"
+  tags: [elektrotechnik, hausanschluss]
+
+- id: et-hi-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Wo liegt die obere waagerechte Installationszone nach DIN 18015-3?"
+  optionen:
+    - "0–15 cm unter der Decke"
+    - "15–45 cm unter der fertigen Decke"
+    - "30–60 cm unter der Decke"
+    - "Beliebig, solange die Leitung waagerecht ist"
+  richtig: [1]
+  erklaerung: "Untere Zone entsprechend 15–45 cm über dem fertigen Fußboden."
+  artikel: "#installationszonen"
+  tags: [elektrotechnik, installationszonen]
+
+- id: et-hi-003
+  typ: single
+  schwierigkeit: 2
+  frage: "In welchem Abstand von Tür- und Fensterkanten liegen die senkrechten Installationszonen?"
+  optionen:
+    - "0–10 cm"
+    - "10–30 cm"
+    - "30–50 cm"
+    - "direkt an der Kante"
+  richtig: [1]
+  erklaerung: "Die senkrechten Zonen sind 20 cm breit und beginnen 10 cm neben Rohbaukanten und Raumecken."
+  artikel: "#installationszonen"
+  tags: [elektrotechnik, installationszonen]
+
+- id: et-hi-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie weit reicht Bereich 1 bei einer bodengleichen Dusche ohne Duschtasse?"
+  optionen:
+    - "0,60 m um den Abfluss"
+    - "1,20 m um den festen Wasserauslass, bis 2,25 m Höhe"
+    - "Den ganzen Raum"
+    - "Nur bis 1 m Höhe"
+  richtig: [1]
+  erklaerung: "Ohne Wanne oder Duschtasse wird Bereich 1 vom festen Wasserauslass aus bestimmt."
+  artikel: "#bad"
+  tags: [elektrotechnik, bad]
+
+- id: et-hi-005
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Aussagen zum Bad nach DIN VDE 0100-701 stimmen?"
+  optionen:
+    - "Alle Stromkreise im Bad erhalten einen RCD mit 30 mA."
+    - "Betriebsmittel in den Bereichen 1 und 2 brauchen mindestens IPX4."
+    - "Eine normale Schutzkontaktsteckdose ist im Bereich 2 zulässig."
+    - "Im Bereich 0 ist nur SELV bis 12 V AC zulässig."
+  richtig: [0, 1, 3]
+  erklaerung: "Steckdosen gehören außerhalb der Bereiche 0, 1 und 2; nur wenige, in der Norm geregelte Ausnahmen gibt es."
+  artikel: "#bad"
+  tags: [elektrotechnik, bad]
+
+- id: et-hi-006
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jedem Überspannungsschutz-Typ seinen Einbauort zu."
+  paare:
+    - ["Typ 1", "Gebäudeeintritt bzw. Zählervorbereich bei äußerem Blitzschutz"]
+    - ["Typ 2", "Haupt- und Unterverteilungen"]
+    - ["Typ 3", "nahe am Endgerät"]
+  erklaerung: "Kombiableiter vereinen Typ 1 und 2 in einem Gerät."
+  artikel: "#ueberspannungsschutz"
+  tags: [elektrotechnik, ueberspannungsschutz]
+
+- id: et-hi-007
+  typ: single
+  schwierigkeit: 3
+  frage: "Warum müssen die Anschlussleitungen eines Überspannungsableiters möglichst kurz sein?"
+  optionen:
+    - "Wegen des Spannungsfalls im Normalbetrieb"
+    - "Weil jede Leitungslänge bei steilen Impulsen eine zusätzliche Spannung erzeugt, die zum Schutzpegel addiert wird"
+    - "Damit der Verteiler übersichtlich bleibt"
+    - "Weil lange Leitungen den Ableiter überlasten"
+  richtig: [1]
+  erklaerung: "Die Induktivität der Leitung erzeugt bei schnellen Stromanstiegen etwa 1 kV pro Meter – der Schutz wird wirkungslos."
+  artikel: "#ueberspannungsschutz"
+  tags: [elektrotechnik, ueberspannungsschutz]
+
+- id: et-hi-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Kunde möchte eine 11-kW-Wallbox. Was gehört neben der Installation unbedingt dazu?"
+  optionen:
+    - "Nichts weiter"
+    - "Anmeldung beim Netzbetreiber und Vorbereitung der Steuerung nach § 14a EnWG"
+    - "Nur eine Meldung an die Versicherung"
+    - "Eine Genehmigung der Gemeinde"
+  richtig: [1]
+  erklaerung: "Wallboxen über 4,2 kW sind steuerbare Verbrauchseinrichtungen. Der Netzbetreiber muss sie kennen und im Bedarfsfall dimmen können."
+  artikel: "#zaehlerplatz"
+  tags: [elektrotechnik, wallbox, netzbetreiber]
+
+- id: et-hi-009
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Licht und Steckdosen eines Raumes sollten nicht ausschließlich über denselben Stromkreis versorgt werden."
+  richtig: [0]
+  erklaerung: "Wahr. Bei einem Fehler auf dem Steckdosenstromkreis steht man sonst im Dunkeln."
+  artikel: "#stromkreise"
+  tags: [elektrotechnik, stromkreise]
+
+- id: et-hi-010
+  typ: single
+  schwierigkeit: 2
+  frage: "Welcher Spannungsfall ist in der Hauptleitung vom Hausanschluss bis zum Zähler zulässig (bis 100 kVA)?"
+  optionen:
+    - "0,5 %"
+    - "1 %"
+    - "3 %"
+    - "5 %"
+  richtig: [0]
+  erklaerung: "VDE-AR-N 4100 begrenzt ihn auf 0,5 %. Ab Zähler stehen im Wohnbau 3 % zur Verfügung."
+  artikel: "#aufbau"
+  tags: [elektrotechnik, spannungsfall]

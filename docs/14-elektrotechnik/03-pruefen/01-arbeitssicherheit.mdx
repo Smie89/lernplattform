@@ -1,0 +1,128 @@
+---
+title: Arbeitssicherheit
+description: Wirkung des elektrischen Stroms auf den Menschen, Körperwiderstand und Stromstärken, Gefahren durch Störlichtbögen, Elektrofachkraft, elektrotechnisch unterwiesene Person und Laie, verantwortliche Elektrofachkraft, Anlagen- und Arbeitsverantwortlicher nach DIN VDE 0105-100, DGUV Vorschrift 3, die fünf Sicherheitsregeln, Arbeitsverfahren, persönliche Schutzausrüstung und Erste Hilfe bei Stromunfällen.
+tags: [elektrotechnik, arbeitssicherheit, sicherheitsregeln, dguv, elektrofachkraft]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './01-arbeitssicherheit.fragen.yaml';
+
+# Arbeitssicherheit
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die **Wirkung des Stroms** auf den Körper und die Gefahr durch **Störlichtbögen** einschätzen,
+- **Elektrofachkraft**, **EuP** und **Laie** unterscheiden und Verantwortungen zuordnen,
+- die **fünf Sicherheitsregeln** in der richtigen Reihenfolge anwenden und begründen,
+- bei einem **Stromunfall** richtig handeln.
+:::
+
+## Wirkung des Stroms \{#koerperstrom}
+
+Gefährlich ist nicht die Spannung, sondern der **Strom durch den Körper** – und wie lange er fließt. Der Körperwiderstand
+liegt je nach Stromweg, Hautzustand und Spannung grob bei **1000 Ω** (Hand–Hand, Hand–Fuß); feuchte Haut senkt ihn stark.
+Bei 230 V fließen damit rund 230 mA – weit im tödlichen Bereich.
+
+Grobe Wirkungsbereiche für Wechselstrom 50 Hz (nach IEC 60479, je nach Dauer und Stromweg):
+
+| Körperstrom | Wirkung |
+|---|---|
+| unter 0,5 mA | meist nicht spürbar |
+| bis etwa 10 mA | spürbar, Kribbeln bis Schmerz, Loslassen möglich |
+| ab etwa 10 mA | Muskelverkrampfung – man kann **nicht mehr loslassen** |
+| ab etwa 30–50 mA | bei längerer Einwirkung **Herzkammerflimmern** möglich |
+| mehrere Ampere | schwere Verbrennungen, innere Schäden |
+
+Darum hat ein Zusatzschutz-RCD genau 30 mA, und darum gelten **50 V AC / 120 V DC** als Grenze der dauernd zulässigen
+Berührungsspannung. Gleichstrom ist bei gleichem Wert etwas weniger gefährlich, aber keineswegs harmlos.
+
+Folgen können **verzögert** auftreten (Herzrhythmusstörungen, Nierenschäden durch zerfallendes Muskelgewebe). Nach jedem
+Stromunfall mit Körperdurchströmung gehört der Betroffene **zum Arzt** – mit EKG.
+
+## Störlichtbogen \{#lichtbogen}
+
+Ein Kurzschluss beim Arbeiten (abgerutschter Schraubendreher, falsches Messgerät, verwechselte Sammelschiene) kann einen
+**Störlichtbogen** zünden: Temperaturen von mehreren tausend Grad, Druckwelle, glühende Metallspritzer, UV-Strahlung.
+Besonders gefährlich nahe am Trafo und im Hausanschluss, wo hohe Kurzschlussströme fließen. Schutz: Arbeiten
+spannungsfrei, und wo das nicht geht, **PSA gegen Störlichtbögen** (Gesichtsschutz, Schutzkleidung und Handschuhe der
+passenden Lichtbogenklasse).
+
+## Wer darf was? \{#personen}
+
+| Person | Qualifikation | Darf |
+|---|---|---|
+| **Elektrofachkraft (EFK)** | fachliche Ausbildung, Kenntnisse und Erfahrung, Kenntnis der Normen; kann Arbeiten beurteilen und Gefahren erkennen | elektrische Anlagen errichten, ändern, instand halten und prüfen |
+| **EFK für festgelegte Tätigkeiten** | Ausbildung für genau bestimmte, gleichartige Tätigkeiten | nur diese Tätigkeiten, z. B. Gerätetausch in einem bestimmten Bereich |
+| **Elektrotechnisch unterwiesene Person (EuP)** | von einer EFK über Aufgaben und Gefahren unterrichtet | festgelegte Tätigkeiten unter Leitung und Aufsicht einer EFK |
+| **Laie** | keine elektrotechnische Qualifikation | nur bestimmungsgemäßer Gebrauch |
+
+Im Betrieb trägt die **verantwortliche Elektrofachkraft (VEFK)** die Fach- und Aufsichtsverantwortung für den
+elektrotechnischen Bereich – als Elektromeister übernimmt man diese Rolle häufig.
+
+Nach DIN VDE 0105-100 gibt es für jede Arbeit einen **Anlagenverantwortlichen** (verantwortlich für den Betrieb der Anlage,
+gibt sie frei) und einen **Arbeitsverantwortlichen** (verantwortlich für die Arbeit vor Ort). Beides kann dieselbe Person
+sein; vor Beginn der Arbeit stimmen sie sich ab.
+
+Die **DGUV Vorschrift 3** verpflichtet den Unternehmer, dass elektrische Anlagen und Betriebsmittel nur von einer EFK oder
+unter ihrer Leitung errichtet, geändert und instand gehalten werden und dass sie in ordnungsgemäßem Zustand sind
+([Wiederholungsprüfung](./03-wiederholungspruefung.mdx#dguv-v3)). Die Grundlage im Arbeitsschutz sind die
+**Gefährdungsbeurteilung** nach Arbeitsschutzgesetz und die regelmäßige, mindestens jährliche **Unterweisung**.
+
+## Die fünf Sicherheitsregeln \{#fuenf-regeln}
+
+Vor Beginn der Arbeiten **in dieser Reihenfolge**:
+
+1. **Freischalten** – allpolig und allseitig trennen, auch Rückspeisungen (PV, Speicher, Notstrom, USV, Kondensatoren).
+2. **Gegen Wiedereinschalten sichern** – Sicherungen herausnehmen, LS mit Sperrelement abschließen, Schild „Nicht schalten –
+   es wird gearbeitet“ mit Name und Datum.
+3. **Spannungsfreiheit feststellen** – allpolig mit einem zweipoligen Spannungsprüfer, der unmittelbar vorher und nachher
+   an einer bekannten Spannung getestet wird ([Messtechnik](../01-grundlagen/07-messtechnik.mdx#geraete)).
+4. **Erden und kurzschließen** – zuerst erden, dann mit den aktiven Teilen verbinden. In Niederspannungsanlagen darf darauf
+   verzichtet werden, wenn keine Gefahr einer Spannungsübertragung oder Rückspeisung besteht (z. B. Hausinstallation mit
+   sicherem Freischalten); bei Freileitungen und in Anlagen über 1 kV ist es Pflicht.
+5. **Benachbarte, unter Spannung stehende Teile abdecken oder abschranken** – isolierende Abdeckungen, Tücher, Abschrankungen.
+
+**Aufheben** nach Abschluss der Arbeiten in **umgekehrter Reihenfolge** – erst wenn alle Personen informiert sind und den
+Arbeitsbereich verlassen haben.
+
+**Warum Messen so wichtig ist:** Falsche Beschriftung, vertauschte Stromkreise, eine zweite Einspeisung oder ein
+Nachbar-Neutralleiter in derselben Abzweigdose – Schalten allein beweist nichts. Erst die Messung zeigt, dass **an der
+Arbeitsstelle** keine Spannung anliegt.
+
+## Arbeitsverfahren \{#arbeitsverfahren}
+
+| Verfahren | Bedingungen |
+|---|---|
+| **Arbeiten im spannungsfreien Zustand** | der Regelfall, fünf Sicherheitsregeln |
+| **Arbeiten in der Nähe unter Spannung stehender Teile** | Schutz durch Abdecken, Abschranken oder Abstand; Gefährdungsbeurteilung |
+| **Arbeiten unter Spannung (AuS)** | nur ausnahmsweise, wenn Abschalten nicht möglich ist oder zu größeren Gefahren führt; besondere Ausbildung, schriftliche Anweisung, isolierte Werkzeuge (1000 V), PSA |
+
+Messen, Prüfen und Fehlersuchen an unter Spannung stehenden Teilen sind ebenfalls gefährlich und brauchen geeignete
+Messgeräte (richtige CAT-Kategorie), PSA und Erfahrung.
+
+## Erste Hilfe beim Stromunfall \{#erste-hilfe}
+
+1. **Eigenschutz:** nicht anfassen, solange der Stromkreis geschlossen ist.
+2. **Stromkreis unterbrechen:** Not-Aus, Sicherung, Stecker ziehen. Bei Hochspannung nur durch Fachpersonal, Abstand halten.
+3. **Notruf 112**, Bewusstsein und Atmung prüfen.
+4. Bei Atemstillstand **Herz-Lungen-Wiederbelebung**, **AED** holen lassen.
+5. Auch ohne sichtbare Folgen: **ärztliche Untersuchung**, Unfall dokumentieren und melden.
+
+## Typische Fehler \{#typische-fehler}
+
+- „Nur kurz“ unter Spannung arbeiten, weil das Abschalten lästig ist.
+- Spannungsfreiheit mit dem Phasenprüfer oder Multimeter „feststellen“.
+- PV-Anlage, Speicher oder Notstromaggregat als zweite Einspeisung vergessen.
+- Kein Schild, keine Sperre – ein Kollege schaltet wieder ein.
+- Nach einem Stromschlag weiterarbeiten, ohne zum Arzt zu gehen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Ab etwa 10 mA kann man nicht mehr loslassen, ab etwa 30–50 mA droht Herzkammerflimmern.
+- Störlichtbögen: spannungsfrei arbeiten oder passende PSA.
+- EFK, EFK für festgelegte Tätigkeiten, EuP, Laie; VEFK im Betrieb; Anlagen- und Arbeitsverantwortlicher.
+- Fünf Sicherheitsregeln: Freischalten – Sichern – Spannungsfreiheit feststellen – Erden und kurzschließen – Abdecken;
+  Aufheben in umgekehrter Reihenfolge.
+- Nach jedem Stromunfall zum Arzt.
+
+<Quiz fragen={fragen} titel="Quiz: Arbeitssicherheit" />

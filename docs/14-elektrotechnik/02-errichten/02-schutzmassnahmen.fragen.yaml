@@ -1,0 +1,133 @@
+# Fragen zur Lektion "Schutz gegen elektrischen Schlag"
+
+- id: et-sm-001
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne jede Maßnahme der passenden Schutzebene zu."
+  paare:
+    - ["Isolierung der Adern, fingersichere Abdeckung", "Basisschutz"]
+    - ["Schutzleiter und Abschaltung durch LS-Schalter", "Fehlerschutz"]
+    - ["RCD mit 30 mA", "Zusatzschutz"]
+  erklaerung: "Basisschutz wirkt im Normalbetrieb, Fehlerschutz im Fehlerfall, Zusatzschutz wenn beides versagt."
+  artikel: "#konzept"
+  tags: [elektrotechnik, schutzkonzept]
+
+- id: et-sm-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche größte Abschaltzeit gilt im TN-System (U0 = 230 V) für einen Steckdosenstromkreis mit 16 A?"
+  optionen:
+    - "0,2 s"
+    - "0,4 s"
+    - "1 s"
+    - "5 s"
+  richtig: [1]
+  erklaerung: "Endstromkreise bis 63 A mit Steckdosen: 0,4 s im TN-System, 0,2 s im TT-System."
+  artikel: "#abschaltung"
+  tags: [elektrotechnik, abschaltzeit]
+
+- id: et-sm-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche Abschaltzeit gilt im TN-System für einen Verteilerstromkreis (Zuleitung zur Unterverteilung)?"
+  optionen:
+    - "0,2 s"
+    - "0,4 s"
+    - "1 s"
+    - "5 s"
+  richtig: [3]
+  erklaerung: "Verteilerstromkreise dürfen im TN-System bis 5 s brauchen, im TT-System 1 s."
+  artikel: "#abschaltung"
+  tags: [elektrotechnik, abschaltzeit]
+
+- id: et-sm-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Wovor schützt ein 30-mA-RCD nicht?"
+  optionen:
+    - "Vor einem Körperschluss mit Strom über den Schutzleiter"
+    - "Vor einer Berührung zwischen Außenleiter und Erde"
+    - "Vor einer gleichzeitigen Berührung von Außenleiter und Neutralleiter"
+    - "Vor einem Erdschluss im Außenbereich"
+  richtig: [2]
+  erklaerung: "Fließt der Strom über den Körper von L nach N, gibt es keinen Differenzstrom – der RCD sieht nur eine Last."
+  artikel: "#rcd"
+  tags: [elektrotechnik, rcd]
+
+- id: et-sm-005
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jedem Einsatzfall den geeigneten RCD-Typ zu."
+  paare:
+    - ["Lichtstromkreis in der Wohnung", "Typ A"]
+    - ["Dreiphasiger Frequenzumrichter", "Typ B"]
+    - ["Vorgeschalteter RCD für Selektivität", "Typ S"]
+    - ["Waschmaschine mit einphasigem Umrichter", "Typ F"]
+  erklaerung: "Typ AC ist in Deutschland für den Fehlerschutz nicht zulässig."
+  artikel: "#rcd-typen"
+  tags: [elektrotechnik, rcd-typen]
+
+- id: et-sm-006
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Stromkreise brauchen nach DIN VDE 0100-410 einen Zusatzschutz mit 30-mA-RCD?"
+  optionen:
+    - "Steckdosen bis 32 A für die Benutzung durch Laien"
+    - "Endstromkreise im Außenbereich für ortsveränderliche Betriebsmittel bis 32 A"
+    - "Beleuchtungsstromkreise in Wohnungen"
+    - "Die Zuleitung vom Hausanschluss zum Zählerplatz"
+  richtig: [0, 1, 2]
+  erklaerung: "Die Hauptleitung zum Zählerplatz liegt vor der Messeinrichtung und bekommt keinen 30-mA-RCD."
+  artikel: "#zusatzschutz"
+  tags: [elektrotechnik, zusatzschutz]
+
+- id: et-sm-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Was unterscheidet PELV von SELV?"
+  optionen:
+    - "PELV hat eine höhere Spannung."
+    - "PELV ist geerdet, SELV ungeerdet."
+    - "PELV braucht keine sichere Quelle."
+    - "SELV ist nur für Gleichstrom."
+  richtig: [1]
+  erklaerung: "PELV wird z. B. in 24-V-Steuerungen geerdet, damit Erdschlüsse keine ungewollten Schaltungen auslösen."
+  artikel: "#selv"
+  tags: [elektrotechnik, selv, pelv]
+
+- id: et-sm-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Eine Wallbox hat eine eingebaute Gleichfehlerstrom-Erkennung (6 mA DC). Welcher RCD reicht dann davor?"
+  optionen:
+    - "Keiner"
+    - "Typ AC"
+    - "Typ A"
+    - "Nur Typ B+"
+  richtig: [2]
+  erklaerung: "Die DC-Erkennung schaltet ab, bevor ein glatter Gleichfehlerstrom den Typ-A-RCD blind machen kann. Herstellerangaben beachten."
+  artikel: "#rcd-typen"
+  tags: [elektrotechnik, wallbox, rcd]
+
+- id: et-sm-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche Gefahr erkennt ein Brandschutzschalter (AFDD), die weder LS-Schalter noch RCD erkennen?"
+  optionen:
+    - "Überlast"
+    - "Erdschluss"
+    - "Serielle Fehlerlichtbögen, z. B. an einer losen Klemme"
+    - "Falsches Drehfeld"
+  richtig: [2]
+  erklaerung: "Ein serieller Lichtbogen erzeugt weder Differenz- noch Überstrom, aber viel Wärme."
+  artikel: "#afdd"
+  tags: [elektrotechnik, afdd, brandschutz]
+
+- id: et-sm-010
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Geräte der Schutzklasse II werden an den Schutzleiter angeschlossen."
+  richtig: [1]
+  erklaerung: "Falsch – sie sind doppelt oder verstärkt isoliert und haben keinen Schutzleiteranschluss."
+  artikel: "#schutzklassen"
+  tags: [elektrotechnik, schutzklassen]

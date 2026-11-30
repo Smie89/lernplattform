@@ -1,0 +1,107 @@
+# Fragen zur Lektion "Fehlersuche"
+
+- id: et-fs-001
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jedem Fehlerbild die wahrscheinlichste Ursache zu."
+  paare:
+    - ["LS löst sofort beim Einschalten aus", "Kurzschluss"]
+    - ["LS löst nach einer halben Stunde aus", "Überlast"]
+    - ["RCD löst bei Regen aus", "Feuchtigkeit in einer Außeninstallation"]
+    - ["Ausgeschaltete LED-Leuchte glimmt", "kapazitive Kopplung oder geschalteter Neutralleiter"]
+  erklaerung: "Das Fehlerbild grenzt die möglichen Ursachen stark ein – deshalb zuerst genau beobachten und fragen."
+  artikel: "#fehlerbilder"
+  tags: [elektrotechnik, fehlerbilder]
+
+- id: et-fs-002
+  typ: single
+  schwierigkeit: 3
+  frage: "RCD 1 löst immer dann aus, wenn im Stromkreis der Küche (hinter RCD 2) der Wasserkocher eingeschaltet wird. Was ist die wahrscheinlichste Ursache?"
+  optionen:
+    - "Der Wasserkocher hat einen Isolationsfehler."
+    - "Der Neutralleiter des Küchenstromkreises ist auf den N von RCD 1 aufgelegt."
+    - "RCD 1 ist defekt."
+    - "Die Schleifenimpedanz ist zu hoch."
+  richtig: [1]
+  erklaerung: "Der Strom fließt über RCD 2 hin und über RCD 1 zurück – beide sehen einen Differenzstrom."
+  artikel: "#rcd-ausloesung"
+  tags: [elektrotechnik, rcd, neutralleiter]
+
+- id: et-fs-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein RCD löst aus. L gegen PE ist bei allen Stromkreisen hochohmig. Was wird oft vergessen zu messen?"
+  optionen:
+    - "Die Netzfrequenz"
+    - "Den Isolationswiderstand N gegen PE"
+    - "Das Drehfeld"
+    - "Die Leerlaufspannung"
+  richtig: [1]
+  erklaerung: "Ein Schluss zwischen N und PE leitet einen Teil des Rückstroms am RCD vorbei – er löst aus."
+  artikel: "#rcd-ausloesung"
+  tags: [elektrotechnik, isolationsmessung]
+
+- id: et-fs-004
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die Schritte der systematischen Fehlersuche in die richtige Reihenfolge."
+  elemente:
+    - "Fehlerbild aufnehmen und Kunden befragen"
+    - "Hypothesen bilden"
+    - "Fehler eingrenzen und messen"
+    - "Ursache beheben"
+    - "Betroffenen Teil prüfen und dokumentieren"
+  erklaerung: "Messen statt tauschen – und nach jeder Reparatur prüfen."
+  artikel: "#systematik"
+  tags: [elektrotechnik, fehlersuche]
+
+- id: et-fs-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie findet man einen Kurzschluss in einem langen Stromkreis mit vielen Abzweigdosen am schnellsten?"
+  optionen:
+    - "Alle Dosen der Reihe nach öffnen"
+    - "Halbierungsmethode: in der Mitte auftrennen, beide Hälften messen, die fehlerhafte weiter teilen"
+    - "Einen größeren LS einbauen und warten, wo es raucht"
+    - "Die Leitung komplett neu verlegen"
+  richtig: [1]
+  erklaerung: "Jeder Schritt halbiert den Suchbereich – bei 16 Dosen reichen vier Schritte."
+  artikel: "#kurzschluss"
+  tags: [elektrotechnik, kurzschluss]
+
+- id: et-fs-006
+  typ: single
+  schwierigkeit: 2
+  frage: "In einem Büro löst ein 30-mA-RCD für 14 Arbeitsplätze sporadisch aus, Isolationswerte sind gut. Was ist die wahrscheinlichste Ursache?"
+  optionen:
+    - "Die Summe der Ableitströme der vielen Netzteile"
+    - "Ein zu kleiner Leitungsquerschnitt"
+    - "Ein falsches Drehfeld"
+    - "Zu niedrige Netzspannung"
+  richtig: [0]
+  erklaerung: "Viele kleine Ableitströme addieren sich. Abhilfe: Stromkreise auf mehrere RCDs verteilen oder RCBOs einsetzen."
+  artikel: "#rcd-ausloesung"
+  tags: [elektrotechnik, ableitstrom]
+
+- id: et-fs-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Mit welchem Werkzeug findet man lose Klemmen in einem Verteiler unter Last am schnellsten?"
+  optionen:
+    - "Isolationsmessgerät"
+    - "Wärmebildkamera"
+    - "Phasenprüfer"
+    - "Drehfeldmessgerät"
+  richtig: [1]
+  erklaerung: "Übergangswiderstände erzeugen Wärme, die im Wärmebild sofort sichtbar ist."
+  artikel: "#werkzeuge"
+  tags: [elektrotechnik, thermografie]
+
+- id: et-fs-008
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Löst ein LS-Schalter wiederholt aus, ist es eine akzeptable Lösung, ihn durch einen mit höherem Nennstrom zu ersetzen."
+  richtig: [1]
+  erklaerung: "Falsch. Der LS schützt die Leitung. Ein größerer LS lässt sie überhitzen – erst Ursache suchen und Ib ≤ In ≤ Iz beachten."
+  artikel: "#typische-fehler"
+  tags: [elektrotechnik, ueberlast]

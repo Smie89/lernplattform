@@ -1,0 +1,121 @@
+# Fragen zur Lektion "Elektrisches und magnetisches Feld"
+
+- id: et-fe-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Kondensator wird über einen Widerstand geladen. Wie weit ist er nach einer Zeitkonstante τ geladen?"
+  optionen:
+    - "etwa 37 %"
+    - "etwa 63 %"
+    - "etwa 95 %"
+    - "vollständig"
+  richtig: [1]
+  erklaerung: "1 − e⁻¹ ≈ 0,63. Nach 3 τ sind es 95 %, nach 5 τ über 99 %."
+  artikel: "#zeitkonstante"
+  tags: [elektrotechnik, kondensator]
+
+- id: et-fe-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche Energie speichert ein Zwischenkreiskondensator mit 1000 µF bei 560 V?"
+  optionen:
+    - "0,28 J"
+    - "157 J"
+    - "314 J"
+    - "560 J"
+  richtig: [1]
+  erklaerung: "W = ½ · C · U² = 0,5 · 0,001 F · 560² V² = 156,8 J – genug für einen gefährlichen Schlag."
+  artikel: "#kondensator"
+  tags: [elektrotechnik, kondensator]
+
+- id: et-fe-003
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Kapazitäten in Parallelschaltung addieren sich."
+  richtig: [0]
+  erklaerung: "Wahr – parallel wird die wirksame Plattenfläche größer. In Reihe addieren sich die Kehrwerte."
+  artikel: "#kondensator"
+  tags: [elektrotechnik, kondensator]
+
+- id: et-fe-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum sind Transformatorkerne aus gegeneinander isolierten Blechen aufgebaut?"
+  optionen:
+    - "Um Gewicht zu sparen"
+    - "Um Wirbelstromverluste zu verringern"
+    - "Um die Sättigung zu erhöhen"
+    - "Damit der Kern nicht rostet"
+  richtig: [1]
+  erklaerung: "Die Isolierung unterbricht die Bahnen der induzierten Wirbelströme im Eisen."
+  artikel: "#magnetfeld"
+  tags: [elektrotechnik, magnetfeld]
+
+- id: et-fe-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Was besagt die lenzsche Regel?"
+  optionen:
+    - "Der induzierte Strom wirkt seiner Ursache entgegen."
+    - "Die Flussdichte ist proportional zur Feldstärke."
+    - "Gleichströme erzeugen keine Magnetfelder."
+    - "Die Summe aller Ströme im Knoten ist null."
+  richtig: [0]
+  erklaerung: "Daher das Minuszeichen im Induktionsgesetz – sonst würde Energie aus dem Nichts entstehen."
+  artikel: "#induktion"
+  tags: [elektrotechnik, induktion]
+
+- id: et-fe-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Transistor, der eine Relaisspule (24 V DC) schaltet, fällt immer wieder aus. Was fehlt wahrscheinlich?"
+  optionen:
+    - "Ein Vorwiderstand vor der Spule"
+    - "Eine Freilaufdiode parallel zur Spule"
+    - "Ein Kondensator in Reihe zur Spule"
+    - "Ein RCD"
+  richtig: [1]
+  erklaerung: "Beim Abschalten erzeugt die Spule eine hohe Induktionsspannung. Die Freilaufdiode lässt den Strom weiterfließen und abklingen."
+  artikel: "#spule"
+  tags: [elektrotechnik, spule, praxis]
+
+- id: et-fe-007
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jeder Größe ihre Einheit zu."
+  paare:
+    - ["Magnetische Flussdichte B", "Tesla (Vs/m²)"]
+    - ["Magnetischer Fluss Φ", "Weber (Vs)"]
+    - ["Induktivität L", "Henry (Vs/A)"]
+    - ["Kapazität C", "Farad (As/V)"]
+  erklaerung: "Alle Einheiten lassen sich auf Volt, Ampere, Sekunde und Meter zurückführen."
+  artikel: "#magnetfeld"
+  tags: [elektrotechnik, einheiten]
+
+- id: et-fe-008
+  typ: single
+  schwierigkeit: 3
+  frage: "Warum braucht man zum Trennen von Photovoltaik-Strängen Schalter, die für Gleichstrom bemessen sind?"
+  optionen:
+    - "Weil Gleichstrom immer höher ist als Wechselstrom"
+    - "Weil der Lichtbogen bei Gleichstrom nicht im Nulldurchgang von selbst erlischt"
+    - "Weil AC-Schalter keine Kontakte haben"
+    - "Weil die Norm es aus Kostengründen verlangt"
+  richtig: [1]
+  erklaerung: "Wechselstrom geht 100-mal pro Sekunde durch null – dort erlischt der Lichtbogen. Bei DC muss der Schalter ihn aktiv löschen."
+  artikel: "#spule"
+  tags: [elektrotechnik, gleichstrom, pv]
+
+- id: et-fe-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie ändert sich die Kraft zwischen zwei parallelen Leitern, wenn der Strom im Kurzschluss auf das Zehnfache steigt?"
+  optionen:
+    - "Sie verzehnfacht sich."
+    - "Sie steigt auf das Hundertfache."
+    - "Sie bleibt gleich."
+    - "Sie wird null."
+  richtig: [1]
+  erklaerung: "Beide Leiter tragen den zehnfachen Strom; die Kraft ist dem Produkt der Ströme proportional, also 10 · 10 = 100."
+  artikel: "#kraft"
+  tags: [elektrotechnik, kurzschluss]

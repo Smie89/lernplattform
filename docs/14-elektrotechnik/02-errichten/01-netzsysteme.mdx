@@ -1,0 +1,117 @@
+---
+title: Netzsysteme
+description: Kennzeichnung der Netzsysteme nach Erdungsverhältnissen, TN-C-, TN-S- und TN-C-S-System, TT-System und IT-System mit ihren Fehlerstromwegen, Schutzorganen und Einsatzgebieten, PEN-Leiter und Aufteilungspunkt, Hausanschluss und Netzformen beim Netzbetreiber.
+tags: [elektrotechnik, netzsysteme, tn-system, tt-system, it-system, pen]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import Netzsysteme from '@site/src/components/Elektro/Netzsysteme';
+import fragen from './01-netzsysteme.fragen.yaml';
+
+# Netzsysteme
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die **Buchstaben** der Netzsysteme deuten,
+- **TN-, TT- und IT-Systeme** zeichnen und ihren **Fehlerstromweg** beschreiben,
+- die Regeln für den **PEN-Leiter** und den **Aufteilungspunkt** anwenden,
+- erklären, warum das Netzsystem die **Schutzmaßnahme** bestimmt.
+:::
+
+## Die Buchstaben \{#kennzeichnung}
+
+| Stelle | Bedeutung | Buchstaben |
+|---|---|---|
+| 1. Buchstabe | Erdung der **Stromquelle** (Sternpunkt) | **T** = direkt geerdet (*terre*), **I** = isoliert oder hochohmig |
+| 2. Buchstabe | Erdung der **Körper** in der Anlage | **N** = über Leiter mit dem Betriebserder verbunden, **T** = eigener Erder |
+| weitere | Führung von Neutral- und Schutzleiter | **C** = kombiniert als PEN (*combined*), **S** = getrennt (*separated*) |
+
+## Die Systeme im Überblick \{#ueberblick}
+
+<Netzsysteme />
+
+| System | Fehlerstromweg bei Körperschluss | Abschaltung durch | Typischer Einsatz |
+|---|---|---|---|
+| TN-C-S | über PE/PEN zurück zum Trafo – **Kurzschluss** | LS-Schalter, Sicherung, RCD | Standard in deutschen Hausanschlüssen |
+| TN-S | über PE – Kurzschluss | LS, Sicherung, RCD | ab Trafo: Industrie, Rechenzentren, EMV-sensible Gebäude |
+| TT | über Anlagenerder, Erdreich, Betriebserder – **kleiner Strom** | praktisch nur RCD | Netzbetreiber ohne TN-Freigabe, Baustromverteiler mit eigenem Erder, landwirtschaftliche Betriebe |
+| IT | erster Fehler: fast kein Strom | erst beim zweiten Fehler; Isolationsüberwachung meldet den ersten | medizinisch genutzte Räume (OP), Industrieprozesse, die nicht ausfallen dürfen, Schiffe |
+
+## TN-System \{#tn}
+
+Im TN-System ist der Sternpunkt des Trafos geerdet, und **alle Körper** sind über den Schutzleiter mit ihm verbunden. Ein
+Körperschluss ist damit ein **Kurzschluss** über eine niederohmige Schleife: Außenleiter → Fehlerstelle → PE → Trafo.
+Es fließen Hunderte Ampere, und das Schutzorgan schaltet in Sekundenbruchteilen ab – wenn die
+**Schleifenimpedanz** klein genug ist ([Abschaltbedingung](./04-kurzschluss-selektivitaet.mdx#abschaltbedingung)).
+
+### PEN-Leiter \{#pen}
+
+Der PEN vereint Neutral- und Schutzleiter. Er ist **heikel**: Ist er unterbrochen, liegen alle Körper dahinter über die
+eingeschalteten Verbraucher an **Außenleiterspannung**. Deshalb gilt:
+
+- PEN nur in **fester Verlegung** und mit mindestens **10 mm² Cu** (16 mm² Al).
+- Er darf **nicht geschaltet** und nicht über einen RCD geführt werden.
+- Kennzeichnung **grün-gelb** mit **blauen** Markierungen an den Enden (oder umgekehrt).
+- Hinter dem RCD gibt es nur getrennte N und PE – ein RCD funktioniert im reinen TN-C-System nicht.
+
+### Aufteilungspunkt \{#aufteilung}
+
+Im **TN-C-S**-System wird der PEN an **einer** Stelle in N und PE aufgeteilt – meist am Hausanschluss oder in der
+Hauptverteilung – und dort mit der **Haupterdungsschiene** verbunden
+([Potentialausgleich](./05-erdung-potentialausgleich.mdx#schutzpotentialausgleich)).
+
+Ab dem Aufteilungspunkt gilt eisern: **N und PE nie wieder verbinden.** Eine zweite Verbindung (z. B. eine Brücke in einer
+Unterverteilung oder ein verwechselter Klemmanschluss) führt dazu, dass Betriebsstrom über PE, Rohrleitungen und Schirme
+fließt – mit EMV-Störungen, Korrosion und unerklärlichen RCD-Auslösungen. Ein RCD dahinter löst sofort aus, weil ein Teil
+des Stroms an ihm vorbei zurückfließt.
+
+## TT-System \{#tt}
+
+Hier sind die Körper über einen **eigenen Anlagenerder** $$R_A$$ geerdet. Der Fehlerstrom muss durch das Erdreich zum
+Betriebserder $$R_B$$ des Netzes. Mit typischen Erdungswiderständen fließen nur wenige Ampere:
+
+$$
+I_F = \frac{U_0}{R_A + R_B} = \frac{230\ \text{V}}{30\ \Omega + 2\ \Omega} \approx 7\ \text{A}
+$$
+
+Kein LS-Schalter löst bei 7 A schnell aus. Deshalb ist der **RCD** im TT-System die eigentliche Schutzeinrichtung. Die
+Bedingung lautet, dass die Berührungsspannung am Körper begrenzt bleibt:
+
+$$
+R_A \cdot I_{\Delta n} \le 50\ \text{V} \qquad \text{z. B. } 30\ \text{mA} \rightarrow R_A \le 1667\ \Omega
+$$
+
+Mit einem 300-mA-RCD dürfen es höchstens 167 Ω sein. In der Praxis strebt man deutlich kleinere Werte an, weil der
+Erdungswiderstand mit Trockenheit und Frost stark schwankt.
+
+## IT-System \{#it}
+
+Der Sternpunkt ist isoliert oder über eine hohe Impedanz geerdet. Ein erster Körperschluss erzeugt nur einen winzigen
+Strom über die Leitungskapazitäten – **keine** gefährliche Berührungsspannung, der Betrieb läuft weiter. Eine
+**Isolationsüberwachungseinrichtung** (IMD) meldet den Fehler, und er muss **schnell beseitigt** werden: Erst ein **zweiter**
+Fehler an einem anderen Außenleiter erzeugt einen Kurzschluss, der abgeschaltet werden muss.
+
+Einsatz: medizinisch genutzte Räume der Gruppe 2 (OP, Intensivstation), wo ein Abschalten Leben gefährdet, und Prozesse,
+deren Unterbrechung teuer oder gefährlich wäre.
+
+## Wer entscheidet? \{#netzbetreiber}
+
+Das Netzsystem gibt der **Netzbetreiber** vor (in seinen TAB). In Deutschland ist das Verteilnetz überwiegend als
+**TN-System** ausgeführt, einige Netzbetreiber und ländliche Netze arbeiten als **TT-System**. Vor der Planung also klären:
+Welches System, welche Vorsicherung, welche Kurzschlussleistung am Hausanschluss?
+
+## Typische Fehler \{#typische-fehler}
+
+- N und PE hinter dem Aufteilungspunkt erneut verbinden – oft in Unterverteilungen „zur Sicherheit“.
+- PEN über einen RCD führen oder mit unter 10 mm² ausführen.
+- Im TT-System auf LS-Schalter als Fehlerschutz vertrauen.
+- Im IT-System die Meldung der Isolationsüberwachung tagelang ignorieren.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- 1. Buchstabe: Erdung der Quelle (T/I); 2. Buchstabe: Erdung der Körper (N/T); C/S: PEN oder getrennt.
+- TN: Körperschluss = Kurzschluss, Abschaltung durch LS/Sicherung; TT: Fehlerstrom über Erde, Abschaltung durch RCD.
+- IT: erster Fehler wird gemeldet, nicht abgeschaltet.
+- PEN: fest verlegt, mindestens 10 mm² Cu, nie schalten; nach der Aufteilung N und PE nie wieder verbinden.
+
+<Quiz fragen={fragen} titel="Quiz: Netzsysteme" />

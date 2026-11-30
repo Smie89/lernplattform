@@ -1,0 +1,140 @@
+---
+title: Hausinstallation
+description: Hausanschluss und Hausanschlussraum, Zählerplatz nach VDE-AR-N 4100 mit SLS und Raum für Smart-Meter-Gateway, Anmeldung beim Netzbetreiber und steuerbare Verbrauchseinrichtungen nach § 14a EnWG, Hauptleitung, Stromkreisaufteilung und Ausstattung nach DIN 18015, Installationszonen nach DIN 18015-3, Räume mit Badewanne oder Dusche nach DIN VDE 0100-701 und Überspannungsschutz nach DIN VDE 0100-443 und -534.
+tags: [elektrotechnik, hausinstallation, zaehlerplatz, installationszonen, bad, ueberspannungsschutz]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './06-hausinstallation.fragen.yaml';
+
+# Hausinstallation
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- den Weg vom **Hausanschluss** über den **Zählerplatz** bis zum Endstromkreis beschreiben,
+- eine Wohnung sinnvoll in **Stromkreise** aufteilen,
+- Leitungen in den **Installationszonen** führen,
+- die **Bereiche im Bad** und die Anforderungen an den **Überspannungsschutz** anwenden.
+:::
+
+## Vom Netz bis zur Steckdose \{#aufbau}
+
+```mermaid
+flowchart TB
+  N["Verteilnetz<br/>(Netzbetreiber)"] --> HAK["Hausanschlusskasten<br/>mit NH-Sicherungen"]
+  HAK -->|"Hauptleitung<br/>ΔU ≤ 0,5 %"| Z["Zählerplatz<br/>SLS · Zähler · ggf. SPD Typ 1"]
+  Z --> SV["Stromkreisverteiler<br/>RCD · LS · SPD Typ 2"]
+  SV --> E["Endstromkreise<br/>ΔU ≤ 3 % ab Zähler"]
+```
+
+- **Hausanschlusskasten (HAK):** Eigentumsgrenze zum Netzbetreiber; plombiert. Untergebracht im Hausanschlussraum, in einer
+  Hausanschlussnische oder an der Außenwand (DIN 18012).
+- **Hauptleitung:** vom HAK zum Zählerplatz; für Wohngebäude bemessen nach Anzahl der Wohnungen und elektrischer
+  Warmwasserbereitung (DIN 18015-1), mindestens für 63 A ausgelegt; Spannungsfall höchstens 0,5 %.
+- **Zählerplatz und Verteiler** nach VDE-AR-N 4100 (TAR Niederspannung) und den TAB des Netzbetreibers.
+
+## Zählerplatz \{#zaehlerplatz}
+
+Ein Zählerschrank nach VDE-AR-N 4100 ist in Funktionsbereiche gegliedert:
+
+| Bereich | Inhalt |
+|---|---|
+| netzseitiger Anschlussraum | Anschluss der Hauptleitung, **SLS** bzw. Hauptleitungsabzweigklemme, ggf. Überspannungsschutz Typ 1 |
+| Zählerfeld | moderne Messeinrichtung bzw. intelligentes Messsystem (Befestigungs- und Kontaktiereinrichtung, BKE) |
+| Raum für Zusatzanwendungen | **Smart-Meter-Gateway**, Steuerbox, Kommunikationstechnik des Messstellenbetreibers |
+| anlagenseitiger Anschlussraum | Übergabe in die Kundenanlage, ggf. Hauptschalter |
+
+Wichtig für die Praxis:
+
+- Nur **eingetragene Installateure** dürfen an Anlagen hinter dem Hausanschluss arbeiten, die an das Netz angeschlossen
+  werden (Installateurverzeichnis des Netzbetreibers).
+- Neue Anlagen, Leistungserhöhungen, **PV-Anlagen**, **Speicher**, **Wallboxen** und **Wärmepumpen** werden beim
+  Netzbetreiber **angemeldet** – einige brauchen vorher eine Zustimmung.
+- **Steuerbare Verbrauchseinrichtungen** nach § 14a EnWG (z. B. Wallboxen und Wärmepumpen über 4,2 kW) muss der
+  Netzbetreiber im Notfall herunterregeln können. Dafür sind Steuerbox bzw. Steuerleitung vom Zählerplatz zum Gerät
+  vorzusehen; im Gegenzug gibt es ein reduziertes Netzentgelt.
+- Bei Umbau oder Erweiterung wird ein alter Zählerplatz oft **nachgerüstet** werden müssen – das ist in der Kalkulation
+  ein großer Posten und muss mit dem Kunden früh besprochen werden.
+
+## Stromkreisaufteilung \{#stromkreise}
+
+DIN 18015-2 legt die **Mindestausstattung** von Wohnungen fest (Anzahl Steckdosen, Auslässe und Stromkreise je Raum), die
+RAL-RG 678 beschreibt höhere **Ausstattungswerte** (1 bis 3 bzw. „Plus“). Grundregeln:
+
+- **Eigene Stromkreise** für Elektroherd/Kochfeld (Drehstrom), Backofen, Geschirrspüler, Waschmaschine, Wäschetrockner,
+  Durchlauferhitzer, Wallbox, Wärmepumpe, Kühl- und Gefriergeräte nach Bedarf.
+- Licht und Steckdosen eines Raumes nicht nur über **einen** Stromkreis – fällt er aus, steht man nicht im Dunkeln.
+- Stromkreise auf **mehrere RCDs** verteilen bzw. RCBOs verwenden ([Zusatzschutz](./02-schutzmassnahmen.mdx#zusatzschutz)).
+- Außenleiter gleichmäßig belasten; Großverbraucher auf alle drei Außenleiter verteilen.
+- **Reserveplätze** im Verteiler und Leerrohre für spätere Erweiterungen (Netzwerk, PV, Wallbox) einplanen.
+- Jede Verteilung bekommt ein aktuelles **Stromkreisverzeichnis**.
+
+## Installationszonen \{#installationszonen}
+
+Unsichtbar verlegte Leitungen in Wänden müssen in festgelegten **Installationszonen** liegen (DIN 18015-3), damit später
+niemand beim Bohren eine Leitung trifft:
+
+| Zone | Lage |
+|---|---|
+| obere waagerechte Zone | 15–45 cm unter der fertigen Decke |
+| untere waagerechte Zone | 15–45 cm über dem fertigen Fußboden |
+| mittlere waagerechte Zone | 100–130 cm über dem Fußboden – an Wänden mit Arbeitsflächen (Küche) |
+| senkrechte Zonen | 10–30 cm neben Türen, Fenstern und Raumecken |
+
+- Leitungen **waagerecht und senkrecht**, nie schräg.
+- Schalter vorzugsweise auf **105 cm** Höhe neben der Tür (Schlossseite), Steckdosen in der unteren Zone.
+- Abweichungen (z. B. Verlegung im Fußbodenaufbau oder in Decken) sind möglich, müssen aber **dokumentiert** werden.
+
+## Räume mit Badewanne oder Dusche \{#bad}
+
+DIN VDE 0100-701 teilt das Bad in **Bereiche** ein:
+
+| Bereich | Ausdehnung | Anforderungen (Auszug) |
+|---|---|---|
+| **0** | Innenraum der Wanne bzw. Duschtasse | nur fest angeschlossene, dafür vorgesehene Betriebsmittel mit SELV bis 12 V AC bzw. 30 V DC; IPX7 |
+| **1** | über Wanne/Dusche bis 2,25 m über dem Fußboden; bei bodengleicher Dusche 1,20 m um den festen Wasserauslass | nur fest angeschlossene, für den Bereich geeignete Betriebsmittel; mindestens IPX4 |
+| **2** | 0,60 m breiter Streifen neben Bereich 1 (bei Wanne und Duschtasse), bis 2,25 m Höhe | mindestens IPX4 |
+
+- **Alle** Stromkreise im Bad erhalten einen **RCD mit 30 mA**.
+- **Steckdosen** nur außerhalb der Bereiche 0, 1 und 2 – Ausnahmen (z. B. SELV, Rasiersteckdosen-Einheiten mit
+  Trenntransformator) regelt die Norm.
+- Schalter und Verteiler nicht in den Bereichen 0 und 1.
+- Wände mit Leitungen hinter Bereich 1 und 2 nicht zu flach überdecken; Leitungen in diesen Bereichen nur für
+  Betriebsmittel, die dort angeschlossen sind.
+- Wo Strahlwasser zu erwarten ist (öffentliche Duschen), IPX5.
+
+## Überspannungsschutz \{#ueberspannungsschutz}
+
+Blitzeinschläge in der Nähe und Schalthandlungen im Netz erzeugen Überspannungsimpulse von mehreren Kilovolt. Seit der
+Überarbeitung von DIN VDE 0100-443 ist in neuen und wesentlich geänderten Anlagen fast immer ein **Überspannungsschutz**
+vorzusehen – die Ausnahme ist an eine Risikobewertung gebunden. Die Auswahl und Errichtung regelt DIN VDE 0100-534.
+
+| Typ | Aufgabe | Einbauort |
+|---|---|---|
+| **Typ 1** | Blitzstromableiter für direkte Blitzströme | am Gebäudeeintritt, Zählervorbereich bzw. Hauptverteilung – bei äußerem Blitzschutz oder Freileitungsanschluss |
+| **Typ 2** | Überspannungsableiter für induzierte Überspannungen | Haupt- und Unterverteilungen |
+| **Typ 3** | Geräteschutz (Feinschutz) | nahe am Endgerät, z. B. Steckdosenleiste, Einbaumodul |
+
+**Kombiableiter** (Typ 1 + 2) vereinen beides. Entscheidend sind **kurze Anschlussleitungen**: Jeder Meter Leitung zum
+Ableiter erzeugt bei steilen Impulsen rund 1 kV zusätzlich – Leitungslänge insgesamt möglichst unter 0,5 m. Ableiter brauchen
+einen **eigenen Überstromschutz** (Vorsicherung nach Herstellerangabe), falls die vorgeschaltete Sicherung zu groß ist.
+Für den vollen Schutz gehören auch **Telekommunikations-, Antennen- und Datenleitungen** in das Konzept.
+
+## Typische Fehler \{#typische-fehler}
+
+- Leitungen schräg oder außerhalb der Installationszonen verlegen, ohne es zu dokumentieren.
+- Steckdose im Bereich 2 neben der Badewanne.
+- Wallbox oder Wärmepumpe ohne Anmeldung und ohne Vorbereitung für die Steuerung nach § 14a.
+- Überspannungsableiter mit langen Anschlussleitungen „irgendwo“ im Verteiler.
+- Kein Stromkreisverzeichnis – der nächste Elektriker sucht stundenlang.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- HAK → Hauptleitung (0,5 %) → Zählerplatz nach VDE-AR-N 4100 → Verteiler → Endstromkreise (3 %).
+- Anmeldung beim Netzbetreiber; steuerbare Verbrauchseinrichtungen nach § 14a EnWG vorbereiten.
+- Eigene Stromkreise für Großgeräte, mehrere RCDs, Reserve und Stromkreisverzeichnis.
+- Installationszonen: 15–45 cm unter Decke und über Boden, 10–30 cm neben Öffnungen und Ecken.
+- Bad: Bereiche 0, 1, 2; alle Stromkreise mit 30-mA-RCD.
+- Überspannungsschutz Typ 1/2/3 mit kurzen Anschlussleitungen.
+
+<Quiz fragen={fragen} titel="Quiz: Hausinstallation" />

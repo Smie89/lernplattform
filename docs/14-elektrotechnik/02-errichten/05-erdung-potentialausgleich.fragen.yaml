@@ -1,0 +1,121 @@
+# Fragen zur Lektion "Erdung und Potentialausgleich"
+
+- id: et-ep-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Was ist die wichtigste Schutzwirkung des Schutzpotentialausgleichs?"
+  optionen:
+    - "Er senkt den Erdungswiderstand."
+    - "Er verhindert gefährliche Spannungsdifferenzen zwischen gleichzeitig berührbaren leitfähigen Teilen."
+    - "Er ersetzt den Schutzleiter."
+    - "Er schaltet im Fehlerfall ab."
+  richtig: [1]
+  erklaerung: "Auch wenn das gesamte Potential angehoben ist – zwischen den verbundenen Teilen liegt keine gefährliche Spannung."
+  artikel: "#zweck"
+  tags: [elektrotechnik, potentialausgleich]
+
+- id: et-ep-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche maximale Maschenweite fordert DIN 18014 für den Fundamenterder?"
+  optionen:
+    - "5 m × 5 m"
+    - "10 m × 10 m"
+    - "20 m × 20 m"
+    - "50 m × 50 m"
+  richtig: [2]
+  erklaerung: "Bei Blitzschutzanlagen können kleinere Maschen erforderlich sein."
+  artikel: "#fundamenterder"
+  tags: [elektrotechnik, fundamenterder]
+
+- id: et-ep-003
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein Neubau erhält eine Bodenplatte aus WU-Beton mit Perimeterdämmung. Wie wird geerdet?"
+  optionen:
+    - "Normaler Fundamenterder in der Bodenplatte genügt."
+    - "Ringerder aus V4A außerhalb der Dämmung im Erdreich plus Funktionspotentialausgleichsleiter im Fundament"
+    - "Gar nicht, die Dämmung isoliert ausreichend."
+    - "Nur ein Tiefenerder am Hausanschluss"
+  richtig: [1]
+  erklaerung: "Die Dämmung trennt das Fundament vom Erdreich. Der Ringerder übernimmt die Erdung, der Leiter im Fundament den Potentialausgleich."
+  artikel: "#fundamenterder"
+  tags: [elektrotechnik, ringerder]
+
+- id: et-ep-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Welcher Werkstoff ist für Erder direkt im Erdreich vorgeschrieben?"
+  optionen:
+    - "Verzinkter Bandstahl"
+    - "Blanker Baustahl"
+    - "Nichtrostender Stahl V4A"
+    - "Aluminium"
+  richtig: [2]
+  erklaerung: "Verzinkter Stahl ist nur im Beton dauerhaft beständig; im Erdreich korrodiert er."
+  artikel: "#fundamenterder"
+  tags: [elektrotechnik, erder]
+
+- id: et-ep-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Der größte Schutzleiter einer Anlage hat 16 mm² Cu. Welcher Normquerschnitt ist für den Schutzpotentialausgleichsleiter zur Haupterdungsschiene mindestens zu wählen?"
+  optionen:
+    - "4 mm²"
+    - "6 mm²"
+    - "10 mm²"
+    - "25 mm²"
+  richtig: [2]
+  erklaerung: "Gefordert ist der halbe größte Schutzleiter, also 8 mm², mindestens 6 mm². Der nächste Normquerschnitt ist 10 mm²."
+  artikel: "#schutzpotentialausgleich"
+  tags: [elektrotechnik, querschnitt]
+
+- id: et-ep-006
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Teile werden in den Schutzpotentialausgleich an der Haupterdungsschiene einbezogen?"
+  optionen:
+    - "Metallene Wasser- und Heizungsrohre"
+    - "Gas-Innenleitung hinter dem Isolierstück"
+    - "Schirme von Antennen- und Telekommunikationsleitungen"
+    - "Der Neutralleiter jedes Endstromkreises"
+  richtig: [0, 1, 2]
+  erklaerung: "Neutralleiter der Endstromkreise gehören nicht an die HES – nur der PEN bzw. PE der Hauptleitung."
+  artikel: "#schutzpotentialausgleich"
+  tags: [elektrotechnik, potentialausgleich]
+
+- id: et-ep-007
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jedem Leiter den Mindestquerschnitt (Kupfer) zu."
+  paare:
+    - ["PEN-Leiter", "10 mm²"]
+    - ["Schutzpotentialausgleichsleiter zur HES", "6 mm²"]
+    - ["Zusätzlicher Schutzpotentialausgleich ohne mechanischen Schutz", "4 mm²"]
+    - ["Zusätzlicher Schutzpotentialausgleich mit mechanischem Schutz", "2,5 mm²"]
+  erklaerung: "Die Werte sind Mindestwerte; der Schutzpotentialausgleich richtet sich zusätzlich nach dem größten Schutzleiter."
+  artikel: "#zusaetzlich"
+  tags: [elektrotechnik, querschnitt]
+
+- id: et-ep-008
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Der zusätzliche Schutzpotentialausgleich ersetzt die automatische Abschaltung."
+  richtig: [1]
+  erklaerung: "Falsch. Er begrenzt die Berührungsspannung, bis abgeschaltet wird – die Abschaltung muss trotzdem funktionieren."
+  artikel: "#zusaetzlich"
+  tags: [elektrotechnik, potentialausgleich]
+
+- id: et-ep-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Wann liefert die Zangenmethode zur Erdungsmessung einen aussagekräftigen Wert?"
+  optionen:
+    - "Immer"
+    - "Nur in vermaschten Erdungssystemen mit mehreren parallelen Erdern"
+    - "Nur bei Gleichstrom"
+    - "Nur bei Frost"
+  richtig: [1]
+  erklaerung: "Die Methode braucht einen Rückweg über andere Erder. Ein einzelner Erder ohne Parallelpfad lässt sich so nicht messen."
+  artikel: "#messung"
+  tags: [elektrotechnik, erdungsmessung]

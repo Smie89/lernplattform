@@ -1,0 +1,131 @@
+# Fragen zur Lektion "Leitungsbemessung"
+
+- id: et-lb-001
+  typ: lueckentext
+  schwierigkeit: 1
+  frage: "Ergänze die Bedingung für den Überlastschutz."
+  sprache: text
+  text: "Ib ≤ ___ ≤ Iz"
+  luecken:
+    - ["In", "I n", "Bemessungsstrom"]
+  erklaerung: "Betriebsstrom ≤ Bemessungsstrom des Schutzorgans ≤ Strombelastbarkeit der Leitung."
+  artikel: "#ueberlast"
+  tags: [elektrotechnik, ueberlastschutz]
+
+- id: et-lb-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum muss man bei LS-Schaltern die Bedingung I2 ≤ 1,45 · Iz nicht gesondert nachweisen?"
+  optionen:
+    - "Weil LS-Schalter keinen großen Prüfstrom haben"
+    - "Weil für LS-Schalter I2 = 1,45 · In gilt – mit In ≤ Iz ist die Bedingung automatisch erfüllt"
+    - "Weil die Bedingung nur für Kabel im Erdreich gilt"
+    - "Weil LS-Schalter immer magnetisch auslösen"
+  richtig: [1]
+  erklaerung: "Dasselbe gilt für gG-Sicherungen."
+  artikel: "#ueberlast"
+  tags: [elektrotechnik, ueberlastschutz]
+
+- id: et-lb-003
+  typ: single
+  schwierigkeit: 3
+  frage: "Aderleitungen 1,5 mm² liegen im Rohr in einer wärmegedämmten Wand (A1), Drehstromkreis mit drei belasteten Adern, Iz = 13,5 A. Welcher LS-Schalter ist zulässig?"
+  optionen:
+    - "16 A"
+    - "13 A"
+    - "20 A"
+    - "Jeder, solange Ib kleiner ist"
+  richtig: [1]
+  erklaerung: "In ≤ Iz: 16 A > 13,5 A wäre zu groß. 13 A erfüllt die Bedingung."
+  artikel: "#ueberlast"
+  tags: [elektrotechnik, verlegeart]
+
+- id: et-lb-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Eine Leitung mit Iz,Tab = 27 A liegt bei 40 °C gebündelt mit einem weiteren Stromkreis. Wie groß ist Iz?"
+  optionen:
+    - "27 A"
+    - "23,5 A"
+    - "18,8 A"
+    - "21,6 A"
+  richtig: [2]
+  erklaerung: "Iz = 27 A · 0,87 (40 °C) · 0,80 (zwei Stromkreise) = 18,8 A."
+  artikel: "#umrechnung"
+  tags: [elektrotechnik, strombelastbarkeit]
+
+- id: et-lb-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie groß ist der Spannungsfall bei 30 m NYM-J 3×2,5 mm², 16 A, cos φ = 1, an 230 V?"
+  optionen:
+    - "3,4 V (1,5 %)"
+    - "6,9 V (3,0 %)"
+    - "13,7 V (6,0 %)"
+    - "1,7 V (0,7 %)"
+  richtig: [1]
+  erklaerung: "ΔU = 2 · 30 · 16 / (56 · 2,5) = 6,86 V = 2,98 % – gerade noch innerhalb von 3 %."
+  artikel: "#spannungsfall"
+  tags: [elektrotechnik, spannungsfall]
+
+- id: et-lb-006
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jedem Abschnitt die übliche Grenze für den Spannungsfall zu."
+  paare:
+    - ["Hausanschluss bis Zähler", "0,5 %"]
+    - ["Zähler bis Verbraucher im Wohngebäude", "3 %"]
+    - ["Empfehlung für die Anlage insgesamt", "4 %"]
+  erklaerung: "Quellen: VDE-AR-N 4100, DIN 18015-1, DIN VDE 0100-520."
+  artikel: "#spannungsfall"
+  tags: [elektrotechnik, spannungsfall]
+
+- id: et-lb-007
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne jeder Leitung ihren typischen Einsatz zu."
+  paare:
+    - ["NYM-J", "Innenräume auf, in und unter Putz"]
+    - ["NYY-J", "Erdreich und außen"]
+    - ["H07RN-F", "Baustelle, mechanisch beansprucht"]
+    - ["NHXH", "Sicherheitsstromkreise mit Funktionserhalt"]
+  erklaerung: "NYM ist nicht für das Erdreich zugelassen."
+  artikel: "#leitungstypen"
+  tags: [elektrotechnik, leitungstypen]
+
+- id: et-lb-008
+  typ: single
+  schwierigkeit: 3
+  frage: "Wie lange darf ein Kurzschlussstrom von 1 kA eine Leitung 2,5 mm² Cu/PVC (k = 115) höchstens belasten?"
+  optionen:
+    - "0,08 s"
+    - "0,29 s"
+    - "0,83 s"
+    - "8,3 s"
+  richtig: [0]
+  erklaerung: "t = (115 · 2,5 / 1000)² = 0,2875² ≈ 0,083 s – ein LS-Schalter schaltet deutlich schneller ab."
+  artikel: "#kurzschlussschutz"
+  tags: [elektrotechnik, kurzschluss]
+
+- id: et-lb-009
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "In der Spannungsfallformel für Wechselstrom setzt man die doppelte Leitungslänge für l ein."
+  richtig: [1]
+  erklaerung: "Falsch – der Faktor 2 für Hin- und Rückleiter steht bereits in der Formel. l ist die einfache Länge."
+  artikel: "#spannungsfall"
+  tags: [elektrotechnik, spannungsfall]
+
+- id: et-lb-010
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die Schritte der Querschnittswahl für einen neuen Stromkreis in eine sinnvolle Reihenfolge."
+  elemente:
+    - "Betriebsstrom Ib bestimmen"
+    - "Schutzorgan In wählen"
+    - "Iz aus Tabelle mit Umrechnungsfaktoren ermitteln"
+    - "Spannungsfall prüfen"
+    - "Abschaltbedingung nachweisen"
+  erklaerung: "Erst Strombelastbarkeit und Überlastschutz, dann Spannungsfall und Fehlerschutz – der größte geforderte Querschnitt gewinnt."
+  artikel: "#kriterien"
+  tags: [elektrotechnik, leitungsbemessung]

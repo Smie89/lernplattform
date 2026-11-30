@@ -1,0 +1,134 @@
+# Fragen zur Lektion "Kurzschluss und Selektivität"
+
+- id: et-ks-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Installationstester misst an einer Steckdose Zs = 0,92 Ω. Welcher einpolige Kurzschlussstrom fließt etwa (U0 = 230 V)?"
+  optionen:
+    - "25 A"
+    - "212 A"
+    - "250 A"
+    - "2,5 kA"
+  richtig: [2]
+  erklaerung: "Ik = U0 / Zs = 230 V / 0,92 Ω = 250 A."
+  artikel: "#kurzschlussstrom"
+  tags: [elektrotechnik, kurzschlussstrom]
+
+- id: et-ks-002
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jeder Kurzschlussgröße zu, wofür sie gebraucht wird."
+  paare:
+    - ["Größter Kurzschlussstrom", "Schaltvermögen der Schutzorgane"]
+    - ["Kleinster Kurzschlussstrom", "Abschaltbedingung"]
+    - ["Schleifenimpedanz am Verteiler", "Maximale Leitungslänge der Endstromkreise"]
+  erklaerung: "Beide Grenzfälle müssen nachgewiesen werden."
+  artikel: "#kurzschlussstrom"
+  tags: [elektrotechnik, kurzschluss]
+
+- id: et-ks-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Welcher Auslösestrom Ia wird für den Nachweis der Abschaltung bei einem LS-Schalter C16 angesetzt?"
+  optionen:
+    - "80 A"
+    - "160 A"
+    - "320 A"
+    - "23 A"
+  richtig: [1]
+  erklaerung: "C-Charakteristik löst sicher bei 10 · In aus: 160 A."
+  artikel: "#kennlinien"
+  tags: [elektrotechnik, kennlinien]
+
+- id: et-ks-004
+  typ: single
+  schwierigkeit: 3
+  frage: "Bis zu welchem gemessenen Wert der Schleifenimpedanz ist die Abschaltbedingung für einen B16 erfüllt?"
+  optionen:
+    - "2,88 Ω"
+    - "1,92 Ω"
+    - "0,96 Ω"
+    - "14,4 Ω"
+  richtig: [1]
+  erklaerung: "Zs ≤ 2/3 · 230 V / 80 A = 1,92 Ω. Der Abschlag berücksichtigt die Erwärmung der Leitung im Fehlerfall."
+  artikel: "#zwei-drittel"
+  tags: [elektrotechnik, abschaltbedingung]
+
+- id: et-ks-005
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein Lichtband-Stromkreis wird wegen hoher Einschaltströme von B16 auf C16 umgestellt. Was muss man unbedingt neu prüfen?"
+  optionen:
+    - "Den Spannungsfall"
+    - "Die Abschaltbedingung bzw. maximale Leitungslänge"
+    - "Das Drehfeld"
+    - "Den Isolationswiderstand"
+  richtig: [1]
+  erklaerung: "C16 braucht doppelt so viel Fehlerstrom – die zulässige Schleifenimpedanz halbiert sich."
+  artikel: "#max-laenge"
+  tags: [elektrotechnik, abschaltbedingung, praxis]
+
+- id: et-ks-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche Sicherungskombination ist selektiv (gG in Reihe)?"
+  optionen:
+    - "35 A vor 35 A"
+    - "50 A vor 35 A"
+    - "63 A vor 35 A"
+    - "25 A vor 35 A"
+  richtig: [2]
+  erklaerung: "Faustregel: Die vorgeschaltete Sicherung braucht mindestens den 1,6-fachen Nennstrom. 35 · 1,6 = 56 A."
+  artikel: "#selektivitaet"
+  tags: [elektrotechnik, selektivitaet]
+
+- id: et-ks-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Was ist ein SLS-Schalter?"
+  optionen:
+    - "Ein Sicherungslasttrennschalter für NH-Sicherungen"
+    - "Ein selektiver Hauptleitungsschutzschalter im Zählervorbereich"
+    - "Ein Schutzschalter für Solaranlagen"
+    - "Ein spezieller RCD"
+  richtig: [1]
+  erklaerung: "Der SLS lässt bei einem Kurzschluss den nachgeschalteten LS zuerst abschalten und ist anders als eine Sicherung wieder einschaltbar."
+  artikel: "#selektivitaet"
+  tags: [elektrotechnik, sls]
+
+- id: et-ks-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie erreicht man Selektivität zwischen zwei RCDs in Reihe?"
+  optionen:
+    - "Zwei gleiche 30-mA-RCDs"
+    - "Vorgeschaltet Typ S mit mindestens dreifachem Bemessungsdifferenzstrom, z. B. 300 mA S vor 30 mA"
+    - "Nachgeschaltet ein Typ S"
+    - "Gar nicht – RCDs sind nie selektiv"
+  richtig: [1]
+  erklaerung: "Der Typ S ist zeitverzögert; der höhere Bemessungsdifferenzstrom sorgt zusätzlich für Abstand."
+  artikel: "#selektivitaet"
+  tags: [elektrotechnik, rcd, selektivitaet]
+
+- id: et-ks-009
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Ein LS-Schalter mit 6 kA Schaltvermögen darf auch dort eingesetzt werden, wo 10 kA Kurzschlussstrom möglich sind, wenn ein vorgeschaltetes Schutzorgan laut Herstellertabelle den Back-up-Schutz übernimmt."
+  richtig: [0]
+  erklaerung: "Wahr. Das vorgeschaltete Schutzorgan begrenzt den Strom. Zulässig nur nach Herstellerangabe."
+  artikel: "#backup"
+  tags: [elektrotechnik, backup]
+
+- id: et-ks-010
+  typ: single
+  schwierigkeit: 3
+  frage: "B16, Leitung 2,5 mm² Cu, Zs am Verteiler 0,4 Ω. Wie lang darf der Stromkreis höchstens sein?"
+  optionen:
+    - "etwa 40 m"
+    - "etwa 106 m"
+    - "etwa 200 m"
+    - "etwa 53 m"
+  richtig: [1]
+  erklaerung: "lmax = (1,92 − 0,4) Ω · 56 · 2,5 / 2 ≈ 106 m. Spannungsfall separat prüfen – er begrenzt meist früher."
+  artikel: "#max-laenge"
+  tags: [elektrotechnik, leitungslaenge]

@@ -1,0 +1,143 @@
+---
+title: Transformatoren und Maschinen
+description: Transformator mit Übersetzungsverhältnis, Leerlauf- und Kurzschlussversuch, relative Kurzschlussspannung uk und Kurzschlussstrom, Verluste und Schaltgruppen, Drehstrom-Asynchronmotor mit Drehfeld, Schlupf und Kennlinie, Typenschild, Anlaufverfahren Direkt, Stern-Dreieck, Sanftanlauf und Frequenzumrichter, Motorschutz, Wirkungsgradklassen, Synchron- und Gleichstrommaschine.
+tags: [elektrotechnik, transformator, asynchronmotor, motorschutz, anlauf]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './06-maschinen.fragen.yaml';
+
+# Transformatoren und Maschinen
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- einen **Transformator** berechnen und aus $$u_k$$ den **Kurzschlussstrom** abschätzen,
+- **Drehzahl, Schlupf und Strom** eines Asynchronmotors bestimmen und das **Typenschild** lesen,
+- ein passendes **Anlaufverfahren** und den **Motorschutz** auswählen,
+- die **Drehzahlsteuerung** mit Frequenzumrichter erklären.
+:::
+
+## Transformator \{#transformator}
+
+Primär- und Sekundärwicklung sitzen auf einem gemeinsamen Eisenkern. Der Wechselfluss induziert in jeder Windung dieselbe
+Spannung ([Induktion](./02-felder.mdx#induktion)):
+
+$$
+\ddot{u} = \frac{U_1}{U_2} = \frac{N_1}{N_2} = \frac{I_2}{I_1}
+$$
+
+Die Leistung bleibt (abzüglich Verlusten) gleich: Wird die Spannung heruntertransformiert, steigt der Strom.
+
+### Leerlauf und Kurzschluss \{#uk}
+
+- **Leerlaufversuch** (Nennspannung, offene Sekundärseite): misst die **Eisenverluste** – sie fallen immer an, solange der
+  Trafo am Netz ist.
+- **Kurzschlussversuch** (Sekundärseite kurzgeschlossen, Spannung langsam hochfahren bis Nennstrom): misst die
+  **Kupferverluste** und die **Kurzschlussspannung** $$U_k$$. Bezogen auf die Nennspannung ist das $$u_k$$ in Prozent.
+
+$$
+I_k \approx I_N \cdot \frac{100\,\%}{u_k}
+$$
+
+**Beispiel:** Ortsnetztrafo 630 kVA, 400 V, $$u_k$$ = 6 %:
+
+$$
+I_N = \frac{630\,000}{\sqrt{3} \cdot 400} = 909\ \text{A} \qquad I_k \approx 909\ \text{A} \cdot \frac{100}{6} = 15{,}2\ \text{kA}
+$$
+
+An den Klemmen des Trafos kann also ein Kurzschlussstrom von rund 15 kA fließen – Schutzorgane in der Nähe brauchen ein
+ausreichendes **Schaltvermögen** ([Kurzschluss](../02-errichten/04-kurzschluss-selektivitaet.mdx#kurzschlussstrom)).
+Kleine $$u_k$$ bedeuten harte Spannung und hohe Kurzschlussströme, große $$u_k$$ weiche Spannung.
+
+Verteiltransformatoren sind meist in **Dyn5** geschaltet: Oberspannung Dreieck, Unterspannung Stern mit herausgeführtem
+Sternpunkt (N), Phasenverschiebung 5 · 30° = 150°. Transformatoren dürfen nur **parallel** laufen, wenn Übersetzung,
+Schaltgruppe und $$u_k$$ übereinstimmen.
+
+**Sicherheits- und Trenntransformatoren** (z. B. Klingeltrafo, Baustellentrafo, Rasiersteckdose) trennen den
+Sekundärkreis sicher vom Netz – die Grundlage für **SELV** und **Schutztrennung**
+([Schutzmaßnahmen](../02-errichten/02-schutzmassnahmen.mdx#selv)).
+
+## Asynchronmotor \{#asynchronmotor}
+
+Der Drehstrom-Asynchronmotor mit **Käfigläufer** ist der Standardantrieb der Industrie: robust, wartungsarm, günstig.
+
+$$
+n_s = \frac{60 \cdot f}{p} \qquad s = \frac{n_s - n}{n_s}
+$$
+
+| Polpaare p | Synchrondrehzahl bei 50 Hz | Typische Nenndrehzahl |
+|---|---|---|
+| 1 | 3000 1/min | ≈ 2900 1/min |
+| 2 | 1500 1/min | ≈ 1440 1/min |
+| 3 | 1000 1/min | ≈ 960 1/min |
+
+Der Läufer dreht immer etwas **langsamer** als das Feld (Schlupf, im Nennbetrieb 2–6 %). Nur so schneidet das Feld die
+Läuferstäbe, induziert dort Strom, und es entsteht Drehmoment.
+
+### Typenschild \{#typenschild}
+
+| Angabe | Beispiel | Bedeutung |
+|---|---|---|
+| Leistung | 7,5 kW | **abgegebene** mechanische Leistung an der Welle |
+| Spannung | Δ 400 V / Y 690 V | am 400-V-Netz im **Dreieck** |
+| Strom | 14,5 / 8,4 A | Bemessungsstrom je Schaltung – Einstellwert des Motorschutzes |
+| cos φ, η | 0,84, 91 % (IE3) | aufgenommene Leistung $$P_1 = P_2 / \eta$$ |
+| Drehzahl | 1460 1/min | 4-polig, Schlupf 2,7 % |
+
+$$
+I = \frac{P_2}{\sqrt{3} \cdot U \cdot \cos\varphi \cdot \eta} = \frac{7500}{1{,}732 \cdot 400 \cdot 0{,}84 \cdot 0{,}91} = 14{,}2\ \text{A}
+$$
+
+Neue Motoren müssen in der EU Mindestwirkungsgrade nach **IE-Klassen** erfüllen (für die meisten Leistungen **IE3**,
+für größere Motoren IE4).
+
+### Anlauf \{#anlauf}
+
+Beim direkten Einschalten zieht ein Asynchronmotor das **5- bis 8-fache** des Nennstroms. Das belastet Netz und Schutzorgane
+(Lichtflackern, Auslösen). Die TAB begrenzen deshalb die Leistung für Direktanlauf.
+
+| Verfahren | Anlaufstrom | Anlaufmoment | Hinweise |
+|---|---|---|---|
+| Direkt | 5–8 · $$I_N$$ | voll | einfach; kleine Motoren |
+| Stern-Dreieck | **1/3** des Direktanlaufs | **1/3** | nur für Motoren, die bei Netzspannung im Dreieck laufen; Umschaltstromspitze |
+| Sanftanlaufgerät | einstellbar reduziert | reduziert (∼ U²) | Pumpen, Lüfter; Drehzahl nicht verstellbar |
+| Frequenzumrichter | ≈ Nennstrom | **volles Moment** schon bei kleiner Drehzahl | Drehzahl stellbar, teurer, EMV beachten |
+
+### Motorschutz \{#motorschutz}
+
+- **Motorschutzschalter** (thermisch + magnetisch) auf den **Bemessungsstrom** vom Typenschild einstellen – nicht höher.
+- **Bimetall-Relais** schützen bei Überlast und **Phasenausfall** (ein Motor, der auf zwei Phasen weiterläuft, überhitzt).
+- **Kaltleiter (PTC)** in der Wicklung messen die tatsächliche Temperatur – nötig bei Umrichterbetrieb, häufigem Anlauf
+  oder schlechter Kühlung.
+
+## Drehzahlsteuerung \{#drehzahl}
+
+Die Drehzahl hängt von Frequenz und Polpaarzahl ab. Möglich sind:
+
+- **Polumschaltung** (Dahlander): zwei feste Drehzahlen, z. B. 1500/3000 1/min.
+- **Frequenzumrichter**: stufenlos. Bis 50 Hz wird die Spannung proportional zur Frequenz erhöht (**U/f = konstant**),
+  der Fluss bleibt gleich und das Moment voll. Über 50 Hz steigt die Spannung nicht weiter – **Feldschwächung**, das Moment
+  sinkt. Bei kleinen Drehzahlen kühlt der Eigenlüfter schlecht – ggf. Fremdlüfter vorsehen.
+
+## Weitere Maschinen \{#weitere}
+
+- **Synchronmaschine:** läuft genau mit Feld-Drehzahl; Generatoren in Kraftwerken, permanenterregte Motoren in
+  E-Fahrzeugen und Servoantrieben (hoher Wirkungsgrad, braucht Umrichter).
+- **Gleichstrommaschine:** früher Standard für Drehzahlregelung; heute weitgehend durch Umrichterantriebe ersetzt.
+- **Einphasen-Asynchronmotor:** braucht einen Betriebskondensator für das Hilfsfeld (Pumpen, Kompressoren im Haushalt).
+
+## Typische Fehler \{#typische-fehler}
+
+- Motorschutzschalter auf einen Wert „mit Reserve“ einstellen – dann schützt er nicht.
+- Stern-Dreieck-Anlauf für einen Motor mit Typenschild 230/400 V am 400-V-Netz – er läuft dort ohnehin in Stern.
+- Schwerer Anlauf (Förderband unter Last) mit Stern-Dreieck: nur ein Drittel Moment, der Motor kommt nicht hoch.
+- Umrichterbetrieb bei kleinen Drehzahlen ohne Temperaturüberwachung.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Trafo: $$U_1/U_2 = N_1/N_2$$, $$I_k \approx I_N \cdot 100/u_k$$; Leerlauf → Eisenverluste, Kurzschluss → Kupferverluste.
+- Asynchronmotor: $$n_s = 60f/p$$, Schlupf 2–6 %, Typenschild zeigt abgegebene Leistung.
+- Direktanlauf 5–8 · $$I_N$$; Stern-Dreieck drittelt Strom und Moment; Umrichter liefert volles Moment.
+- Motorschutz auf Bemessungsstrom, bei Umrichter und Schweranlauf Kaltleiter.
+
+<Quiz fragen={fragen} titel="Quiz: Transformatoren und Maschinen" />

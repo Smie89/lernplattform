@@ -1,0 +1,118 @@
+---
+title: Drehstrom
+description: Erzeugung des Dreiphasensystems, Strang- und Leiterspannungen, Verkettungsfaktor √3, Stern- und Dreieckschaltung, Drehstromleistung, symmetrische und unsymmetrische Last, Neutralleiterstrom, Neutralleiterunterbrechung, Oberschwingungen der dritten Ordnung und das Drehfeld.
+tags: [elektrotechnik, drehstrom, stern, dreieck, neutralleiter]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './04-drehstrom.fragen.yaml';
+
+# Drehstrom
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- **Leiter- und Strangspannungen** und den Faktor √3 erklären,
+- Verbraucher in **Stern** und **Dreieck** berechnen,
+- die **Drehstromleistung** bestimmen,
+- die Folgen von **Schieflast**, **Neutralleiterunterbrechung** und **Oberschwingungen** einschätzen.
+:::
+
+## Das Dreiphasensystem \{#system}
+
+Ein Generator mit drei um 120° versetzten Wicklungen erzeugt drei gleich große Spannungen, die je um 120° (6,67 ms)
+gegeneinander verschoben sind. Verbunden im **Stern** ergibt sich das Vierleiternetz L1, L2, L3 und N:
+
+| Spannung | zwischen | Wert im Niederspannungsnetz |
+|---|---|---|
+| Strangspannung $$U_\text{Str}$$ (auch $$U_0$$) | Außenleiter und Neutralleiter | 230 V |
+| Leiterspannung $$U$$ | zwei Außenleitern | 400 V |
+
+$$
+U = \sqrt{3} \cdot U_\text{Str} \qquad 400\ \text{V} = \sqrt{3} \cdot 230\ \text{V}
+$$
+
+Der Faktor √3 heißt **Verkettungsfaktor**: Zwei um 120° versetzte Zeiger von je 230 V haben eine Differenz von 400 V.
+
+Die drei Spannungen erzeugen in einer Drehstromwicklung ein **Drehfeld**. Normgerecht ist ein **Rechtsdrehfeld** (L1 → L2 → L3).
+Vertauscht man zwei Außenleiter, dreht der Motor andersherum – deshalb wird das Drehfeld an jeder CEE-Steckdose
+**geprüft** ([Erstprüfung](../03-pruefen/02-erstpruefung.mdx#erproben)).
+
+## Stern und Dreieck \{#stern-dreieck}
+
+| | Sternschaltung (Y) | Dreieckschaltung (Δ) |
+|---|---|---|
+| Spannung am Strang | $$U_\text{Str} = U / \sqrt{3}$$ = 230 V | $$U_\text{Str} = U$$ = 400 V |
+| Strom im Leiter | $$I = I_\text{Str}$$ | $$I = \sqrt{3} \cdot I_\text{Str}$$ |
+| Neutralleiter | möglich | keiner |
+
+**Gleiche Widerstände** nehmen im Dreieck die **dreifache Leistung** auf wie im Stern: Jeder Strang bekommt √3-mal so viel
+Spannung, also dreimal so viel Leistung ($$P \sim U^2$$). Das nutzt der **Stern-Dreieck-Anlauf**
+([Maschinen](./06-maschinen.mdx#anlauf)), und daran scheitert ein Motor, der falsch angeschlossen ist:
+Ein Motor mit Typenschild „230/400 V“ gehört am 400-V-Netz in **Stern**.
+
+## Drehstromleistung \{#leistung}
+
+Bei symmetrischer Last gilt unabhängig von Stern oder Dreieck:
+
+$$
+P = \sqrt{3} \cdot U \cdot I \cdot \cos\varphi \qquad Q = \sqrt{3} \cdot U \cdot I \cdot \sin\varphi \qquad S = \sqrt{3} \cdot U \cdot I
+$$
+
+**Beispiel:** Durchlauferhitzer 21 kW (ohmsch):
+
+$$
+I = \frac{21\,000\ \text{W}}{\sqrt{3} \cdot 400\ \text{V}} = 30{,}3\ \text{A}
+$$
+
+Er braucht einen eigenen Stromkreis mit 32 A und – je nach Verlegung – 4 bis 6 mm²
+([Leitungsbemessung](../02-errichten/03-leitungsbemessung.mdx#leiterauswahl)).
+
+Faustwert für Motoren an 400 V: **etwa 2 A je kW** Bemessungsleistung (die Wellenleistung auf dem Typenschild, bei typischem
+Wirkungsgrad und cos φ).
+
+## Unsymmetrische Last \{#schieflast}
+
+Im Vierleiternetz sind die Außenleiterströme bei Hausanschlüssen nie gleich. Der **Neutralleiter** führt die **geometrische**
+Summe der drei Ströme zurück:
+
+- Gleiche ohmsche Ströme in allen drei Leitern: Summe **null**, der N ist stromlos.
+- Nur L1 belastet: N führt den vollen Strom von L1.
+- L1 = 16 A, L2 = 10 A, L3 = 0 A (ohmsch): N führt $$\sqrt{16^2 + 10^2 - 16 \cdot 10} = 14$$ A – nicht 26 A und nicht 6 A.
+
+Für Einspeiser wie **Balkonkraftwerke**, **PV-Wechselrichter** und **Wallboxen** begrenzen die TAB die zulässige
+**Schieflast** zwischen den Außenleitern (typisch 4,6 kVA) – größere Anlagen müssen dreiphasig einspeisen bzw. laden.
+
+### Neutralleiterunterbrechung \{#n-bruch}
+
+Bricht der Neutralleiter (z. B. lockere Klemme im Hausanschlusskasten), verschiebt sich der **Sternpunkt**. Die Verbraucher
+zwischen den Außenleitern liegen dann in Reihe an **400 V**: Der Strang mit der kleinsten Last bekommt fast die volle
+Leiterspannung. Typisches Fehlerbild: In einem Teil des Hauses brennen Geräte durch, in einem anderen wird das Licht dunkel.
+Deshalb gehören N-Klemmen zu den wichtigsten Punkten bei Besichtigung und Wartung.
+
+## Oberschwingungen \{#oberschwingungen}
+
+Schaltnetzteile, LED-Treiber und Umrichter ziehen nicht sinusförmigen Strom. Er enthält **Oberschwingungen** – Vielfache
+von 50 Hz. Die **dritte** Oberschwingung (150 Hz) und ihre Vielfachen sind in allen drei Außenleitern **in Phase** und
+heben sich im Neutralleiter nicht auf, sondern **addieren** sich.
+
+- In Bürogebäuden kann der N-Strom größer werden als der Außenleiterstrom – theoretisch bis zum √3-fachen.
+- Deshalb wird der N bei hohem Oberschwingungsanteil **nicht reduziert** und in Grenzfällen sogar größer bemessen; bei
+  über 33 % dritter Oberschwingung bemisst man die Leitung nach dem **N-Strom**.
+- Messung nur mit **TRMS**-Zangen; einfache Zangen zeigen zu wenig an.
+
+## Typische Fehler \{#typische-fehler}
+
+- Neutralleiterströme algebraisch statt geometrisch addieren.
+- Motor 230/400 V im Dreieck an 400 V anschließen – Überlast, die Wicklung verbrennt.
+- PEN- oder N-Klemmen nicht nachziehen – Neutralleiterunterbrechung mit Überspannungsschäden.
+- Den N bei vielen elektronischen Lasten im Querschnitt reduzieren.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- 400 V = √3 · 230 V; drei um 120° versetzte Spannungen erzeugen ein Drehfeld.
+- Stern: Strangspannung 230 V; Dreieck: 400 V und Leiterstrom √3 · Strangstrom; Dreieck = dreifache Leistung.
+- $$P = \sqrt3 \, U I \cos\varphi$$, Motoren an 400 V ziehen etwa 2 A/kW.
+- Der N führt die geometrische Summe; ein N-Bruch erzeugt Überspannungen in einzelnen Strängen.
+- Dritte Oberschwingungen addieren sich im N.
+
+<Quiz fragen={fragen} titel="Quiz: Drehstrom" />

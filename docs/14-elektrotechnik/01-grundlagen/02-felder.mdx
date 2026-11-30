@@ -1,0 +1,131 @@
+---
+title: Elektrisches und magnetisches Feld
+description: Elektrisches Feld und Feldstärke, Kondensator, Kapazität und Energie, Lade- und Entladevorgang mit Zeitkonstante, Magnetfeld, Durchflutung, Flussdichte und Permeabilität, Induktionsgesetz und Lenz, Selbstinduktion und Spule, Kraft auf stromdurchflossene Leiter, Wirbelströme, Hysterese und praktische Folgen wie Abschaltüberspannungen.
+tags: [elektrotechnik, feld, kondensator, spule, induktion]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './02-felder.fragen.yaml';
+
+# Elektrisches und magnetisches Feld
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- **Kondensator** und **Spule** als Energiespeicher beschreiben und berechnen,
+- **Schaltvorgänge** mit der Zeitkonstante τ abschätzen,
+- **Induktionsgesetz** und **lenzsche Regel** auf Transformator, Generator und Abschaltvorgänge anwenden,
+- die **Kraft** auf stromdurchflossene Leiter erklären – das Prinzip jedes Motors.
+:::
+
+## Elektrisches Feld \{#elektrisches-feld}
+
+Zwischen Ladungen wirkt ein **elektrisches Feld**. Im homogenen Feld eines Plattenkondensators gilt für die Feldstärke:
+
+$$
+E = \frac{U}{d} \qquad [E] = \frac{\text{V}}{\text{m}}
+$$
+
+Die Feldstärke ist entscheidend für die **Isolation**: Luft schlägt bei etwa 3 kV/mm durch, an Spitzen und Kanten (hohe
+Feldstärke) früher. Deshalb sind Hochspannungsteile abgerundet, und Isolationsprüfungen arbeiten mit erhöhter Spannung.
+
+## Kondensator \{#kondensator}
+
+$$
+C = \frac{Q}{U} = \varepsilon_0 \cdot \varepsilon_r \cdot \frac{A}{d} \qquad W = \frac{1}{2} C U^2
+$$
+
+- $$\varepsilon_0 = 8{,}854 \cdot 10^{-12}$$ F/m, $$\varepsilon_r$$ hängt vom Dielektrikum ab (Luft ≈ 1, Keramik bis mehrere Tausend).
+- **Parallel** addieren sich Kapazitäten, in **Reihe** die Kehrwerte – genau umgekehrt wie bei Widerständen.
+- Ein Kondensator speichert Energie auch nach dem Abschalten. Zwischenkreiskondensatoren von **Frequenzumrichtern** sind
+  noch Minuten später gefährlich – Wartezeit auf dem Typenschild beachten und **Spannungsfreiheit messen**.
+
+### Laden und Entladen \{#zeitkonstante}
+
+Über einen Widerstand lädt sich ein Kondensator nicht sprunghaft, sondern nach einer e-Funktion:
+
+$$
+u_C(t) = U_0 \cdot \left(1 - e^{-t/\tau}\right) \qquad \tau = R \cdot C
+$$
+
+| Zeit | 1 τ | 2 τ | 3 τ | 5 τ |
+|---|---|---|---|---|
+| Ladezustand | 63 % | 86 % | 95 % | > 99 % |
+
+Faustregel: Nach **5 τ** ist der Vorgang praktisch abgeschlossen. Beispiel: Entladewiderstand 1 MΩ an 470 µF → τ = 470 s;
+bis zur sicheren Spannung vergehen mehrere Minuten.
+
+## Magnetisches Feld \{#magnetfeld}
+
+Jeder Strom erzeugt ein Magnetfeld (Rechte-Hand-Regel: Daumen in Stromrichtung, Finger zeigen die Feldlinien).
+
+| Größe | Zeichen | Einheit | Zusammenhang |
+|---|---|---|---|
+| Durchflutung | $$\Theta$$ | A | $$\Theta = N \cdot I$$ (Windungen mal Strom) |
+| Feldstärke | $$H$$ | A/m | $$H = \Theta / l_m$$ (mittlere Feldlinienlänge) |
+| Flussdichte | $$B$$ | T = Vs/m² | $$B = \mu_0 \mu_r H$$ |
+| Fluss | $$\Phi$$ | Wb = Vs | $$\Phi = B \cdot A$$ |
+
+Eisen hat ein $$\mu_r$$ von einigen Tausend – es bündelt den Fluss. Dabei geht Energie verloren:
+
+- **Hystereseverluste** durch ständiges Ummagnetisieren (Fläche der Hystereseschleife),
+- **Wirbelstromverluste** durch induzierte Ströme im Eisen – deshalb sind Kerne aus **isolierten Blechen** geschichtet.
+- Ab etwa 1,5–1,8 T geht Eisen in **Sättigung**: $$\mu_r$$ bricht ein, der Strom steigt stark an. Das erklärt den hohen
+  **Einschaltstrom von Transformatoren** (Inrush).
+
+## Induktion \{#induktion}
+
+Ändert sich der magnetische Fluss durch eine Spule, wird eine Spannung induziert:
+
+$$
+u_i = -N \cdot \frac{\Delta \Phi}{\Delta t}
+$$
+
+Das Minuszeichen ist die **lenzsche Regel**: Der induzierte Strom wirkt seiner Ursache entgegen. Anwendungen:
+
+- **Generator:** Leiter bewegt sich im Feld → $$u = B \cdot l \cdot v$$.
+- **Transformator:** Wechselfluss im Kern induziert in jeder Windung dieselbe Spannung → Übersetzung nach Windungszahl.
+- **Wirbelstrombremse, Induktionsherd, Stromzange** für Wechselstrom.
+
+### Selbstinduktion und Spule \{#spule}
+
+Eine Spule wehrt sich gegen jede Stromänderung:
+
+$$
+u_L = L \cdot \frac{\Delta i}{\Delta t} \qquad W = \frac{1}{2} L I^2 \qquad \tau = \frac{L}{R}
+$$
+
+**Praktische Folge:** Wird der Strom durch eine Spule schlagartig unterbrochen, ist $$\Delta t$$ winzig, und es entsteht eine
+sehr hohe **Abschaltüberspannung**. Sie zerstört Transistoren und lässt Kontakte abbrennen. Gegenmittel:
+
+- Gleichstrom-Schützspulen: **Freilaufdiode** parallel zur Spule (in Sperrrichtung zur Betriebsspannung),
+- Wechselstrom-Schützspulen: **RC-Glied** oder **Varistor**,
+- Gleichstrom-Lasten schaltet man mit Schaltern, die für **DC** bemessen sind – der Lichtbogen erlischt nicht von selbst im
+  Nulldurchgang (wichtig bei **Photovoltaik**).
+
+## Kraft auf Leiter \{#kraft}
+
+Ein stromdurchflossener Leiter im Magnetfeld erfährt eine Kraft (Motorprinzip, Linke-Hand- bzw. Drei-Finger-Regel):
+
+$$
+F = B \cdot I \cdot l \cdot N
+$$
+
+Auch zwei parallele Leiter ziehen sich an (gleiche Stromrichtung) oder stoßen sich ab. Im **Kurzschluss** wachsen diese
+Kräfte mit dem Quadrat des Stroms – Sammelschienen und Kabelbefestigungen müssen **kurzschlussfest** sein.
+
+## Typische Fehler \{#typische-fehler}
+
+- Kondensatoren nach dem Abschalten für spannungsfrei halten – immer messen.
+- Freilaufdiode verpolt einbauen: Sie schließt dann die Versorgung kurz.
+- DC-Strecken mit AC-Schaltern trennen – der Lichtbogen steht.
+- Kapazitäten wie Widerstände zusammenfassen (Reihe und Parallel vertauscht).
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Kondensator: $$C = Q/U$$, $$W = \tfrac12 CU^2$$, Ladevorgang mit $$\tau = RC$$, nach 5 τ fertig.
+- Spule: $$u = L \cdot \Delta i/\Delta t$$, $$W = \tfrac12 LI^2$$, $$\tau = L/R$$ – Abschalten erzeugt Überspannung.
+- Induktion: Flussänderung erzeugt Spannung, Lenz: Wirkung gegen die Ursache.
+- Eisenkerne bündeln den Fluss, verursachen Hysterese- und Wirbelstromverluste und gehen in Sättigung.
+- Kraft auf Leiter $$F = BIl$$ – Motorprinzip und Kurzschlusskräfte.
+
+<Quiz fragen={fragen} titel="Quiz: Elektrisches und magnetisches Feld" />

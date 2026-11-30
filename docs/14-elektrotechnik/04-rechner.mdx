@@ -1,0 +1,44 @@
+---
+title: Rechner Elektrotechnik
+sidebar_label: 🧮 Rechner
+description: Interaktive Rechner für Spannungsfall, Leiterauswahl mit Strombelastbarkeit und Überlastschutz, Abschaltbedingung im TN-System mit maximaler Leitungslänge und Blindleistungskompensation – mit getesteter Rechenlogik.
+tags: [elektrotechnik, rechner, spannungsfall, leitungsbemessung, kompensation]
+---
+
+import {SpannungsfallRechner, LeiterRechner, AbschaltRechner, KompensationRechner} from '@site/src/components/Elektro/Rechner';
+
+# Rechner Elektrotechnik
+
+Alle Rechner an einem Ort – für die Baustelle, die Planung und zum Nachrechnen von Übungsaufgaben. Die Rechenwege stehen
+in den verlinkten Lektionen. Kommazahlen kannst du mit Komma oder Punkt eingeben.
+
+:::caution[Lernhilfe, kein Planungswerkzeug]
+Die Tabellenwerte sind **Richtwerte** nach IEC 60364-5-52 (Grundlage der DIN VDE 0298-4) für Kupfer mit PVC-Isolierung.
+Der Blindwiderstand der Leitungen ist vernachlässigt. Für Planung und Nachweis gelten die aktuellen Normen, die Angaben der
+Hersteller und die TAB des Netzbetreibers. Die Rechenlogik ist mit automatisierten Tests gegen von Hand nachgerechnete
+Beispiele abgesichert.
+:::
+
+## Spannungsfall \{#spannungsfall}
+
+Formeln und Grenzwerte: [Leitungsbemessung – Spannungsfall](./02-errichten/03-leitungsbemessung.mdx#spannungsfall)
+
+<SpannungsfallRechner />
+
+## Leiterauswahl und Überlastschutz \{#leiterauswahl}
+
+Verlegearten, Umrechnungsfaktoren und $$I_b \le I_n \le I_z$$: [Leitungsbemessung](./02-errichten/03-leitungsbemessung.mdx#strombelastbarkeit)
+
+<LeiterRechner />
+
+## Abschaltbedingung \{#abschaltbedingung}
+
+Schleifenimpedanz, 2/3-Regel und maximale Länge: [Kurzschluss und Selektivität](./02-errichten/04-kurzschluss-selektivitaet.mdx#abschaltbedingung)
+
+<AbschaltRechner />
+
+## Blindleistungskompensation \{#kompensation}
+
+Leistungsdreieck und Kompensationsarten: [Wechselstromtechnik](./01-grundlagen/03-wechselstrom.mdx#kompensation)
+
+<KompensationRechner />

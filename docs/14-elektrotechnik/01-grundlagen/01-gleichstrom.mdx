@@ -1,0 +1,159 @@
+---
+title: Gleichstromtechnik
+description: Ladung, Strom, Spannung und Widerstand, ohmsches Gesetz, Leitungswiderstand und Temperaturabhängigkeit, Reihen- und Parallelschaltung, Kirchhoffsche Regeln, Spannungsteiler und Brücke, Leistung, Arbeit und Wirkungsgrad, Ersatzspannungsquelle und Leistungsanpassung.
+tags: [elektrotechnik, gleichstrom, ohm, kirchhoff]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './01-gleichstrom.fragen.yaml';
+
+# Gleichstromtechnik
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- mit **ohmschem Gesetz** und **Kirchhoffschen Regeln** beliebige Gleichstromnetze berechnen,
+- den **Widerstand einer Leitung** einschließlich Erwärmung bestimmen,
+- **Spannungsteiler** belastet und unbelastet auslegen,
+- **Leistung, Arbeit und Wirkungsgrad** berechnen,
+- eine Schaltung durch eine **Ersatzspannungsquelle** ersetzen.
+:::
+
+## Grundgrößen \{#grundgroessen}
+
+| Größe | Formelzeichen | Einheit | Bedeutung |
+|---|---|---|---|
+| Ladung | $$Q$$ | C = A·s | Menge der bewegten Ladungsträger |
+| Strom | $$I$$ | A | Ladung pro Zeit: $$I = Q/t$$ |
+| Spannung | $$U$$ | V | Energie pro Ladung, „Antrieb“ des Stroms |
+| Widerstand | $$R$$ | Ω | Hemmt den Strom |
+| Leitwert | $$G$$ | S = 1/Ω | Kehrwert: $$G = 1/R$$ |
+
+Die **technische Stromrichtung** zeigt vom Plus- zum Minuspol – die Elektronen fließen tatsächlich andersherum. Für alle
+Rechnungen spielt das keine Rolle, solange man **Zählpfeile** konsequent setzt: Spannung und Strom am Verbraucher in die
+gleiche Richtung (**Verbraucherzählpfeilsystem**).
+
+## Ohmsches Gesetz \{#ohm}
+
+$$
+U = R \cdot I \qquad I = \frac{U}{R} \qquad R = \frac{U}{I}
+$$
+
+Ein Widerstand ist **linear**, wenn $$R$$ unabhängig von Strom und Spannung ist. Glühlampen, Dioden oder Heizleiter sind es
+nicht: Eine Glühlampe hat kalt nur etwa ein Zehntel ihres Betriebswiderstands – deshalb der hohe **Einschaltstrom**.
+
+## Widerstand einer Leitung \{#leitungswiderstand}
+
+$$
+R = \frac{\rho \cdot l}{A} = \frac{l}{\kappa \cdot A}
+$$
+
+| Werkstoff | spez. Widerstand ρ bei 20 °C | Leitfähigkeit κ | Temperaturbeiwert α |
+|---|---|---|---|
+| Kupfer | 0,0178 Ω·mm²/m | 56 m/(Ω·mm²) | 0,00393 1/K |
+| Aluminium | 0,0286 Ω·mm²/m | 35 m/(Ω·mm²) | 0,00403 1/K |
+
+**Beispiel:** Eine Steckdose hängt an 25 m NYM-J 3×1,5 mm². Hin- und Rückleiter zusammen sind 50 m lang:
+
+$$
+R = \frac{50\ \text{m}}{56\ \frac{\text{m}}{\Omega\,\text{mm}^2} \cdot 1{,}5\ \text{mm}^2} = 0{,}595\ \Omega
+$$
+
+Bei 16 A fallen daran $$16\ \text{A} \cdot 0{,}595\ \Omega = 9{,}5\ \text{V}$$ ab – das ist der **Spannungsfall**, der in der
+[Leitungsbemessung](../02-errichten/03-leitungsbemessung.mdx#spannungsfall) begrenzt wird.
+
+### Temperaturabhängigkeit \{#temperatur}
+
+$$
+R_\vartheta = R_{20} \cdot \left(1 + \alpha \cdot \Delta\vartheta\right)
+$$
+
+Eine voll belastete PVC-Leitung erreicht 70 °C: $$1 + 0{,}00393 \cdot 50 = 1{,}20$$ – ihr Widerstand steigt um **20 %**.
+Genau deshalb vergleicht man gemessene Schleifenimpedanzen mit nur **2/3** des Grenzwerts
+([Abschaltbedingung](../02-errichten/04-kurzschluss-selektivitaet.mdx#abschaltbedingung)).
+
+- **Kaltleiter (PTC):** Widerstand steigt mit der Temperatur – Motorschutz-Fühler in der Wicklung.
+- **Heißleiter (NTC):** Widerstand sinkt – Temperaturfühler, Einschaltstrombegrenzung.
+
+## Reihen- und Parallelschaltung \{#schaltungen}
+
+| | Reihenschaltung | Parallelschaltung |
+|---|---|---|
+| Strom | überall gleich | teilt sich auf: $$I = I_1 + I_2 + \dots$$ |
+| Spannung | teilt sich auf: $$U = U_1 + U_2 + \dots$$ | überall gleich |
+| Gesamtwiderstand | $$R = R_1 + R_2 + \dots$$ | $$\frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2} + \dots$$ |
+| Zwei Widerstände | | $$R = \frac{R_1 \cdot R_2}{R_1 + R_2}$$ |
+
+Merkhilfe: Der Gesamtwiderstand einer Parallelschaltung ist **immer kleiner als der kleinste** Einzelwiderstand.
+
+## Kirchhoffsche Regeln \{#kirchhoff}
+
+- **Knotenregel:** Die Summe aller zufließenden Ströme ist gleich der Summe aller abfließenden: $$\sum I = 0$$.
+- **Maschenregel:** In jeder geschlossenen Masche ist die Summe aller Spannungen null: $$\sum U = 0$$.
+
+Mit beiden Regeln lässt sich jedes Netz berechnen. Bei $$k$$ Knoten und $$z$$ Zweigen braucht man $$k - 1$$ Knoten- und
+$$z - k + 1$$ Maschengleichungen. In der Praxis rechnet man größere Netze mit dem **Maschenstrom-** oder
+**Knotenpotenzialverfahren** – oder mit Simulation.
+
+Praktische Bedeutung der Knotenregel: Ein **RCD** vergleicht die Ströme in Außen- und Neutralleiter. Ist die Summe nicht null,
+fließt Strom einen anderen Weg – über den Schutzleiter oder einen Menschen ([RCD](../02-errichten/02-schutzmassnahmen.mdx#rcd)).
+
+## Spannungsteiler und Brücke \{#teiler}
+
+Unbelasteter Spannungsteiler:
+
+$$
+U_2 = U \cdot \frac{R_2}{R_1 + R_2}
+$$
+
+Wird der Teiler mit $$R_L$$ belastet, liegt $$R_L$$ parallel zu $$R_2$$, und $$U_2$$ sinkt. Faustregel: Der Querstrom durch den
+Teiler sollte mindestens das **Zehnfache** des Laststroms sein, sonst bricht die Spannung ein.
+
+Die **Wheatstone-Brücke** ist abgeglichen, wenn $$R_1 / R_2 = R_3 / R_4$$ – dann fließt kein Brückenstrom. So arbeiten
+Dehnungsmessstreifen und viele Präzisions-Widerstandsmessungen.
+
+## Leistung, Arbeit, Wirkungsgrad \{#leistung}
+
+$$
+P = U \cdot I = I^2 \cdot R = \frac{U^2}{R} \qquad W = P \cdot t \qquad \eta = \frac{P_\text{ab}}{P_\text{zu}}
+$$
+
+- Ein 2-kW-Heizlüfter an 230 V zieht $$2000 / 230 = 8{,}7\ \text{A}$$ und hat $$R = 230^2 / 2000 = 26{,}5\ \Omega$$.
+- Sinkt die Spannung um 10 %, sinkt die Leistung eines ohmschen Verbrauchers um **19 %** ($$0{,}9^2 = 0{,}81$$).
+- Verluste in der Leitung wachsen mit $$I^2$$: doppelter Strom, **vierfache** Verlustleistung – ein Grund für höhere
+  Spannungen in der Energieübertragung.
+- Wirkungsgrade hintereinandergeschalteter Stufen **multiplizieren** sich: Umrichter 0,97 · Motor 0,92 · Getriebe 0,95 = 0,85.
+
+## Ersatzspannungsquelle \{#ersatzquelle}
+
+Jede lineare Schaltung lässt sich von zwei Klemmen aus durch eine **Ersatzspannungsquelle** ersetzen: Leerlaufspannung
+$$U_0$$ in Reihe mit dem Innenwiderstand $$R_i$$.
+
+$$
+R_i = \frac{U_0}{I_K} \qquad U_\text{Klemme} = U_0 - I \cdot R_i
+$$
+
+- $$U_0$$ misst man im **Leerlauf**, $$I_K$$ im **Kurzschluss** (gedanklich – bei einem Netz niemals real!).
+- $$R_i$$ bestimmt man auch, indem man alle Spannungsquellen kurzschließt und den Widerstand an den Klemmen berechnet.
+- **Leistungsanpassung:** Die größte Leistung gibt eine Quelle ab, wenn $$R_L = R_i$$ – dann aber mit nur 50 % Wirkungsgrad.
+  In der Energietechnik will man das Gegenteil: $$R_i$$ möglichst klein, damit die Spannung unter Last stabil bleibt.
+
+Genau dieses Modell steckt hinter der **Schleifenimpedanzmessung**: Das Messgerät belastet die Steckdose kurz, misst den
+Spannungseinbruch und berechnet daraus den Innenwiderstand des Netzes bis zur Steckdose
+([Erstprüfung](../03-pruefen/02-erstpruefung.mdx#schleifenimpedanz)).
+
+## Typische Fehler \{#typische-fehler}
+
+- Bei Leitungen nur die **einfache** Länge einsetzen – der Strom fließt hin **und** zurück.
+- Temperatureinfluss vergessen: Kalt gemessene Widerstände sind im Betrieb größer.
+- Parallelschaltung „schätzen“: Das Ergebnis muss kleiner als der kleinste Widerstand sein.
+- Mit Leistungen statt Strömen addieren, wenn Spannungen verschieden sind.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- $$U = R \cdot I$$, $$R = l / (\kappa A)$$, Erwärmung erhöht den Widerstand von Kupfer um rund 0,4 % pro Kelvin.
+- Reihe: Ströme gleich, Spannungen addieren sich. Parallel: Spannungen gleich, Ströme addieren sich.
+- Knoten- und Maschenregel lösen jedes Netz.
+- $$P = U I = I^2 R$$ – Leitungsverluste wachsen quadratisch mit dem Strom.
+- Jede lineare Quelle = $$U_0$$ und $$R_i$$; daraus folgen Spannungseinbruch und Kurzschlussstrom.
+
+<Quiz fragen={fragen} titel="Quiz: Gleichstromtechnik" />

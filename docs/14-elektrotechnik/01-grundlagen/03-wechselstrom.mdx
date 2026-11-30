@@ -1,0 +1,145 @@
+---
+title: Wechselstromtechnik
+description: Sinusgrößen, Frequenz, Kreisfrequenz, Scheitel- und Effektivwert, Zeigerdiagramm und komplexe Rechnung, Wirk-, Blind- und Scheinwiderstand von R, L und C, Reihen- und Parallelschaltungen, Wirk-, Blind- und Scheinleistung, Leistungsfaktor cos φ, Blindleistungskompensation und Resonanz.
+tags: [elektrotechnik, wechselstrom, impedanz, blindleistung, kompensation]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import {KompensationRechner} from '@site/src/components/Elektro/Rechner';
+import fragen from './03-wechselstrom.fragen.yaml';
+
+# Wechselstromtechnik
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- **Effektivwert, Scheitelwert und Phasenlage** sinusförmiger Größen angeben,
+- Schaltungen aus R, L und C mit **Zeigern** und **komplexer Rechnung** berechnen,
+- **Wirk-, Blind- und Scheinleistung** unterscheiden und den **Leistungsfaktor** bewerten,
+- eine **Kompensationsanlage** auslegen und die Gefahr der **Resonanz** erklären.
+:::
+
+## Sinusgrößen \{#sinus}
+
+$$
+u(t) = \hat{u} \cdot \sin(\omega t + \varphi_u) \qquad \omega = 2 \pi f \qquad T = \frac{1}{f}
+$$
+
+Im europäischen Netz ist $$f = 50$$ Hz, also $$T = 20$$ ms und $$\omega = 314$$ 1/s.
+
+Der **Effektivwert** ist der Wert, der in einem Widerstand dieselbe Wärme erzeugt wie ein gleich großer Gleichstrom. Für
+Sinusgrößen gilt:
+
+$$
+U = \frac{\hat{u}}{\sqrt{2}} \qquad 230\ \text{V} \cdot \sqrt{2} = 325\ \text{V Scheitelwert}
+$$
+
+Alle Angaben im Netz (230 V, 400 V, 16 A) sind **Effektivwerte**. Für Isolation und Überspannungsschutz zählt dagegen der
+Scheitelwert. Bei **nicht sinusförmigen** Strömen (Netzteile, LED-Treiber, Umrichter) gilt der Faktor √2 nicht – dann
+braucht man ein **TRMS-Messgerät** ([Messtechnik](./07-messtechnik.mdx#effektivwert)).
+
+## Zeiger und komplexe Rechnung \{#komplex}
+
+Sinusgrößen gleicher Frequenz lassen sich als **Zeiger** darstellen: Länge = Effektivwert, Winkel = Phasenlage. Rechnen mit
+Zeigern ist Rechnen mit **komplexen Zahlen** (in der Elektrotechnik heißt die imaginäre Einheit $$j$$, weil $$i$$ für den Strom
+vergeben ist):
+
+$$
+\underline{Z} = R + jX = Z \cdot e^{j\varphi} \qquad Z = \sqrt{R^2 + X^2} \qquad \varphi = \arctan\frac{X}{R}
+$$
+
+- **Addieren** geht am einfachsten in der Komponentenform ($$R + jX$$),
+- **Multiplizieren und Dividieren** in der Exponentialform: Beträge multiplizieren, Winkel addieren.
+
+## R, L und C im Wechselstromkreis \{#rlc}
+
+| Bauteil | Widerstand | Phasenlage | Merkhilfe |
+|---|---|---|---|
+| Widerstand | $$R$$ | Strom und Spannung in Phase | |
+| Spule | $$X_L = \omega L$$, komplex $$+jX_L$$ | Strom **eilt 90° nach** | „Bei Induktivitäten **kommt** der Strom zu spät“ |
+| Kondensator | $$X_C = \dfrac{1}{\omega C}$$, komplex $$-jX_C$$ | Strom **eilt 90° vor** | „Beim Kondensator eilt der Strom vor“ |
+
+$$X_L$$ steigt mit der Frequenz, $$X_C$$ sinkt. Deshalb sperren Spulen hohe Frequenzen (Drosseln, Filter), Kondensatoren
+leiten sie ab (Entstörkondensatoren).
+
+### Reihenschaltung R und L \{#reihe-rl}
+
+**Beispiel:** Eine Leuchtstofflampen-Drossel mit $$R = 20\ \Omega$$ und $$L = 0{,}5$$ H an 230 V / 50 Hz:
+
+$$
+X_L = 314 \cdot 0{,}5 = 157\ \Omega \qquad Z = \sqrt{20^2 + 157^2} = 158\ \Omega \qquad I = \frac{230}{158} = 1{,}45\ \text{A}
+$$
+
+$$
+\cos\varphi = \frac{R}{Z} = 0{,}13 \quad \text{– fast reine Blindlast}
+$$
+
+In der **Reihenschaltung** addiert man Widerstände komplex, in der **Parallelschaltung** Leitwerte
+($$\underline{Y} = 1/\underline{Z} = G + jB$$).
+
+## Leistung \{#leistung}
+
+| Leistung | Formel (Wechselstrom) | Einheit | Bedeutung |
+|---|---|---|---|
+| Wirkleistung | $$P = U I \cos\varphi$$ | W | wird in Wärme, Licht, Bewegung umgesetzt |
+| Blindleistung | $$Q = U I \sin\varphi$$ | var | pendelt zwischen Netz und Feldern hin und her |
+| Scheinleistung | $$S = U I = \sqrt{P^2 + Q^2}$$ | VA | bestimmt Strom, Leitungen, Trafos, Schutzorgane |
+
+Der **Leistungsfaktor** $$\lambda = P/S$$ ist bei sinusförmigen Größen gleich $$\cos\varphi$$. Bei Oberschwingungen (Umrichter,
+Netzteile) ist $$\lambda$$ kleiner als $$\cos\varphi$$ – auch die Verzerrung erzeugt Strom, der keine Arbeit verrichtet.
+
+Blindleistung belastet Leitungen und Transformatoren, ohne Nutzen zu bringen. Netzbetreiber verrechnen sie bei
+Gewerbekunden ab einem bestimmten Verhältnis, typisch wenn $$\cos\varphi$$ unter etwa 0,9 fällt.
+
+## Blindleistungskompensation \{#kompensation}
+
+Motoren und Drosseln brauchen **induktive** Blindleistung. Ein Kondensator liefert **kapazitive** Blindleistung und deckt
+den Bedarf vor Ort – die Zuleitung führt nur noch die Wirkleistung und einen kleinen Rest.
+
+$$
+Q_C = P \cdot \left(\tan\varphi_1 - \tan\varphi_2\right) \qquad C = \frac{Q_C}{\omega U^2}
+$$
+
+Bei Drehstrom in **Dreieckschaltung** braucht jeder der drei Kondensatoren nur ein Drittel davon, weil er an der
+Leiterspannung 400 V liegt; in **Sternschaltung** liegt er nur an 230 V und braucht die dreifache Kapazität.
+
+<KompensationRechner />
+
+| Art | Einsatz | Vorteil | Nachteil |
+|---|---|---|---|
+| Einzelkompensation | direkt am Motor | Zuleitung entlastet | viele kleine Kondensatoren, laufen nur mit der Last |
+| Gruppenkompensation | an einer Unterverteilung | weniger Aufwand | Abgänge dahinter nicht entlastet |
+| Zentralkompensation | in der Hauptverteilung, geregelt in Stufen | passt sich der Last an | Leitungen im Betrieb nicht entlastet |
+
+Mit vielen Umrichtern im Netz braucht man **verdrosselte** Anlagen: Eine Drossel vor jedem Kondensator verhindert, dass er
+mit der Netzinduktivität bei einer Oberschwingung in **Resonanz** gerät.
+
+## Resonanz \{#resonanz}
+
+Wenn $$X_L = X_C$$, heben sich die Blindwiderstände auf:
+
+$$
+f_0 = \frac{1}{2\pi\sqrt{LC}}
+$$
+
+- **Reihenschwingkreis:** Impedanz minimal (nur R), Strom maximal; an L und C können Spannungen **weit über** der
+  Netzspannung auftreten.
+- **Parallelschwingkreis:** Impedanz maximal, Strom aus dem Netz minimal; im Kreis selbst pendelt ein großer Strom.
+
+Gewollt in Filtern und Funktechnik, gefürchtet in Netzen mit Kompensation und Oberschwingungen.
+
+## Typische Fehler \{#typische-fehler}
+
+- Scheinleistungen und Wirkleistungen einfach addieren – nur Wirk- und Blindleistungen dürfen getrennt addiert werden.
+- Spitzenwert und Effektivwert verwechseln: 230 V haben 325 V Scheitelwert.
+- Kondensatoren für Stern ausrechnen und im Dreieck anschließen (oder umgekehrt) – Faktor 3.
+- Bei verzerrten Strömen mit einem Mittelwert-Messgerät messen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Effektivwert = Scheitelwert / √2 (nur bei Sinus), 50 Hz → 20 ms.
+- $$X_L = \omega L$$ (Strom eilt nach), $$X_C = 1/(\omega C)$$ (Strom eilt vor); komplex rechnen.
+- $$P = UI\cos\varphi$$, $$Q = UI\sin\varphi$$, $$S = UI$$ – Leitungen werden nach S bemessen.
+- Kompensation: $$Q_C = P(\tan\varphi_1 - \tan\varphi_2)$$; bei Oberschwingungen verdrosselt.
+- Resonanz bei $$X_L = X_C$$ – gefährliche Überspannungen oder Überströme.
+
+<Quiz fragen={fragen} titel="Quiz: Wechselstromtechnik" />

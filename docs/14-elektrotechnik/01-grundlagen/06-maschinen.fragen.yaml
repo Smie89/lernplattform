@@ -1,0 +1,120 @@
+# Fragen zur Lektion "Transformatoren und Maschinen"
+
+- id: et-ma-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Transformator 630 kVA, 400 V hat uk = 6 %. Wie groß ist der Kurzschlussstrom an den Unterspannungsklemmen ungefähr?"
+  optionen:
+    - "909 A"
+    - "5,5 kA"
+    - "15 kA"
+    - "150 kA"
+  richtig: [2]
+  erklaerung: "IN = 630 kVA / (√3 · 400 V) = 909 A; Ik ≈ 909 A · 100 / 6 ≈ 15 kA."
+  artikel: "#uk"
+  tags: [elektrotechnik, transformator, kurzschluss]
+
+- id: et-ma-002
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Welcher Versuch liefert welche Kenngröße des Transformators?"
+  paare:
+    - ["Leerlaufversuch", "Eisenverluste"]
+    - ["Kurzschlussversuch", "Kupferverluste und uk"]
+    - ["Typenschild Dyn5", "Schaltgruppe"]
+  erklaerung: "Im Leerlauf fließt kaum Strom (keine Kupferverluste), im Kurzschlussversuch liegt nur eine kleine Spannung an (kaum Eisenverluste)."
+  artikel: "#uk"
+  tags: [elektrotechnik, transformator]
+
+- id: et-ma-003
+  typ: single
+  schwierigkeit: 1
+  frage: "Welche Synchrondrehzahl hat ein vierpoliger Motor (p = 2) am 50-Hz-Netz?"
+  optionen:
+    - "3000 1/min"
+    - "1500 1/min"
+    - "1000 1/min"
+    - "750 1/min"
+  richtig: [1]
+  erklaerung: "ns = 60 · 50 / 2 = 1500 1/min. Die tatsächliche Drehzahl liegt wegen des Schlupfs etwas darunter, etwa 1440 1/min."
+  artikel: "#asynchronmotor"
+  tags: [elektrotechnik, motor]
+
+- id: et-ma-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Motor hat die Nenndrehzahl 1440 1/min bei 50 Hz. Wie groß ist der Schlupf?"
+  optionen:
+    - "1 %"
+    - "4 %"
+    - "6 %"
+    - "60 %"
+  richtig: [1]
+  erklaerung: "s = (1500 − 1440) / 1500 = 0,04 = 4 %."
+  artikel: "#asynchronmotor"
+  tags: [elektrotechnik, schlupf]
+
+- id: et-ma-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Was gibt die Leistungsangabe auf dem Typenschild eines Motors an?"
+  optionen:
+    - "Die aufgenommene elektrische Leistung"
+    - "Die abgegebene mechanische Leistung an der Welle"
+    - "Die Scheinleistung"
+    - "Die Leistung beim Anlauf"
+  richtig: [1]
+  erklaerung: "P2 an der Welle. Die aufgenommene Leistung ist P1 = P2 / η."
+  artikel: "#typenschild"
+  tags: [elektrotechnik, typenschild]
+
+- id: et-ma-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie verändern sich Anlaufstrom und Anlaufmoment beim Stern-Dreieck-Anlauf gegenüber dem Direktanlauf?"
+  optionen:
+    - "Beide auf die Hälfte"
+    - "Beide auf ein Drittel"
+    - "Strom ein Drittel, Moment unverändert"
+    - "Strom unverändert, Moment ein Drittel"
+  richtig: [1]
+  erklaerung: "Im Stern liegt jede Wicklung an 230 statt 400 V. Netzstrom und Moment sinken beide auf ein Drittel."
+  artikel: "#anlauf"
+  tags: [elektrotechnik, anlauf]
+
+- id: et-ma-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Auf welchen Wert stellt man einen Motorschutzschalter ein?"
+  optionen:
+    - "Auf den Bemessungsstrom vom Typenschild"
+    - "Auf den Anlaufstrom"
+    - "Auf den Nennstrom der vorgeschalteten Sicherung"
+    - "Auf 125 % des Bemessungsstroms als Reserve"
+  richtig: [0]
+  erklaerung: "Der thermische Auslöser ist so ausgelegt, dass er den Anlauf toleriert. Höher eingestellt schützt er den Motor nicht mehr."
+  artikel: "#motorschutz"
+  tags: [elektrotechnik, motorschutz, praxis]
+
+- id: et-ma-008
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein Förderband soll unter voller Last anlaufen. Welches Verfahren ist am besten geeignet?"
+  optionen:
+    - "Stern-Dreieck"
+    - "Sanftanlaufgerät"
+    - "Frequenzumrichter"
+    - "Direktanlauf über einen Vorwiderstand"
+  richtig: [2]
+  erklaerung: "Stern-Dreieck und Sanftanlauf reduzieren das Moment. Der Umrichter liefert schon bei kleiner Drehzahl das volle Moment bei etwa Nennstrom."
+  artikel: "#anlauf"
+  tags: [elektrotechnik, anlauf, frequenzumrichter]
+
+- id: et-ma-009
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Über 50 Hz liefert ein Asynchronmotor am Frequenzumrichter weiterhin sein volles Nennmoment."
+  richtig: [1]
+  erklaerung: "Falsch. Die Spannung steigt nicht weiter, der Fluss sinkt (Feldschwächung) und mit ihm das verfügbare Moment."
+  artikel: "#drehzahl"
+  tags: [elektrotechnik, frequenzumrichter]

@@ -1,0 +1,119 @@
+---
+title: Messtechnik
+description: Systematische und zufällige Messabweichungen, Genauigkeitsangaben in Prozent und Digit, Innenwiderstand von Spannungs- und Strommessern, strom- und spannungsrichtiges Messen, Messbereichserweiterung, Effektivwert und TRMS, Crestfaktor, Stromzangen und Leckstrommessung, Oszilloskop mit Differenztastkopf, Messkategorien CAT II bis CAT IV und die richtigen Prüfgeräte.
+tags: [elektrotechnik, messtechnik, trms, messkategorie, oszilloskop]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './07-messtechnik.fragen.yaml';
+
+# Messtechnik
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die **Messunsicherheit** aus einer Geräteangabe berechnen,
+- den Einfluss des **Innenwiderstands** abschätzen,
+- erklären, wann ein **TRMS-Messgerät** nötig ist,
+- das passende **Messgerät** und die richtige **Messkategorie** auswählen.
+:::
+
+## Messabweichungen \{#abweichungen}
+
+- **Systematische** Abweichungen haben eine Ursache, die man kennen und korrigieren kann: falsch kalibriertes Gerät,
+  Innenwiderstand, Leitungswiderstand der Messleitungen, Temperatur.
+- **Zufällige** Abweichungen schwanken – sie werden durch Mehrfachmessung und Mittelwert kleiner.
+- **Grobe Fehler**: falscher Messbereich, vertauschte Leitungen, abgelesener Wert vom falschen Display.
+
+Digitale Geräte geben ihre Genauigkeit meist als **± (% vom Messwert + Digits)** an.
+
+**Beispiel:** Anzeige 230,0 V, Angabe ± (0,5 % + 3 Digit), Auflösung 0,1 V:
+
+$$
+0{,}005 \cdot 230{,}0\ \text{V} + 3 \cdot 0{,}1\ \text{V} = 1{,}45\ \text{V} \quad\Rightarrow\quad 228{,}6 \ldots 231{,}5\ \text{V}
+$$
+
+Für **Prüfungen** bedeutet das: Liegt ein Messwert nahe am Grenzwert, muss man die Messunsicherheit berücksichtigen. Die
+Prüfgerätenorm DIN EN 61557 begrenzt deshalb die **Betriebsmessunsicherheit** von Installationstestern (für die meisten
+Messungen auf 30 %); die Hersteller geben an, ab welchem Anzeigewert der Grenzwert sicher eingehalten ist.
+
+## Innenwiderstand \{#innenwiderstand}
+
+- Ein **Spannungsmesser** wird parallel geschaltet und soll einen **hohen** Innenwiderstand haben (Digitalmultimeter
+  typisch 10 MΩ), damit er die Schaltung nicht belastet.
+- Ein **Strommesser** liegt in Reihe und soll einen **kleinen** Innenwiderstand haben.
+
+Misst man Spannung und Strom gleichzeitig, um einen Widerstand zu bestimmen, entsteht immer ein Fehler:
+**spannungsrichtig** (Voltmeter direkt am Widerstand) für kleine Widerstände, **stromrichtig** (Amperemeter direkt am
+Widerstand) für große.
+
+Hochohmige Messgeräte zeigen an abgeschalteten, aber parallel zu spannungsführenden Leitungen verlegten Adern
+**Phantomspannungen** (kapazitive Kopplung) an. Deshalb prüft man Spannungsfreiheit mit einem **zweipoligen
+Spannungsprüfer** nach DIN EN 61243-3, der die Leitung belastet – nicht mit einem hochohmigen Multimeter.
+
+## Effektivwert und TRMS \{#effektivwert}
+
+Einfache Messgeräte messen den **Gleichrichtwert** und multiplizieren ihn mit dem Formfaktor des Sinus (1,11). Das stimmt
+nur bei reinem Sinus. Bei verzerrten Strömen – Netzteile, LED, Umrichter – zeigen sie **zu wenig** an, oft 20–40 %.
+
+**TRMS**-Geräte (True Root Mean Square) berechnen den echten Effektivwert. Der **Crestfaktor** (Scheitelwert/Effektivwert)
+beträgt bei Sinus √2 = 1,41; impulsförmige Netzteilströme erreichen 3 und mehr. Das Gerät muss diesen Crestfaktor
+verarbeiten können.
+
+## Strommessung mit Zangen \{#zange}
+
+- **AC-Stromzange:** misst über einen Stromwandler, nur Wechselstrom.
+- **AC/DC-Zange:** mit Hall-Sensor, auch für Gleichstrom (PV, Batteriespeicher, Ladetechnik).
+- **Leckstromzange:** sehr empfindlich (µA–mA). Umschließt man **alle aktiven Leiter** (L und N bzw. L1–L3 und N), heben
+  sich die Betriebsströme auf und übrig bleibt der **Differenzstrom** – so findet man schleichende Isolationsfehler und
+  Ursachen für RCD-Auslösungen ([Fehlersuche](../03-pruefen/04-fehlersuche.mdx#rcd-ausloesung)). Um den PE allein gelegt,
+  zeigt sie den Schutzleiterstrom.
+
+## Oszilloskop \{#oszilloskop}
+
+Das Oszilloskop zeigt Kurvenformen: Oberschwingungen, PWM-Signale, Störungen. Gefahr: Die Masse des Tastkopfs ist bei
+netzbetriebenen Oszilloskopen mit dem **Schutzleiter** verbunden. Wer sie an einen spannungsführenden Punkt klemmt,
+erzeugt einen Kurzschluss. Für Messungen am Netz und in der Leistungselektronik nimmt man **Differenztastköpfe** oder
+Geräte mit **isolierten Eingängen** – niemals den Schutzleiter des Oszilloskops abklemmen.
+
+## Messkategorien \{#messkategorien}
+
+Messgeräte müssen die **Überspannungen** am Einsatzort aushalten. Je näher an der Einspeisung, desto energiereicher die
+Transienten:
+
+| Kategorie | Einsatzort | Beispiele |
+|---|---|---|
+| CAT II | Geräte an der Steckdose | Haushaltsgeräte, Werkzeuge |
+| CAT III | feste Gebäudeinstallation | Verteilungen, Schalter, Festanschlüsse, Motoren |
+| CAT IV | Ursprung der Installation | Hausanschluss, Zähler, Freileitung, Erdkabel |
+
+Angabe immer mit Spannung: **CAT III 1000 V / CAT IV 600 V**. Für Arbeiten im Zählerschrank braucht man CAT IV; die
+Messleitungen und Prüfspitzen (kurze, abgedeckte Spitzen) gehören dazu – ein CAT-IV-Gerät mit CAT-II-Leitungen ist nur CAT II.
+
+## Die richtigen Geräte \{#geraete}
+
+| Aufgabe | Gerät |
+|---|---|
+| Spannungsfreiheit feststellen | zweipoliger Spannungsprüfer nach DIN EN 61243-3 (vor und nach der Prüfung an bekannter Quelle testen) |
+| Prüfung nach DIN VDE 0100-600 | Installationstester nach DIN EN 61557 (Niederohm, Isolation, Schleife, RCD, Erdung, Drehfeld) |
+| Geräteprüfung | Gerätetester nach DIN EN 61557-16 |
+| Fehlersuche, Stromaufnahme | TRMS-Multimeter, TRMS-Zange, Leckstromzange |
+| Netzqualität | Netzanalysator für Oberschwingungen, Flicker, Unsymmetrie |
+
+Prüfgeräte müssen regelmäßig **kalibriert** bzw. überprüft werden – sonst sind die Protokolle wertlos.
+
+## Typische Fehler \{#typische-fehler}
+
+- Spannungsfreiheit mit einem Multimeter feststellen und eine Phantomspannung für „ungefährlich“ halten – oder umgekehrt.
+- Mittelwertmessgerät an LED-Treibern und Umrichtern.
+- Strommessbuchse eingesteckt lassen und anschließend Spannung messen: Kurzschluss durchs Messgerät.
+- Oszilloskop-Masse an Netzpotential klemmen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Messunsicherheit = % vom Messwert + Digits; nahe am Grenzwert beachten.
+- Voltmeter hochohmig parallel, Amperemeter niederohmig in Reihe.
+- TRMS für alle nicht sinusförmigen Größen; Crestfaktor beachten.
+- Leckstromzange um alle aktiven Leiter misst den Differenzstrom.
+- CAT II bis CAT IV nach Einsatzort; Spannungsfreiheit nur mit zweipoligem Spannungsprüfer.
+
+<Quiz fragen={fragen} titel="Quiz: Messtechnik" />

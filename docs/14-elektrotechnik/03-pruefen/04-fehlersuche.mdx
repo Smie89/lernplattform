@@ -1,0 +1,105 @@
+---
+title: Fehlersuche
+description: Systematische Fehlersuche in elektrischen Anlagen mit Fehleraufnahme, Hypothesen, Halbierungsmethode und Messen statt Tauschen, typische Fehlerbilder wie auslösende LS-Schalter und RCD, vertauschte Neutralleiter zwischen RCD-Gruppen, Ableitströme, lose Klemmen, Neutralleiterunterbrechung und Spannung an ausgeschalteten Leuchten sowie Werkzeuge von Leckstromzange bis Thermografie.
+tags: [elektrotechnik, fehlersuche, rcd, kurzschluss, praxis]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './04-fehlersuche.fragen.yaml';
+
+# Fehlersuche
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- einen Fehler **systematisch** statt durch Probieren eingrenzen,
+- **typische Fehlerbilder** einer Ursache zuordnen,
+- **RCD-Auslösungen** und **Kurzschlüsse** gezielt finden,
+- die passenden **Werkzeuge** einsetzen.
+:::
+
+## Systematik \{#systematik}
+
+1. **Fehlerbild aufnehmen:** Was genau passiert? Seit wann? Immer oder nur manchmal? Bei welchem Gerät, Wetter, Tageszeit?
+   Was wurde zuletzt geändert? – Das Gespräch mit dem Kunden spart oft Stunden.
+2. **Unterlagen** ansehen: Stromkreisverzeichnis, Schaltpläne, alte Prüfprotokolle.
+3. **Hypothesen** bilden: Welche Ursachen passen zu allen Beobachtungen?
+4. **Eingrenzen** – am schnellsten mit der **Halbierungsmethode**: Anlage in zwei Teile trennen, prüfen, in welchem Teil der
+   Fehler liegt, diesen wieder halbieren.
+5. **Messen statt tauschen:** Ein neuer RCD, der wieder auslöst, hat nur Geld gekostet.
+6. **Ursache beheben**, nicht nur die Folge (warum war die Klemme lose?).
+7. **Prüfen** nach der Reparatur ([Erstprüfung](./02-erstpruefung.mdx#reihenfolge) des betroffenen Teils) und **dokumentieren**.
+
+Sicherheit: Fehlersuche bedeutet oft Messen unter Spannung. Geeignete Messgeräte (CAT-Kategorie), PSA und – sobald
+eingegriffen wird – die [fünf Sicherheitsregeln](./01-arbeitssicherheit.mdx#fuenf-regeln).
+
+## Typische Fehlerbilder \{#fehlerbilder}
+
+| Fehlerbild | Wahrscheinliche Ursachen |
+|---|---|
+| LS löst **sofort** beim Einschalten aus | Kurzschluss L–N oder L–PE; Gerät mit hohem Einschaltstrom an B-Charakteristik |
+| LS löst nach **einiger Zeit** aus | Überlast (zu viele Geräte), selten ein schleichender Kurzschluss |
+| **RCD** löst aus | Isolationsfehler gegen PE, Feuchtigkeit, defektes Gerät, Summe der Ableitströme, N–PE-Verbindung hinter dem RCD, N über falschen RCD geführt |
+| RCD löst **sporadisch** aus | Feuchtigkeit (Außensteckdose, Gartenbeleuchtung), Gewitter, Gerät mit Heizelement im Aufheizen, Ableitströme beim Einschalten |
+| Licht **flackert**, Geräte zeigen Aussetzer | lose Klemme, Steckklemme mit falschem Querschnitt, ungeeigneter Dimmer |
+| Teile der Wohnung **zu hell / Geräte defekt**, andere dunkel | **Neutralleiterunterbrechung** ([Drehstrom](../01-grundlagen/04-drehstrom.mdx#n-bruch)) |
+| Ausgeschaltete LED-Leuchte **glimmt** | kapazitive Kopplung in langer Schalterleitung, Schalter schaltet N statt L, beleuchteter Schalter |
+| Steckdose **ohne Spannung** | Klemme in der vorgeschalteten Dose, gelöste Durchgangsverdrahtung |
+| **Brandgeruch**, Verfärbung an Steckdose oder Verteiler | Übergangswiderstand an loser Klemme – sofort abschalten |
+
+## RCD-Auslösungen finden \{#rcd-ausloesung}
+
+1. **Alle Verbraucher** hinter dem RCD vom Netz trennen. Lässt sich der RCD jetzt einschalten und hält, liegt es an einem
+   Gerät – Geräte einzeln wieder anschließen.
+2. Löst er weiter aus: **LS-Schalter** hinter dem RCD alle aus, dann einzeln wieder ein.
+3. Den verdächtigen Stromkreis freischalten und **Isolationswiderstand** messen: L gegen PE, **N gegen PE** (wird oft vergessen –
+   ein N-Schluss gegen PE löst den RCD aus, obwohl L in Ordnung ist).
+4. Mit der **Leckstromzange** um L und N den Differenzstrom einzelner Abgänge im Betrieb messen
+   ([Leckstromzange](../01-grundlagen/07-messtechnik.mdx#zange)).
+
+**Klassiker: vertauschte Neutralleiter.** Der N eines Stromkreises ist auf die N-Klemme des **falschen** RCD aufgelegt.
+Dann fließt der Strom über RCD 1 hin und über RCD 2 zurück – **beide** sehen einen Differenzstrom. Typisches Symptom: Ein RCD
+löst aus, sobald in einem **anderen** Stromkreis ein Verbraucher eingeschaltet wird. Ebenso tückisch sind **zusammengeklemmte
+Neutralleiter** verschiedener Stromkreise in einer Abzweigdose.
+
+**Summe der Ableitströme:** Viele elektronische Geräte (PCs, Netzteile, Umrichter) leiten je einige zehntel bis wenige mA ab.
+Ab etwa 30 % von $$I_{\Delta n}$$ dauerhaftem Ableitstrom (9 mA bei 30 mA) wird es knapp. Abhilfe: Stromkreise auf mehr RCDs
+verteilen oder RCBOs je Stromkreis.
+
+## Kurzschluss finden \{#kurzschluss}
+
+1. Stromkreis freischalten, Leitung im Verteiler **abklemmen**.
+2. **Isolationsmessung** L–N, L–PE, N–PE: Wo ist der Schluss?
+3. **Halbieren:** In einer Abzweigdose in der Mitte des Stromkreises auftrennen und beide Hälften messen – so weiter, bis der
+   Abschnitt gefunden ist.
+4. Häufige Ursachen: angebohrte Leitung (außerhalb der Installationszonen!), eingeklemmte Ader unter einem Gerät, Wasser
+   in einer Dose, defektes Gerät an einer Festanschlussdose.
+
+Bei langen Erdkabeln helfen **Kabelfehlerortungsgeräte** (Impulsreflexion/TDR), bei verlegten Leitungen in Wänden ein
+**Leitungssucher** mit Sender und Empfänger.
+
+## Werkzeuge \{#werkzeuge}
+
+| Werkzeug | wofür |
+|---|---|
+| Installationstester | Isolation, Schleifenimpedanz, RCD, Niederohm – die meisten Fehler zeigen sich in diesen Messwerten |
+| TRMS-Zange, Leckstromzange | Lastverteilung, Überlast, Differenzströme im Betrieb |
+| Leitungssucher | Leitungsverlauf und Unterbrechungsstellen in Wänden finden |
+| Wärmebildkamera | lose Klemmen, überlastete Leitungen und Schutzorgane unter Last |
+| Netzanalysator / Datenlogger | sporadische Fehler: Spannungseinbrüche, Oberschwingungen, Auslösezeitpunkte aufzeichnen |
+
+## Typische Fehler \{#typische-fehler}
+
+- Teile auf Verdacht tauschen, statt zu messen.
+- Bei RCD-Auslösungen nur L gegen PE messen und N vergessen.
+- Einen auslösenden LS durch einen größeren ersetzen.
+- Den Fehler beheben, aber den betroffenen Stromkreis nicht neu prüfen.
+- Kein Gespräch mit dem Kunden – die entscheidende Information („seit der neuen Gartenbeleuchtung“) fehlt.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Fehlerbild aufnehmen → Hypothesen → Halbieren → Messen → Ursache beheben → Prüfen → Dokumentieren.
+- LS sofort: Kurzschluss; LS nach Zeit: Überlast; RCD: Isolationsfehler, Ableitströme, N-Fehler.
+- RCD-Suche: Geräte ab, Stromkreise einzeln, Isolation L–PE **und** N–PE, Leckstromzange.
+- Vertauschte oder zusammengeklemmte Neutralleiter lösen RCDs in anderen Stromkreisen aus.
+
+<Quiz fragen={fragen} titel="Quiz: Fehlersuche" />

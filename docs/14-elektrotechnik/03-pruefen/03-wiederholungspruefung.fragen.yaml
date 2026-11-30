@@ -1,0 +1,120 @@
+# Fragen zur Lektion "Wiederholungsprüfung"
+
+- id: et-wp-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Welcher Richtwert der DGUV Vorschrift 3 gilt für die Prüfung ortsfester Anlagen in normalen Betriebsstätten?"
+  optionen:
+    - "1 Jahr"
+    - "2 Jahre"
+    - "4 Jahre"
+    - "10 Jahre"
+  richtig: [2]
+  erklaerung: "4 Jahre; in Betriebsstätten, Räumen und Anlagen besonderer Art 1 Jahr. Verbindlich ist die Frist aus der Gefährdungsbeurteilung."
+  artikel: "#dguv-v3"
+  tags: [elektrotechnik, pruefristen]
+
+- id: et-wp-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie oft sollen ortsveränderliche Geräte auf Baustellen nach dem Richtwert der DGUV Vorschrift 3 geprüft werden?"
+  optionen:
+    - "alle 3 Monate"
+    - "alle 6 Monate"
+    - "jährlich"
+    - "alle 2 Jahre"
+  richtig: [0]
+  erklaerung: "Baustellen sind besonders beanspruchend. Im Büro kann die Frist bei niedriger Fehlerquote bis 2 Jahre betragen."
+  artikel: "#dguv-v3"
+  tags: [elektrotechnik, pruefristen]
+
+- id: et-wp-003
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jeder Norm ihren Anlass zu."
+  paare:
+    - ["DIN VDE 0100-600", "Erstprüfung einer neuen Anlage"]
+    - ["DIN VDE 0105-100", "Wiederkehrende Prüfung ortsfester Anlagen"]
+    - ["DIN EN 50699 (VDE 0702)", "Wiederholungsprüfung ortsveränderlicher Geräte"]
+    - ["DIN EN 50678 (VDE 0701)", "Prüfung von Geräten nach einer Reparatur"]
+  erklaerung: "Errichten, Betreiben und Instandsetzen haben jeweils eigene Prüfnormen."
+  artikel: "#geraete"
+  tags: [elektrotechnik, normen]
+
+- id: et-wp-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie groß darf der Schutzleiterwiderstand eines Geräts mit 5 m Anschlussleitung höchstens sein?"
+  optionen:
+    - "0,1 Ω"
+    - "0,3 Ω"
+    - "1 Ω"
+    - "2 MΩ"
+  richtig: [1]
+  erklaerung: "0,3 Ω bis 5 m, plus 0,1 Ω je weitere 7,5 m, höchstens 1 Ω."
+  artikel: "#grenzwerte"
+  tags: [elektrotechnik, grenzwerte]
+
+- id: et-wp-005
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jeder Messung den Grenzwert der Geräteprüfung zu."
+  paare:
+    - ["Isolationswiderstand Schutzklasse I", "mindestens 1 MΩ"]
+    - ["Isolationswiderstand Schutzklasse II", "mindestens 2 MΩ"]
+    - ["Schutzleiterstrom", "höchstens 3,5 mA"]
+    - ["Berührungsstrom", "höchstens 0,5 mA"]
+  erklaerung: "Für Geräte mit Heizelementen gelten teilweise abweichende Werte."
+  artikel: "#grenzwerte"
+  tags: [elektrotechnik, grenzwerte]
+
+- id: et-wp-006
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein PC mit elektronischem Netzschalter soll geprüft werden. Welches Verfahren für den Schutzleiterstrom ist am aussagekräftigsten?"
+  optionen:
+    - "Ersatzableitstrom"
+    - "Differenzstrom im Betrieb"
+    - "Isolationsmessung mit 1000 V"
+    - "Nur Sichtprüfung"
+  richtig: [1]
+  erklaerung: "Beim Ersatzableitstrom ist das Gerät spannungsfrei – Teile hinter dem elektronischen Schalter werden nicht erfasst."
+  artikel: "#messverfahren"
+  tags: [elektrotechnik, messverfahren]
+
+- id: et-wp-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum bewegt man die Anschlussleitung, während man den Schutzleiterwiderstand misst?"
+  optionen:
+    - "Damit die Messung schneller geht"
+    - "Um Aderbrüche und Wackelkontakte zu finden, die im Ruhezustand nicht auffallen"
+    - "Um die Leitung zu entlasten"
+    - "Das ist nicht nötig"
+  richtig: [1]
+  erklaerung: "Schwankt der Messwert beim Bewegen, ist der Schutzleiter beschädigt."
+  artikel: "#geraete"
+  tags: [elektrotechnik, geraetepruefung, praxis]
+
+- id: et-wp-008
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Die Prüffristen der DGUV Vorschrift 3 sind starre gesetzliche Vorgaben, die unabhängig von der Gefährdungsbeurteilung gelten."
+  richtig: [1]
+  erklaerung: "Falsch. Es sind Richtwerte; der Unternehmer legt die Fristen in der Gefährdungsbeurteilung fest."
+  artikel: "#dguv-v3"
+  tags: [elektrotechnik, gefaehrdungsbeurteilung]
+
+- id: et-wp-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Bei einer wiederkehrenden Prüfung ist der Isolationswiderstand eines Stromkreises von 300 MΩ (letzte Prüfung) auf 3 MΩ gefallen. Wie ist das zu bewerten?"
+  optionen:
+    - "Alles in Ordnung, über 1 MΩ"
+    - "Auffällig – die Ursache (Feuchtigkeit, Beschädigung) sollte gesucht werden, auch wenn der Grenzwert eingehalten ist"
+    - "Messfehler, einfach ignorieren"
+    - "Sofort die gesamte Anlage stilllegen"
+  richtig: [1]
+  erklaerung: "Der Trend ist oft aussagekräftiger als der absolute Wert."
+  artikel: "#anlagen"
+  tags: [elektrotechnik, isolationswiderstand]

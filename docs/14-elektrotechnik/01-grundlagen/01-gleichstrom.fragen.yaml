@@ -1,0 +1,132 @@
+# Fragen zur Lektion "Gleichstromtechnik"
+
+- id: et-gs-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Ein Widerstand von 46 Ω liegt an 230 V. Welcher Strom fließt?"
+  optionen:
+    - "0,2 A"
+    - "5 A"
+    - "10,6 kA"
+    - "50 A"
+  richtig: [1]
+  erklaerung: "I = U / R = 230 V / 46 Ω = 5 A."
+  artikel: "#ohm"
+  tags: [elektrotechnik, ohm]
+
+- id: et-gs-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Welchen Widerstand haben Hin- und Rückleiter einer 30 m langen Leitung NYM-J 3×2,5 mm² (Kupfer, 20 °C)?"
+  optionen:
+    - "0,21 Ω"
+    - "0,43 Ω"
+    - "0,86 Ω"
+    - "4,3 Ω"
+  richtig: [1]
+  erklaerung: "Leiterlänge 60 m: R = 60 / (56 · 2,5) = 0,43 Ω. Wer nur 30 m einsetzt, erhält die Hälfte."
+  artikel: "#leitungswiderstand"
+  tags: [elektrotechnik, leitung]
+
+- id: et-gs-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Um wie viel Prozent steigt der Widerstand einer Kupferleitung, wenn sie sich von 20 °C auf 70 °C erwärmt?"
+  optionen:
+    - "etwa 4 %"
+    - "etwa 20 %"
+    - "etwa 50 %"
+    - "gar nicht"
+  richtig: [1]
+  erklaerung: "1 + 0,00393 · 50 = 1,20. Deshalb vergleicht man Messwerte der Schleifenimpedanz mit 2/3 des Grenzwerts."
+  artikel: "#temperatur"
+  tags: [elektrotechnik, temperatur]
+
+- id: et-gs-004
+  typ: single
+  schwierigkeit: 1
+  frage: "Drei Widerstände 10 Ω, 20 Ω und 60 Ω liegen parallel. Wie groß ist der Gesamtwiderstand?"
+  optionen:
+    - "90 Ω"
+    - "30 Ω"
+    - "6 Ω"
+    - "0,17 Ω"
+  richtig: [2]
+  erklaerung: "1/R = 1/10 + 1/20 + 1/60 = 10/60 → R = 6 Ω – kleiner als der kleinste Einzelwiderstand."
+  artikel: "#schaltungen"
+  tags: [elektrotechnik, parallelschaltung]
+
+- id: et-gs-005
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne jeder Regel ihre Aussage zu."
+  paare:
+    - ["Knotenregel", "Zufließende Ströme = abfließende Ströme"]
+    - ["Maschenregel", "Summe der Spannungen in einem Umlauf ist null"]
+    - ["Ohmsches Gesetz", "Spannung = Widerstand · Strom"]
+  erklaerung: "Mit Knoten- und Maschenregel lässt sich jedes lineare Netz berechnen."
+  artikel: "#kirchhoff"
+  tags: [elektrotechnik, kirchhoff]
+
+- id: et-gs-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein ohmscher Verbraucher bekommt 10 % weniger Spannung. Wie ändert sich seine Leistung?"
+  optionen:
+    - "Sie sinkt um 10 %."
+    - "Sie sinkt um 19 %."
+    - "Sie bleibt gleich."
+    - "Sie steigt, weil mehr Strom fließt."
+  richtig: [1]
+  erklaerung: "P = U² / R: 0,9² = 0,81, also 19 % weniger."
+  artikel: "#leistung"
+  tags: [elektrotechnik, leistung]
+
+- id: et-gs-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Eine Batterie hat 12,6 V Leerlaufspannung und bricht bei 50 A auf 11,6 V ein. Wie groß ist ihr Innenwiderstand?"
+  optionen:
+    - "0,02 Ω"
+    - "0,23 Ω"
+    - "0,25 Ω"
+    - "2 Ω"
+  richtig: [0]
+  erklaerung: "Ri = ΔU / I = 1 V / 50 A = 0,02 Ω. Dasselbe Prinzip nutzt die Schleifenimpedanzmessung."
+  artikel: "#ersatzquelle"
+  tags: [elektrotechnik, ersatzquelle]
+
+- id: et-gs-008
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Bei Leistungsanpassung (Lastwiderstand = Innenwiderstand) arbeitet eine Quelle mit dem besten Wirkungsgrad."
+  richtig: [1]
+  erklaerung: "Falsch. Dann gibt sie die größte Leistung ab, aber mit nur 50 % Wirkungsgrad – die Hälfte geht im Innenwiderstand verloren."
+  artikel: "#ersatzquelle"
+  tags: [elektrotechnik, ersatzquelle]
+
+- id: et-gs-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein unbelasteter Spannungsteiler aus R1 = 3 kΩ und R2 = 1 kΩ liegt an 24 V. Welche Spannung liegt an R2?"
+  optionen:
+    - "6 V"
+    - "8 V"
+    - "18 V"
+    - "12 V"
+  richtig: [0]
+  erklaerung: "U2 = 24 V · 1 / (3 + 1) = 6 V. Unter Last sinkt dieser Wert."
+  artikel: "#teiler"
+  tags: [elektrotechnik, spannungsteiler]
+
+- id: et-gs-010
+  typ: lueckentext
+  schwierigkeit: 2
+  frage: "Ergänze: Wird der Strom in einer Leitung verdoppelt, steigt die Verlustleistung auf das ___-fache."
+  sprache: text
+  text: "P = I² · R → doppelter Strom, ___-fache Verlustleistung"
+  luecken:
+    - ["4", "vier", "vierfache"]
+  erklaerung: "Leitungsverluste wachsen quadratisch mit dem Strom."
+  artikel: "#leistung"
+  tags: [elektrotechnik, leistung]

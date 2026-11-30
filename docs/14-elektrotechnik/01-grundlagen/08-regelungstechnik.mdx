@@ -1,0 +1,112 @@
+---
+title: Regelungstechnik
+description: Steuerung und Regelung, Regelkreis mit Führungsgröße, Regelgröße, Regelabweichung, Stellgröße und Störgröße, Sprungantwort und Streckenarten P, I, PT1, PT2 und Totzeit, Zweipunktregler mit Hysterese, stetige Regler P, I, PI, PD und PID, bleibende Regelabweichung, Einstellen nach Ziegler-Nichols und Praxisbeispiele wie Druckregelung mit Frequenzumrichter.
+tags: [elektrotechnik, regelungstechnik, pid, regelkreis]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './08-regelungstechnik.fragen.yaml';
+
+# Regelungstechnik
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- **Steuerung** und **Regelung** unterscheiden und die Größen im **Regelkreis** benennen,
+- **Regelstrecken** an ihrer Sprungantwort erkennen,
+- passende **Regler** auswählen – vom Zweipunktregler bis zum PID,
+- einen Regler in der Praxis **einstellen**.
+:::
+
+## Steuerung oder Regelung \{#steuerung-regelung}
+
+- **Steuerung:** offene Wirkungskette. Die Zeitschaltuhr schaltet die Heizung ein – egal, wie warm es ist.
+- **Regelung:** geschlossener Kreis. Die Temperatur wird gemessen, mit dem Sollwert verglichen und nachgeführt.
+  Störungen (offenes Fenster) werden ausgeglichen.
+
+## Der Regelkreis \{#regelkreis}
+
+```mermaid
+flowchart TB
+  W["Führungsgröße w<br/>(Sollwert)"] --> V(("Vergleich<br/>e = w − x"))
+  V --> R["Regler"]
+  R -->|"Stellgröße y"| S["Regelstrecke"]
+  Z["Störgröße z"] --> S
+  S -->|"Regelgröße x"| M["Messeinrichtung"]
+  M --> V
+```
+
+| Größe | Zeichen | Beispiel Druckerhöhungsanlage |
+|---|---|---|
+| Führungsgröße | $$w$$ | Solldruck 4 bar |
+| Regelgröße | $$x$$ | gemessener Druck |
+| Regelabweichung | $$e = w - x$$ | 0,3 bar zu wenig |
+| Stellgröße | $$y$$ | Frequenz des Umrichters |
+| Störgröße | $$z$$ | jemand öffnet drei Wasserhähne |
+
+## Regelstrecken \{#strecken}
+
+Wie eine Strecke reagiert, sieht man an der **Sprungantwort**: Stellgröße sprunghaft ändern und die Regelgröße
+aufzeichnen.
+
+| Strecke | Verhalten | Beispiel |
+|---|---|---|
+| P (proportional) | folgt sofort, stellt sich auf neuen Wert ein | Spannungsteiler |
+| I (integral) | steigt bzw. fällt ständig, solange die Stellgröße wirkt | Füllstand eines Behälters |
+| PT1 | nähert sich dem Endwert nach e-Funktion, Zeitkonstante T | Raumtemperatur, [RC-Glied](./02-felder.mdx#zeitkonstante) |
+| PT2 und höher | S-förmiger Anstieg, evtl. Überschwingen | Heizkreis mit Wasser, Antrieb mit Masse |
+| Totzeit $$T_t$$ | reagiert erst nach einer Verzögerung | Förderband, Warmwasser in langer Leitung |
+
+**Totzeit** ist der Feind jeder Regelung: Der Regler sieht die Wirkung seines Eingriffs erst spät und neigt zum Schwingen.
+
+## Zweipunktregler \{#zweipunkt}
+
+Der einfachste Regler kennt nur **Ein** und **Aus**: Bügeleisen, Kühlschrank, Raumthermostat. Damit er nicht ständig
+schaltet, hat er eine **Hysterese** (Schaltdifferenz), z. B. ein bei 20,5 °C, aus bei 21,5 °C. Die Regelgröße pendelt
+immer um den Sollwert. Kleinere Hysterese → genauere Regelung, aber mehr Schaltspiele (Verschleiß an Relais und Verdichter).
+
+## Stetige Regler \{#regler}
+
+| Regler | Verhalten | Stärke | Schwäche |
+|---|---|---|---|
+| P | $$y = K_P \cdot e$$ | schnell | **bleibende Regelabweichung** |
+| I | $$y$$ wächst, solange $$e \neq 0$$ | keine bleibende Abweichung | langsam, neigt zum Schwingen |
+| PI | P + I | schnell **und** genau – Standardregler | Integrator kann „aufziehen“ (Wind-up) |
+| PD | P + Reaktion auf Änderungsgeschwindigkeit | dämpft, reagiert früh | Messrauschen wird verstärkt |
+| PID | P + I + D | bestes Störverhalten bei trägen Strecken | drei Parameter abzustimmen |
+
+**Warum bleibt beim P-Regler eine Abweichung?** Er stellt nur dann etwas, wenn eine Abweichung da ist. Braucht die Strecke
+dauerhaft eine Stellgröße (z. B. Heizleistung gegen Wärmeverluste), muss dauerhaft eine Abweichung bestehen. Der I-Anteil
+summiert die Abweichung auf und stellt so lange nach, bis sie verschwindet.
+
+## Regler einstellen \{#einstellen}
+
+Ein bewährtes Vorgehen im Feld:
+
+1. Nur P-Anteil, I und D aus.
+2. $$K_P$$ erhöhen, bis der Kreis gerade **dauerhaft schwingt** – das ist $$K_\text{krit}$$, die Schwingungsdauer ist $$T_\text{krit}$$.
+3. Nach **Ziegler-Nichols** für einen PI-Regler: $$K_P = 0{,}45 \cdot K_\text{krit}$$, $$T_N = 0{,}85 \cdot T_\text{krit}$$.
+4. Mit Sprüngen im Sollwert und typischen Störungen testen und nachjustieren.
+
+Ziegler-Nichols liefert eher **aggressive** Einstellungen. In Gebäudetechnik und Anlagen, in denen Überschwingen stört,
+stellt man weicher ein. Viele Umrichter und Regler bieten eine **Autotuning**-Funktion, die die Strecke selbst ausmisst.
+
+**Beispiel Druckerhöhung:** Ein Frequenzumrichter mit eingebautem PI-Regler hält den Druck konstant, gemessen von einem
+Drucksensor 4–20 mA. Zu großer P-Anteil → Druck schwingt, Pumpe „pumpt“; zu kleiner I-Anteil → Druck erreicht den Sollwert
+nur langsam. Bei Totzeit durch lange Leitungen den Sensor möglichst nahe an die Pumpe setzen.
+
+## Typische Fehler \{#typische-fehler}
+
+- Steuerung bauen, wo Störungen ausgeglichen werden müssen.
+- P-Regler einsetzen und sich über die bleibende Abweichung wundern.
+- D-Anteil bei verrauschtem Messsignal – der Stellantrieb zittert.
+- Sensor weit entfernt vom Stellglied (Totzeit) – der Kreis schwingt.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Regelung = geschlossener Kreis: $$e = w - x$$, Regler bildet $$y$$, Strecke wird durch $$z$$ gestört.
+- Strecken erkennt man an der Sprungantwort; Totzeit erschwert jede Regelung.
+- Zweipunktregler mit Hysterese für einfache Aufgaben; PI ist der Standard, PID für träge Strecken.
+- P allein lässt eine bleibende Abweichung, I beseitigt sie.
+- Einstellen: schrittweise, z. B. nach Ziegler-Nichols, danach weicher justieren.
+
+<Quiz fragen={fragen} titel="Quiz: Regelungstechnik" />

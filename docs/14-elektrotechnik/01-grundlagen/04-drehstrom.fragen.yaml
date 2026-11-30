@@ -1,0 +1,120 @@
+# Fragen zur Lektion "Drehstrom"
+
+- id: et-ds-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Welche Spannung liegt im Niederspannungsnetz zwischen zwei Außenleitern?"
+  optionen:
+    - "230 V"
+    - "325 V"
+    - "400 V"
+    - "690 V"
+  richtig: [2]
+  erklaerung: "Leiterspannung = √3 · 230 V ≈ 400 V."
+  artikel: "#system"
+  tags: [elektrotechnik, drehstrom]
+
+- id: et-ds-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Drei gleiche Heizwiderstände werden von Stern auf Dreieck umgeklemmt. Wie ändert sich die Leistung?"
+  optionen:
+    - "Sie bleibt gleich."
+    - "Sie steigt auf das √3-fache."
+    - "Sie steigt auf das Dreifache."
+    - "Sie sinkt auf ein Drittel."
+  richtig: [2]
+  erklaerung: "Jeder Strang bekommt 400 statt 230 V – √3-fache Spannung, also dreifache Leistung (P ~ U²)."
+  artikel: "#stern-dreieck"
+  tags: [elektrotechnik, stern-dreieck]
+
+- id: et-ds-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Motor trägt auf dem Typenschild „Δ 230 V / Y 400 V“. Wie wird er am 400-V-Netz geschaltet?"
+  optionen:
+    - "Dreieck"
+    - "Stern"
+    - "Egal, beides geht"
+    - "Gar nicht – er braucht 230 V"
+  richtig: [1]
+  erklaerung: "Jede Wicklung verträgt 230 V. Im Stern bekommt sie am 400-V-Netz genau diese 230 V; im Dreieck wären es 400 V."
+  artikel: "#stern-dreieck"
+  tags: [elektrotechnik, motor, praxis]
+
+- id: et-ds-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Welchen Strom zieht ein ohmscher Drehstromverbraucher mit 11 kW an 400 V?"
+  optionen:
+    - "9,2 A"
+    - "15,9 A"
+    - "27,5 A"
+    - "47,8 A"
+  richtig: [1]
+  erklaerung: "I = P / (√3 · U) = 11 000 / (1,732 · 400) = 15,9 A – typisch für eine 11-kW-Wallbox."
+  artikel: "#leistung"
+  tags: [elektrotechnik, drehstromleistung]
+
+- id: et-ds-005
+  typ: single
+  schwierigkeit: 3
+  frage: "Ohmsche Lasten: L1 = 16 A, L2 = 10 A, L3 = 0 A. Welcher Strom fließt im Neutralleiter?"
+  optionen:
+    - "6 A"
+    - "14 A"
+    - "26 A"
+    - "0 A"
+  richtig: [1]
+  erklaerung: "Die Ströme sind um 120° versetzt: √(16² + 10² − 16 · 10) = √196 = 14 A."
+  artikel: "#schieflast"
+  tags: [elektrotechnik, neutralleiter]
+
+- id: et-ds-006
+  typ: single
+  schwierigkeit: 3
+  frage: "Nach einem Gewitter melden Kunden: In der Küche sind Geräte durchgebrannt, im Wohnzimmer ist das Licht dunkel. Was ist die wahrscheinlichste Ursache?"
+  optionen:
+    - "Ein ausgelöster RCD"
+    - "Eine Neutralleiterunterbrechung, z. B. eine lose Klemme im Hausanschluss"
+    - "Ein vertauschtes Drehfeld"
+    - "Ein zu großer Leitungsquerschnitt"
+  richtig: [1]
+  erklaerung: "Ohne N verschiebt sich der Sternpunkt: Schwach belastete Stränge bekommen fast 400 V, stark belastete deutlich weniger als 230 V."
+  artikel: "#n-bruch"
+  tags: [elektrotechnik, neutralleiter, fehlersuche]
+
+- id: et-ds-007
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Ströme der dritten Oberschwingung heben sich im Neutralleiter gegenseitig auf."
+  richtig: [1]
+  erklaerung: "Falsch – sie sind in allen drei Außenleitern in Phase und addieren sich im Neutralleiter."
+  artikel: "#oberschwingungen"
+  tags: [elektrotechnik, oberschwingungen]
+
+- id: et-ds-008
+  typ: single
+  schwierigkeit: 1
+  frage: "Was passiert, wenn man an einem Drehstrommotor zwei Außenleiter vertauscht?"
+  optionen:
+    - "Er läuft nicht an."
+    - "Er dreht in die andere Richtung."
+    - "Er läuft mit halber Drehzahl."
+    - "Der RCD löst aus."
+  richtig: [1]
+  erklaerung: "Das Drehfeld kehrt seine Richtung um. Deshalb prüft man an CEE-Steckdosen das Rechtsdrehfeld."
+  artikel: "#system"
+  tags: [elektrotechnik, drehfeld]
+
+- id: et-ds-009
+  typ: lueckentext
+  schwierigkeit: 2
+  frage: "Ergänze die Formel der Drehstrom-Wirkleistung."
+  sprache: text
+  text: "P = ___ · U · I · cos φ"
+  luecken:
+    - ["√3", "wurzel 3", "wurzel3", "1,73", "1,732", "sqrt(3)"]
+  erklaerung: "Mit U als Leiterspannung (400 V) und I als Leiterstrom – gilt für Stern und Dreieck."
+  artikel: "#leistung"
+  tags: [elektrotechnik, drehstromleistung]

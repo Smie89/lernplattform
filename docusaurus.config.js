@@ -1,5 +1,7 @@
 // @ts-check
 import {themes as prismThemes} from 'prism-react-renderer';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -58,6 +60,9 @@ const config = {
           routeBasePath: 'lernen',
           sidebarPath: './sidebars.js',
           showLastUpdateTime: false,
+          // Formeln nur mit $$…$$ – einzelne $ (Shell-Variablen, Preise) bleiben normaler Text
+          remarkPlugins: [[remarkMath, {singleDollarTextMath: false}]],
+          rehypePlugins: [rehypeKatex],
         },
         blog: false,
         theme: {
@@ -66,6 +71,9 @@ const config = {
       }),
     ],
   ],
+
+  // KaTeX-Stylesheet und Schriften kommen aus dem Build, damit Formeln auch offline funktionieren
+  clientModules: ['./src/katex.js'],
 
   plugins: [
     // Stichwortverzeichnis A–Z unter /stichwortverzeichnis, beim Build aus allen Lektionen erzeugt

@@ -1,0 +1,118 @@
+# Fragen zur Lektion "Messtechnik"
+
+- id: et-mt-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Multimeter zeigt 50,0 V an. Genauigkeit ± (1 % + 2 Digit), Auflösung 0,1 V. Wie groß ist die größtmögliche Abweichung?"
+  optionen:
+    - "0,5 V"
+    - "0,7 V"
+    - "1,0 V"
+    - "2,5 V"
+  richtig: [1]
+  erklaerung: "1 % von 50,0 V = 0,5 V plus 2 · 0,1 V = 0,7 V."
+  artikel: "#abweichungen"
+  tags: [elektrotechnik, messunsicherheit]
+
+- id: et-mt-002
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne jedem Messgerät den gewünschten Innenwiderstand zu."
+  paare:
+    - ["Spannungsmesser", "möglichst groß"]
+    - ["Strommesser", "möglichst klein"]
+    - ["Zweipoliger Spannungsprüfer", "bewusst niederohmig, um Phantomspannungen abzubauen"]
+  erklaerung: "Messgeräte sollen die Schaltung möglichst wenig verändern – der Spannungsprüfer belastet bewusst."
+  artikel: "#innenwiderstand"
+  tags: [elektrotechnik, messgeraete]
+
+- id: et-mt-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein einfaches Multimeter zeigt am Zuleitungskabel eines LED-Strahlerfeldes 2,1 A, eine TRMS-Zange 2,9 A. Welcher Wert stimmt?"
+  optionen:
+    - "2,1 A, weil Multimeter genauer sind"
+    - "2,9 A, weil der Strom nicht sinusförmig ist und das einfache Gerät nur für Sinus richtig rechnet"
+    - "Der Mittelwert 2,5 A"
+    - "Keiner, Strom kann man nur mit dem Oszilloskop messen"
+  richtig: [1]
+  erklaerung: "LED-Treiber ziehen pulsförmigen Strom. Nur TRMS-Geräte messen dessen echten Effektivwert."
+  artikel: "#effektivwert"
+  tags: [elektrotechnik, trms]
+
+- id: et-mt-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Was misst eine Leckstromzange, die um L und N eines Wechselstromkreises gelegt wird?"
+  optionen:
+    - "Den Betriebsstrom"
+    - "Den Differenzstrom, der über einen anderen Weg (z. B. PE) fließt"
+    - "Die Spannung zwischen L und N"
+    - "Den Isolationswiderstand"
+  richtig: [1]
+  erklaerung: "Hin- und Rückstrom heben sich im Wandler auf. Übrig bleibt, was nicht über N zurückfließt – genau das, worauf ein RCD reagiert."
+  artikel: "#zange"
+  tags: [elektrotechnik, leckstrom]
+
+- id: et-mt-005
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jedem Messort die erforderliche Messkategorie zu."
+  paare:
+    - ["Steckdosenstromkreis, Haushaltsgerät", "CAT II"]
+    - ["Unterverteilung, fest angeschlossener Motor", "CAT III"]
+    - ["Hausanschlusskasten, Zählerplatz", "CAT IV"]
+  erklaerung: "Je näher an der Einspeisung, desto energiereicher sind Überspannungsimpulse."
+  artikel: "#messkategorien"
+  tags: [elektrotechnik, messkategorie]
+
+- id: et-mt-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Womit wird die Spannungsfreiheit vor Arbeitsbeginn festgestellt?"
+  optionen:
+    - "Mit einem einpoligen Spannungsprüfer (Phasenprüfer)"
+    - "Mit einem Digitalmultimeter im Bereich 600 V"
+    - "Mit einem zweipoligen Spannungsprüfer nach DIN EN 61243-3, vorher und nachher an einer bekannten Quelle getestet"
+    - "Durch Ausschalten des LS-Schalters genügt"
+  richtig: [2]
+  erklaerung: "Der Phasenprüfer ist kein Spannungsprüfer im Sinne der Sicherheitsregeln; Multimeter zeigen Phantomspannungen."
+  artikel: "#geraete"
+  tags: [elektrotechnik, spannungspruefer, sicherheit]
+
+- id: et-mt-007
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Um mit einem netzbetriebenen Oszilloskop am Netz zu messen, darf man dessen Schutzleiter abklemmen."
+  richtig: [1]
+  erklaerung: "Falsch und lebensgefährlich – das Gehäuse kann Netzpotential annehmen. Richtig sind Differenztastköpfe oder isolierte Eingänge."
+  artikel: "#oszilloskop"
+  tags: [elektrotechnik, oszilloskop, sicherheit]
+
+- id: et-mt-008
+  typ: single
+  schwierigkeit: 1
+  frage: "Welchen Crestfaktor hat eine reine Sinusgröße?"
+  optionen:
+    - "1"
+    - "1,11"
+    - "1,41"
+    - "3"
+  richtig: [2]
+  erklaerung: "Scheitelwert / Effektivwert = √2 ≈ 1,41. Der Formfaktor 1,11 ist Effektivwert / Gleichrichtwert."
+  artikel: "#effektivwert"
+  tags: [elektrotechnik, effektivwert]
+
+- id: et-mt-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Messgerät ist für CAT IV 600 V zugelassen, die Messleitungen für CAT II. In welcher Kategorie darf man messen?"
+  optionen:
+    - "CAT IV"
+    - "CAT III"
+    - "CAT II"
+    - "Gar nicht"
+  richtig: [2]
+  erklaerung: "Es zählt das schwächste Glied der Messkette – also die Messleitungen."
+  artikel: "#messkategorien"
+  tags: [elektrotechnik, messkategorie]

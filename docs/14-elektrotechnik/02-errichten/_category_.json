@@ -1,0 +1,9 @@
+{
+  "label": "Errichten nach DIN VDE",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/elektrotechnik/errichten",
+    "description": "Netzsysteme, Schutz gegen elektrischen Schlag, Leitungsbemessung, Kurzschluss und Selektivität, Erdung und Potentialausgleich, Hausinstallation."
+  }
+}

@@ -1,0 +1,140 @@
+---
+title: Schutz gegen elektrischen Schlag
+description: Basisschutz, Fehlerschutz und Zusatzschutz nach DIN VDE 0100-410, Schutzmaßnahme automatische Abschaltung mit Abschaltzeiten im TN- und TT-System, doppelte Isolierung, Schutztrennung, SELV und PELV, Schutzklassen und IP-Schutzarten, Fehlerstrom-Schutzeinrichtungen mit Funktionsweise und Typen AC, A, F, B, selektive RCD, Zusatzschutz mit 30 mA und Brandschutzschalter AFDD.
+tags: [elektrotechnik, schutzmassnahmen, rcd, fehlerschutz, afdd, selv]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './02-schutzmassnahmen.fragen.yaml';
+
+# Schutz gegen elektrischen Schlag
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- **Basis-, Fehler- und Zusatzschutz** unterscheiden,
+- die **Schutzmaßnahmen** nach DIN VDE 0100-410 und ihre Einsatzgrenzen nennen,
+- die **Abschaltzeiten** im TN- und TT-System angeben,
+- den richtigen **RCD-Typ** auswählen und den Einsatz von **AFDD** begründen.
+:::
+
+## Das Schutzkonzept \{#konzept}
+
+Eine Schutzmaßnahme besteht immer aus zwei Teilen – plus, wo gefordert, einem dritten:
+
+| Ebene | schützt vor | Beispiele |
+|---|---|---|
+| **Basisschutz** (früher: Schutz gegen direktes Berühren) | Berühren aktiver Teile im **Normalbetrieb** | Isolierung, Abdeckungen und Gehäuse (mindestens IPXXB, „fingersicher“), Hindernisse, Abstand |
+| **Fehlerschutz** (früher: bei indirektem Berühren) | Spannung an Körpern im **Fehlerfall** | Schutzleiter + automatische Abschaltung, doppelte Isolierung, Schutztrennung |
+| **Zusatzschutz** | Versagen der anderen Maßnahmen, Unachtsamkeit | RCD mit $$I_{\Delta n} \le 30$$ mA, zusätzlicher Schutzpotentialausgleich |
+
+## Die Schutzmaßnahmen \{#massnahmen}
+
+| Schutzmaßnahme | Prinzip | Einsatz |
+|---|---|---|
+| **Automatische Abschaltung der Stromversorgung** | Schutzleiter verbindet Körper; im Fehler schaltet ein Schutzorgan rechtzeitig ab | Standard in fast allen Anlagen |
+| **Doppelte oder verstärkte Isolierung** | zweite Isolierschicht, kein Schutzleiter | Geräte der Schutzklasse II, isolierte Verteiler |
+| **Schutztrennung** | Trenntransformator, Sekundärkreis ungeerdet, **ein** Verbraucher | Arbeiten in engen leitfähigen Räumen, Rasiersteckdose |
+| **Kleinspannung SELV/PELV** | höchstens 50 V AC bzw. 120 V DC aus sicherer Quelle | Bad-Beleuchtung, Spielzeug, Steuerungen |
+
+## Automatische Abschaltung \{#abschaltung}
+
+Im Fehlerfall muss das Schutzorgan so schnell abschalten, dass die Berührungsspannung keinen gefährlichen Körperstrom
+treiben kann. Für $$U_0 = 230$$ V gelten nach DIN VDE 0100-410 diese **größten Abschaltzeiten**:
+
+| Stromkreis | TN-System | TT-System |
+|---|---|---|
+| **Endstromkreise** bis 63 A mit Steckdosen und bis 32 A mit nur fest angeschlossenen Verbrauchern | **0,4 s** | **0,2 s** |
+| Verteilerstromkreise und größere Endstromkreise | **5 s** | **1 s** |
+
+Ein LS-Schalter erfüllt das, wenn der Fehlerstrom seinen **unverzögerten Auslösebereich** erreicht (B: 5 · In, C: 10 · In).
+Ob das gelingt, hängt von der Schleifenimpedanz ab – berechnet und gemessen in der Lektion
+[Kurzschluss und Selektivität](./04-kurzschluss-selektivitaet.mdx#abschaltbedingung). Gelingt es nicht (lange Leitung,
+schwaches Netz), hilft ein **RCD**: Er schaltet schon bei wenigen Milliampere ab.
+
+## Schutzklassen und Schutzarten \{#schutzklassen}
+
+| Schutzklasse | Symbol | Schutz durch | Anschluss |
+|---|---|---|---|
+| I | ⏚ Schutzleiter | Basisisolierung + Schutzleiter | Schutzkontaktstecker, PE anschließen |
+| II | ⧈ doppeltes Quadrat | doppelte oder verstärkte Isolierung | **kein** PE |
+| III | Raute mit III | Betrieb an SELV/PELV | nur an Sicherheitskleinspannung |
+
+Die **IP-Schutzart** beschreibt den Schutz gegen Fremdkörper (1. Ziffer) und Wasser (2. Ziffer):
+IP20 – fingersicher, kein Wasserschutz (Verteiler im Innenraum); IP44 – Spritzwasser (Außenleuchte, Bad Bereich 2);
+IPX4 bzw. IPX5 im Bad; IP65 – staubdicht und strahlwassergeschützt; IPX7 – zeitweiliges Untertauchen (Bad Bereich 0).
+
+## SELV und PELV \{#selv}
+
+- **SELV** (Safety Extra Low Voltage): Kleinspannung aus **sicherer Quelle** (Sicherheitstransformator, Batterie),
+  **ungeerdet**, sicher getrennt von anderen Stromkreisen.
+- **PELV** (Protective Extra Low Voltage): wie SELV, aber **geerdet** – üblich in Steuerungen (24 V, Minus an PE), damit
+  Erdschlüsse erkennbar sind und nicht zu ungewollten Schaltungen führen.
+- Grenzen: 50 V Wechselspannung bzw. 120 V oberschwingungsfreie Gleichspannung; in Feuchträumen und bei großflächiger
+  Berührung gelten niedrigere Werte, bis hin zu 12 V AC im Bereich 0 des Bades.
+
+## Fehlerstrom-Schutzeinrichtung \{#rcd}
+
+Ein RCD führt alle aktiven Leiter (L und N bzw. L1–L3 und N) durch einen **Summenstromwandler**. Im fehlerfreien Betrieb
+heben sich die Ströme auf ([Knotenregel](../01-grundlagen/01-gleichstrom.mdx#kirchhoff)). Fließt ein Teil über PE oder
+einen Menschen ab, entsteht ein Differenzstrom; ab 50–100 % von $$I_{\Delta n}$$ schaltet der RCD ab, typisch in 20–40 ms.
+
+- $$I_{\Delta n}$$ = 30 mA: **Zusatzschutz** für Personen.
+- 300 mA: **Brandschutz** (Erdschlussströme an brennbaren Stoffen).
+- Ein RCD schützt **nicht** bei Berührung zwischen L und N – dann fließt kein Differenzstrom.
+- Prüftaste: Funktion mechanisch und elektrisch testen; Wirksamkeit misst man mit dem Installationstester
+  ([Erstprüfung](../03-pruefen/02-erstpruefung.mdx#rcd)).
+
+### RCD-Typen \{#rcd-typen}
+
+| Typ | erfasst | Einsatz |
+|---|---|---|
+| AC | nur sinusförmige Wechselfehlerströme | in Deutschland für den Fehlerschutz **nicht** zulässig |
+| A | zusätzlich pulsierende Gleichfehlerströme | Standard für Wechselstromkreise |
+| F | zusätzlich Mischfrequenzen (einphasige Umrichter), stoßstromfester | Waschmaschinen, Wärmepumpen mit einphasigem Umrichter |
+| B | zusätzlich **glatte Gleichfehlerströme** und Frequenzen bis 1 kHz | dreiphasige Umrichter, PV-Wechselrichter ohne Trennung, Ladeeinrichtungen ohne eigene DC-Erkennung |
+| B+ | wie B, Frequenzen bis 20 kHz, Auslösegrenze für Brandschutz | Umrichter mit hohen Taktfrequenzen |
+| S (selektiv) | zeitverzögert, stoßstromfest | vorgeschaltet, damit nur der RCD am Fehler auslöst |
+
+**Wallbox:** Die TAB und DIN VDE 0100-722 verlangen für jeden Ladepunkt einen eigenen RCD. Entweder Typ B – oder Typ A,
+wenn die Wallbox eine **Gleichfehlerstrom-Erkennung** (6 mA DC, RDC-DD) eingebaut hat. Herstellerangaben beachten.
+
+## Zusatzschutz mit 30 mA \{#zusatzschutz}
+
+Nach DIN VDE 0100-410 (Fassung 2018) brauchen einen RCD mit $$I_{\Delta n} \le 30$$ mA unter anderem:
+
+- **Steckdosen** bis 32 A, die für die Benutzung durch Laien und zur allgemeinen Verwendung bestimmt sind,
+- Endstromkreise im **Außenbereich** für ortsveränderliche Betriebsmittel bis 32 A,
+- Endstromkreise für **Beleuchtung in Wohnungen**.
+
+Dazu kommen die Anforderungen der Teile 7xx für besondere Räume, z. B. **alle** Stromkreise im Bad (0100-701), auf
+Baustellen (0100-704) oder an Ladepunkten (0100-722). Ausnahmen sind eng begrenzt und müssen begründet werden.
+
+**Aufteilung:** Damit ein einzelner Fehler nicht das ganze Haus dunkel macht, verteilt man die Stromkreise auf
+**mehrere RCDs** – oder setzt **RCBOs** (FI/LS-Kombination) je Stromkreis ein.
+
+## Brandschutzschalter AFDD \{#afdd}
+
+Fehlerlichtbögen in beschädigten Leitungen oder losen Klemmen erzeugen Wärme, aber keinen Differenzstrom und oft keinen
+Überstrom. **AFDDs** (Arc Fault Detection Device) erkennen das typische hochfrequente Rauschen eines Lichtbogens und
+schalten ab. DIN VDE 0100-420 verlangt sie für einphasige Endstromkreise bis 16 A unter anderem in Schlaf- und
+Aufenthaltsräumen von **Kindertagesstätten** und **Senioren- und Pflegeheimen**, in **barrierefreien** Wohnungen, in
+Räumen mit **feuergefährdeten Stoffen**, in Gebäuden aus **brennbaren Baustoffen** und dort, wo **unersetzbare Güter**
+gefährdet sind; in anderen Gebäuden werden sie empfohlen.
+
+## Typische Fehler \{#typische-fehler}
+
+- Glauben, ein RCD ersetze den Schutzleiter – Fehlerschutz und Zusatzschutz sind verschiedene Ebenen.
+- RCD Typ A vor dreiphasigen Umrichtern oder Wallboxen ohne DC-Erkennung.
+- Alle Stromkreise eines Hauses hinter einem einzigen RCD.
+- SELV-Kreise mit Netzleitungen in einem Kabel führen – die sichere Trennung ist weg.
+- Gerät der Schutzklasse II nachträglich „erden“ und dabei das Isolationskonzept zerstören.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Basisschutz (Normalbetrieb) + Fehlerschutz (Fehlerfall) + Zusatzschutz (30-mA-RCD, wo gefordert).
+- Abschaltzeiten für 230 V: TN 0,4 s / 5 s, TT 0,2 s / 1 s.
+- Schutzklasse I mit PE, II doppelt isoliert, III an SELV/PELV.
+- RCD: Typ A Standard, Typ B für glatte Gleichfehlerströme, S für Selektivität; AC in Deutschland unzulässig.
+- 30 mA u. a. für Steckdosen bis 32 A, Außenbereich und Beleuchtung in Wohnungen; AFDD in besonders gefährdeten Bereichen.
+
+<Quiz fragen={fragen} titel="Quiz: Schutz gegen elektrischen Schlag" />

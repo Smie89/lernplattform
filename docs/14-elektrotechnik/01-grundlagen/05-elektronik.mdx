@@ -1,0 +1,111 @@
+---
+title: Elektronik und Leistungselektronik
+description: Halbleiter und pn-Übergang, Diode und Z-Diode, LED mit Vorwiderstand, Gleichrichterschaltungen M1, B2 und B6 mit Glättung, Bipolartransistor, MOSFET und IGBT als Schalter, Operationsverstärker, Thyristor und Triac mit Phasenanschnitt, Frequenzumrichter mit Zwischenkreis und Pulsweitenmodulation sowie die Folgen für Netz, RCD und EMV.
+tags: [elektrotechnik, elektronik, leistungselektronik, frequenzumrichter, gleichrichter]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './05-elektronik.fragen.yaml';
+
+# Elektronik und Leistungselektronik
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- **Dioden, Transistoren und Thyristoren** in ihrer Funktion beschreiben,
+- **Gleichrichterschaltungen** und ihre Glättung berechnen,
+- den Aufbau eines **Frequenzumrichters** erklären,
+- die Folgen der Leistungselektronik für **Netz, Fehlerstromschutz und EMV** einschätzen.
+:::
+
+## Halbleiter und Diode \{#diode}
+
+Dotiertes Silizium bildet am **pn-Übergang** eine Sperrschicht. Eine **Diode** leitet in Durchlassrichtung ab etwa 0,7 V
+(Silizium; Schottky ca. 0,3 V) und sperrt in Gegenrichtung – bis zur Durchbruchspannung.
+
+- **Z-Diode:** wird gezielt im Durchbruch betrieben und hält die Spannung konstant (einfache Stabilisierung, Überspannungsschutz).
+- **LED:** Durchlassspannung je nach Farbe 1,8–3,5 V; Strom muss begrenzt werden:
+
+$$
+R_V = \frac{U - U_F}{I_F} \qquad \text{z. B. } \frac{24\ \text{V} - 2{,}1\ \text{V}}{0{,}02\ \text{A}} = 1{,}15\ \text{k}\Omega \;\rightarrow\; 1{,}2\ \text{k}\Omega
+$$
+
+  Verlustleistung im Vorwiderstand: $$(21{,}9\ \text{V})^2 / 1200\ \Omega = 0{,}4$$ W – ein 0,25-W-Widerstand wird zu heiß.
+
+## Gleichrichter \{#gleichrichter}
+
+| Schaltung | Aufbau | Pulse je Periode | Restwelligkeit | Einsatz |
+|---|---|---|---|---|
+| M1 (Einweg) | 1 Diode | 1 | sehr hoch | Kleinstnetzteile |
+| B2 (Brücke) | 4 Dioden, Wechselstrom | 2 | mittel | Netzteile, Ladegeräte |
+| B6 (Drehstrombrücke) | 6 Dioden, Drehstrom | 6 | gering | Umrichter, Schweißgeräte, Ladesäulen |
+
+Ein **Glättungskondensator** lädt sich auf den Scheitelwert auf: Aus 230 V werden rund **325 V DC**, aus 400 V Drehstrom
+über B6 rund **565 V DC**. Er wird nur in den Spitzen nachgeladen – deshalb ziehen Netzteile kurze, hohe Strompulse mit
+starkem Oberschwingungsanteil ([Drehstrom](./04-drehstrom.mdx#oberschwingungen)).
+
+## Transistoren als Schalter \{#transistor}
+
+| Bauteil | Steuerung | Stärken | Typischer Einsatz |
+|---|---|---|---|
+| Bipolartransistor | Basisstrom | billig, robust | Kleinsignale, einfache Schaltstufen |
+| MOSFET | Spannung am Gate, fast leistungslos | sehr schnell, kleiner Durchlasswiderstand | Netzteile, Gleichspannungswandler, bis einige 100 V |
+| IGBT | Spannung am Gate | hohe Spannungen und Ströme | Frequenzumrichter, Wechselrichter, Bahn |
+
+Als **Schalter** ist ein Transistor entweder ganz an (geringer Spannungsabfall) oder ganz aus (kein Strom) – dazwischen
+entstehen hohe Verluste. Deshalb arbeiten moderne Leistungsstufen **getaktet** mit Pulsweitenmodulation.
+
+Der **Operationsverstärker** ist der Baustein der Analogtechnik: Mit äußerer Beschaltung wird er zum Verstärker, Komparator,
+Integrator oder Filter – und steckt in jedem Messwandler, jeder Regelung und vielen Sensoren.
+
+## Thyristor und Triac \{#thyristor}
+
+Ein **Thyristor** wird über einen Zündimpuls eingeschaltet und leitet, bis der Strom unter den Haltestrom fällt – bei
+Wechselstrom also bis zum nächsten Nulldurchgang. Ein **Triac** leitet in beide Richtungen.
+
+**Phasenanschnitt:** Der Triac zündet erst später in jeder Halbwelle → weniger Leistung. So arbeiten klassische Dimmer,
+Bohrmaschinen-Drehzahlsteller und Sanftanlaufgeräte. Nachteil: Oberschwingungen und Funkstörungen. **Phasenabschnitt**
+(mit Transistoren) eignet sich besser für kapazitive Lasten wie LED-Treiber – deshalb gibt es „LED-taugliche“ Dimmer.
+
+## Frequenzumrichter \{#frequenzumrichter}
+
+```mermaid
+flowchart TB
+  N["Netz<br/>3 × 400 V, 50 Hz"] --> G["Gleichrichter<br/>B6"]
+  G --> Z["Zwischenkreis<br/>≈ 565 V DC, Kondensatoren"]
+  Z --> W["Wechselrichter<br/>IGBT, PWM"]
+  W --> M["Motor<br/>variable Spannung<br/>und Frequenz"]
+```
+
+Der Wechselrichter schaltet die Zwischenkreisspannung mit einigen kHz ein und aus. Durch das Verhältnis von Ein- zu
+Auszeit (**Pulsweitenmodulation**) entsteht im Motorstrom ein nahezu sinusförmiger Verlauf mit frei wählbarer Frequenz.
+Damit der Motorfluss konstant bleibt, steigt die Spannung proportional mit der Frequenz (**U/f-Kennlinie**) – mehr dazu
+unter [Drehzahlsteuerung](./06-maschinen.mdx#drehzahl).
+
+Praktische Folgen für den Elektriker:
+
+- **Restspannung:** Der Zwischenkreis bleibt nach dem Abschalten minutenlang geladen – Wartezeit beachten, messen.
+- **Fehlerstromschutz:** Ein Körperschluss hinter dem Gleichrichter erzeugt **glatten Gleichfehlerstrom**. Er kann einen
+  RCD Typ A blind machen. Vor dreiphasigen Umrichtern gehört nach Herstellerangabe ein **RCD Typ B**
+  ([RCD-Typen](../02-errichten/02-schutzmassnahmen.mdx#rcd-typen)).
+- **Ableitströme:** Netzfilter (Y-Kondensatoren) und Kabelkapazitäten leiten hochfrequente Ströme zum PE ab. Mehrere Umrichter
+  an einem 30-mA-RCD führen zu Fehlauslösungen; Schutzleiter ab 10 mA Ableitstrom verstärkt ausführen.
+- **EMV:** Geschirmte Motorleitungen, Schirm großflächig beidseitig auflegen, Netz- und Motorleitung getrennt verlegen.
+- **Lagerströme und Isolationsbelastung:** Steile Schaltflanken belasten die Motorwicklung; bei langen Leitungen
+  Sinus- oder du/dt-Filter vorsehen.
+
+## Typische Fehler \{#typische-fehler}
+
+- LED ohne Strombegrenzung oder Vorwiderstand mit zu kleiner Belastbarkeit.
+- Phasenanschnittdimmer an LED-Treibern – Flackern, Brummen, Ausfall.
+- RCD Typ A vor dreiphasigen Umrichtern oder Wallboxen ohne DC-Fehlerstromerkennung.
+- Den Umrichter direkt nach dem Abschalten öffnen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Diode: Durchlass ab 0,7 V; Z-Diode stabilisiert; LED braucht Strombegrenzung.
+- B2 aus 230 V ≈ 325 V DC, B6 aus 400 V ≈ 565 V DC; Glättung erzeugt Oberschwingungen.
+- MOSFET und IGBT schalten getaktet, Thyristor/Triac für Phasenanschnitt.
+- Frequenzumrichter = Gleichrichter + Zwischenkreis + PWM-Wechselrichter.
+- Folgen: Restspannung, glatte DC-Fehlerströme (RCD Typ B), Ableitströme, EMV.
+
+<Quiz fragen={fragen} titel="Quiz: Elektronik und Leistungselektronik" />

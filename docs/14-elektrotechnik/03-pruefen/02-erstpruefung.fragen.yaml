@@ -1,0 +1,134 @@
+# Fragen zur Lektion "Erstprüfung"
+
+- id: et-ep1-001
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die Messungen der Erstprüfung in die richtige Reihenfolge."
+  elemente:
+    - "Durchgängigkeit der Schutzleiter"
+    - "Isolationswiderstand"
+    - "Schleifenimpedanz"
+    - "Fehlerstrom-Schutzeinrichtungen"
+    - "Drehfeld"
+  erklaerung: "Jede Messung setzt die vorherige voraus – ohne geprüften Schutzleiter keine Messung unter Spannung."
+  artikel: "#reihenfolge"
+  tags: [elektrotechnik, erstpruefung]
+
+- id: et-ep1-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Mit welcher Prüfspannung und welchem Mindestwert wird der Isolationswiderstand eines 230/400-V-Stromkreises gemessen?"
+  optionen:
+    - "250 V DC, 0,5 MΩ"
+    - "500 V DC, 1,0 MΩ"
+    - "1000 V DC, 1,0 MΩ"
+    - "230 V AC, 0,5 MΩ"
+  richtig: [1]
+  erklaerung: "Bis 500 V Nennspannung: 500 V DC Prüfspannung, mindestens 1 MΩ."
+  artikel: "#isolation"
+  tags: [elektrotechnik, isolationswiderstand]
+
+- id: et-ep1-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche Anforderungen gelten für das Messgerät zur Durchgängigkeit der Schutzleiter?"
+  optionen:
+    - "Prüfstrom mindestens 0,2 A, Leerlaufspannung 4–24 V"
+    - "Prüfstrom 10 mA, 500 V"
+    - "Prüfstrom 25 A bei 230 V"
+    - "Beliebiges Multimeter im Ohm-Bereich"
+  richtig: [0]
+  erklaerung: "So werden auch Übergangswiderstände an Klemmen zuverlässig erkannt (DIN EN 61557-4)."
+  artikel: "#schutzleiter"
+  tags: [elektrotechnik, schutzleitermessung]
+
+- id: et-ep1-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Stromkreis enthält Dimmer und Bewegungsmelder, die nicht abgeklemmt werden können. Wie misst man den Isolationswiderstand?"
+  optionen:
+    - "Gar nicht"
+    - "L und N verbinden und gemeinsam gegen PE messen"
+    - "Mit 1000 V, damit es schneller geht"
+    - "Nur zwischen L und N"
+  richtig: [1]
+  erklaerung: "So liegt keine Prüfspannung zwischen L und N an der Elektronik, und die Isolation gegen PE wird trotzdem geprüft."
+  artikel: "#isolation"
+  tags: [elektrotechnik, isolationswiderstand, praxis]
+
+- id: et-ep1-005
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jeder RCD-Messung ihre Anforderung zu (RCD ohne Verzögerung)."
+  paare:
+    - ["Auslösezeit bei IΔn", "höchstens 300 ms"]
+    - ["Auslösestrom", "zwischen 50 % und 100 % von IΔn"]
+    - ["Berührungsspannung bei IΔn", "höchstens 50 V"]
+  erklaerung: "Selektive RCD (Typ S) dürfen bei IΔn zwischen 130 und 500 ms auslösen."
+  artikel: "#rcd"
+  tags: [elektrotechnik, rcd-pruefung]
+
+- id: et-ep1-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Wo misst man die Schleifenimpedanz eines Steckdosenstromkreises?"
+  optionen:
+    - "An der Steckdose direkt neben dem Verteiler"
+    - "Am Ende des Stromkreises, an der entferntesten Steckdose"
+    - "Nur im Verteiler"
+    - "Am Hausanschluss"
+  richtig: [1]
+  erklaerung: "Dort ist die Impedanz am größten und der Kurzschlussstrom am kleinsten – der ungünstigste Fall für die Abschaltung."
+  artikel: "#schleifenimpedanz"
+  tags: [elektrotechnik, schleifenimpedanz]
+
+- id: et-ep1-007
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein 30-mA-RCD löst beim Rampentest schon bei 9 mA aus. Was deutet das an?"
+  optionen:
+    - "Der RCD ist besonders gut."
+    - "Im Stromkreis fließen bereits Ableitströme, die zum Prüfstrom addiert werden."
+    - "Die Schleifenimpedanz ist zu hoch."
+    - "Das Drehfeld ist falsch."
+  richtig: [1]
+  erklaerung: "Netzfilter und Netzteile leiten Strom zum PE ab. Bei zu viel Ableitstrom drohen Fehlauslösungen – Stromkreise besser aufteilen."
+  artikel: "#rcd"
+  tags: [elektrotechnik, ableitstrom]
+
+- id: et-ep1-008
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was gehört in ein Prüfprotokoll nach DIN VDE 0100-600?"
+  optionen:
+    - "Verwendete Messgeräte mit Seriennummer"
+    - "Messwerte je Stromkreis"
+    - "Ergebnis von Besichtigung und Erprobung"
+    - "Nur die Unterschrift, Messwerte sind freiwillig"
+  richtig: [0, 1, 2]
+  erklaerung: "Das Protokoll ist der Nachweis der Prüfung – ohne Messwerte ist es wertlos."
+  artikel: "#protokoll"
+  tags: [elektrotechnik, protokoll]
+
+- id: et-ep1-009
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Das Besichtigen findet vor dem Messen und bei abgeschalteter Anlage statt."
+  richtig: [0]
+  erklaerung: "Wahr. Offensichtliche Mängel sollen gefunden werden, bevor Spannung angelegt wird."
+  artikel: "#besichtigen"
+  tags: [elektrotechnik, besichtigen]
+
+- id: et-ep1-010
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum nimmt man Überspannungsableiter vor der Isolationsmessung heraus?"
+  optionen:
+    - "Weil sie sonst gestohlen werden"
+    - "Weil sie bei der Prüfspannung ansprechen oder den Messwert verfälschen können"
+    - "Weil sie keine Schutzleiterverbindung haben"
+    - "Weil die Norm Ableiter in Neuanlagen verbietet"
+  richtig: [1]
+  erklaerung: "Danach wieder einsetzen und das im Protokoll vermerken."
+  artikel: "#isolation"
+  tags: [elektrotechnik, isolationswiderstand]

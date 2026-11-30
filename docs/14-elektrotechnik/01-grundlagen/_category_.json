@@ -1,0 +1,9 @@
+{
+  "label": "Grundlagen (Studium)",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "slug": "/elektrotechnik/grundlagen",
+    "description": "Gleichstrom, Felder, Wechselstrom mit komplexer Rechnung, Drehstrom, Elektronik und Leistungselektronik, Maschinen und Transformatoren, Messtechnik, Regelungstechnik."
+  }
+}

@@ -1,0 +1,119 @@
+# Fragen zur Lektion "Elektronik und Leistungselektronik"
+
+- id: et-el-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Eine rote LED (2,1 V, 20 mA) soll an 24 V betrieben werden. Welcher Vorwiderstand passt?"
+  optionen:
+    - "120 Ω"
+    - "1,2 kΩ"
+    - "12 kΩ"
+    - "105 Ω"
+  richtig: [1]
+  erklaerung: "R = (24 − 2,1) V / 0,02 A = 1095 Ω → nächster Normwert 1,2 kΩ. Belastbarkeit mindestens 0,5 W."
+  artikel: "#diode"
+  tags: [elektrotechnik, led]
+
+- id: et-el-002
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jeder Gleichrichterschaltung die Zahl der Pulse je Netzperiode zu."
+  paare:
+    - ["M1 (Einweg)", "1 Puls"]
+    - ["B2 (Brücke)", "2 Pulse"]
+    - ["B6 (Drehstrombrücke)", "6 Pulse"]
+  erklaerung: "Mehr Pulse bedeuten eine glattere Gleichspannung."
+  artikel: "#gleichrichter"
+  tags: [elektrotechnik, gleichrichter]
+
+- id: et-el-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche Zwischenkreisspannung stellt sich in einem Frequenzumrichter am 400-V-Netz ungefähr ein?"
+  optionen:
+    - "230 V"
+    - "400 V"
+    - "565 V"
+    - "800 V"
+  richtig: [2]
+  erklaerung: "400 V · √2 ≈ 565 V – der Scheitelwert der Leiterspannung."
+  artikel: "#gleichrichter"
+  tags: [elektrotechnik, frequenzumrichter]
+
+- id: et-el-004
+  typ: reihenfolge
+  schwierigkeit: 1
+  frage: "Bringe die Baugruppen eines Frequenzumrichters in die Reihenfolge vom Netz zum Motor."
+  elemente:
+    - "Gleichrichter"
+    - "Zwischenkreis"
+    - "Wechselrichter"
+    - "Motor"
+  erklaerung: "Netz → Gleichrichter → Gleichspannungszwischenkreis → PWM-Wechselrichter → Motor."
+  artikel: "#frequenzumrichter"
+  tags: [elektrotechnik, frequenzumrichter]
+
+- id: et-el-005
+  typ: single
+  schwierigkeit: 3
+  frage: "Warum braucht ein dreiphasiger Frequenzumrichter in der Regel einen RCD Typ B?"
+  optionen:
+    - "Weil er besonders viel Strom zieht"
+    - "Weil bei einem Fehler hinter dem Gleichrichter glatte Gleichfehlerströme fließen können, die einen Typ A blockieren"
+    - "Weil Typ A nur für Licht zugelassen ist"
+    - "Weil der Umrichter sonst nicht anläuft"
+  richtig: [1]
+  erklaerung: "Glatter Gleichstrom sättigt den Summenstromwandler eines Typ-A-RCD – er löst dann auch bei gefährlichen Wechselfehlerströmen nicht mehr aus."
+  artikel: "#frequenzumrichter"
+  tags: [elektrotechnik, rcd, frequenzumrichter]
+
+- id: et-el-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Kunde beklagt flackernde LED-Lampen an einem älteren Dimmer. Was ist die wahrscheinlichste Ursache?"
+  optionen:
+    - "Ein Phasenanschnittdimmer, der für die kapazitive Last der LED-Treiber ungeeignet ist"
+    - "Ein zu großer Leitungsquerschnitt"
+    - "Ein falsches Drehfeld"
+    - "Ein fehlender Potentialausgleich"
+  richtig: [0]
+  erklaerung: "LED-Treiber verhalten sich kapazitiv. Geeignet sind Phasenabschnitt- oder ausdrücklich LED-taugliche Dimmer."
+  artikel: "#thyristor"
+  tags: [elektrotechnik, dimmer, praxis]
+
+- id: et-el-007
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Ein MOSFET wird über die Spannung am Gate praktisch leistungslos gesteuert."
+  richtig: [0]
+  erklaerung: "Wahr. Nur beim Umladen der Gate-Kapazität fließt kurz Strom – anders als beim Bipolartransistor mit Basisstrom."
+  artikel: "#transistor"
+  tags: [elektrotechnik, transistor]
+
+- id: et-el-008
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Maßnahmen verbessern die EMV eines Antriebs mit Frequenzumrichter?"
+  optionen:
+    - "Geschirmte Motorleitung, Schirm großflächig aufgelegt"
+    - "Netz- und Motorleitung getrennt verlegen"
+    - "Bei langen Motorleitungen ein Ausgangsfilter"
+    - "Den Schutzleiter weglassen, damit keine Ableitströme fließen"
+  richtig: [0, 1, 2]
+  erklaerung: "Den Schutzleiter wegzulassen ist lebensgefährlich – bei hohen Ableitströmen wird er im Gegenteil verstärkt."
+  artikel: "#frequenzumrichter"
+  tags: [elektrotechnik, emv]
+
+- id: et-el-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Wann hört ein gezündeter Thyristor an Wechselspannung auf zu leiten?"
+  optionen:
+    - "Sobald der Zündimpuls endet"
+    - "Wenn der Strom unter den Haltestrom fällt, also im nächsten Nulldurchgang"
+    - "Nie, er muss abgeschaltet werden"
+    - "Nach genau 10 ms unabhängig vom Strom"
+  richtig: [1]
+  erklaerung: "Der Thyristor bleibt nach dem Zünden leitend, bis der Strom praktisch null wird."
+  artikel: "#thyristor"
+  tags: [elektrotechnik, thyristor]

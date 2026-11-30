@@ -1,0 +1,141 @@
+---
+title: Kurzschluss und Selektivität
+description: Fehlerschleife und Schleifenimpedanz, einpoliger und dreipoliger Kurzschlussstrom, Schaltvermögen, Auslösekennlinien von LS-Schaltern B, C, D und gG-Sicherungen, Abschaltbedingung Zs · Ia ≤ U0 mit 2/3-Regel für Messwerte, maximale Leitungslänge, Selektivität zwischen Sicherungen, LS-Schaltern, SLS und RCD sowie Back-up-Schutz.
+tags: [elektrotechnik, kurzschluss, schleifenimpedanz, abschaltbedingung, selektivitaet]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import {AbschaltRechner} from '@site/src/components/Elektro/Rechner';
+import fragen from './04-kurzschluss-selektivitaet.fragen.yaml';
+
+# Kurzschluss und Selektivität
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die **Schleifenimpedanz** erklären und daraus den **Kurzschlussstrom** berechnen,
+- **Auslösekennlinien** lesen und das **Schaltvermögen** prüfen,
+- die **Abschaltbedingung** nachweisen – rechnerisch und mit Messwerten,
+- Schutzorgane **selektiv** staffeln.
+:::
+
+## Die Fehlerschleife \{#schleife}
+
+Bei einem Körperschluss im TN-System fließt der Strom vom Trafo über den Außenleiter zur Fehlerstelle und über den
+Schutzleiter zurück. Alle Widerstände auf diesem Weg zusammen ergeben die **Schleifenimpedanz** $$Z_s$$:
+
+$$
+Z_s = Z_\text{Trafo} + Z_\text{Netz} + Z_\text{Hausanschluss bis Verteiler} + R_L + R_{PE}
+$$
+
+Der Netzanteil bis zum Hausanschluss liegt typisch bei 0,1–0,5 Ω. Den Rest bestimmt die eigene Installation – vor allem die
+Endstromkreise mit kleinen Querschnitten.
+
+## Kurzschlussstrom \{#kurzschlussstrom}
+
+$$
+I_{k1} = \frac{U_0}{Z_s} \qquad \text{(einpolig, Außenleiter gegen PE oder N)}
+$$
+
+Der **größte** Kurzschlussstrom tritt dreipolig nahe am Trafo auf (siehe [Transformator](../01-grundlagen/06-maschinen.mdx#uk)),
+der **kleinste** einpolig am Ende des längsten Stromkreises. Beide sind wichtig:
+
+| Größe | wofür | Folge, wenn falsch |
+|---|---|---|
+| **größter** Kurzschlussstrom | **Schaltvermögen** der Schutzorgane | das Schutzorgan explodiert oder verschweißt |
+| **kleinster** Kurzschlussstrom | **Abschaltbedingung**, Kurzschlussschutz der Leitung | keine rechtzeitige Abschaltung, Brand- und Stromschlaggefahr |
+
+LS-Schalter haben ein Schaltvermögen von typisch **6 kA** (Wohnbau) oder **10 kA** (Gewerbe), NH-Sicherungen 120 kA. Die TAB
+nennen für Hausanschlüsse häufig 6 kA als Mindestwert; in Trafonähe sind deutlich höhere Ströme möglich.
+
+## Auslösekennlinien \{#kennlinien}
+
+Ein LS-Schalter hat zwei Auslöser:
+
+- **thermisch** (Bimetall) für Überlast: löst bei 1,13 · In nicht aus (1 h), bei 1,45 · In sicher (unter 1 h),
+- **magnetisch** für Kurzschluss: löst unverzögert in wenigen Millisekunden aus.
+
+| Charakteristik | magnetische Auslösung | Einsatz |
+|---|---|---|
+| **B** | 3–5 · In | Leitungsschutz im Wohnbau, Steckdosen, Licht |
+| **C** | 5–10 · In | Motoren, Trafos, LED-Lichtbänder mit hohem Einschaltstrom |
+| **D** | 10–20 · In | große Einschaltströme (Trafos, Kondensatoren, Schweißgeräte) |
+
+Für den Nachweis der Abschaltung zählt immer der **obere** Wert, bei dem der LS **sicher** auslöst: **Ia = 5 · In** (B),
+**10 · In** (C), **20 · In** (D). Bei **gG-Sicherungen** liest man $$I_a$$ aus der Zeit-Strom-Kennlinie für 0,4 s bzw. 5 s ab
+(z. B. 16 A gG: etwa 110 A für 0,4 s laut Kennlinie des Herstellers).
+
+## Abschaltbedingung \{#abschaltbedingung}
+
+$$
+Z_s \cdot I_a \le U_0
+$$
+
+Für einen B16 an 230 V: $$I_a = 80$$ A, also $$Z_s \le 230 / 80 = 2{,}88\ \Omega$$.
+
+### Messwerte und die 2/3-Regel \{#zwei-drittel}
+
+Gemessen wird die Schleifenimpedanz an einer **kalten** Anlage. Im Fehlerfall ist die Leitung warm (bis 70 °C), ihr
+Widerstand rund 20 % höher ([Temperatur](../01-grundlagen/01-gleichstrom.mdx#temperatur)), und auch die Netzspannung kann
+niedriger sein. Deshalb vergleicht man **Messwerte** mit **2/3** des berechneten Grenzwerts:
+
+$$
+Z_{s,\text{gemessen}} \le \frac{2}{3} \cdot \frac{U_0}{I_a} \qquad \text{B16: } Z_s \le 1{,}92\ \Omega \qquad \text{C16: } Z_s \le 0{,}96\ \Omega
+$$
+
+Viele Installationstester rechnen das selbst und zeigen direkt den **Kurzschlussstrom** und „OK/nicht OK“ für die gewählte
+Charakteristik an. Man muss aber wissen, welche Reserve das Gerät einrechnet.
+
+### Maximale Leitungslänge \{#max-laenge}
+
+Aus der Abschaltbedingung folgt, wie lang ein Stromkreis höchstens sein darf. Mit $$Z_{s,\text{V}}$$ am Verteiler und Hin- und
+Rückleiter gleichen Querschnitts:
+
+$$
+l_\text{max} = \frac{\left(\tfrac23 \cdot \tfrac{U_0}{I_a} - Z_{s,\text{V}}\right) \cdot \kappa \cdot A}{2}
+$$
+
+B16, 2,5 mm², $$Z_{s,\text{V}} = 0{,}4\ \Omega$$: $$l_\text{max} = (1{,}92 - 0{,}4) \cdot 56 \cdot 2{,}5 / 2 = 106$$ m. Derselbe Stromkreis
+mit **C16** schafft nur 39 m.
+
+<AbschaltRechner />
+
+**Wenn es nicht reicht:** größerer Querschnitt, kleinerer Nennstrom, Charakteristik B statt C – oder ein **RCD**, der den
+Fehlerschutz übernimmt (dann gilt $$Z_s \cdot I_{\Delta n} \le U_0$$, praktisch immer erfüllt).
+
+## Selektivität \{#selektivitaet}
+
+**Selektiv** ist eine Anlage, wenn bei einem Fehler **nur das Schutzorgan direkt vor der Fehlerstelle** auslöst. Sonst
+legt ein defekter Toaster die ganze Wohnung oder ein ganzes Stockwerk lahm.
+
+| Kombination | Regel |
+|---|---|
+| gG-Sicherungen in Reihe | selektiv, wenn die vorgeschaltete mindestens den **1,6-fachen** Nennstrom hat (z. B. 63 A vor 35 A ist ok, 50 A vor 35 A nicht) |
+| LS-Schalter hinter Sicherung | selektiv bis zu einem bestimmten Kurzschlussstrom – Herstellertabellen |
+| LS hinter LS | meist **nicht** selektiv: Beide lösen magnetisch unverzögert aus |
+| **SLS** im Zählervorbereich | selektiver Hauptleitungsschutzschalter: lässt die nachgeschalteten LS zuerst abschalten, ist dabei zurückschaltbar |
+| RCD hinter RCD | vorgeschaltet **Typ S** (zeitverzögert) mit mindestens dreifachem $$I_{\Delta n}$$, z. B. 300 mA S vor 30 mA |
+
+### Back-up-Schutz \{#backup}
+
+Liegt der Kurzschlussstrom am Einbauort über dem Schaltvermögen eines LS (z. B. 6 kA), darf ein **vorgeschaltetes**
+Schutzorgan ihn unterstützen (**Back-up** oder Kaskade): Es begrenzt den Strom so, dass der LS nicht zerstört wird. Welche
+Kombinationen zulässig sind, steht in den **Herstellertabellen**. Selektiv ist diese Kombination dann allerdings nicht mehr
+in jedem Fall.
+
+## Typische Fehler \{#typische-fehler}
+
+- Gemessene Schleifenimpedanz mit dem vollen statt mit 2/3 des Grenzwerts vergleichen.
+- Für LED-Lichtbänder auf C-Charakteristik wechseln, ohne die maximale Leitungslänge neu zu prüfen.
+- Schaltvermögen nicht prüfen, weil „es ja ein normaler LS ist“.
+- Zwei gleich große Sicherungen hintereinander – nie selektiv.
+- Mehrere 30-mA-RCDs hintereinander ohne Typ S.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- $$I_{k1} = U_0/Z_s$$; größter Ik → Schaltvermögen, kleinster Ik → Abschaltbedingung.
+- Ia: B 5 · In, C 10 · In, D 20 · In; bei gG aus der Kennlinie.
+- $$Z_s \cdot I_a \le U_0$$; Messwerte mit 2/3 des Grenzwerts vergleichen.
+- Selektivität: Sicherungen 1 : 1,6, SLS im Zählervorbereich, RCD Typ S vorgeschaltet.
+- Back-up-Schutz nur nach Herstellertabelle.
+
+<Quiz fragen={fragen} titel="Quiz: Kurzschluss und Selektivität" />

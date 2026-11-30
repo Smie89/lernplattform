@@ -1,0 +1,119 @@
+# Fragen zur Lektion "Arbeitssicherheit"
+
+- id: et-as-001
+  typ: reihenfolge
+  schwierigkeit: 1
+  frage: "Bringe die fünf Sicherheitsregeln in die richtige Reihenfolge."
+  elemente:
+    - "Freischalten"
+    - "Gegen Wiedereinschalten sichern"
+    - "Spannungsfreiheit feststellen"
+    - "Erden und kurzschließen"
+    - "Benachbarte, unter Spannung stehende Teile abdecken oder abschranken"
+  erklaerung: "Aufgehoben werden sie nach Abschluss der Arbeiten in umgekehrter Reihenfolge."
+  artikel: "#fuenf-regeln"
+  tags: [elektrotechnik, sicherheitsregeln]
+
+- id: et-as-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Ab welchem Körperstrom (50 Hz) kann man ein umfasstes Teil typischerweise nicht mehr loslassen?"
+  optionen:
+    - "ab etwa 0,5 mA"
+    - "ab etwa 10 mA"
+    - "ab etwa 500 mA"
+    - "erst ab 1 A"
+  richtig: [1]
+  erklaerung: "Die Muskeln verkrampfen. Ab etwa 30–50 mA droht bei längerer Einwirkung Herzkammerflimmern."
+  artikel: "#koerperstrom"
+  tags: [elektrotechnik, koerperstrom]
+
+- id: et-as-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Womit stellt man die Spannungsfreiheit nach den Sicherheitsregeln fest?"
+  optionen:
+    - "Mit einem einpoligen Phasenprüfer"
+    - "Mit einem zweipoligen Spannungsprüfer, unmittelbar vorher und nachher an einer bekannten Spannung getestet"
+    - "Durch Blick auf den ausgeschalteten LS-Schalter"
+    - "Mit einem berührungslosen Spannungsdetektor allein"
+  richtig: [1]
+  erklaerung: "Nur so ist sichergestellt, dass der Prüfer funktioniert und an der Arbeitsstelle wirklich keine Spannung anliegt."
+  artikel: "#fuenf-regeln"
+  tags: [elektrotechnik, spannungspruefer]
+
+- id: et-as-004
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jeder Person zu, was sie darf."
+  paare:
+    - ["Elektrofachkraft", "Anlagen errichten, ändern, instand halten und prüfen"]
+    - ["Elektrotechnisch unterwiesene Person", "festgelegte Tätigkeiten unter Leitung und Aufsicht einer EFK"]
+    - ["Laie", "nur bestimmungsgemäßer Gebrauch"]
+  erklaerung: "Die Elektrofachkraft trägt die Verantwortung für die fachgerechte Ausführung."
+  artikel: "#personen"
+  tags: [elektrotechnik, elektrofachkraft]
+
+- id: et-as-005
+  typ: multiple
+  schwierigkeit: 2
+  frage: "An welche Rückspeisungen muss man beim Freischalten denken?"
+  optionen:
+    - "PV-Anlage"
+    - "Batteriespeicher"
+    - "Notstromaggregat oder USV"
+    - "Die Klingelanlage mit SELV"
+  richtig: [0, 1, 2]
+  erklaerung: "Jede zweite Quelle kann den freigeschalteten Teil wieder unter Spannung setzen."
+  artikel: "#fuenf-regeln"
+  tags: [elektrotechnik, freischalten]
+
+- id: et-as-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Kollege hat beim Arbeiten einen Stromschlag bekommen, fühlt sich aber wieder gut. Was ist richtig?"
+  optionen:
+    - "Weiterarbeiten, wenn keine Verbrennung sichtbar ist"
+    - "Ärztlich untersuchen lassen (EKG) und den Unfall dokumentieren"
+    - "Eine Pause von 15 Minuten machen"
+    - "Nur dem Vorgesetzten Bescheid geben"
+  richtig: [1]
+  erklaerung: "Herzrhythmusstörungen und andere Folgen können verzögert auftreten."
+  artikel: "#koerperstrom"
+  tags: [elektrotechnik, erste-hilfe]
+
+- id: et-as-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Wer ist nach DIN VDE 0105-100 für die Arbeit vor Ort verantwortlich?"
+  optionen:
+    - "Der Anlagenverantwortliche"
+    - "Der Arbeitsverantwortliche"
+    - "Der Netzbetreiber"
+    - "Der Bauherr"
+  richtig: [1]
+  erklaerung: "Der Anlagenverantwortliche ist für den Betrieb der Anlage zuständig und gibt sie frei. Beide Rollen können auf eine Person fallen."
+  artikel: "#personen"
+  tags: [elektrotechnik, verantwortung]
+
+- id: et-as-008
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Arbeiten unter Spannung sind erlaubt, sobald man isoliertes Werkzeug benutzt."
+  richtig: [1]
+  erklaerung: "Falsch. AuS sind nur ausnahmsweise zulässig und brauchen besondere Ausbildung, schriftliche Anweisung, Gefährdungsbeurteilung und PSA."
+  artikel: "#arbeitsverfahren"
+  tags: [elektrotechnik, aus]
+
+- id: et-as-009
+  typ: reihenfolge
+  schwierigkeit: 1
+  frage: "Bringe die ersten Schritte bei einem Stromunfall in die richtige Reihenfolge."
+  elemente:
+    - "Auf Eigenschutz achten"
+    - "Stromkreis unterbrechen"
+    - "Notruf 112 absetzen"
+    - "Bewusstsein und Atmung prüfen, ggf. Wiederbelebung"
+  erklaerung: "Wer den Verunglückten berührt, solange Strom fließt, wird selbst zum Opfer."
+  artikel: "#erste-hilfe"
+  tags: [elektrotechnik, erste-hilfe]

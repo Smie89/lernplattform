@@ -47,3 +47,10 @@ pre code {
     min-width: 560px;
   }
 }
+
+/* Formeln (KaTeX): lange Formeln scrollen für sich, statt die Seite auf dem Handy zu verbreitern */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}

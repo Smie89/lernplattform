@@ -1,0 +1,112 @@
+---
+title: Wiederholungsprüfung
+description: Wiederkehrende Prüfung ortsfester Anlagen nach DIN VDE 0105-100, Prüffristen nach DGUV Vorschrift 3 und Betriebssicherheitsverordnung, Prüfung ortsveränderlicher Geräte nach DIN EN 50699 (VDE 0702) und nach Instandsetzung nach DIN EN 50678 (VDE 0701) mit Sichtprüfung, Schutzleiterwiderstand, Isolationswiderstand, Schutzleiter- und Berührungsstrom, Messverfahren, Grenzwerte und Dokumentation.
+tags: [elektrotechnik, wiederholungspruefung, dguv-v3, geraetepruefung, vde-0702]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './03-wiederholungspruefung.fragen.yaml';
+
+# Wiederholungsprüfung
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- Prüffristen nach **DGUV Vorschrift 3** und **Gefährdungsbeurteilung** begründen,
+- eine **ortsfeste Anlage** wiederkehrend prüfen,
+- **ortsveränderliche Geräte** nach DIN EN 50699 und nach Reparatur nach DIN EN 50678 prüfen,
+- die **Grenzwerte** der Geräteprüfung anwenden.
+:::
+
+## Warum wiederholt prüfen? \{#warum}
+
+Anlagen und Geräte altern: Klemmen lockern sich, Isolierungen werden spröde, Leitungen werden gequetscht, jemand erweitert
+„schnell mal“ eine Steckdose. Wiederholungsprüfungen finden diese Mängel, **bevor** sie zu Unfällen oder Bränden führen –
+und sie sind für den Unternehmer der Nachweis, dass er seine Pflichten erfüllt.
+
+Rechtsgrundlagen im gewerblichen Bereich: **Arbeitsschutzgesetz**, **Betriebssicherheitsverordnung** (Prüfung von
+Arbeitsmitteln, TRBS 1201) und **DGUV Vorschrift 3**. Im privaten Bereich gibt es keine allgemeine Prüfpflicht; Vermieter
+haben aber eine Verkehrssicherungspflicht, und Versicherer verlangen bei gewerblich genutzten Gebäuden oft Nachweise
+(z. B. nach VdS). Ein **E-CHECK** ist hier eine sinnvolle Dienstleistung.
+
+## Prüffristen \{#dguv-v3}
+
+Die DGUV Vorschrift 3 verlangt, dass Anlagen und Betriebsmittel vor der ersten Inbetriebnahme und in bestimmten Zeitabständen
+geprüft werden. Die Durchführungsanweisungen nennen **Richtwerte**; die tatsächlichen Fristen legt der Unternehmer in der
+**Gefährdungsbeurteilung** fest – abhängig von Beanspruchung, Umgebung und Fehlerquote.
+
+| Anlage / Betriebsmittel | Richtwert | Prüfer |
+|---|---|---|
+| ortsfeste elektrische Anlagen und Betriebsmittel | **4 Jahre** | Elektrofachkraft |
+| Anlagen in „Betriebsstätten, Räumen und Anlagen besonderer Art“ (DIN VDE 0100 Gruppe 700) | **1 Jahr** | Elektrofachkraft |
+| ortsveränderliche Betriebsmittel, Verlängerungs- und Geräteanschlussleitungen | **6 Monate**, auf Baustellen **3 Monate**; bei Fehlerquote unter 2 % verlängerbar (Büro bis 2 Jahre) | EFK, bei geeigneten Mess- und Prüfgeräten auch EuP |
+| RCD in stationären Anlagen – Prüftaste | 6 Monate | Benutzer |
+| RCD in nichtstationären Anlagen (Baustelle) – Prüftaste | arbeitstäglich | Benutzer |
+
+## Ortsfeste Anlagen \{#anlagen}
+
+Die wiederkehrende Prüfung ortsfester Anlagen folgt DIN VDE 0105-100 und orientiert sich an der
+[Erstprüfung](./02-erstpruefung.mdx#reihenfolge): Besichtigen, Erproben, Messen. Unterschiede:
+
+- Die Anlage ist **in Betrieb** und wird von Menschen genutzt – Abschaltungen müssen abgesprochen werden. Isolationsmessungen
+  sind oft nur abschnittsweise möglich. Wo nicht abgeschaltet werden kann, liefert eine **Differenzstrommessung** einen
+  Hinweis auf den Isolationszustand.
+- Für Isolationswiderstände **bestehender** Anlagen nennt DIN VDE 0105-100 niedrigere Werte als für Neuanlagen; viel
+  wichtiger ist aber der **Vergleich mit früheren Messungen**: Ein Wert, der von 200 MΩ auf 2 MΩ gesunken ist, verdient
+  Aufmerksamkeit.
+- Thermografie in Verteilern findet überlastete und lose Verbindungen unter Last.
+- Ergebnis: **Mängelliste** mit Bewertung (sofort beheben / zeitnah / Empfehlung) und Prüfbericht.
+
+## Ortsveränderliche Geräte \{#geraete}
+
+| Norm | Anlass |
+|---|---|
+| **DIN EN 50699 (VDE 0702)** | Wiederholungsprüfung |
+| **DIN EN 50678 (VDE 0701)** | Prüfung nach **Instandsetzung** (Reparatur) |
+
+Ablauf:
+
+1. **Sichtprüfung:** Gehäuse, Stecker, Leitung, Knickschutz, Zugentlastung, Typenschild, Spuren von Überlastung, unzulässige
+   Eingriffe. Hier werden die meisten Mängel gefunden.
+2. **Schutzleiterwiderstand** (Schutzklasse I) – Leitung beim Messen **bewegen**, um Aderbrüche zu finden.
+3. **Isolationswiderstand** (wo möglich, Gerät eingeschaltet, damit alle Teile erfasst werden).
+4. **Schutzleiterstrom** (SK I) bzw. **Berührungsstrom** (SK II, berührbare leitfähige Teile).
+5. **Funktionsprüfung.**
+6. **Dokumentation** und Prüfplakette mit nächstem Termin.
+
+### Grenzwerte \{#grenzwerte}
+
+| Messung | Grenzwert |
+|---|---|
+| Schutzleiterwiderstand | höchstens **0,3 Ω** bis 5 m Leitungslänge, plus 0,1 Ω je weitere 7,5 m, höchstens **1 Ω** |
+| Isolationswiderstand Schutzklasse I | mindestens **1 MΩ** (mit Heizelementen 0,3 MΩ) |
+| Isolationswiderstand Schutzklasse II | mindestens **2 MΩ** |
+| Isolationswiderstand Schutzklasse III | mindestens 0,25 MΩ |
+| Schutzleiterstrom | höchstens **3,5 mA**; bei Heizgeräten über 3,5 kW 1 mA je kW, höchstens 10 mA |
+| Berührungsstrom | höchstens **0,5 mA** |
+
+### Messverfahren für Ableitströme \{#messverfahren}
+
+| Verfahren | Prinzip | Vorteil | Nachteil |
+|---|---|---|---|
+| **Ersatzableitstrom** | Gerät spannungsfrei, Messung mit Kleinspannung zwischen kurzgeschlossenen L/N und PE | sicher, kein Netzbetrieb | Geräte mit Relais oder elektronischem Schalter werden nicht vollständig erfasst |
+| **Differenzstrom** | Gerät läuft am Netz, gemessen wird die Differenz zwischen L und N | realer Betriebszustand | Gerät muss laufen; abhängig von der Netzqualität |
+| **direkt** | Strom im Schutzleiter, Gerät isoliert aufgestellt | genau | Aufwand, Gerät darf keine andere Erdverbindung haben |
+
+Bei Geräten mit elektronischem Netzschalter (z. B. viele PCs) ist das **Differenzstromverfahren** in Betrieb aussagekräftiger.
+
+## Typische Fehler \{#typische-fehler}
+
+- Prüffristen ungeprüft aus einer Tabelle übernehmen statt aus der Gefährdungsbeurteilung abzuleiten.
+- Sichtprüfung als lästige Pflicht abhaken – sie findet die meisten Mängel.
+- Schutzleiterwiderstand messen, ohne die Leitung zu bewegen.
+- Bei der wiederkehrenden Anlagenprüfung die alten Messwerte nicht zum Vergleich heranziehen.
+- Geräte mit Mängeln weiter benutzen lassen, statt sie zu sperren und zu kennzeichnen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Rechtsgrundlagen: ArbSchG, BetrSichV, DGUV Vorschrift 3 – Fristen aus der Gefährdungsbeurteilung.
+- Richtwerte: ortsfest 4 Jahre (besondere Räume 1 Jahr), ortsveränderlich 6 Monate (Baustelle 3 Monate).
+- Geräte: DIN EN 50699 (Wiederholung), DIN EN 50678 (nach Reparatur); Sichtprüfung zuerst.
+- Grenzwerte: RPE 0,3 Ω (bis 1 Ω), RISO 1 MΩ (SK I) / 2 MΩ (SK II), IPE 3,5 mA, Berührungsstrom 0,5 mA.
+
+<Quiz fragen={fragen} titel="Quiz: Wiederholungsprüfung" />
