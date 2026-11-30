@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {
   spannungsfall, querschnittFuerSpannungsfall, leitfaehigkeit, strombelastbarkeit, ueberlastschutz,
-  leiterauswahl, abschaltbedingung, maxLaengeAbschaltung, kurzschlussZeit, kompensation, IZ_TABELLE, QUERSCHNITTE,
+  leiterauswahl, abschaltbedingung, maxLaengeAbschaltung, kurzschlussZeit, kompensation, bewerteSteckdose, IZ_TABELLE, QUERSCHNITTE,
 } from '../src/lib/elektro.mjs';
 
 const nahe = (ist, soll, toleranz = 0.01) =>
@@ -119,4 +119,47 @@ test('Kompensation: 10 kW von cos φ 0,7 auf 0,95 → 6,92 kvar, im Dreieck an 4
   nahe(stern.c / r.c, 3, 1e-9);
   nahe(r.sVorher, 14285.7, 0.1);
   assert.throws(() => kompensation({p: 1000, cosIst: 0.9, cosZiel: 0.8, spannung: 230}), /größer/);
+});
+
+test('Steckdose: plausible Werte sind ok', () => {
+  assert.equal(bewerteSteckdose({uLN: 231, uLPE: 232, uNPE: 1.2}).zustand, 'ok');
+});
+
+test('Steckdose: keine Spannung', () => {
+  assert.equal(bewerteSteckdose({uLN: 0, uLPE: 0.4, uNPE: 0}).zustand, 'aus');
+});
+
+test('Steckdose: fehlender Schutzleiter – auch mit Phantomspannung', () => {
+  assert.equal(bewerteSteckdose({uLN: 230, uLPE: 0, uNPE: 0}).zustand, 'gefahr');
+  const phantom = bewerteSteckdose({uLN: 230, uLPE: 95, uNPE: 88});
+  assert.equal(phantom.zustand, 'gefahr');
+  assert.match(phantom.befund, /Schutzleiter fehlt/);
+});
+
+test('Steckdose: Schutzkontakt unter Spannung (L/PE vertauscht oder N-Bruch)', () => {
+  const r = bewerteSteckdose({uLN: 0, uLPE: 229, uNPE: 230});
+  assert.equal(r.zustand, 'gefahr');
+  assert.match(r.massnahme, /spannungsfrei/);
+});
+
+test('Steckdose: L und N andersherum ist bei Schuko kein Fehler', () => {
+  const r = bewerteSteckdose({uLN: 230, uLPE: 0.3, uNPE: 230});
+  assert.equal(r.zustand, 'ok');
+  assert.match(r.befund, /andersherum/);
+});
+
+test('Steckdose: 400 V bedeutet Gefahr', () => {
+  assert.equal(bewerteSteckdose({uLN: 398, uLPE: 230, uNPE: 230}).zustand, 'gefahr');
+});
+
+test('Steckdose: Unter- und Überspannung, erhöhte N-PE-Spannung', () => {
+  assert.match(bewerteSteckdose({uLN: 196, uLPE: 197, uNPE: 2}).befund, /unter/);
+  assert.match(bewerteSteckdose({uLN: 262, uLPE: 262, uNPE: 2}).befund, /über/);
+  assert.equal(bewerteSteckdose({uLN: 226, uLPE: 230, uNPE: 14}).zustand, 'warnung');
+});
+
+test('Steckdose: N–PE genau null unter Last gibt einen Hinweis auf Nullung', () => {
+  assert.match(bewerteSteckdose({uLN: 228, uLPE: 228, uNPE: 0, last: true}).hinweis, /Nullung/);
+  assert.equal(bewerteSteckdose({uLN: 228, uLPE: 228, uNPE: 0}).hinweis, undefined);
+  assert.equal(bewerteSteckdose({uLN: 228, uLPE: 228, uNPE: 1.5, last: true}).hinweis, undefined);
 });

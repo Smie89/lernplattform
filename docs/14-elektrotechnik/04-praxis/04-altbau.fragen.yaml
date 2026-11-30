@@ -1,0 +1,148 @@
+# Fragen zur Lektion "Altbau und Zweidrahtleitungen"
+
+- id: et-ab-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Was ist die klassische Nullung?"
+  optionen:
+    - "Ein RCD mit 0 mA"
+    - "Eine Brücke in der Steckdose, die den Schutzkontakt mit dem Neutralleiter verbindet"
+    - "Ein Schutzleiter mit 0 Ω"
+    - "Das Abschalten der Anlage vor Arbeitsbeginn"
+  richtig: [1]
+  erklaerung: "Der Neutralleiter wird damit zum PEN – bei 1,5 mm² weit unter den heute geforderten 10 mm²."
+  artikel: "#zweidraht"
+  tags: [elektrotechnik, nullung]
+
+- id: et-ab-002
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Fehler legen bei klassischer Nullung die Gehäuse angeschlossener Geräte an Spannung?"
+  optionen:
+    - "Unterbrechung des Neutralleiters (PEN) bei eingeschaltetem Verbraucher"
+    - "Vertauschen von L und N in der Steckdose"
+    - "Ein zu kleiner LS-Schalter"
+    - "Eine zu kurze Leitung"
+  richtig: [0, 1]
+  erklaerung: "In beiden Fällen gelangt Außenleiterpotential über die Brücke auf den Schutzkontakt."
+  artikel: "#nullung"
+  tags: [elektrotechnik, nullung, gefahr]
+
+- id: et-ab-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Kunde lässt im Altbau eine Steckdose mit Nullungsbrücke tauschen. Was ist richtig?"
+  optionen:
+    - "Die Brücke wie vorher einsetzen – Bestandsschutz"
+    - "Die Brücke nicht wieder herstellen; Schutzleiter nachrüsten bzw. Lösung mit dem Kunden schriftlich vereinbaren"
+    - "Den Schutzkontakt an die Heizung anschließen"
+    - "Die Steckdose ohne Hinweis einbauen"
+  richtig: [1]
+  erklaerung: "Eine Nullungsbrücke wird nie neu hergestellt. Die Hinweispflicht gilt."
+  artikel: "#loesungen"
+  tags: [elektrotechnik, nullung, praxis]
+
+- id: et-ab-004
+  typ: single
+  schwierigkeit: 3
+  frage: "Warum kann ein RCD in einem Stromkreis mit klassischer Nullung nicht schützen?"
+  optionen:
+    - "Weil der RCD zu langsam ist"
+    - "Weil ein Fehlerstrom über den Schutzkontakt durch die Brücke über den N durch den RCD zurückfließt – es entsteht kein Differenzstrom"
+    - "Weil die Leitung zu dünn ist"
+    - "Weil RCDs im Altbau verboten sind"
+  richtig: [1]
+  erklaerung: "Der RCD vergleicht L und N. Fließt der Fehlerstrom über N zurück, sieht er nichts."
+  artikel: "#nullung"
+  tags: [elektrotechnik, rcd, nullung]
+
+- id: et-ab-005
+  typ: multiple
+  schwierigkeit: 3
+  frage: "Welche Messergebnisse deuten auf eine klassische Nullung hin?"
+  optionen:
+    - "N–PE genau 0 V, auch wenn im Stromkreis Last eingeschaltet ist"
+    - "Kein Durchgang vom Schutzkontakt zur PE-Schiene, aber zur N-Schiene"
+    - "Schleifenimpedanz L–PE praktisch gleich der Netzimpedanz L–N"
+    - "Isolationswiderstand über 500 MΩ"
+  richtig: [0, 1, 2]
+  erklaerung: "Ein hoher Isolationswert sagt nichts über die Nullung. Sicher erkennt man sie beim Öffnen der Dose."
+  artikel: "#erkennen"
+  tags: [elektrotechnik, nullung, messen]
+
+- id: et-ab-006
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jedem separat verlegten Schutzleiter den Mindestquerschnitt zu."
+  paare:
+    - ["Mit mechanischem Schutz (Rohr, Kanal)", "2,5 mm² Cu"]
+    - ["Ohne mechanischen Schutz", "4 mm² Cu"]
+    - ["PEN-Leiter fest verlegt", "10 mm² Cu"]
+  erklaerung: "Ein Schutzleiter außerhalb einer Leitung muss mechanisch robust genug sein."
+  artikel: "#loesungen"
+  tags: [elektrotechnik, schutzleiter, altbau]
+
+- id: et-ab-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Was gilt beim Bestandsschutz?"
+  optionen:
+    - "Altanlagen müssen sofort auf den heutigen Stand gebracht werden."
+    - "Altanlagen dürfen weiter betrieben werden, solange keine Gefahr besteht; Erweiterungen erfolgen nach heutigen Normen."
+    - "Bestandsschutz gilt auch bei beschädigten Leitungen."
+    - "Mit Bestandsschutz darf man Erweiterungen nach alten Normen ausführen."
+  richtig: [1]
+  erklaerung: "Bei Gefahr endet der Bestandsschutz. Erkannte Mängel teilt man schriftlich mit."
+  artikel: "#bestandsschutz"
+  tags: [elektrotechnik, bestandsschutz]
+
+- id: et-ab-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum sind Schraubklemmen an Aluminiumleitungen problematisch?"
+  optionen:
+    - "Aluminium leitet besser als Kupfer."
+    - "Aluminium bildet eine Oxidschicht und fließt unter Druck – Klemmen lockern sich, es wird heiß."
+    - "Aluminium ist magnetisch."
+    - "Aluminium hat keinen Temperaturbeiwert."
+  richtig: [1]
+  erklaerung: "Nur für Aluminium zugelassene Klemmen verwenden, z. B. mit Kontaktpaste."
+  artikel: "#aluminium"
+  tags: [elektrotechnik, aluminium]
+
+- id: et-ab-009
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Ein nachgerüsteter 30-mA-RCD ersetzt in einem Altbau ohne Schutzleiter den fehlenden Schutzleiter."
+  richtig: [1]
+  erklaerung: "Falsch. Er ist eine sinnvolle Übergangslösung (Zusatzschutz), ersetzt aber keinen Fehlerschutz über den Schutzleiter."
+  artikel: "#loesungen"
+  tags: [elektrotechnik, rcd, altbau]
+
+- id: et-ab-010
+  typ: single
+  schwierigkeit: 2
+  frage: "In einem Altbau ist eine Stegleitung 1,5 mm² mit einer 25-A-Schmelzsicherung abgesichert. Was ist zu tun?"
+  optionen:
+    - "Nichts, Bestandsschutz"
+    - "Sofort auf einen passenden Nennstrom reduzieren (Ib ≤ In ≤ Iz) und Passschrauben prüfen"
+    - "Eine 35-A-Sicherung einsetzen, damit sie nicht mehr fliegt"
+    - "Nur den Kunden informieren"
+  richtig: [1]
+  erklaerung: "Die Leitung ist nicht gegen Überlast geschützt – eine konkrete Brandgefahr, für die kein Bestandsschutz gilt."
+  artikel: "#sicherungen"
+  tags: [elektrotechnik, ueberlast, altbau]
+
+- id: et-ab-011
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die Schritte einer Altbausanierung in eine sinnvolle Reihenfolge."
+  elemente:
+    - "Bestandsaufnahme mit Fotos"
+    - "Messen"
+    - "Mängel bewerten und priorisieren"
+    - "Kunden schriftlich beraten"
+    - "Stufenweise umsetzen und jeden Abschnitt prüfen"
+  erklaerung: "Zuerst wissen, was da ist; dann ehrlich beraten; dann in sinnvollen Abschnitten erneuern."
+  artikel: "#sanierung"
+  tags: [elektrotechnik, sanierung]

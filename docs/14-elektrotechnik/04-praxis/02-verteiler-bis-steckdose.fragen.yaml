@@ -1,0 +1,135 @@
+# Fragen zur Lektion "Vom Verteiler zur Steckdose"
+
+- id: et-vs-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Welchen Leiter unterbricht ein Lichtschalter?"
+  optionen:
+    - "Den Neutralleiter"
+    - "Den Außenleiter"
+    - "Den Schutzleiter"
+    - "Egal, Hauptsache das Licht geht aus"
+  richtig: [1]
+  erklaerung: "Wird der N geschaltet, bleibt die Fassung bei ausgeschaltetem Licht unter Spannung – gefährlich beim Lampenwechsel."
+  artikel: "#schaltungen"
+  tags: [elektrotechnik, schalter]
+
+- id: et-vs-002
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne jeder Anforderung die passende Lichtschaltung zu."
+  paare:
+    - ["Licht von einer Stelle schalten", "Ausschaltung"]
+    - ["Zwei Leuchtengruppen von einer Stelle getrennt schalten", "Serienschaltung"]
+    - ["Licht von zwei Stellen schalten", "Wechselschaltung"]
+    - ["Licht von drei Stellen schalten", "Kreuzschaltung"]
+  erklaerung: "Für viele Schaltstellen ist die Stromstoßschaltung mit Tastern oft einfacher."
+  artikel: "#schaltungen"
+  tags: [elektrotechnik, lichtschaltungen]
+
+- id: et-vs-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie viele Kreuzschalter braucht man, um eine Leuchte von vier Stellen zu schalten?"
+  optionen:
+    - "1"
+    - "2"
+    - "3"
+    - "4"
+  richtig: [1]
+  erklaerung: "Zwei Wechselschalter an den Enden, dazwischen je weiterer Stelle ein Kreuzschalter: 4 − 2 = 2."
+  artikel: "#schaltungen"
+  tags: [elektrotechnik, kreuzschaltung]
+
+- id: et-vs-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein feindrähtiger Leiter soll in eine Steckklemme. Was ist richtig?"
+  optionen:
+    - "Einfach hineinstecken"
+    - "Litze verdrillen und verlöten"
+    - "Eine Hebelklemme verwenden oder – wenn der Hersteller es zulässt – eine gecrimpte Aderendhülse"
+    - "Die Litze umbiegen, damit sie dicker wird"
+  richtig: [2]
+  erklaerung: "Steckklemmen sind für eindrähtige Leiter gebaut. Verlötete Litzen fließen unter Druck und lockern sich."
+  artikel: "#klemmen"
+  tags: [elektrotechnik, klemmen]
+
+- id: et-vs-005
+  typ: single
+  schwierigkeit: 2
+  frage: "An welchen Kontakt einer Schraubfassung (E27) gehört der geschaltete Außenleiter?"
+  optionen:
+    - "An das Gewinde"
+    - "An den Fußkontakt in der Mitte"
+    - "An den Schutzleiter"
+    - "Egal"
+  richtig: [1]
+  erklaerung: "Das Gewinde kann man beim Wechseln der Lampe berühren – es soll am Neutralleiter liegen."
+  artikel: "#leuchten"
+  tags: [elektrotechnik, leuchten]
+
+- id: et-vs-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum lässt man den Schutzleiter in der Steckdose etwas länger als L und N?"
+  optionen:
+    - "Weil er dicker ist"
+    - "Damit er beim Herausreißen der Leitung als letzter abreißt"
+    - "Wegen der Farbe"
+    - "Weil die Klemme weiter hinten liegt"
+  richtig: [1]
+  erklaerung: "So bleibt die Schutzleiterverbindung bestehen, solange noch ein aktiver Leiter angeschlossen sein könnte."
+  artikel: "#steckdose"
+  tags: [elektrotechnik, steckdose]
+
+- id: et-vs-007
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Das Durchschleifen über die Doppelklemmen von Steckdosen ist grundsätzlich verboten."
+  richtig: [1]
+  erklaerung: "Falsch – zulässig, wenn die Klemmen dafür bemessen sind. Bei hoch belasteten Stromkreisen ist die Verteilung über Klemmen in einer Dose aber besser."
+  artikel: "#steckdose"
+  tags: [elektrotechnik, durchschleifen]
+
+- id: et-vs-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum werden Aufputzdosen in Feuchträumen mit der Leitungseinführung nach unten montiert?"
+  optionen:
+    - "Weil es schöner aussieht"
+    - "Damit Tropfwasser nicht an der Leitung entlang in die Dose läuft"
+    - "Damit die Leitung kürzer ist"
+    - "Wegen der Installationszonen"
+  richtig: [1]
+  erklaerung: "Wasser folgt der Leitung – von unten eingeführt, tropft es vor der Dose ab."
+  artikel: "#feuchtraum"
+  tags: [elektrotechnik, feuchtraum]
+
+- id: et-vs-009
+  typ: reihenfolge
+  schwierigkeit: 1
+  frage: "Bringe die Arbeitsschritte für einen neuen Stromkreis in die richtige Reihenfolge."
+  elemente:
+    - "Planen und anzeichnen"
+    - "Leitungen verlegen und Dosen setzen"
+    - "Geräte anschließen"
+    - "Messen und erproben"
+    - "Beschriften und übergeben"
+  erklaerung: "Ohne Messung keine Übergabe – das Protokoll ist Teil der Leistung."
+  artikel: "#abschluss"
+  tags: [elektrotechnik, ablauf]
+
+- id: et-vs-010
+  typ: single
+  schwierigkeit: 2
+  frage: "Woher weiß man, wie die Brücken in der Herdanschlussdose zu setzen sind?"
+  optionen:
+    - "Immer alle drei Außenleiter brücken"
+    - "Aus der Anleitung des Herds bzw. Kochfelds"
+    - "Aus der Farbe der Adern"
+    - "Vom Netzbetreiber"
+  richtig: [1]
+  erklaerung: "Je nach Gerät und Anschlussart (Drehstrom, zweiphasig, Wechselstrom) sind die Brücken verschieden."
+  artikel: "#herd"
+  tags: [elektrotechnik, herdanschluss]

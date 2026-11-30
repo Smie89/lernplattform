@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {
   spannungsfall, querschnittFuerSpannungsfall, strombelastbarkeit, ueberlastschutz, leiterauswahl,
-  abschaltbedingung, maxLaengeAbschaltung, kompensation, QUERSCHNITTE, LS_NENNSTROEME, VERLEGEARTEN,
+  abschaltbedingung, maxLaengeAbschaltung, kompensation, bewerteSteckdose, QUERSCHNITTE, LS_NENNSTROEME, VERLEGEARTEN,
 } from '@site/src/lib/elektro.mjs';
 import styles from './styles.module.css';
 
@@ -244,6 +244,48 @@ export function KompensationRechner() {
         optionen={[['dreieck', 'Drehstrom, Dreieck'], ['stern', 'Drehstrom, Stern'], ['wechselstrom', 'Wechselstrom']]}
       />
       <Feld label="Spannung" wert={spannung} setzen={setSpannung} einheit="V" hinweis={schaltung === 'wechselstrom' ? undefined : 'Leiterspannung'} />
+    </Rahmen>
+  );
+}
+
+const ZUSTAND = {
+  aus: {symbol: '⚪', text: 'Keine Spannung', klasse: 'klein'},
+  ok: {symbol: '✅', text: 'In Ordnung', klasse: 'ok'},
+  warnung: {symbol: '⚠️', text: 'Auffällig', klasse: 'warnung'},
+  gefahr: {symbol: '⛔', text: 'Gefahr', klasse: 'nichtOk'},
+};
+
+export function MesswertCheck() {
+  const [uLN, setULN] = useState('231');
+  const [uLPE, setULPE] = useState('232');
+  const [uNPE, setUNPE] = useState('1,2');
+  const [last, setLast] = useState(false);
+
+  return (
+    <Rahmen
+      titel="Messwert-Check Steckdose"
+      ergebnis={() => {
+        const r = bewerteSteckdose({uLN: zahl(uLN), uLPE: zahl(uLPE), uNPE: zahl(uNPE), last});
+        const z = ZUSTAND[r.zustand];
+        return (
+          <>
+            <p className={styles[z.klasse]}>{z.symbol} {z.text}</p>
+            <p>{r.befund}</p>
+            <p className={styles.klein}><strong>Was tun:</strong> {r.massnahme}</p>
+            {r.hinweis && <p className={styles.klein}>💡 {r.hinweis}</p>}
+          </>
+        );
+      }}
+    >
+      <Feld label="Spannung L–N" wert={uLN} setzen={setULN} einheit="V" />
+      <Feld label="Spannung L–PE" wert={uLPE} setzen={setULPE} einheit="V" />
+      <Feld label="Spannung N–PE" wert={uNPE} setzen={setUNPE} einheit="V" />
+      <label className={styles.feld}>
+        <span className={styles.label}>Verbraucher im Stromkreis eingeschaltet?</span>
+        <span className={styles.eingabe}>
+          <input type="checkbox" checked={last} onChange={(e) => setLast(e.target.checked)} style={{width: 'auto'}} /> ja
+        </span>
+      </label>
     </Rahmen>
   );
 }

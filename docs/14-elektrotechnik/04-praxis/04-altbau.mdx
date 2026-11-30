@@ -1,0 +1,155 @@
+---
+title: Altbau und Zweidrahtleitungen
+description: Elektroinstallationen im Bestand – typische Funde nach Baujahr, zweiadrige Leitungen ohne Schutzleiter, klassische Nullung und ihre Gefahren, Bestandsschutz und Hinweispflicht, Nullung durch Besichtigen und Messen erkennen, Lösungen von neuer Leitung über nachgezogenen Schutzleiter bis zum RCD als Übergangslösung, Aluminiumleitungen, spröde Isolierungen, zu große Sicherungen und eine Sanierungsstrategie mit Kundenberatung.
+tags: [elektrotechnik, altbau, nullung, zweidraht, bestandsschutz, sanierung]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './04-altbau.fragen.yaml';
+
+# Altbau und Zweidrahtleitungen
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- typische **Altanlagen** erkennen und einordnen,
+- die Gefahren der **klassischen Nullung** und von **Leitungen ohne Schutzleiter** erklären,
+- mit **Bestandsschutz** und **Hinweispflicht** richtig umgehen,
+- eine Zweidrahtinstallation **messtechnisch erkennen** und **sicher nachrüsten**,
+- eine **Sanierung** planen und den Kunden beraten.
+:::
+
+## Was man im Altbau findet \{#funde}
+
+| Ungefähre Zeit | Typische Ausführung |
+|---|---|
+| bis in die 1950er | Gummiaderleitungen mit Stoffumspinnung in Isolierrohr mit Metallmantel, Porzellanabzweigdosen, Zähler auf Holzbrett, Schraubsicherungen |
+| 1950er bis frühe 1970er | **Stegleitung** unter Putz, oft **zweiadrig**; Steckdosen mit **klassischer Nullung** oder ohne angeschlossenen Schutzkontakt |
+| ab etwa 1973 | klassische Nullung für neue Stromkreise unter 10 mm² nicht mehr zulässig; Leitungen mit **Schutzleiter** |
+| DDR bis etwa 1990 | häufig **Aluminiumleitungen** in Wohnungen |
+| ab etwa Mitte der 1980er | RCD in Bädern von Neuanlagen; später schrittweise für weitere Bereiche |
+| ab 2007/2009 | 30-mA-RCD für Steckdosenstromkreise in Neuanlagen |
+
+Die Jahreszahlen sind Anhaltspunkte – entscheidend ist, was man vor Ort tatsächlich findet. Viele Gebäude haben einen
+**Mischbestand** aus mehreren Jahrzehnten.
+
+## Zweiadrige Leitungen \{#zweidraht}
+
+Eine zweiadrige Leitung führt nur **L und N** (bzw. einen PEN). Ein Schutzleiter fehlt. Dahinter steckt eine von drei
+Situationen:
+
+1. **Klassische Nullung:** In der Steckdose ist der Schutzkontakt über eine **Brücke** mit dem Neutralleiter verbunden. Der
+   Leiter ist damit ein PEN – mit 1,5 mm² weit unter den heute geforderten 10 mm².
+2. **Schutzkontakt nicht angeschlossen:** Die Steckdose sieht aus wie eine Schutzkontaktsteckdose, schützt aber nicht.
+3. **„Erdung“ über Rohre:** Der Schutzkontakt hängt an einer Wasser- oder Heizungsleitung. Seit Kunststoffrohren und
+   Isolierstücken ist dieser Weg oft unterbrochen – und er führt Fehlerströme durchs ganze Haus.
+
+### Warum die klassische Nullung gefährlich ist \{#nullung}
+
+| Fehler | Folge |
+|---|---|
+| **PEN unterbrochen** (lose Klemme, Aderbruch) | Über jeden eingeschalteten Verbraucher wird der PEN hinter der Unterbrechung auf **230 V** gezogen – und mit ihm die Gehäuse aller angeschlossenen Geräte der Schutzklasse I |
+| **L und N in der Steckdose vertauscht** | Die Nullungsbrücke verbindet den Schutzkontakt direkt mit dem **Außenleiter**: Jedes Gerätegehäuse steht sofort unter Spannung |
+| **Spannungsfall auf dem PEN** unter Last | Gehäuse liegen dauerhaft einige Volt über Erdpotential |
+| Kein RCD möglich | Der Fehlerstrom über den Schutzkontakt fließt über den N durch den RCD zurück – er sieht keinen Differenzstrom |
+
+Darum gilt: **Eine Nullungsbrücke wird nie neu hergestellt** – auch nicht „wie vorher“, wenn eine Steckdose getauscht wird.
+
+## Bestandsschutz und Hinweispflicht \{#bestandsschutz}
+
+- Anlagen, die nach den **damals gültigen** Regeln errichtet wurden, dürfen grundsätzlich weiter betrieben werden
+  (**Bestandsschutz**). Es gibt keine allgemeine Pflicht, jede Altanlage auf den heutigen Stand zu bringen.
+- Der Bestandsschutz endet, wo eine **Gefahr für Personen oder Sachen** besteht – etwa bei beschädigten Leitungen,
+  fehlendem Basisschutz oder gefährlichen Provisorien. Dann muss gehandelt werden.
+- **Änderungen und Erweiterungen** werden nach den **heutigen** Normen ausgeführt. Dabei darf der Bestand nicht unsicherer
+  werden, und man muss prüfen, ob die bestehende Anlage die Änderung trägt (Schutzorgan, Querschnitt, Potentialausgleich).
+- Als Elektrofachkraft hat man eine **Hinweispflicht**: Erkannte Mängel und Gefahren teilt man dem Kunden **schriftlich**
+  mit – mit Empfehlung. Wer schweigend weiterarbeitet, haftet im Schadenfall mit.
+
+## Nullung erkennen \{#erkennen}
+
+**Besichtigen** (spannungsfrei!): Steckdose öffnen – eine Drahtbrücke zwischen N-Klemme und Schutzkontakt ist eindeutig.
+Zweiadrige Leitung in der Dose, kein grün-gelber Leiter: Es gibt keinen echten Schutzleiter.
+
+**Messen** gibt Hinweise:
+
+- Spannung **L–PE gleich L–N** und **N–PE genau 0 V** – auch wenn im Stromkreis eine Last eingeschaltet ist. In einer
+  TN-S-Anlage zeigt N–PE unter Last einige Volt Spannungsfall auf dem N. Der
+  [Messwert-Check](./01-messen-in-der-praxis.mdx#messwert-check) weist darauf hin.
+- **Schleifenimpedanz L–PE** und **Netzimpedanz L–N** sind praktisch gleich.
+- **Niederohmmessung** vom Schutzkontakt zur **PE-Schiene** im Verteiler: kein Durchgang – wohl aber zur N-Schiene.
+- Liegt der Stromkreis hinter einem RCD, löst dieser bei der **RCD-Prüfung** an der Steckdose nicht aus.
+
+## Was tun? Die Lösungen \{#loesungen}
+
+| Lösung | Bewertung |
+|---|---|
+| **Neue Leitung mit Schutzleiter** (NYM-J 3×…), notfalls im Kabelkanal auf Putz | die richtige Lösung; in alten Rohren lassen sich neue Leitungen manchmal einziehen |
+| **Schutzleiter separat nachziehen** zur PE-Schiene | zulässig, wenn er mindestens **2,5 mm² Cu mit mechanischem Schutz** (Rohr, Kanal) bzw. **4 mm² Cu ohne** hat; möglichst parallel zur Leitung |
+| **RCD 30 mA nachrüsten** als Übergang | verbessert den Schutz deutlich (Berührung zwischen L und Erde), ersetzt aber **keinen** Schutzleiter. Nur möglich, wenn N und PE **getrennt** sind – vorher alle Nullungsbrücken entfernen. Mit dem Kunden schriftlich als Übergangslösung vereinbaren. |
+
+**Niemals:**
+
+- eine Nullungsbrücke setzen oder beibehalten, wenn man die Steckdose ohnehin tauscht,
+- den Schutzkontakt an eine Wasser- oder Heizungsleitung anschließen,
+- einen RCD in einen Stromkreis mit Nullung einbauen, ohne die Brücken zu entfernen – er löst bei jeder Last aus oder
+  schützt nicht,
+- eine Schutzkontaktsteckdose an einer Leitung ohne Schutzleiter montieren und den Kunden in falscher Sicherheit lassen.
+
+## Weitere Altlasten \{#altlasten}
+
+### Aluminiumleitungen \{#aluminium}
+
+Aluminium bildet eine schlecht leitende **Oxidschicht** und **fließt** unter Klemmdruck (Kaltfluss) – Schraubklemmen werden
+mit der Zeit locker, Übergangswiderstände steigen, es wird heiß.
+
+- Nur **für Aluminium zugelassene Klemmen** verwenden, z. B. Klemmen mit Kontaktpaste für Aluminium; nach Herstellerangabe.
+- Kupfer und Aluminium nur über **dafür geeignete** Klemmen verbinden.
+- Abisolieren ohne Kerben – Aluminium bricht bei Kerben schnell.
+- Bei Sanierungen gehören Aluminiumleitungen in Wohnungen auf die Liste der ersten Maßnahmen.
+
+### Spröde Isolierungen \{#isolierung}
+
+Gummi- und Stoffisolierungen werden nach Jahrzehnten **spröde** und bröckeln, sobald man die Adern bewegt. Die
+Isolationsmessung kann trotzdem noch gute Werte zeigen – bis jemand die Dose öffnet. Was man anfasst und was bröckelt,
+wird ersetzt, nicht wieder eingebaut.
+
+### Zu große Sicherungen \{#sicherungen}
+
+Häufig: 1,5-mm²-Leitungen mit **20 A oder 25 A** abgesichert („die 16er ist immer geflogen“), überbrückte oder
+„geflickte“ Schmelzeinsätze, falsche Passschrauben. Hier gilt sofort wieder $$I_b \le I_n \le I_z$$
+([Überlastschutz](../02-errichten/03-leitungsbemessung.mdx#ueberlast)) – bei alten Gummiaderleitungen mit eher niedrigerer
+Strombelastbarkeit. Passschrauben bei D-Sicherungen verhindern, dass größere Einsätze eingesetzt werden; fehlen sie, gehören
+sie nachgerüstet.
+
+## Sanierung planen \{#sanierung}
+
+1. **Bestandsaufnahme:** Hausanschluss, Zählerplatz, Verteiler, Leitungsarten, Stromkreise, Potentialausgleich – mit Fotos.
+2. **Messen:** Isolation, Schutzleiter, Schleifenimpedanz, RCD – soweit möglich.
+3. **Bewerten:** Was ist gefährlich (sofort), was ist veraltet (planbar), was ist Komfort?
+4. **Beraten:** dem Kunden Risiken und Kosten ehrlich darstellen – schriftlich, mit Prioritäten.
+5. **Stufenweise umsetzen**, typische Reihenfolge:
+   - Zählerplatz und Hauptleitung nach heutigen TAB (oft Voraussetzung für jede größere Änderung),
+   - neuer Verteiler mit RCDs und Überspannungsschutz, Schutzpotentialausgleich,
+   - Stromkreise raumweise erneuern – Bad und Küche zuerst, dann Wohnräume,
+   - Leerrohre für Netzwerk, PV, Wallbox gleich mit vorsehen.
+6. **Prüfen und dokumentieren** – jeder fertige Abschnitt bekommt eine Erstprüfung.
+
+Ein **E-CHECK** liefert eine strukturierte Bestandsaufnahme mit Protokoll und ist ein guter Einstieg ins Gespräch.
+
+## Typische Fehler \{#typische-fehler}
+
+- Steckdose tauschen und die Nullungsbrücke „wie vorher“ wieder einsetzen.
+- RCD nachrüsten, ohne die Nullung aufzulösen – Dauerauslösung oder Scheinsicherheit.
+- PE an die Wasserleitung klemmen.
+- Aluminiumleitungen in normale Steckklemmen stecken.
+- Mängel sehen und nicht schriftlich darauf hinweisen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Zweiadrige Leitungen: Nullung, unbeschalteter Schutzkontakt oder „Erdung“ über Rohre – keiner davon ist ein echter Schutzleiter.
+- Klassische Nullung: PEN-Bruch oder vertauschte Leiter legen Gehäuse an Spannung; nie neu herstellen.
+- Bestandsschutz ja – aber nicht bei Gefahr; Erweiterungen nach heutiger Norm; Hinweispflicht schriftlich.
+- Erkennen: Dose öffnen; N–PE genau 0 V unter Last, kein Durchgang zur PE-Schiene, RCD-Prüfung ohne Auslösung.
+- Lösungen: neue Leitung, separater PE (2,5 mm² geschützt, 4 mm² ungeschützt), RCD nur als Übergang ohne Nullung.
+
+<Quiz fragen={fragen} titel="Quiz: Altbau und Zweidrahtleitungen" />

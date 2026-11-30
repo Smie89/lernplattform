@@ -1,0 +1,135 @@
+# Fragen zur Lektion "Verteiler und Schaltschrank bauen"
+
+- id: et-vb-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Elektriker bestückt und verdrahtet einen leeren Wohnungsverteiler. Welche Rolle hat er nach DIN EN 61439?"
+  optionen:
+    - "Er ist nur Errichter, verantwortlich ist der Gehäusehersteller."
+    - "Er ist Hersteller der Schaltgerätekombination – mit Stückprüfung, Kennzeichnung und Dokumentation."
+    - "Er braucht keine Nachweise, weil es nur ein Kleinverteiler ist."
+    - "Der Netzbetreiber übernimmt die Verantwortung."
+  richtig: [1]
+  erklaerung: "Den Bauartnachweis stützt er meist auf das System des Gehäuseherstellers – die Stückprüfung macht er selbst."
+  artikel: "#hersteller"
+  tags: [elektrotechnik, din-en-61439]
+
+- id: et-vb-002
+  typ: single
+  schwierigkeit: 1
+  frage: "Wie breit ist eine Teilungseinheit (TE)?"
+  optionen:
+    - "10 mm"
+    - "17,5 mm"
+    - "25 mm"
+    - "35 mm"
+  richtig: [1]
+  erklaerung: "Ein einpoliger LS belegt 1 TE, ein vierpoliger RCD meist 4 TE."
+  artikel: "#planen"
+  tags: [elektrotechnik, verteiler]
+
+- id: et-vb-003
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein LS hat bei Bemessungsstrom 16 A eine Verlustleistung von 2 W. Welche Verlustleistung hat er bei einem Betriebsstrom von 8 A?"
+  optionen:
+    - "2 W"
+    - "1 W"
+    - "0,5 W"
+    - "4 W"
+  richtig: [2]
+  erklaerung: "PV ~ I²: 2 W · (8/16)² = 0,5 W. Deshalb zählt für den Nachweis der tatsächliche Betriebsstrom."
+  artikel: "#erwaermung"
+  tags: [elektrotechnik, verlustleistung]
+
+- id: et-vb-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Was verhindert am zuverlässigsten, dass Neutralleiter im Verteiler der falschen RCD-Gruppe zugeordnet werden?"
+  optionen:
+    - "Eine gemeinsame N-Schiene für alle Stromkreise"
+    - "Getrennte, beschriftete N-Klemmenblöcke je RCD-Gruppe"
+    - "N-Leiter über den PE führen"
+    - "Größere RCDs"
+  richtig: [1]
+  erklaerung: "Jede RCD-Gruppe bekommt ihre eigenen N-Klemmen; der N jedes Stromkreises liegt neben seinem LS."
+  artikel: "#neutralleiter"
+  tags: [elektrotechnik, neutralleiter, verteiler]
+
+- id: et-vb-005
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die Bauteile eines Wohnungsverteilers in eine bewährte Anordnung von oben nach unten."
+  elemente:
+    - "Einspeisung"
+    - "Überspannungsschutz Typ 2"
+    - "RCD-Gruppen mit ihren LS"
+    - "Reihenklemmen für N und PE"
+    - "Reserve"
+  erklaerung: "So bleiben die Wege kurz und die Zuordnung übersichtlich."
+  artikel: "#aufbau"
+  tags: [elektrotechnik, verteiler]
+
+- id: et-vb-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Womit zieht man Klemmen im Verteiler an?"
+  optionen:
+    - "So fest es geht"
+    - "Mit einem Drehmomentschraubendreher nach Herstellerangabe"
+    - "Handfest, später nachziehen"
+    - "Mit dem Akkuschrauber"
+  richtig: [1]
+  erklaerung: "Lose Klemmen verursachen Brände, zu fest angezogene beschädigen Leiter und Geräte."
+  artikel: "#verbindungen"
+  tags: [elektrotechnik, drehmoment]
+
+- id: et-vb-007
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die empfohlenen Aderfarben nach DIN EN 60204-1 zu."
+  paare:
+    - ["Hauptstromkreis", "schwarz"]
+    - ["Wechselspannungs-Steuerstromkreis", "rot"]
+    - ["Gleichspannungs-Steuerstromkreis", "dunkelblau"]
+    - ["Fremdspannung", "orange"]
+  erklaerung: "Der Neutralleiter ist hellblau, der Schutzleiter grün-gelb."
+  artikel: "#industrie"
+  tags: [elektrotechnik, aderfarben, schaltschrank]
+
+- id: et-vb-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum wird die 24-V-Steuerspannung im Maschinenschaltschrank meist als PELV (Minus geerdet) ausgeführt?"
+  optionen:
+    - "Weil das billiger ist"
+    - "Damit ein Erdschluss keine ungewollte Schalthandlung auslöst, sondern erkannt wird bzw. abschaltet"
+    - "Weil SELV in Schaltschränken verboten ist"
+    - "Damit die Spannung höher wird"
+  richtig: [1]
+  erklaerung: "Bei ungeerdeter Steuerspannung könnten zwei Erdschlüsse einen Schütz ungewollt ansteuern."
+  artikel: "#industrie"
+  tags: [elektrotechnik, pelv, steuerung]
+
+- id: et-vb-009
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was gehört zur Stückprüfung eines Verteilers?"
+  optionen:
+    - "Prüfung der Schutzleiterverbindungen"
+    - "Kontrolle der Verdrahtung und Klemmen"
+    - "Isolationsprüfung"
+    - "Ein Lasttest über 24 Stunden mit Nennstrom"
+  richtig: [0, 1, 2]
+  erklaerung: "Dazu kommen Schutzart, Geräteeinbau und Funktion. Ein Dauerlasttest gehört nicht zur Stückprüfung – die Erwärmung wird über die Bauart nachgewiesen."
+  artikel: "#stueckpruefung"
+  tags: [elektrotechnik, stueckpruefung]
+
+- id: et-vb-010
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Ein RCD mit 40 A Bemessungsstrom ist automatisch geschützt, weil die nachgeschalteten LS-Schalter jeden Stromkreis absichern."
+  richtig: [1]
+  erklaerung: "Falsch. Die Summe der LS kann weit über 40 A liegen. Der RCD braucht eine passende Vorsicherung oder einen Nachweis über die Gleichzeitigkeit."
+  artikel: "#verbindungen"
+  tags: [elektrotechnik, rcd, ueberlast]

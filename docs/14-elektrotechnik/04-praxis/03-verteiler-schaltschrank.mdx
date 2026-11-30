@@ -1,0 +1,153 @@
+---
+title: Verteiler und Schaltschrank bauen
+description: Einen Stromkreisverteiler oder Schaltschrank planen und bauen – Verantwortung als Hersteller nach DIN EN 61439, Teilungseinheiten und Reserve, Erwärmung und Verlustleistungsnachweis, Anordnung von Hauptschalter, Überspannungsschutz, RCD-Gruppen und LS, getrennte Neutralleiterklemmen je RCD, Phasenschienen, Leitungseinführung, Drehmoment, Beschriftung, Stückprüfung sowie Industrieschaltschränke mit Steuerspannung, Aderfarben nach DIN EN 60204-1 und Klimatisierung.
+tags: [elektrotechnik, verteiler, schaltschrank, din-en-61439, praxis]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './03-verteiler-schaltschrank.fragen.yaml';
+
+# Verteiler und Schaltschrank bauen
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die **Verantwortung** als Hersteller einer Schaltgerätekombination nach DIN EN 61439 beschreiben,
+- einen **Stromkreisverteiler** planen – Platz, Reserve, Erwärmung, Anordnung,
+- ihn **sauber verdrahten** und die typischen Fehler vermeiden,
+- die **Stückprüfung** und die Dokumentation erstellen,
+- die Besonderheiten von **Industrieschaltschränken** benennen.
+:::
+
+## Wer einen Verteiler baut, ist Hersteller \{#hersteller}
+
+Ein bestückter Verteiler ist eine **Niederspannungs-Schaltgerätekombination** nach der Normenreihe DIN EN 61439. Wer ihn aus
+Gehäuse, Geräten und Verdrahtung zusammenbaut, wird zum **Hersteller** – auch der Elektriker, der einen Kleinverteiler in
+der Wohnung bestückt. Daraus folgt:
+
+- Der **Bauartnachweis** (Erwärmung, Kurzschlussfestigkeit, Isolation …) muss vorliegen – meist über das **System des
+  Gehäuseherstellers**, wenn man dessen Vorgaben einhält, ergänzt um eigene Nachweise wie den Verlustleistungsnachweis.
+- Jede Kombination bekommt eine **Stückprüfung**.
+- Sie wird **gekennzeichnet** (Hersteller, Typ bzw. Kennzeichnung, Herstelldatum, Norm) und **dokumentiert**.
+
+| Teil | Gilt für |
+|---|---|
+| DIN EN 61439-1 | allgemeine Festlegungen |
+| DIN EN 61439-2 | Energie-Schaltgerätekombinationen (Industrie, Hauptverteilungen) |
+| DIN EN 61439-3 | Installationsverteiler, die **Laien** bedienen dürfen (Wohnungs- und Etagenverteiler) |
+
+## Planen \{#planen}
+
+1. **Stromkreisliste:** alle Abgänge mit Schutzorgan, RCD-Zuordnung, Querschnitt und Verbraucher.
+2. **Platzbedarf** in **Teilungseinheiten** (1 TE = 17,5 mm): LS 1-polig 1 TE, RCD 4-polig meist 4 TE, Überspannungsschutz
+   je nach Typ 2–4 TE. Dazu Reihenklemmen, Netzteile, Zeitschaltuhren.
+3. **Reserve** einplanen – Faustregel: ein Fünftel mehr Platz, als heute gebraucht wird. Wallbox, PV, Wärmepumpe und
+   Netzwerk kommen fast immer später.
+4. **Bemessungsstrom** der Einspeisung und der RCDs festlegen (z. B. 40 A oder 63 A) – mit Gleichzeitigkeit.
+
+### Erwärmung \{#erwaermung}
+
+Jedes Gerät erzeugt Verlustleistung (Datenblatt, meist pro Pol bei Bemessungsstrom). Weil sie mit $$I^2$$ wächst, zählt der
+**tatsächliche Betriebsstrom**:
+
+$$
+P_V = P_{V,\text{n}} \cdot \left(\frac{I_b}{I_n}\right)^2
+$$
+
+Für den **Verlustleistungsnachweis** wird die Summe aller Verlustleistungen (Geräte plus Verdrahtung) mit der **zulässigen
+Verlustleistung des Gehäuses** verglichen, die der Hersteller angibt. Zu warme Verteiler lösen Schutzorgane vorzeitig aus –
+ein LS ist bei 50 °C Umgebung schon merklich empfindlicher als bei 30 °C.
+
+## Aufbau \{#aufbau}
+
+Eine bewährte Anordnung im Wohnungsverteiler, von oben nach unten:
+
+1. **Einspeisung**, ggf. Hauptschalter bzw. Hauptleitungsschutz
+2. **Überspannungsschutz** Typ 2 – mit kurzen Anschlussleitungen ([Überspannungsschutz](../02-errichten/06-hausinstallation.mdx#ueberspannungsschutz))
+3. **RCD-Gruppen**: jeder RCD mit den LS seiner Gruppe in einer Reihe
+4. Sonderstromkreise mit **RCBO** (Wallbox, Kühltruhe, Server)
+5. Reihenklemmen für **N** und **PE**, Klemmen für abgehende Leitungen
+6. **Reserve**
+
+### Neutralleiter richtig zuordnen \{#neutralleiter}
+
+Der häufigste Verdrahtungsfehler im Verteiler: Der N eines Stromkreises landet auf der N-Klemme eines **anderen** RCD.
+Dann lösen RCDs bei Last in fremden Stromkreisen aus ([Fehlersuche](../03-pruefen/04-fehlersuche.mdx#rcd-ausloesung)).
+
+- **Getrennte N-Klemmenblöcke je RCD-Gruppe**, farblich bzw. mit Beschriftung zugeordnet.
+- Den N jedes Stromkreises **neben** seinen LS bzw. seine Abgangsklemme legen.
+- Bei RCBOs geht der N **durch** das Gerät – nie an der gemeinsamen N-Schiene vorbei.
+- Nach dem Aufteilungspunkt **keine Verbindung** zwischen N und PE ([Aufteilungspunkt](../02-errichten/01-netzsysteme.mdx#aufteilung)).
+
+### Verbindungen \{#verbindungen}
+
+- **Phasenschienen (Kammschienen)** mit Berührungsschutz statt Brückenverdrahtung; freie Zähne mit Endkappen abdecken.
+- Einspeisung über **Einspeiseklemmen** mit ausreichendem Querschnitt.
+- Der **RCD** muss gegen Überlast und Kurzschluss geschützt sein: Vorsicherung höchstens so groß wie der
+  Bemessungsstrom des RCD, oder die Summe der nachgeschalteten LS mit Gleichzeitigkeit nachgewiesen; den bedingten
+  Kurzschlussstrom aus den Herstellerangaben beachten.
+- **Drehmoment** nach Hersteller, mit Drehmomentschraubendreher. Lose Klemmen sind die Hauptursache für Brände in
+  Verteilern; zu fest angezogene Klemmen beschädigen Leiter und Geräte.
+- **Ein Leiter je Klemmstelle**, außer die Klemme ist ausdrücklich für zwei zugelassen.
+
+### Leitungseinführung und Leitungsführung \{#leitungsfuehrung}
+
+- Leitungen von oben bzw. unten **geordnet** einführen, Mantel bis in den Verteiler, Einführungen dicht (Schutzart!).
+- Adern im Verteilerraum **parallel und rechtwinklig** führen, gebündelt, mit Reserve für spätere Änderungen –
+  aber ohne Knäuel.
+- Abdeckung muss sich ohne Druck auf Adern schließen lassen.
+
+## Beschriften und dokumentieren \{#beschriften}
+
+- **Jedes Schutzorgan** beschriften (Raum und Verbraucher, nicht nur „Licht“).
+- **Stromkreisverzeichnis** in der Tür, Schaltplan bzw. Übersichtsschaltplan bei größeren Anlagen.
+- **Kennzeichnung** der Kombination (Typschild) nach DIN EN 61439.
+- **Warnhinweise**, wenn es mehrere Einspeisungen gibt (PV, Speicher, Notstrom): „Achtung, Rückspeisung“.
+
+## Stückprüfung \{#stueckpruefung}
+
+Vor der Inbetriebnahme prüft der Hersteller jede Kombination:
+
+| Prüfung | Inhalt |
+|---|---|
+| Schutzart und Luft-/Kriechstrecken | Abdeckungen vollständig, keine offenen Öffnungen |
+| Schutz gegen elektrischen Schlag | Schutzleiterverbindungen vorhanden und durchgängig |
+| Einbau der Geräte | richtige Geräte, richtig eingestellt, fest |
+| Verdrahtung | Klemmen fest (Stichprobe Drehmoment), Querschnitte, Farben, N-Zuordnung |
+| Isolationswiderstand | Messung bzw. Prüfspannung nach Norm |
+| Funktion | Prüftasten, Verriegelungen, Steuerungen |
+
+Danach folgt im Gebäude die [Erstprüfung](../03-pruefen/02-erstpruefung.mdx) der gesamten Anlage.
+
+## Industrieschaltschrank \{#industrie}
+
+In Maschinen und Anlagen gilt zusätzlich **DIN EN 60204-1** (Elektrische Ausrüstung von Maschinen):
+
+- **Netztrennschalter** am Schrank, abschließbar in Aus-Stellung.
+- **Steuerspannung** meist 24 V DC aus einem Netzteil, als **PELV** (Minus geerdet) – Erdschlüsse lösen dann keine
+  ungewollten Bewegungen aus.
+- **Aderfarben** (empfohlen): Hauptstromkreise schwarz, AC-Steuerstromkreise rot, DC-Steuerstromkreise dunkelblau,
+  Fremdspannung orange, N hellblau, PE grün-gelb.
+- **Aderkennzeichnung** mit Zielbezeichnung an beiden Enden, Reihenklemmen mit Klemmenplan.
+- **Kabelkanäle**, Montageplatte, Hutschienen; Leistungs- und Signalleitungen getrennt (EMV).
+- **Klimatisierung**: Filterlüfter oder Kühlgerät nach Wärmebilanz – Umrichter und Netzteile erzeugen viel Wärme.
+- **Not-Halt**, Schutztüren und Sicherheitssteuerung nach Risikobeurteilung; Dokumentation mit Schaltplan (z. B. EPLAN),
+  Stückliste und Prüfprotokoll.
+
+## Typische Fehler \{#typische-fehler}
+
+- N eines Stromkreises auf der N-Klemme einer fremden RCD-Gruppe.
+- Keine Reserve – beim nächsten Auftrag muss ein Zusatzverteiler her.
+- Klemmen ohne Drehmomentwerkzeug angezogen.
+- Kammschienen mit offenen Zähnen, Abdeckungen mit Lücken.
+- Fehlende oder nichtssagende Beschriftung („Steckdosen 2“).
+- Erwärmung nicht betrachtet – Verteiler voll mit Umrichtern und Netzteilen in einer Nische.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Wer einen Verteiler bestückt, ist Hersteller nach DIN EN 61439: Bauartnachweis, Stückprüfung, Kennzeichnung.
+- Planen in TE mit Reserve, Verlustleistungsnachweis mit $$P_V \sim I_b^2$$.
+- Aufbau: Einspeisung, SPD, RCD-Gruppen mit LS, RCBO, N- und PE-Klemmen, Reserve.
+- Getrennte N-Klemmen je RCD, Drehmoment nach Hersteller, Beschriftung und Stromkreisverzeichnis.
+- Industrie: DIN EN 60204-1 mit Netztrennschalter, 24 V DC PELV, Aderfarben und Klimatisierung.
+
+<Quiz fragen={fragen} titel="Quiz: Verteiler und Schaltschrank bauen" />

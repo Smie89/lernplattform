@@ -1,0 +1,165 @@
+---
+title: Vom Verteiler zur Steckdose
+description: Einen Stromkreis praktisch installieren – Leitungsweg planen, Schlitze, Hohlwand und Leerrohr, Schalter-, Geräteverbindungs- und Abzweigdosen, Abmanteln und Abisolieren, Schraub-, Steck- und Hebelklemmen, Aderendhülsen, Steckdosen anschließen und durchschleifen, Lichtschaltungen von Aus- bis Kreuzschaltung zum Ausprobieren, Leuchten und Fassungen, Herdanschluss, Feuchträume und Abschlussprüfung.
+tags: [elektrotechnik, installation, steckdose, schaltungen, klemmen, praxis]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import Schaltungen from '@site/src/components/Elektro/Schaltungen';
+import fragen from './02-verteiler-bis-steckdose.fragen.yaml';
+
+# Vom Verteiler zur Steckdose
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- einen Stromkreis vom Verteiler bis zum Endgerät **planen und verlegen**,
+- Leiter **fachgerecht abisolieren und klemmen**,
+- **Steckdosen, Schalter und Leuchten** richtig anschließen – von der Aus- bis zur Kreuzschaltung,
+- den fertigen Stromkreis **prüfen und übergeben**.
+:::
+
+## Der Weg des Stromkreises \{#weg}
+
+```mermaid
+flowchart TB
+  V["Verteiler<br/>RCD → LS 16 A"] -->|"NYM-J 3×2,5 mm²"| D1["Geräteverbindungsdose<br/>(Klemmstelle)"]
+  D1 --> S1["Steckdose 1"]
+  D1 --> S2["Steckdose 2"]
+  D1 --> S3["Steckdose 3"]
+```
+
+1. **Planen:** Lage der Steckdosen und Schalter mit dem Kunden festlegen, Stromkreisaufteilung
+   ([Hausinstallation](../02-errichten/06-hausinstallation.mdx#stromkreise)), Querschnitt und Schutzorgan
+   ([Leitungsbemessung](../02-errichten/03-leitungsbemessung.mdx#kriterien)).
+2. **Anzeichnen:** Leitungswege in den [Installationszonen](../02-errichten/06-hausinstallation.mdx#installationszonen),
+   waagerecht und senkrecht.
+3. **Verlegen, Dosen setzen, anschließen, prüfen, beschriften.**
+
+## Leitungen verlegen \{#verlegen}
+
+| Verlegung | Praxis |
+|---|---|
+| **Unter Putz im Mauerwerk** | Schlitze fräsen statt stemmen; Tiefe und Lage mit Rücksicht auf die Statik – waagerechte und schräge Schlitze in tragenden Wänden nur eingeschränkt. NYM mit Nagelschellen oder Gips fixieren. |
+| **Hohlwand (Trockenbau)** | Hohlwanddosen, Leitung lose im Hohlraum, nicht über scharfe Profilkanten ziehen; bei Dämmung die Strombelastbarkeit beachten (Verlegeart A). |
+| **Im Leerrohr** | spätere Erweiterung ohne Stemmen möglich – für Netzwerk, PV und Wallbox Gold wert. |
+| **Auf Putz** | Kabelkanal oder Schellen; in Kellern, Garagen, Werkstätten; Schutz gegen mechanische Beschädigung. |
+
+- Den **Mindestbiegeradius** einhalten (bei fest verlegter NYM etwa das Vierfache des Außendurchmessers).
+- Leitungen nie **knicken, quetschen oder unter Zug** verlegen; an Kanten Schutz vorsehen.
+- Keine Klemmstellen **einputzen** – jede Verbindung muss zugänglich bleiben.
+
+## Dosen \{#dosen}
+
+| Dose | Zweck |
+|---|---|
+| **Schalterdose / Gerätedose** | nimmt Schalter oder Steckdose auf, 60 mm Durchmesser, Standardtiefe |
+| **Geräteverbindungsdose** (tief) | Gerät **und** Klemmen in einer Dose – ersetzt oft die Abzweigdose |
+| **Abzweigdose** (UP oder AP) | reine Klemmstelle, z. B. in der oberen Installationszone |
+| **Hohlwanddose** | mit Spannkrallen für Gipskarton |
+
+Mehrere Dosen nebeneinander mit **71 mm** Mittenabstand passen zu den Mehrfachrahmen der Schalterprogramme.
+
+## Abmanteln, Abisolieren, Klemmen \{#klemmen}
+
+- **Mantel** so entfernen, dass er noch etwas in die Dose hineinragt – die Adern sind dann bis in die Dose geschützt.
+- **Keine Kerben** in der Aderisolierung oder im Leiter (Abmantelwerkzeug, nicht das Teppichmesser quer zur Leitung).
+- **Abisolierlänge** nach Aufdruck auf der Klemme (oft 9–12 mm): zu kurz – schlechter Kontakt; zu lang – blankes Kupfer
+  außerhalb der Klemme.
+- Etwas **Aderreserve** in der Dose lassen, damit man später noch einmal abschneiden und neu abisolieren kann.
+
+| Klemme | geeignet für | Hinweise |
+|---|---|---|
+| **Schraubklemme** | ein-, mehr- und feindrähtig (feindrähtig mit Aderendhülse) | **Anzugsdrehmoment** nach Hersteller, später nachziehen nur bei Bedarf |
+| **Steckklemme** | eindrähtig (und mehrdrähtig nach Herstellerangabe) | feindrähtige Leiter ohne Aderendhülse halten nicht |
+| **Hebelklemme** | ein-, mehr- und feindrähtig | wieder lösbar, ideal für Leuchten- und Geräteanschluss |
+
+**Aderendhülsen** gehören auf feindrähtige Leiter in Schraubklemmen – nicht auf eindrähtige Leiter und nicht in
+Klemmen, die dafür nicht vorgesehen sind. Immer mit der passenden Presszange **crimpen**, nie quetschen oder verlöten
+(verlötete Litzen fließen unter Druck und lockern sich).
+
+Nach dem Klemmen: **Zugprobe** an jedem Leiter.
+
+## Steckdose anschließen \{#steckdose}
+
+1. Spannungsfreiheit feststellen (Neubau: Verteiler noch spannungsfrei, trotzdem messen).
+2. **PE** (grün-gelb) an die Schutzkontaktklemme – etwas länger lassen als L und N, damit er beim Herausreißen zuletzt abreißt.
+3. **L** (braun) und **N** (blau) an die beiden Anschlussklemmen. Die Lage ist bei der Schutzkontaktsteckdose in
+   Deutschland nicht festgelegt – im ganzen Objekt trotzdem **einheitlich** anschließen.
+4. Steckdose mit **Spreizkrallen bzw. Schrauben** befestigen, Abdeckung und Rahmen montieren.
+
+**Durchschleifen:** Viele Steckdosen haben **Doppelklemmen**, über die man zur nächsten Steckdose weiterführen kann. Das ist
+zulässig, wenn die Klemme dafür bemessen ist – aber jede Klemme trägt dann den Strom aller folgenden Steckdosen, und eine
+lose Klemme legt alle dahinter lahm. Belastete Stromkreise (Küche, Werkstatt) besser über Klemmen in einer
+Geräteverbindungsdose verteilen.
+
+**Höhen:** Steckdosen in Wohnräumen meist 30 cm über dem fertigen Fußboden, über Arbeitsflächen in der Küche etwa 1,15 m,
+Schalter auf 1,05 m. Das sind Gewohnheiten und Empfehlungen; barrierefreie Planung kann andere Höhen verlangen.
+
+## Lichtschaltungen \{#schaltungen}
+
+Grundregel: **Schalter unterbrechen immer den Außenleiter.** Zur Leuchte führt der **Schaltdraht**, Neutral- und
+Schutzleiter gehen direkt zur Leuchte. Wird der N geschaltet, liegt die Lampenfassung bei ausgeschaltetem Licht weiter an
+Spannung – gefährlich beim Lampenwechsel und oft Ursache glimmender LED-Leuchten.
+
+<Schaltungen />
+
+| Schaltung | Schaltstellen | Geräte |
+|---|---|---|
+| Ausschaltung | 1 | Ausschalter |
+| Serienschaltung | 1, zwei Leuchtengruppen | Serienschalter (zwei Wippen) |
+| Wechselschaltung | 2 | 2 Wechselschalter, 2 korrespondierende Leiter |
+| Kreuzschaltung | 3 und mehr | 2 Wechselschalter + je weiterer Stelle 1 Kreuzschalter |
+| Stromstoßschaltung | beliebig viele | Taster parallel + Stromstoßschalter (Eltako) im Verteiler oder in der Dose |
+
+Ab etwa drei Schaltstellen ist die **Stromstoßschaltung** einfacher zu verdrahten als eine Kreuzschaltung; in neuen
+Anlagen übernehmen oft **Bussysteme** (KNX) oder Funkaktoren diese Aufgabe.
+
+**Aderfarben:** grün-gelb ausschließlich für den Schutzleiter; blau für den Neutralleiter, wenn einer im Kabel gebraucht wird;
+schwarz, braun und grau für Außenleiter, Schaltdraht und korrespondierende Leiter.
+
+## Leuchten anschließen \{#leuchten}
+
+- **L** (geschaltet) an die mit L gekennzeichnete Klemme – bei Schraubfassungen ist das der **Fußkontakt** in der Mitte,
+  nicht das Gewinde, das man beim Lampenwechsel berühren kann.
+- **N** an N, **PE** an das Gehäuse von Leuchten der Schutzklasse I. Bei Schutzklasse II den PE **isoliert** in einer
+  freien Klemme ablegen.
+- Schwere Leuchten an einem tragfähigen Haken, nicht an der Leitung.
+
+## Herdanschluss \{#herd}
+
+- Eigener Drehstromstromkreis, typisch **NYM-J 5×2,5 mm²** mit 3 × 16 A, bis zur **Herdanschlussdose**.
+- Vom Herd bzw. Kochfeld führt eine Anschlussleitung zur Dose. Die Brücken für Drehstrom-, Zweiphasen- oder
+  Wechselstromanschluss stehen in der **Anleitung des Geräts** – nicht nach Gefühl brücken.
+- Bei Induktionskochfeldern mit hoher Leistung auf die Angaben des Herstellers zu Absicherung und Querschnitt achten.
+
+## Feuchträume und außen \{#feuchtraum}
+
+- Mindestens **IP44**, Aufputzgeräte mit Leitungseinführung **von unten** (Tropfwasser läuft sonst in die Dose).
+- Außensteckdosen mit Klappdeckel, **RCD 30 mA** ([Zusatzschutz](../02-errichten/02-schutzmassnahmen.mdx#zusatzschutz)).
+- Im Erdreich **NYY** statt NYM, in ausreichender Tiefe mit Warnband oder im Schutzrohr.
+
+## Fertig – und dann? \{#abschluss}
+
+1. **Besichtigen:** alles fest, Abdeckungen montiert, keine blanken Adern.
+2. **Messen:** Schutzleiter, Isolation, Schleifenimpedanz, RCD ([Messen in der Praxis](./01-messen-in-der-praxis.mdx#installationstester)).
+3. **Erproben:** jeder Schalter, jede Steckdose (Steckdosentester), jede Wechselschaltung von jeder Stelle.
+4. **Beschriften:** Stromkreis im Verteiler und im Stromkreisverzeichnis.
+5. **Übergeben:** Prüfprotokoll und Einweisung des Kunden (RCD-Prüftaste!).
+
+## Typische Fehler \{#typische-fehler}
+
+- Neutralleiter statt Außenleiter schalten.
+- Feindrähtige Leiter ohne Aderendhülse in Steckklemmen.
+- Steckdosenreihen in der Küche über Gerätedoppelklemmen durchschleifen.
+- Klemmstellen eingeputzt oder hinter Fliesen verschwunden.
+- Leitungen schräg durch die Wand, weil es kürzer ist.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Planen → anzeichnen → verlegen → Dosen → anschließen → prüfen → beschriften.
+- Mantel bis in die Dose, keine Kerben, Abisolierlänge nach Klemme, Zugprobe.
+- Steckklemme: eindrähtig; Hebelklemme: alles; Aderendhülse nur bei feindrähtig.
+- Schalter schalten den Außenleiter; Aus-, Serien-, Wechsel-, Kreuz- und Stromstoßschaltung.
+- Abschluss mit Messung, Erprobung, Beschriftung und Übergabe.
+
+<Quiz fragen={fragen} titel="Quiz: Vom Verteiler zur Steckdose" />

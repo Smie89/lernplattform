@@ -1,0 +1,169 @@
+---
+title: Messen in der Praxis
+description: Schritt für Schritt messen mit zweipoligem Spannungsprüfer, Multimeter, Stromzange und Installationstester – Spannungsfreiheit allpolig, Phantomspannungen und LoZ, Strommessung, Niederohmmessung mit Brückenmethode, Isolationsmessung im Verteiler, Schleifenimpedanz ohne RCD-Auslösung, RCD-Prüfung, Drehfeld, typische Messwerte im Einfamilienhaus, Messwert-Check für Steckdosen und Messungen am Motor.
+tags: [elektrotechnik, messen, installationstester, multimeter, praxis]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import {MesswertCheck} from '@site/src/components/Elektro/Rechner';
+import fragen from './01-messen-in-der-praxis.fragen.yaml';
+
+# Messen in der Praxis
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- **Spannungsfreiheit allpolig** feststellen und Phantomspannungen erkennen,
+- mit **Multimeter** und **Zange** Spannung, Strom und Widerstand richtig messen,
+- jede Messung des **Installationstesters** Schritt für Schritt durchführen,
+- Messwerte **deuten** und typische Fehler daran erkennen.
+:::
+
+Die Grundlagen – Messabweichungen, TRMS, Messkategorien – stehen in der Lektion [Messtechnik](../01-grundlagen/07-messtechnik.mdx),
+die Grenzwerte in der [Erstprüfung](../03-pruefen/02-erstpruefung.mdx). Hier geht es um die Handgriffe.
+
+## Vor jeder Messung \{#vorbereitung}
+
+- **Messgerät passend wählen:** Messkategorie für den Einsatzort (Verteiler CAT III, Zählerplatz CAT IV).
+- **Messleitungen ansehen:** Isolierung unbeschädigt, Prüfspitzen mit Schutzkappen, Stecker fest.
+- **Selbsttest** bzw. Funktionsprüfung an einer bekannten Spannungsquelle.
+- **Messbereich und Buchsen** prüfen, bevor die Spitzen etwas berühren.
+- **Standort sichern:** trocken stehen, nicht über Kopf in offene Verteiler greifen, bei Bedarf Gesichtsschutz.
+
+## Zweipoliger Spannungsprüfer \{#spannungspruefer}
+
+So stellst du Spannungsfreiheit fest (3. Sicherheitsregel):
+
+1. **Selbsttest** des Prüfers (Taste bzw. Spitzen zusammenhalten – Anzeige des Durchgangs/Batterie).
+2. An einer **bekannten Spannung** prüfen, ob er anzeigt.
+3. An der Arbeitsstelle **allpolig** messen: jeder Leiter gegen jeden anderen.
+4. Sofort danach wieder an der bekannten Spannung prüfen – nur dann ist sicher, dass er die ganze Zeit funktioniert hat.
+
+Wie viele Messungen sind „allpolig“?
+
+| Anschluss | Leiter | Messungen |
+|---|---|---|
+| Wechselstrom | L, N, PE | 3 (L–N, L–PE, N–PE) |
+| Drehstrom mit N | L1, L2, L3, N, PE | **10** (jeder gegen jeden) |
+
+Viele Prüfer haben **zwei Tasten** für eine Lastzuschaltung: Sie bauen Phantomspannungen ab und erzeugen einen spürbaren
+Vibrationsalarm. Achtung: Mit Last gegen PE gemessen, kann der Prüfer einen **30-mA-RCD auslösen** – das ist kein Fehler
+der Anlage.
+
+## Multimeter \{#multimeter}
+
+| Messung | Buchsen | Wichtig |
+|---|---|---|
+| Spannung AC/DC | COM + V | Bereich AC bzw. DC wählen; bei Elektronik TRMS |
+| Spannung mit **LoZ** | COM + V, Modus LoZ | niederohmiger Eingang (einige kΩ) – Phantomspannungen brechen zusammen |
+| Widerstand, Durchgang, Diode | COM + Ω | **nur spannungsfrei**; parallele Zweige verfälschen das Ergebnis |
+| Strom | COM + A (abgesichert) | Messgerät in Reihe – im Netz unpraktisch und gefährlich; besser Zange |
+
+**Phantomspannung erkennen:** Ein abgeschalteter Leiter, der neben einem spannungsführenden liegt, zeigt am hochohmigen
+Multimeter oft 50–150 V. Mit LoZ oder Spannungsprüfer mit Last fällt die Anzeige auf wenige Volt. Echte Spannung bleibt.
+
+**Klassischer Unfall:** Messleitung steckt noch in der A-Buchse vom letzten Strommessen, dann wird Spannung gemessen –
+Kurzschluss durch das Messgerät. Gute Geräte warnen akustisch oder sperren die Buchse.
+
+## Stromzange \{#stromzange}
+
+- Die Zange umschließt **einen** Leiter. Um eine ganze Mantelleitung gelegt, heben sich Hin- und Rückstrom auf – Anzeige null.
+- Für Lastströme in Verteilern ist sie das Werkzeug der Wahl: jeder Außenleiter einzeln, **Schieflast** erkennen,
+  Auslastung eines LS beurteilen.
+- **Inrush**-Funktion misst den Einschaltstrom von Motoren und Netzteilen.
+- Um alle aktiven Leiter eines Stromkreises gelegt, zeigt sie den **Differenzstrom** – das ist der Einsatz der
+  Leckstromzange ([Fehlersuche](../03-pruefen/04-fehlersuche.mdx#rcd-ausloesung)).
+
+## Installationstester Schritt für Schritt \{#installationstester}
+
+### Niederohmmessung \{#niederohm}
+
+1. Anlage spannungsfrei, **Messleitungen nullen** (Spitzen kurzschließen, Kompensation starten).
+2. Eine Messleitung an die **PE-Schiene** im Verteiler – mit einer langen Messleitung (Kabeltrommel für Messungen).
+3. Mit der zweiten Spitze jeden **Schutzkontakt**, jedes Leuchtengehäuse, jeden PE an Festanschlüssen antasten.
+
+**Brückenmethode** ohne lange Messleitung: Im Verteiler **L und PE** des Stromkreises mit einer Prüfbrücke verbinden,
+dann an jeder Steckdose **L gegen PE** messen. Das Ergebnis ist die Summe aus Außenleiter und Schutzleiter. Brücke danach
+**unbedingt entfernen** und das im Ablauf abhaken.
+
+### Isolationsmessung \{#isolationsmessung}
+
+1. LS bzw. Hauptschalter **aus**, Spannungsfreiheit festgestellt.
+2. Verbraucher abschalten bzw. Stecker ziehen, Leuchtmittel mit Elektronik möglichst heraus, Überspannungsableiter ziehen.
+3. Prüfspannung **500 V** wählen.
+4. Im Verteiler am Abgang messen: **L gegen PE**, **N gegen PE**, und – wenn alle Verbraucher sicher ab sind – **L gegen N**.
+5. Die Neutralleiter einer RCD-Gruppe liegen auf einer gemeinsamen Schiene. Zeigt die Gruppe einen schlechten Wert,
+   N-Leiter einzeln abklemmen und so den Stromkreis finden.
+
+Neuanlagen zeigen typisch **über 200 MΩ** oder die Anzeige „> Messbereich“. Werte im einstelligen MΩ-Bereich verdienen
+einen genaueren Blick, auch wenn sie den Grenzwert von 1 MΩ einhalten.
+
+### Schleifenimpedanz \{#zs-messen}
+
+1. Spannung einschalten, Netzstecker-Adapter des Testers in die **entfernteste** Steckdose des Stromkreises.
+2. Hinter einem RCD den Modus **ohne Auslösung** wählen (kleiner Prüfstrom, längere Messzeit) – sonst fällt der RCD.
+3. Ablesen: $$Z_s$$ (L–PE) und der daraus berechnete Kurzschlussstrom $$I_k$$.
+4. Zusätzlich **Netzimpedanz** L–N messen – der höhere Kurzschlussstrom zählt für das Schaltvermögen.
+5. Bewerten: Tester auf Schutzorgan (z. B. B16) einstellen oder selbst mit der [2/3-Regel](../02-errichten/04-kurzschluss-selektivitaet.mdx#zwei-drittel) vergleichen.
+
+### RCD-Prüfung \{#rcd-messen}
+
+1. RCD-Typ und $$I_{\Delta n}$$ am Tester einstellen (z. B. Typ A, 30 mA).
+2. Messung mit $$I_{\Delta n}$$ – Auslösezeit $$t_A$$ ablesen, nacheinander mit **positiver und negativer Halbwelle**
+   (0° und 180°), weil die Auslösung je nach Polarität verschieden sein kann.
+3. **Rampe**: Auslösestrom $$I_A$$ zwischen 50 und 100 % von $$I_{\Delta n}$$.
+4. **Berührungsspannung** $$U_B$$ wird mit angezeigt.
+5. Zum Schluss die **Prüftaste** betätigen.
+
+### Drehfeld und Erdung \{#drehfeld-messen}
+
+- **Drehfeld:** CEE-Adapter einstecken – Anzeige „rechts“ bzw. 1-2-3. Bei „links“ zwei Außenleiter an der Steckdose tauschen,
+  nicht am Verteiler, sonst stimmen andere Abgänge nicht mehr.
+- **Erdungswiderstand** im TT-System: über die Schleife L–PE oder mit Hilfserder und Sonde ([Erdungsmessung](../02-errichten/05-erdung-potentialausgleich.mdx#messung)).
+
+## Typische Messwerte \{#typische-werte}
+
+Richtwerte für eine neue Wohnung im TN-Netz:
+
+| Messung | typischer Wert | auffällig |
+|---|---|---|
+| Spannung L–N | 225–240 V | unter 207 oder über 253 V |
+| Spannung N–PE | unter 2 V | über 10 V |
+| Niederohm Schutzleiter | 0,1–0,8 Ω je Stromkreis | deutlich über dem rechnerischen Wert |
+| Isolationswiderstand | über 200 MΩ | einstellige MΩ |
+| Schleifenimpedanz $$Z_s$$ | 0,4–1,5 Ω | über 1,92 Ω bei B16 |
+| Kurzschlussstrom $$I_k$$ | 150–600 A | unter 120 A bei B16 |
+| RCD-Auslösezeit bei $$I_{\Delta n}$$ | 15–40 ms | über 300 ms |
+| RCD-Auslösestrom | 18–27 mA (bei 30 mA) | unter 15 mA – Ableitströme |
+| Berührungsspannung $$U_B$$ | unter 2 V | über 50 V |
+
+## Messwert-Check \{#messwert-check}
+
+Gib die drei Spannungen ein, die du an einer Schutzkontaktsteckdose gemessen hast – der Check bewertet die Kombination:
+
+<MesswertCheck />
+
+## Messen am Motor \{#motor}
+
+1. **Spannungsfrei** schalten, Motorleitung am Klemmbrett abklemmen, Brücken (Stern/Dreieck) lösen.
+2. **Wicklungswiderstände** U1–U2, V1–V2, W1–W2 mit dem Ohmmeter: Sie müssen **gleich** sein. Ein deutlich kleinerer Wert
+   deutet auf einen Windungsschluss.
+3. **Isolationswiderstand** jeder Wicklung gegen das Gehäuse (500 V) und der Wicklungen gegeneinander.
+4. Im Betrieb mit der **Zange**: Ströme in allen drei Außenleitern etwa gleich und höchstens beim Bemessungsstrom.
+   Ungleiche Ströme: Spannungsunsymmetrie, Wicklungsfehler oder schlechte Klemme.
+
+## Typische Fehler \{#typische-fehler}
+
+- Spannungsprüfer nach der Messung nicht erneut testen.
+- Mit dem hochohmigen Multimeter „Spannungsfreiheit“ feststellen.
+- Isolationsmessung mit gesteckten Geräten – der Wert ist schlecht, und die Elektronik ist kaputt.
+- Prüfbrücke der Niederohmmessung im Verteiler vergessen.
+- Schleifenimpedanz hinter dem RCD im normalen Modus messen und die Auslösung für einen Anlagenfehler halten.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Spannungsfreiheit: Prüfer testen – allpolig messen (bei Drehstrom 10 Messungen) – Prüfer erneut testen.
+- Phantomspannungen verschwinden mit LoZ oder Lastzuschaltung; Strom besser mit der Zange.
+- Installationstester: Niederohm (genullt, Brückenmethode), Isolation 500 V, Zs ohne Auslösung, RCD mit 0°/180° und Rampe, Drehfeld.
+- Werte kennen, um Auffälligkeiten zu erkennen – nicht nur Grenzwerte.
+
+<Quiz fragen={fragen} titel="Quiz: Messen in der Praxis" />

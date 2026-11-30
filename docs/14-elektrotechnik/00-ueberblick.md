@@ -50,7 +50,14 @@ gilt immer die **aktuelle Fassung** der Norm und der Technischen Anschlussbeding
 3. [Wiederholungsprüfung](./03-pruefen/03-wiederholungspruefung.mdx) – Anlagen, Geräte, DGUV Vorschrift 3
 4. [Fehlersuche](./03-pruefen/04-fehlersuche.mdx) – systematisch vorgehen, typische Fehlerbilder
 
-**🧮 [Rechner](./04-rechner.mdx)** – Spannungsfall, Leiterauswahl, Abschaltbedingung und Kompensation an einem Ort.
+**4. Praxis auf der Baustelle**
+
+1. [Messen in der Praxis](./04-praxis/01-messen-in-der-praxis.mdx) – Spannungsprüfer, Multimeter, Zange, Installationstester Schritt für Schritt, Messwert-Check
+2. [Vom Verteiler zur Steckdose](./04-praxis/02-verteiler-bis-steckdose.mdx) – verlegen, klemmen, Steckdosen, Lichtschaltungen zum Ausprobieren
+3. [Verteiler und Schaltschrank bauen](./04-praxis/03-verteiler-schaltschrank.mdx) – DIN EN 61439, Aufbau, N-Zuordnung, Stückprüfung, Industrie
+4. [Altbau und Zweidrahtleitungen](./04-praxis/04-altbau.mdx) – klassische Nullung, Bestandsschutz, Nachrüsten, Aluminium, Sanierung
+
+**🧮 [Rechner](./05-rechner.mdx)** – Spannungsfall, Leiterauswahl, Abschaltbedingung, Kompensation und Messwert-Check an einem Ort.
 
 Querverbindung: Die Rechenlogik der Rechner ist mit **automatisierten Tests** abgesichert – nach denselben Prinzipien wie
 in der [Testautomation](../02-testautomation/00-ueberblick.md).

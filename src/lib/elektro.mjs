@@ -188,3 +188,49 @@ export function kompensation({p, cosIst, cosZiel, spannung, schaltung = 'dreieck
   const c = qc / (teiler * omega * spannung ** 2);
   return {qc, c, sVorher: p / cosIst, sNachher: p / cosZiel};
 }
+
+/**
+ * Bewertet die drei Spannungsmessungen an einer Schutzkontaktsteckdose (L–N, L–PE, N–PE).
+ * Liefert {zustand: 'aus' | 'ok' | 'warnung' | 'gefahr', befund, massnahme, hinweis?}.
+ * Grundlage: Nennspannung 230 V, zulässiges Band ±10 % (207–253 V).
+ * Hinweis: Bei Schutzkontaktsteckdosen ist die Lage von L und N in Deutschland nicht festgelegt.
+ */
+export function bewerteSteckdose({uLN, uLPE, uNPE, last = false}) {
+  for (const [name, wert] of [['L–N', uLN], ['L–PE', uLPE], ['N–PE', uNPE]]) {
+    pruefeZahl(`Spannung ${name}`, wert, {ohneNull: false});
+  }
+  const netz = (u) => u >= 180 && u <= 270;   // eindeutig "Netzspannung liegt an"
+  const klein = (u) => u < 15;                // praktisch keine Spannung
+  const imBand = (u) => u >= 207 && u <= 253;
+
+  if (klein(uLN) && klein(uLPE) && klein(uNPE)) {
+    return {zustand: 'aus', befund: 'Keine Spannung an der Steckdose.', massnahme: 'LS-Schalter, RCD und Sicherung prüfen; dann Klemmen in der vorgeschalteten Dose.'};
+  }
+  if (uLN > 300 || uLPE > 300 || uNPE > 300) {
+    return {zustand: 'gefahr', befund: 'Spannung über 300 V – an der Steckdose liegen zwei Außenleiter, oder der Neutralleiter im Drehstromnetz ist unterbrochen.', massnahme: 'Sofort abschalten, Verbraucher trennen, Hausanschluss und N-Klemmen prüfen lassen.'};
+  }
+  if (klein(uLN) && netz(uLPE) && netz(uNPE)) {
+    return {zustand: 'gefahr', befund: 'Der Schutzkontakt führt gegenüber beiden Polen Spannung – entweder sind Außenleiter und Schutzleiter vertauscht, oder der Neutralleiter ist unterbrochen und eingeschaltete Verbraucher ziehen ihn auf Außenleiterpotential.', massnahme: 'Sofort spannungsfrei schalten. Schutzkontakt gegen eine sichere Erde (Heizkörper, Wasserrohr) messen und Anschlüsse von Steckdose bis Verteiler prüfen.'};
+  }
+  if (netz(uLN) && klein(uLPE) && netz(uNPE)) {
+    return {zustand: 'ok', befund: 'L und N liegen andersherum als angenommen – bei Schutzkontaktsteckdosen zulässig, weil die Lage nicht festgelegt ist.', massnahme: 'Für Steckdosen nichts zu tun. Bei Festanschlüssen, Schaltern und Lampenfassungen muss dagegen der Außenleiter an der richtigen Klemme liegen.'};
+  }
+  if (netz(uLN) && uLPE < uLN - 20 && uNPE < uLN - 20) {
+    return {zustand: 'gefahr', befund: 'Zwischen L und N liegt Spannung, gegen den Schutzkontakt aber deutlich weniger – der Schutzleiter fehlt oder ist unterbrochen. Zwischenwerte sind Phantomspannungen hochohmiger Messgeräte.', massnahme: 'Steckdose nicht benutzen. Schutzleiter von der Steckdose bis zur PE-Schiene verfolgen (Niederohmmessung). In Altbauten: Leitung ohne Schutzleiter? Siehe Lektion Altbau.'};
+  }
+  if (netz(uLN) && netz(uLPE)) {
+    if (!imBand(uLN)) {
+      const zuHoch = uLN > 253;
+      return {zustand: 'warnung', befund: `Netzspannung ${zuHoch ? 'über' : 'unter'} dem Toleranzband 207–253 V.`, massnahme: zuHoch ? 'Messung an anderen Außenleitern wiederholen – Verdacht auf Neutralleiterunterbrechung oder Netzproblem (Netzbetreiber).' : 'Spannung ohne Last messen: Sinkt sie nur unter Last, ist der Spannungsfall zu groß (lange Leitung, lose Klemme).'};
+    }
+    if (uNPE > 10) {
+      return {zustand: 'warnung', befund: `Zwischen N und PE liegen ${uNPE} V – deutlich mehr als die üblichen wenigen Volt.`, massnahme: 'Hohe Last auf dem Stromkreis, lose N-Klemme oder N über einen anderen Stromkreis geführt. N-Klemmen prüfen, Last abschalten und erneut messen.'};
+    }
+    const ergebnis = {zustand: 'ok', befund: 'Spannungen plausibel: L–N und L–PE im Toleranzband, kaum Spannung zwischen N und PE.', massnahme: 'Weiter mit Schleifenimpedanz und RCD-Prüfung.'};
+    if (last && uNPE < 0.2) {
+      ergebnis.hinweis = 'Unter Last ist N–PE genau null. Das kann auf eine Verbindung von N und PE kurz vor der Steckdose hindeuten – etwa eine klassische Nullung im Altbau. Steckdose öffnen und nachsehen.';
+    }
+    return ergebnis;
+  }
+  return {zustand: 'warnung', befund: 'Unplausible Kombination der Messwerte.', massnahme: 'Messgerät an einer bekannten Steckdose prüfen, Messung wiederholen und dabei die Prüfspitzen sicher kontaktieren.'};
+}

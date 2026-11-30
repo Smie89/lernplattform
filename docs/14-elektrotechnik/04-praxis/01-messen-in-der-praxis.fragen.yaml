@@ -1,0 +1,149 @@
+# Fragen zur Lektion "Messen in der Praxis"
+
+- id: et-mp-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie viele Messungen braucht es, um an einem Drehstromanschluss mit L1, L2, L3, N und PE allpolig die Spannungsfreiheit festzustellen?"
+  optionen:
+    - "3"
+    - "5"
+    - "10"
+    - "4"
+  richtig: [2]
+  erklaerung: "Jeder Leiter gegen jeden anderen: 5 · 4 / 2 = 10 Messungen."
+  artikel: "#spannungspruefer"
+  tags: [elektrotechnik, spannungsfreiheit]
+
+- id: et-mp-002
+  typ: reihenfolge
+  schwierigkeit: 1
+  frage: "Bringe das Feststellen der Spannungsfreiheit in die richtige Reihenfolge."
+  elemente:
+    - "Selbsttest des Spannungsprüfers"
+    - "Prüfer an bekannter Spannung testen"
+    - "An der Arbeitsstelle allpolig messen"
+    - "Prüfer erneut an bekannter Spannung testen"
+  erklaerung: "Nur der Test danach beweist, dass der Prüfer während der Messung funktioniert hat."
+  artikel: "#spannungspruefer"
+  tags: [elektrotechnik, spannungspruefer]
+
+- id: et-mp-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Multimeter zeigt an einem abgeschalteten Leiter 87 V. Im LoZ-Modus sind es 3 V. Was liegt vor?"
+  optionen:
+    - "Eine gefährliche Spannung"
+    - "Eine Phantomspannung durch kapazitive Kopplung"
+    - "Ein defektes Messgerät"
+    - "Eine Neutralleiterunterbrechung"
+  richtig: [1]
+  erklaerung: "Die eingekoppelte Spannung hat keine Leistung und bricht unter Last zusammen. Eine echte Spannung bliebe stehen."
+  artikel: "#multimeter"
+  tags: [elektrotechnik, phantomspannung]
+
+- id: et-mp-004
+  typ: single
+  schwierigkeit: 1
+  frage: "Warum zeigt eine Stromzange um eine ganze NYM-Leitung 3×1,5 mm² bei laufendem Verbraucher fast null?"
+  optionen:
+    - "Die Zange ist defekt."
+    - "Hin- und Rückstrom heben sich im Wandler auf."
+    - "Mantelleitungen schirmen das Magnetfeld ab."
+    - "Der Strom ist zu klein."
+  richtig: [1]
+  erklaerung: "Für den Laststrom muss die Zange einen einzelnen Leiter umschließen. Um alle aktiven Leiter misst sie den Differenzstrom."
+  artikel: "#stromzange"
+  tags: [elektrotechnik, stromzange]
+
+- id: et-mp-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie funktioniert die Brückenmethode bei der Niederohmmessung?"
+  optionen:
+    - "N und PE an der Steckdose brücken und im Verteiler messen"
+    - "L und PE des Stromkreises im Verteiler brücken und an jeder Steckdose L gegen PE messen"
+    - "Zwei Steckdosen mit einer Verlängerung verbinden"
+    - "Den RCD überbrücken"
+  richtig: [1]
+  erklaerung: "Gemessen wird R(L) + R(PE). Die Brücke danach unbedingt entfernen."
+  artikel: "#niederohm"
+  tags: [elektrotechnik, niederohm]
+
+- id: et-mp-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Die Schleifenimpedanzmessung löst den 30-mA-RCD aus. Was ist der Grund?"
+  optionen:
+    - "Die Anlage hat einen Isolationsfehler."
+    - "Der Messstrom L–PE ist größer als 30 mA; hinter RCDs misst man im Modus ohne Auslösung."
+    - "Der RCD ist defekt."
+    - "Die Leitung ist zu lang."
+  richtig: [1]
+  erklaerung: "Der Messstrom fließt über PE zurück – für den RCD ist das ein Differenzstrom."
+  artikel: "#zs-messen"
+  tags: [elektrotechnik, schleifenimpedanz]
+
+- id: et-mp-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum misst man die RCD-Auslösezeit mit positiver und negativer Halbwelle?"
+  optionen:
+    - "Weil die Norm zwei Werte für das Protokoll verlangt, die gleich sein müssen"
+    - "Weil das Auslöseverhalten von der Polarität des Fehlerstroms abhängen kann"
+    - "Um den RCD zu schonen"
+    - "Um das Drehfeld zu prüfen"
+  richtig: [1]
+  erklaerung: "Der ungünstigere Wert zählt."
+  artikel: "#rcd-messen"
+  tags: [elektrotechnik, rcd-pruefung]
+
+- id: et-mp-008
+  typ: single
+  schwierigkeit: 3
+  frage: "An einer Steckdose messen Sie L–N 230 V, L–PE 0 V, N–PE 0 V. Was bedeutet das?"
+  optionen:
+    - "Alles in Ordnung"
+    - "Schutzleiter fehlt oder ist unterbrochen"
+    - "L und N vertauscht"
+    - "Neutralleiter unterbrochen"
+  richtig: [1]
+  erklaerung: "Der Schutzkontakt hat keine Verbindung zum Netz-Bezugspotential – er hängt in der Luft."
+  artikel: "#messwert-check"
+  tags: [elektrotechnik, steckdose, fehler]
+
+- id: et-mp-009
+  typ: single
+  schwierigkeit: 3
+  frage: "An einer Steckdose: L–N 0 V, L–PE 230 V, N–PE 230 V. Welche Ursachen kommen in Frage?"
+  optionen:
+    - "Nur ein ausgeschalteter LS"
+    - "Außenleiter und Schutzleiter vertauscht – oder N unterbrochen bei eingeschalteten Verbrauchern"
+    - "Alles normal bei Schutzkontaktsteckdosen"
+    - "Ein zu kleiner Querschnitt"
+  richtig: [1]
+  erklaerung: "Beides ist gefährlich: Sofort spannungsfrei schalten und den Schutzkontakt gegen eine sichere Erde messen."
+  artikel: "#messwert-check"
+  tags: [elektrotechnik, steckdose, gefahr]
+
+- id: et-mp-010
+  typ: single
+  schwierigkeit: 2
+  frage: "Die drei Wicklungswiderstände eines Motors betragen 2,4 Ω, 2,4 Ω und 1,6 Ω. Was deutet das an?"
+  optionen:
+    - "Normale Toleranz"
+    - "Windungsschluss in der dritten Wicklung"
+    - "Falsche Drehrichtung"
+    - "Zu hoher Isolationswiderstand"
+  richtig: [1]
+  erklaerung: "Die Wicklungen eines Drehstrommotors sind gleich aufgebaut. Ein deutlich kleinerer Wert heißt: Windungen sind kurzgeschlossen."
+  artikel: "#motor"
+  tags: [elektrotechnik, motor, messen]
+
+- id: et-mp-011
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Zeigt der Drehfeldtester an einer CEE-Steckdose ein Linksdrehfeld, tauscht man am besten zwei Außenleiter an der Einspeisung des Verteilers."
+  richtig: [1]
+  erklaerung: "Falsch – dann stimmen alle anderen Abgänge nicht mehr. Getauscht wird an der betroffenen Steckdose bzw. ihrer Zuleitung."
+  artikel: "#drehfeld-messen"
+  tags: [elektrotechnik, drehfeld]
