@@ -140,6 +140,136 @@ export function MultimeterBuchsen() {
   );
 }
 
+// ---------- Multimeter am Bauteil ----------
+
+/*
+ * Kleiner Gleichstromkreis: 12-V-Quelle links, Widerstand 24 Ω rechts (x = 320, y 70–130).
+ * Unterhalb des Widerstands liegt die Trennstelle (y 150–180) für Strommessung und Abklemmen.
+ */
+const AB = {
+  oben: [320, 70],
+  unten: [320, 130],
+  trennOben: [320, 150],
+  trennUnten: [320, 180],
+};
+const BUCHSE_KLEIN = {A: 150, COM: 190, 'VΩ': 230};
+
+const AM_BAUTEIL = {
+  Spannung: {
+    stellung: 'V⎓', rot: 'VΩ', wert: '12,0', einheit: 'V', ziele: [AB.oben, AB.unten], offen: false, quelle: true,
+    text: <>Parallel zum Bauteil: Prüfspitzen an <strong>beide Anschlüsse</strong>, der Stromkreis bleibt geschlossen und unverändert. Rot an die Seite zum Pluspol, sonst zeigt die Anzeige ein Minus.</>,
+  },
+  Strom: {
+    stellung: 'A⎓', rot: 'A', wert: '0,50', einheit: 'A', ziele: [AB.trennOben, AB.trennUnten], offen: true, quelle: true,
+    text: <>In Reihe: Stromkreis <strong>auftrennen</strong> (Klemme lösen), die Messleitungen schließen die Lücke wieder. Jetzt fließt der ganze Strom durch das Messgerät – 12 V / 24 Ω = 0,5 A.</>,
+  },
+  Widerstand: {
+    stellung: 'Ω', rot: 'VΩ', wert: '24,0', einheit: 'Ω', ziele: [AB.oben, AB.unten], offen: true, quelle: false,
+    text: <>Quelle aus und das Bauteil <strong>einseitig abklemmen</strong> – sonst misst man parallele Zweige mit. Das Multimeter schickt einen eigenen kleinen Messstrom durch das Bauteil.</>,
+  },
+  'Fehler: A-Buchse': {
+    stellung: 'A⎓', rot: 'A', wert: 'FUSE', einheit: '', ziele: [AB.oben, AB.unten], offen: false, quelle: true, fehler: true,
+    text: <>Rot steckt noch in der <strong>A-Buchse</strong>, gemessen wird aber parallel: Der Strommesseingang hat fast 0 Ω – das ist ein <strong>Kurzschluss</strong> über das Messgerät. Im Hausnetz kann das einen Lichtbogen auslösen; die Gerätesicherung muss ihn abschalten.</>,
+  },
+};
+
+/** Messleitung von einer Buchse unten am Gerät, rechts herum zum Messpunkt. */
+function Kabel({von, bis, seite, tiefe, farbe}) {
+  const [bx, by] = von;
+  const [tx, ty] = bis;
+  return (
+    <g>
+      <path
+        d={`M${bx},${by} C${bx},${by + tiefe} ${seite},${by + tiefe} ${seite},${by - 25} L${seite},${ty + 16} Q${seite},${ty} ${tx + 9},${ty}`}
+        fill="none"
+        stroke={farbe}
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      {/* Prüfspitze */}
+      <line x1={tx + 9} y1={ty} x2={tx + 2} y2={ty} stroke="#bdbdbd" strokeWidth="3" strokeLinecap="round" />
+      <circle cx={bx} cy={by} r="5" fill={farbe} />
+    </g>
+  );
+}
+
+export function MultimeterAmBauteil() {
+  const [aktiv, setAktiv] = useState('Spannung');
+  const m = AM_BAUTEIL[aktiv];
+  const [zRot, zSchwarz] = m.ziele;
+  const blass = m.quelle ? 1 : 0.35;
+  const strom = m.quelle && aktiv !== 'Widerstand';
+  return (
+    <Abbildung
+      reiter={Object.keys(AM_BAUTEIL)}
+      aktiv={aktiv}
+      setAktiv={setAktiv}
+      viewBox="0 0 400 345"
+      breite={420}
+      label={`Multimeter am Bauteil: ${aktiv}`}
+      unterschrift={<><strong>{aktiv}:</strong> {m.text}</>}
+    >
+      {/* Stromfluss */}
+      {strom && !m.fehler && (
+        <Pfad punkte={m.offen
+          ? [[320, 150], [320, 40], [50, 40], [50, 200], [320, 200], [320, 180]]
+          : [[320, 40], [50, 40], [50, 200], [320, 200], [320, 40]]}
+        />
+      )}
+      {m.fehler && <Pfad punkte={[[320, 70], [320, 40], [50, 40], [50, 200], [320, 200], [320, 130]]} farbe={FARBE.GEFAHR} />}
+
+      {/* Quelle */}
+      <g opacity={blass}>
+        <line x1="50" y1="40" x2="50" y2="106" stroke="currentColor" strokeWidth="2.5" />
+        <line x1="50" y1="124" x2="50" y2="200" stroke="currentColor" strokeWidth="2.5" />
+        <line x1="32" y1="106" x2="68" y2="106" stroke="currentColor" strokeWidth="2.5" />
+        <line x1="41" y1="124" x2="59" y2="124" stroke="currentColor" strokeWidth="6" />
+        <T x={74} y={104} groesse={14} fett>+</T>
+        <T x={74} y={130} groesse={14} fett>−</T>
+        <T x={28} y={120} anker="end" groesse={12}>12 V</T>
+      </g>
+      {!m.quelle && <T x={74} y={160} groesse={11} farbe={FARBE.GEFAHR}>Quelle aus</T>}
+
+      {/* Leitungen */}
+      <polyline points="50,40 320,40 320,70" fill="none" stroke="currentColor" strokeWidth="2.5" />
+      <polyline points={m.offen ? '320,130 320,150' : '320,130 320,200'} fill="none" stroke="currentColor" strokeWidth="2.5" />
+      <polyline points={`${m.offen ? '320,180 ' : ''}320,200 50,200`} fill="none" stroke="currentColor" strokeWidth="2.5" />
+      {m.offen && (
+        <g>
+          <Klemme x={320} y={150} />
+          <Klemme x={320} y={180} />
+          {aktiv === 'Widerstand' && <T x={312} y={170} anker="end" groesse={11} farbe={FARBE.GEFAHR}>abgeklemmt</T>}
+          {aktiv === 'Strom' && <T x={312} y={170} anker="end" groesse={11}>aufgetrennt</T>}
+        </g>
+      )}
+
+      {/* Bauteil */}
+      <rect x="310" y="70" width="20" height="60" rx="2" fill="var(--ifm-background-color)" stroke="currentColor" strokeWidth="2.5" />
+      <T x={300} y={97} anker="end" groesse={12} fett>R</T>
+      <T x={300} y={113} anker="end" groesse={11}>24 Ω</T>
+      <Punkt x={320} y={70} />
+      <Punkt x={320} y={130} />
+      {m.fehler && <T x={185} y={125} anker="middle" groesse={15} fett farbe={FARBE.GEFAHR}>Kurzschluss!</T>}
+
+      {/* Multimeter */}
+      <rect x="110" y="215" width="160" height="105" rx="12" fill="#f2b632" stroke="#9a6d00" strokeWidth="2" />
+      <rect x="118" y="222" width="144" height="91" rx="8" fill="#37474f" />
+      <Anzeige x={127} y={229} b={126} wert={m.wert} einheit={m.einheit} />
+      <text x="190" y="276" fontSize="12" textAnchor="middle" fill="#eceff1">Schalter: <tspan fill="#ffd54f" fontWeight="700">{m.stellung}</tspan></text>
+      {Object.entries(BUCHSE_KLEIN).map(([name, x]) => (
+        <g key={name}>
+          <text x={x} y="292" fontSize="10" textAnchor="middle" fill="#eceff1">{name}</text>
+          <circle cx={x} cy="303" r="6" fill="#111" stroke={name === 'COM' ? '#bbb' : '#e57373'} strokeWidth="2" />
+        </g>
+      ))}
+
+      {/* Messleitungen: Rot außen, Schwarz innen – so kreuzen sie sich nicht */}
+      <Kabel von={[BUCHSE_KLEIN.COM, 303]} bis={zSchwarz} seite={355} tiefe={26} farbe={FARBE.SCHWARZ} />
+      <Kabel von={[BUCHSE_KLEIN[m.rot], 303]} bis={zRot} seite={380} tiefe={40} farbe={FARBE.ROT} />
+    </Abbildung>
+  );
+}
+
 // ---------- Stromzange ----------
 
 const ZANGE = {

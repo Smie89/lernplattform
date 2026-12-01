@@ -6,7 +6,7 @@ tags: [elektrotechnik, messen, installationstester, multimeter, praxis]
 
 import Quiz from '@site/src/components/Quiz';
 import {MesswertCheck} from '@site/src/components/Elektro/Rechner';
-import {SteckdoseMessen, MultimeterBuchsen, StromzangeBild, Messaufbau} from '@site/src/components/Elektro/MessenBilder';
+import {SteckdoseMessen, MultimeterBuchsen, MultimeterAmBauteil, StromzangeBild, Messaufbau} from '@site/src/components/Elektro/MessenBilder';
 import fragen from './01-messen-in-der-praxis.fragen.yaml';
 
 # Messen in der Praxis
@@ -62,6 +62,10 @@ der Anlage.
 | Spannung mit **LoZ** | COM + V, Modus LoZ | niederohmiger Eingang (einige kΩ) – Phantomspannungen brechen zusammen |
 | Widerstand, Durchgang, Diode | COM + Ω | **nur spannungsfrei**; parallele Zweige verfälschen das Ergebnis |
 | Strom | COM + A (abgesichert) | Messgerät in Reihe – im Netz unpraktisch und gefährlich; besser Zange |
+
+So hängen die Messleitungen am Bauteil – hier an einem einfachen Gleichstromkreis mit 12 V und einem Widerstand:
+
+<MultimeterAmBauteil />
 
 **Phantomspannung erkennen:** Ein abgeschalteter Leiter, der neben einem spannungsführenden liegt, zeigt am hochohmigen
 Multimeter oft 50–150 V. Mit LoZ oder Spannungsprüfer mit Last fällt die Anzeige auf wenige Volt. Echte Spannung bleibt.
