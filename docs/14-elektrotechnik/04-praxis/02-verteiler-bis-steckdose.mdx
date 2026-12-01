@@ -7,6 +7,7 @@ tags: [elektrotechnik, installation, steckdose, schaltungen, klemmen, praxis]
 import Quiz from '@site/src/components/Quiz';
 import Schaltungen from '@site/src/components/Elektro/Schaltungen';
 import fragen from './02-verteiler-bis-steckdose.fragen.yaml';
+import {Installationszonen, SteckdoseAnschliessen} from '@site/src/components/Elektro/PraxisBilder';
 
 # Vom Verteiler zur Steckdose
 
@@ -36,6 +37,8 @@ flowchart TB
 3. **Verlegen, Dosen setzen, anschließen, prüfen, beschriften.**
 
 ## Leitungen verlegen \{#verlegen}
+
+<Installationszonen />
 
 | Verlegung | Praxis |
 |---|---|
@@ -80,6 +83,8 @@ Klemmen, die dafür nicht vorgesehen sind. Immer mit der passenden Presszange **
 Nach dem Klemmen: **Zugprobe** an jedem Leiter.
 
 ## Steckdose anschließen \{#steckdose}
+
+<SteckdoseAnschliessen />
 
 1. Spannungsfreiheit feststellen (Neubau: Verteiler noch spannungsfrei, trotzdem messen).
 2. **PE** (grün-gelb) an die Schutzkontaktklemme – etwas länger lassen als L und N, damit er beim Herausreißen zuletzt abreißt.

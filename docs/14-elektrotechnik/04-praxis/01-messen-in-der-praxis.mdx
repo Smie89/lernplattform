@@ -6,6 +6,7 @@ tags: [elektrotechnik, messen, installationstester, multimeter, praxis]
 
 import Quiz from '@site/src/components/Quiz';
 import {MesswertCheck} from '@site/src/components/Elektro/Rechner';
+import {SteckdoseMessen, MultimeterBuchsen, StromzangeBild, Messaufbau} from '@site/src/components/Elektro/MessenBilder';
 import fragen from './01-messen-in-der-praxis.fragen.yaml';
 
 # Messen in der Praxis
@@ -38,6 +39,8 @@ So stellst du Spannungsfreiheit fest (3. Sicherheitsregel):
 3. An der Arbeitsstelle **allpolig** messen: jeder Leiter gegen jeden anderen.
 4. Sofort danach wieder an der bekannten Spannung prüfen – nur dann ist sicher, dass er die ganze Zeit funktioniert hat.
 
+<SteckdoseMessen />
+
 Wie viele Messungen sind „allpolig“?
 
 | Anschluss | Leiter | Messungen |
@@ -50,6 +53,8 @@ Vibrationsalarm. Achtung: Mit Last gegen PE gemessen, kann der Prüfer einen **3
 der Anlage.
 
 ## Multimeter \{#multimeter}
+
+<MultimeterBuchsen />
 
 | Messung | Buchsen | Wichtig |
 |---|---|---|
@@ -66,6 +71,8 @@ Kurzschluss durch das Messgerät. Gute Geräte warnen akustisch oder sperren die
 
 ## Stromzange \{#stromzange}
 
+<StromzangeBild />
+
 - Die Zange umschließt **einen** Leiter. Um eine ganze Mantelleitung gelegt, heben sich Hin- und Rückstrom auf – Anzeige null.
 - Für Lastströme in Verteilern ist sie das Werkzeug der Wahl: jeder Außenleiter einzeln, **Schieflast** erkennen,
   Auslastung eines LS beurteilen.
@@ -74,6 +81,10 @@ Kurzschluss durch das Messgerät. Gute Geräte warnen akustisch oder sperren die
   Leckstromzange ([Fehlersuche](../03-pruefen/04-fehlersuche.mdx#rcd-ausloesung)).
 
 ## Installationstester Schritt für Schritt \{#installationstester}
+
+So fließt der Prüfstrom bei den vier wichtigsten Messungen – wähle die Messung:
+
+<Messaufbau />
 
 ### Niederohmmessung \{#niederohm}
 

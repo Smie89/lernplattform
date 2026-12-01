@@ -6,6 +6,7 @@ tags: [elektrotechnik, verteiler, schaltschrank, din-en-61439, praxis]
 
 import Quiz from '@site/src/components/Quiz';
 import fragen from './03-verteiler-schaltschrank.fragen.yaml';
+import {VerteilerAufbau} from '@site/src/components/Elektro/PraxisBilder';
 
 # Verteiler und Schaltschrank bauen
 
@@ -69,6 +70,8 @@ Eine bewährte Anordnung im Wohnungsverteiler, von oben nach unten:
 6. **Reserve**
 
 ### Neutralleiter richtig zuordnen \{#neutralleiter}
+
+<VerteilerAufbau />
 
 Der häufigste Verdrahtungsfehler im Verteiler: Der N eines Stromkreises landet auf der N-Klemme eines **anderen** RCD.
 Dann lösen RCDs bei Last in fremden Stromkreisen aus ([Fehlersuche](../03-pruefen/04-fehlersuche.mdx#rcd-ausloesung)).

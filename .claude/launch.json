@@ -4,8 +4,27 @@
     {
       "name": "lernplattform",
       "runtimeExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
-      "runtimeArgs": ["run", "serve", "--", "--port", "3000", "--no-open"],
+      "runtimeArgs": [
+        "run",
+        "serve",
+        "--",
+        "--port",
+        "3000",
+        "--no-open"
+      ],
       "port": 3000
+    },
+    {
+      "name": "dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/@docusaurus/core/bin/docusaurus.mjs",
+        "start",
+        "--port",
+        "3002",
+        "--no-open"
+      ],
+      "port": 3002
     }
   ]
 }
