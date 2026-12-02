@@ -5,6 +5,7 @@ tags: [elektrotechnik, wechselstrom, impedanz, blindleistung, kompensation]
 ---
 
 import Quiz from '@site/src/components/Quiz';
+import {RlcSimulator} from '@site/src/components/Elektro/Simulationen';
 import {KompensationRechner} from '@site/src/components/Elektro/Rechner';
 import fragen from './03-wechselstrom.fragen.yaml';
 
@@ -75,6 +76,13 @@ $$
 
 In der **Reihenschaltung** addiert man Widerstände komplex, in der **Parallelschaltung** Leitwerte
 ($$\underline{Y} = 1/\underline{Z} = G + jB$$).
+
+### Selbst ausprobieren \{#rlc-simulator}
+
+Verändere R, L, C und die Frequenz und beobachte Zeigerbild, Phasenverschiebung und Strom. Bei der Resonanz heben sich
+$$U_L$$ und $$U_C$$ auf – einzeln können sie aber weit über der Netzspannung liegen.
+
+<RlcSimulator />
 
 ## Leistung \{#leistung}
 

@@ -5,6 +5,7 @@ tags: [ki, llm, halluzinationen, rag]
 ---
 
 import Quiz from '@site/src/components/Quiz';
+import {TemperaturSim} from '@site/src/components/Simulation/IT';
 import fragen from './02-large-language-models.fragen.yaml';
 
 # Wie Large Language Models funktionieren
@@ -75,6 +76,13 @@ Das Modell wählt nicht immer das wahrscheinlichste Token – es **zieht** aus d
 :::warning[Gleiche Frage, andere Antwort]
 LLM-Ausgaben sind **nicht deterministisch** – dieselbe Eingabe kann unterschiedliche Antworten liefern. Für Tests heißt das: Ein einzelner erfolgreicher Versuch beweist wenig. Wie man solche Systeme testet, zeigt [KI-Systeme testen](./06-ki-systeme-testen.mdx#llm-testen).
 :::
+
+### Selbst ausprobieren \{#temperatur-simulator}
+
+Das Modell hat für das nächste Wort Rohwerte berechnet. Verändere Temperatur und Top-p und lass dieselbe Frage zehnmal
+beantworten.
+
+<TemperaturSim />
 
 ## Wissensstand \{#wissensstand}
 

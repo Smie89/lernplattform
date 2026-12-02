@@ -5,6 +5,7 @@ tags: [performance, lasttest, metriken]
 ---
 
 import Quiz from '@site/src/components/Quiz';
+import {LastSim} from '@site/src/components/Simulation/Test';
 import fragen from './01-performance-grundlagen.fragen.yaml';
 
 # Performance- und Lasttests – Grundlagen
@@ -82,6 +83,13 @@ xychart-beta
 ```
 
 Die Linie zeigt den Durchschnitt von 327,5 ms – höher als neun der zehn Anfragen und weit unter dem Ausreißer.
+
+### Selbst ausprobieren: Last und Antwortzeit \{#last-simulator}
+
+Ein Server bearbeitet Anfragen, die zufällig eintreffen. Erhöhe die Last und beobachte, wie Durchschnitt und Perzentile
+auseinanderlaufen – und was ab etwa 80 % Auslastung passiert.
+
+<LastSim />
 
 ## Realistische Lastprofile \{#lastprofil}
 

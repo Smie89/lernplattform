@@ -5,6 +5,7 @@ tags: [elektrotechnik, drehstrom, stern, dreieck, neutralleiter]
 ---
 
 import Quiz from '@site/src/components/Quiz';
+import {DrehstromSimulator} from '@site/src/components/Elektro/Simulationen';
 import fragen from './04-drehstrom.fragen.yaml';
 
 # Drehstrom
@@ -88,6 +89,13 @@ Bricht der Neutralleiter (z. B. lockere Klemme im Hausanschlusskasten), verschie
 zwischen den Außenleitern liegen dann in Reihe an **400 V**: Der Strang mit der kleinsten Last bekommt fast die volle
 Leiterspannung. Typisches Fehlerbild: In einem Teil des Hauses brennen Geräte durch, in einem anderen wird das Licht dunkel.
 Deshalb gehören N-Klemmen zu den wichtigsten Punkten bei Besichtigung und Wartung.
+
+### Selbst ausprobieren \{#n-bruch-simulator}
+
+Stelle die Lasten der drei Außenleiter ein und unterbreche dann den Neutralleiter. Rot heißt: über 253 V (+10 %),
+orange: unter 207 V (−10 %).
+
+<DrehstromSimulator />
 
 ## Oberschwingungen \{#oberschwingungen}
 

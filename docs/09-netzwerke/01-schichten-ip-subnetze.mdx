@@ -5,6 +5,7 @@ tags: [netzwerk, ip, subnetz, osi]
 ---
 
 import Quiz from '@site/src/components/Quiz';
+import {SubnetzRechner} from '@site/src/components/Simulation/IT';
 import fragen from './01-schichten-ip-subnetze.fragen.yaml';
 
 # Schichtenmodell, IP-Adressen und Subnetze
@@ -105,6 +106,13 @@ def test_gleiches_netz_haengt_vom_praefix_ab(self):
 ```
 
 Eine falsche Subnetzmaske ist deshalb ein Klassiker: Die Testumgebung „ist da“, aber nicht erreichbar.
+
+### Selbst ausprobieren \{#subnetz-rechner}
+
+Gib eine Adresse ein und verschiebe das Präfix. Blau ist der Netzanteil, orange der Hostanteil. Mit der zweiten Adresse
+prüfst du, ob zwei Rechner im selben Netz liegen.
+
+<SubnetzRechner />
 
 ## Private Adressen und NAT \{#privat-nat}
 

@@ -5,6 +5,7 @@ tags: [elektrotechnik, regelungstechnik, pid, regelkreis]
 ---
 
 import Quiz from '@site/src/components/Quiz';
+import {RegelkreisSimulator} from '@site/src/components/Elektro/Simulationen';
 import fragen from './08-regelungstechnik.fragen.yaml';
 
 # Regelungstechnik
@@ -93,6 +94,13 @@ stellt man weicher ein. Viele Umrichter und Regler bieten eine **Autotuning**-Fu
 **Beispiel Druckerhöhung:** Ein Frequenzumrichter mit eingebautem PI-Regler hält den Druck konstant, gemessen von einem
 Drucksensor 4–20 mA. Zu großer P-Anteil → Druck schwingt, Pumpe „pumpt“; zu kleiner I-Anteil → Druck erreicht den Sollwert
 nur langsam. Bei Totzeit durch lange Leitungen den Sensor möglichst nahe an die Pumpe setzen.
+
+### Selbst ausprobieren \{#regelkreis-simulator}
+
+Der Sollwert springt bei 0 s auf 1, bei 60 s kommt eine Störung (z. B. ein Fenster wird geöffnet). Vergleiche P, PI,
+PID und Zweipunktregler, und suche wie bei Ziegler-Nichols das $$K_P$$, bei dem der Kreis zu schwingen beginnt.
+
+<RegelkreisSimulator />
 
 ## Typische Fehler \{#typische-fehler}
 

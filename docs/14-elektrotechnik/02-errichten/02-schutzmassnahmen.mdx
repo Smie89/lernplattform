@@ -5,6 +5,7 @@ tags: [elektrotechnik, schutzmassnahmen, rcd, fehlerschutz, afdd, selv]
 ---
 
 import Quiz from '@site/src/components/Quiz';
+import {FehlerschutzSimulator} from '@site/src/components/Elektro/Simulationen';
 import fragen from './02-schutzmassnahmen.fragen.yaml';
 
 # Schutz gegen elektrischen Schlag
@@ -83,6 +84,13 @@ einen Menschen ab, entsteht ein Differenzstrom; ab 50–100 % von $$I_{\Delta n}
 - Ein RCD schützt **nicht** bei Berührung zwischen L und N – dann fließt kein Differenzstrom.
 - Prüftaste: Funktion mechanisch und elektrisch testen; Wirksamkeit misst man mit dem Installationstester
   ([Erstprüfung](../03-pruefen/02-erstpruefung.mdx#rcd)).
+
+### Fehlerfälle durchspielen \{#fehlerfaelle}
+
+Wähle einen Fehler und schau, welches Schutzorgan abschaltet – und wann keines. Besonders lehrreich: hohe
+Schleifenimpedanz ohne RCD, unterbrochener Schutzleiter auf nassem Boden und die Berührung zwischen L und N.
+
+<FehlerschutzSimulator />
 
 ### RCD-Typen \{#rcd-typen}
 

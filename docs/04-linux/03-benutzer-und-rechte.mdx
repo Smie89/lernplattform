@@ -5,6 +5,7 @@ tags: [linux, rechte, chmod, sudo]
 ---
 
 import Quiz from '@site/src/components/Quiz';
+import {RechteRechner} from '@site/src/components/Simulation/IT';
 import fragen from './03-benutzer-und-rechte.fragen.yaml';
 
 # Benutzer und Rechte
@@ -120,6 +121,13 @@ chmod -R 755 skripte/      # rekursiv für alles darin
 ```
 
 Symbolisch: **u** (user/Besitzer), **g** (group), **o** (others), **a** (all) – kombiniert mit **+** (hinzufügen), **-** (entfernen), **=** (genau setzen).
+
+### Selbst ausprobieren \{#rechte-rechner}
+
+Häkchen setzen, Oktalzahl eintippen oder einen symbolischen `chmod`-Ausdruck anwenden – alle drei Darstellungen bleiben
+synchron.
+
+<RechteRechner />
 
 ## Besitzer ändern mit chown \{#chown}
 

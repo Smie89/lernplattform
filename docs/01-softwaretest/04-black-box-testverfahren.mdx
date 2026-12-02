@@ -5,6 +5,7 @@ tags: [softwaretest, testentwurf, aequivalenzklassen, grenzwerte, istqb]
 ---
 
 import Quiz from '@site/src/components/Quiz';
+import {GrenzwertJaeger} from '@site/src/components/Simulation/Test';
 import fragen from './04-black-box-testverfahren.fragen.yaml';
 
 # Black-Box-Testverfahren
@@ -76,6 +77,13 @@ Für die Menge mit den Grenzen 1 und 99:
 | **3-Wert-Grenzwertanalyse** | `0, 1, 2, 98, 99, 100` | der Grenzwert **und beide Nachbarn** – findet noch mehr Fehler |
 
 Für die **Rabattschwelle** (Geldbeträge mit Cent-Genauigkeit) sind die 2-Wert-Grenzwerte **99,99 €** und **100,00 €**.
+
+### Selbst ausprobieren \{#grenzwert-jaeger}
+
+In der folgenden Implementierung steckt vielleicht ein Grenzfehler. Finde ihn mit möglichst wenigen Testwerten – und
+vergleiche dann mit den 2-Wert-Grenzwerten.
+
+<GrenzwertJaeger />
 
 ### Was davon steht schon in den Tests? \{#grenzwerte-im-code}
 

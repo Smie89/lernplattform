@@ -5,6 +5,7 @@ tags: [softwaretest, white-box, coverage, exploratives-testen, istqb]
 ---
 
 import Quiz from '@site/src/components/Quiz';
+import {UeberdeckungSim} from '@site/src/components/Simulation/Test';
 import fragen from './05-white-box-erfahrungsbasiert.fragen.yaml';
 
 # White-Box-Test und erfahrungsbasiertes Testen
@@ -55,6 +56,13 @@ flowchart TD
 ```
 
 Ein Test mit 150 € durchläuft jede Anweisung, aber nur den **Ja**-Zweig. Für 100 % Zweigüberdeckung braucht es zusätzlich einen Test, der den **Nein**-Zweig nimmt.
+
+### Selbst ausprobieren \{#ueberdeckung-simulator}
+
+Der Rabattrechner hat hier zusätzlich einen **Höchstrabatt** von 12 %. Wie viele Tests brauchst du mindestens für 100 %
+Zweigüberdeckung – und welche?
+
+<UeberdeckungSim />
 
 ## Abdeckung messen: der Mini-Shop \{#messen}
 
