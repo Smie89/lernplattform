@@ -6,6 +6,7 @@ tags: [elektrotechnik, messen, installationstester, multimeter, praxis]
 
 import Quiz from '@site/src/components/Quiz';
 import {MesswertCheck} from '@site/src/components/Elektro/Rechner';
+import {MessSimulator} from '@site/src/components/Elektro/MessSimulator';
 import {SteckdoseMessen, MultimeterBuchsen, MultimeterAmBauteil, StromzangeBild, Messaufbau} from '@site/src/components/Elektro/MessenBilder';
 import fragen from './01-messen-in-der-praxis.fragen.yaml';
 
@@ -72,6 +73,18 @@ Multimeter oft 50–150 V. Mit LoZ oder Spannungsprüfer mit Last fällt die Anz
 
 **Klassischer Unfall:** Messleitung steckt noch in der A-Buchse vom letzten Strommessen, dann wird Spannung gemessen –
 Kurzschluss durch das Messgerät. Gute Geräte warnen akustisch oder sperren die Buchse.
+
+### Selbst ausprobieren \{#simulator}
+
+Stelle Spannung und Widerstände ein, schließe das Messgerät an verschiedenen Stellen an und probiere auch die falschen
+Einstellungen aus – hier brennt höchstens eine virtuelle Sicherung. Gute Übungen:
+
+- In der **Reihenschaltung** die Spannungen an R1 und R2 messen und addieren: Die Summe ist die Quellenspannung.
+- In der **Parallelschaltung** die beiden Zweigströme und den Strom in der Zuleitung messen.
+- R1 in der Parallelschaltung **spannungsfrei** messen – warum zeigt das Gerät weniger als R1?
+- Den Strom in der Leitung mit der **VΩ-Buchse** messen, die Spannung **in Reihe** – und dann mit der A-Buchse an der Quelle.
+
+<MessSimulator />
 
 ## Stromzange \{#stromzange}
 
