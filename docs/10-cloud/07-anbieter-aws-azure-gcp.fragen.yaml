@@ -1,0 +1,101 @@
+# Fragen zur Lektion "AWS, Azure und Google Cloud konkret"
+
+- id: cl-an-001
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne die Einheit, die bei jedem Anbieter Umgebungen und Abrechnung trennt, dem Anbieter zu."
+  paare:
+    - ["AWS", "Account"]
+    - ["Azure", "Subscription"]
+    - ["Google Cloud", "Project"]
+  erklaerung: "Für Test, Staging und Produktion nimmt man je eine eigene Einheit."
+  artikel: "#kontenstruktur"
+  tags: [cloud, anbieter]
+
+- id: cl-an-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie baut man in Azure eine komplette Testumgebung am einfachsten wieder ab?"
+  optionen:
+    - "Jede Ressource einzeln im Portal löschen"
+    - "Die Resource Group löschen, in der alle Ressourcen der Umgebung liegen"
+    - "Die Subscription kündigen"
+    - "Den Tenant löschen"
+  richtig: [1]
+  erklaerung: "Alles in einer Resource Group wird mit `az group delete` gemeinsam entfernt."
+  artikel: "#kontenstruktur"
+  tags: [cloud, azure]
+
+- id: cl-an-003
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die Dienste einander zu: Welcher Azure-Dienst entspricht dem AWS-Dienst?"
+  paare:
+    - ["S3", "Blob Storage"]
+    - ["Lambda", "Azure Functions"]
+    - ["CloudWatch", "Azure Monitor"]
+    - ["SQS", "Service Bus"]
+  erklaerung: "Die Konzepte sind gleich, nur die Namen unterscheiden sich."
+  artikel: "#dienste"
+  tags: [cloud, anbieter]
+
+- id: cl-an-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Mit welchem Befehl prüfst du, unter welcher Identität die AWS-Kommandozeile gerade arbeitet?"
+  optionen:
+    - "aws whoami"
+    - "aws sts get-caller-identity"
+    - "aws iam list-users"
+    - "aws configure list-profiles"
+  richtig: [1]
+  erklaerung: "Der Security Token Service liefert Konto, Benutzer- bzw. Rollen-ARN."
+  artikel: "#cli"
+  tags: [cloud, aws, cli]
+
+- id: cl-an-005
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was hilft, wenn personenbezogene Daten trotz US-Anbieter möglichst souverän verarbeitet werden sollen?"
+  optionen:
+    - "Region in der EU wählen"
+    - "Verschlüsselung mit selbst verwalteten Schlüsseln"
+    - "Vertragliche Zusagen wie eine EU Data Boundary oder ein getrenntes souveränes Angebot"
+    - "Die Standardregion des Anbieters übernehmen"
+  richtig: [0, 1, 2]
+  erklaerung: "Der Datenstandort allein reicht nicht. Die Standardregion liegt oft in den USA."
+  artikel: "#souveraenitaet"
+  tags: [cloud, souveraenitaet, dsgvo]
+
+- id: cl-an-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Welcher Nachteil von Multi-Cloud wird oft unterschätzt?"
+  optionen:
+    - "Man ist dann von keinem Anbieter mehr abhängig"
+    - "Doppeltes Wissen, doppelte Sicherheitskonzepte und Kosten für Datenverkehr zwischen den Anbietern"
+    - "Kubernetes läuft nur bei einem Anbieter"
+    - "Terraform unterstützt nur einen Anbieter je Projekt"
+  richtig: [1]
+  erklaerung: "Multi-Cloud kostet Aufwand. Anbieterunabhängige Bausteine wie Container und Terraform helfen."
+  artikel: "#multi-cloud"
+  tags: [cloud, multi-cloud]
+
+- id: cl-an-007
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "In Azure ist jede Ressource genau einer Resource Group zugeordnet."
+  richtig: [0]
+  erklaerung: "Die Resource Group ist in Azure Pflicht. AWS und Google gruppieren innerhalb eines Kontos über Tags bzw. Labels."
+  artikel: "#kontenstruktur"
+  tags: [cloud, azure]
+
+- id: cl-an-008
+  typ: single
+  schwierigkeit: 1
+  frage: "Welche Azure-Prüfung ist der typische Einstieg ohne Praxiserfahrung?"
+  optionen: ["AZ-104", "AZ-400", "AZ-900", "AI-102"]
+  richtig: [2]
+  erklaerung: "AZ-900 Azure Fundamentals prüft Grundbegriffe. AZ-104 und AZ-400 setzen Praxis voraus."
+  artikel: "#zertifizierungen"
+  tags: [cloud, zertifizierung]

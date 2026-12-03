@@ -1,0 +1,278 @@
+---
+title: CI/CD in die Cloud
+description: Vom Commit bis in die Produktion in der Cloud – Pipeline-Stufen, Build once deploy many, Anmeldung per OIDC bei AWS, Azure und Google Cloud, Umgebungen mit Freigaben, Deployment-Ziele wie App Service Slots, Cloud Run Revisionen und Lambda-Aliase, Blue-Green und Canary, Smoke-Tests und automatischer Rollback, DORA-Kennzahlen.
+tags: [cloud, ci-cd, github-actions, azure-devops, oidc, deployment]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import fragen from './08-ci-cd-cloud.fragen.yaml';
+
+# CI/CD in die Cloud
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- eine **Pipeline vom Commit bis in die Produktion** in Stufen gliedern,
+- erklären, warum dasselbe **Artefakt** durch alle Umgebungen wandert,
+- eine Pipeline **ohne gespeicherte Schlüssel** per OIDC bei AWS, Azure oder Google anmelden,
+- **Blue-Green** und **Canary** mit den Mitteln der Cloud umsetzen,
+- Tests **nach** dem Ausrollen einplanen und **DORA-Kennzahlen** deuten.
+:::
+
+Grundlagen zu Pipelines stehen in der Softwareentwicklung:
+[Zusammenarbeit und CI/CD](../03-softwareentwicklung/08-zusammenarbeit-ci-cd.mdx),
+[GitHub Actions vertieft](../03-softwareentwicklung/09-github-actions-vertieft.mdx) und
+[Pipelines und Teststrategie](../03-softwareentwicklung/10-pipelines-teststrategie.mdx). Hier geht es um den letzten
+Schritt: **ausliefern in die Cloud**.
+
+## Der Weg in die Produktion \{#weg}
+
+```mermaid
+flowchart TB
+  A["Commit / Pull Request"] --> B["Bauen, Unit- und Komponententests"]
+  B --> C["Artefakt erzeugen: Container-Image oder Paket, scannen, signieren"]
+  C --> D["In Registry ablegen (ECR, ACR, Artifact Registry)"]
+  D --> E["Test-Umgebung: ausrollen, Smoke- und End-to-End-Tests"]
+  E --> F["Staging: Last- und Abnahmetests"]
+  F -->|"Freigabe"| G["Produktion: schrittweise ausrollen"]
+  G --> H["Überwachen: Fehlerrate, Latenz"]
+  H -->|"Alarm"| I["Automatischer Rollback"]
+```
+
+Jede Stufe ist eine **Qualitätsschranke**: Was durchfällt, kommt nicht weiter. Je weiter rechts, desto teurer und
+langsamer die Tests – deshalb die schnellen Tests nach vorn.
+
+## Build once, deploy many \{#build-once}
+
+Das Artefakt wird **einmal** gebaut und dann **unverändert** durch alle Umgebungen geschoben. Nur die **Konfiguration**
+unterscheidet sich (Datenbank-Adresse, Feature-Schalter, Größen).
+
+| richtig | falsch |
+|---|---|
+| Image `shop:1.8.3@sha256:…` wird getestet und genau dieses geht in Produktion | für Produktion „noch mal schnell neu bauen“ |
+| Konfiguration aus Umgebungsvariablen, App Configuration, Parameter Store | Passwörter und Adressen im Image |
+| Version und Commit-Hash im Artefakt nachvollziehbar | Tag `latest` |
+
+Nur so gilt: **Was getestet wurde, läuft auch.** Ein neu gebautes Artefakt kann andere Abhängigkeiten enthalten.
+
+## Anmelden ohne Schlüssel: OIDC \{#anmeldung}
+
+Früher lag ein dauerhafter Cloud-Schlüssel als Secret in der Pipeline – ein beliebtes Ziel für Angreifer. Heute meldet
+sich die Pipeline per **OpenID Connect** an: Die CI stellt ein kurzlebiges Token aus, die Cloud prüft es und gibt für
+wenige Minuten Rechte einer festgelegten Rolle.
+
+```mermaid
+flowchart TB
+  A["Pipeline-Job startet"] --> B["CI stellt signiertes OIDC-Token aus: Repo, Branch, Umgebung"]
+  B --> C["Cloud prüft Aussteller und Bedingungen"]
+  C -->|"passt"| D["Kurzlebige Zugangsdaten für genau eine Rolle"]
+  C -->|"passt nicht"| E["Abgelehnt"]
+```
+
+<Tabs groupId="cloud-anbieter">
+<TabItem value="aws" label="AWS">
+
+```yaml
+permissions:
+  id-token: write
+  contents: read
+steps:
+  - uses: aws-actions/configure-aws-credentials@v4
+    with:
+      role-to-assume: arn:aws:iam::123456789012:role/github-deploy-test
+      aws-region: eu-central-1
+  - run: aws sts get-caller-identity
+```
+
+</TabItem>
+<TabItem value="azure" label="Azure">
+
+```yaml
+permissions:
+  id-token: write
+  contents: read
+steps:
+  - uses: azure/login@v2
+    with:
+      client-id: ${{ vars.AZURE_CLIENT_ID }}
+      tenant-id: ${{ vars.AZURE_TENANT_ID }}
+      subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  - run: az account show
+```
+
+In **Azure DevOps** heißt das Gleiche *Service Connection mit Workload Identity Federation*.
+
+</TabItem>
+<TabItem value="gcp" label="Google Cloud">
+
+```yaml
+permissions:
+  id-token: write
+  contents: read
+steps:
+  - uses: google-github-actions/auth@v2
+    with:
+      workload_identity_provider: projects/123456/locations/global/workloadIdentityPools/github/providers/github
+      service_account: deploy@shop-test.iam.gserviceaccount.com
+  - run: gcloud auth list
+```
+
+</TabItem>
+</Tabs>
+
+Entscheidend ist die **Vertrauensbedingung** auf Cloud-Seite: Nur Tokens aus **diesem Repository** und z. B. der
+**Umgebung `produktion`** dürfen die Produktionsrolle übernehmen. Eine zu weite Bedingung („jedes Repository der
+Organisation“) öffnet die Tür für jeden Pull Request. Die Client- und Tenant-IDs sind übrigens **keine Geheimnisse** –
+deshalb stehen sie oben in `vars`, nicht in `secrets`.
+
+## Umgebungen und Freigaben \{#freigaben}
+
+| Mechanismus | GitHub Actions | Azure DevOps |
+|---|---|---|
+| Umgebung mit eigenen Variablen und Rechten | `environment: produktion` | Environment |
+| Freigabe durch Menschen | Required Reviewers | Approvals |
+| automatische Prüfungen vor dem Ausrollen | Deployment Protection Rules | Checks (z. B. Alarmstatus abfragen) |
+| nur bestimmte Branches | Deployment Branches | Branch Control |
+
+Ein vollständiges Beispiel – .NET-Anwendung auf Azure App Service, zuerst in den **Staging-Slot**, nach Freigabe per
+**Slot-Tausch** in Produktion:
+
+```yaml
+name: Ausliefern
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - run: dotnet test --configuration Release
+      - run: dotnet publish src/Shop --configuration Release --output paket
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shop
+          path: paket
+
+  staging:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4          # für das Smoke-Test-Skript
+      - uses: actions/download-artifact@v4
+        with:
+          name: shop
+          path: paket
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: shop-app
+          slot-name: staging
+          package: paket
+      - run: ./tests/smoke.sh https://shop-app-staging.azurewebsites.net
+
+  produktion:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: produktion               # wartet auf Freigabe
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - run: >
+          az webapp deployment slot swap --resource-group rg-shop --name shop-app
+          --slot staging --target-slot production
+```
+
+Der Slot-Tausch ist schnell und lässt sich **zurücktauschen** – die alte Version liegt danach im Staging-Slot bereit.
+
+## Wohin ausgerollt wird \{#ziele}
+
+| Ziel | schrittweise ausrollen | zurück |
+|---|---|---|
+| **Azure App Service** | Deployment Slots, Anteil des Verkehrs auf den Slot leiten | Slots zurücktauschen |
+| **Google Cloud Run** | jede Version ist eine **Revision**; Verkehr prozentual aufteilen | Verkehr auf alte Revision |
+| **AWS Lambda** | Versionen und **Aliase** mit gewichteter Verteilung, gesteuert über CodeDeploy | Alias zurücksetzen |
+| **Kubernetes** (AKS, EKS, GKE) | Rolling Update, Canary mit Argo Rollouts oder Flagger | `kubectl rollout undo` oder per Git ([GitOps](./09-platform-engineering-gitops.mdx)) |
+| **Statische Webseite** | neue Dateien in den Speicher, CDN-Cache leeren | alte Version wieder hochladen |
+
+## Strategien \{#strategien}
+
+| Strategie | Ablauf | Vorteil | Preis |
+|---|---|---|---|
+| **Blue-Green** | neue Version vollständig daneben aufbauen, dann Verkehr umschalten | sofortiges Zurückschalten | doppelte Ressourcen während des Wechsels |
+| **Canary** | erst 5 %, dann 25 %, dann 100 % der Nutzer | Fehler treffen wenige; Entscheidung anhand echter Kennzahlen | gute Überwachung nötig |
+| **Rolling** | Instanzen nacheinander ersetzen | kein Zusatzaufwand | alte und neue Version laufen gleichzeitig |
+| **Feature Flags** | Code ist ausgerollt, aber ausgeschaltet | Ausrollen und Freischalten getrennt | Schalter müssen wieder aufgeräumt werden |
+
+Bei allen Strategien laufen zeitweise **zwei Versionen gleichzeitig**. Datenbankänderungen müssen deshalb
+**abwärtskompatibel** sein ([Migrationen](../08-datenbanken/07-migrationen-testdaten.mdx)).
+
+Wie ein Rolling Update im Detail abläuft, zeigt der [Rollout-Simulator](../12-kubernetes/04-rollouts-skalierung.mdx#rollout-simulator).
+
+## Tests nach dem Ausrollen \{#nach-dem-deploy}
+
+- **Smoke-Tests**: Startseite, Anmeldung, ein Kernablauf – in wenigen Sekunden, direkt nach jedem Ausrollen.
+- **Synthetische Überwachung**: dieselben Abläufe laufen dauerhaft alle paar Minuten gegen Produktion.
+- **Canary-Analyse**: Fehlerrate und Latenz der neuen Version mit der alten vergleichen; bei Abweichung automatisch
+  zurück.
+- **Automatischer Rollback**: Ein Alarm ([Alarmierung](../13-observability/05-alarmierung-rufbereitschaft.mdx)) stoppt
+  das Ausrollen, bevor alle Nutzer betroffen sind.
+
+```bash
+#!/usr/bin/env bash
+# tests/smoke.sh – bricht beim ersten Fehler ab
+set -euo pipefail
+basis="$1"
+curl --fail --silent --max-time 10 "$basis/health" > /dev/null
+curl --fail --silent --max-time 10 "$basis/api/produkte?limit=1" | grep -q '"id"'
+echo "Smoke-Test bestanden: $basis"
+```
+
+## Wie gut ist die Auslieferung? DORA \{#dora}
+
+Die Forschungsgruppe DORA misst die Leistungsfähigkeit von Teams mit vier Kennzahlen:
+
+| Kennzahl | Frage | gute Teams |
+|---|---|---|
+| **Deployment-Häufigkeit** | Wie oft geht etwas in Produktion? | mehrmals täglich bis wöchentlich |
+| **Durchlaufzeit für Änderungen** | Wie lange vom Commit bis Produktion? | unter einem Tag |
+| **Fehlerquote bei Änderungen** | Welcher Anteil der Auslieferungen braucht eine Korrektur? | niedrig |
+| **Wiederherstellungszeit** | Wie schnell ist ein fehlgeschlagenes Ausrollen behoben? | unter einer Stunde |
+
+Tempo und Stabilität sind kein Widerspruch: Teams mit guter Testautomation liefern **häufiger und stabiler**. Für
+Tester sind besonders die Fehlerquote und die Wiederherstellungszeit wichtig – beide hängen direkt an der Qualität
+der Pipeline-Tests.
+
+## Typische Fehler \{#typische-fehler}
+
+- Dauerhafte Cloud-Schlüssel als Pipeline-Secret statt **OIDC**.
+- OIDC-Vertrauensbedingung zu weit – jeder Branch darf in Produktion.
+- Für jede Umgebung **neu bauen** statt dasselbe Artefakt zu verwenden.
+- Kein Smoke-Test nach dem Ausrollen – Fehler meldet erst der Kunde.
+- Datenbankänderung, die die alte Version bricht, während Canary noch beide Versionen bedient.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Stufen: bauen und testen → Artefakt in die Registry → Test → Staging → **Produktion schrittweise** → überwachen.
+- **Build once, deploy many**: ein Artefakt, Konfiguration je Umgebung.
+- **OIDC** statt Schlüssel, mit enger Vertrauensbedingung auf Repository und Umgebung.
+- **Slots, Revisionen, Aliase** machen Blue-Green und Canary in der Cloud einfach.
+- **Smoke-Tests**, Überwachung und automatischer Rollback gehören zur Pipeline; DORA misst den Erfolg.
+
+<Quiz fragen={fragen} titel="Quiz: CI/CD in die Cloud" />

@@ -4,6 +4,6 @@
   "link": {
     "type": "generated-index",
     "slug": "/cloud",
-    "description": "Cloud-Grundlagen, geteilte Verantwortung, Identitäten und Cloud-Sicherheit, Infrastructure as Code mit Scans in der Pipeline, Cloud-Netzwerke, Serverless sowie Kosten und FinOps mit Kostenrechner."
+    "description": "Cloud-Grundlagen, geteilte Verantwortung, Identitäten und Cloud-Sicherheit, Infrastructure as Code mit Scans in der Pipeline, Cloud-Netzwerke, Serverless, Kosten und FinOps, AWS, Azure und Google Cloud konkret, CI/CD in die Cloud, Platform Engineering und GitOps sowie KI-Dienste – mit Simulationen und Rechnern."
   }
 }

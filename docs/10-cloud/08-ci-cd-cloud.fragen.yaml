@@ -1,0 +1,121 @@
+# Fragen zur Lektion "CI/CD in die Cloud"
+
+- id: cl-cd-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum wird ein Artefakt einmal gebaut und dann unverändert in alle Umgebungen ausgerollt?"
+  optionen:
+    - "Damit genau das in Produktion läuft, was getestet wurde"
+    - "Weil das Bauen in der Cloud verboten ist"
+    - "Damit jede Umgebung die gleiche Datenbank nutzt"
+    - "Weil Container-Registries nur ein Image speichern können"
+  richtig: [0]
+  erklaerung: "Ein neu gebautes Artefakt kann andere Abhängigkeiten enthalten. Nur die Konfiguration unterscheidet sich je Umgebung."
+  artikel: "#build-once"
+  tags: [cloud, ci-cd]
+
+- id: cl-cd-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Was ist der Vorteil, wenn sich eine Pipeline per OIDC bei der Cloud anmeldet?"
+  optionen:
+    - "Die Pipeline läuft schneller"
+    - "Es gibt keinen dauerhaften Schlüssel, der gestohlen werden kann; die Zugangsdaten gelten nur Minuten"
+    - "Man braucht keine Rollen mehr"
+    - "Jedes Repository darf automatisch in Produktion"
+  richtig: [1]
+  erklaerung: "Die Cloud prüft das kurzlebige Token der CI und vergibt Rechte einer festgelegten Rolle."
+  artikel: "#anmeldung"
+  tags: [cloud, oidc, sicherheit]
+
+- id: cl-cd-003
+  typ: single
+  schwierigkeit: 3
+  frage: "Die OIDC-Vertrauensbedingung der Produktionsrolle erlaubt Tokens aus allen Repositories der Organisation. Was ist das Risiko?"
+  optionen:
+    - "Keines, die Organisation ist vertrauenswürdig"
+    - "Jeder Workflow eines beliebigen Repositories – auch aus einem Pull Request – könnte Produktionsrechte erhalten"
+    - "Die Tokens laufen zu schnell ab"
+    - "Azure lehnt solche Bedingungen ab"
+  richtig: [1]
+  erklaerung: "Die Bedingung sollte auf Repository und Umgebung, z. B. produktion, eingeschränkt sein."
+  artikel: "#anmeldung"
+  tags: [cloud, oidc, sicherheit]
+
+- id: cl-cd-004
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Client-ID und Tenant-ID für die Azure-Anmeldung per OIDC sind Geheimnisse und gehören in secrets."
+  richtig: [1]
+  erklaerung: "Falsch. Sie sind nur Bezeichner; ohne passendes Token nützen sie nichts. Deshalb reichen Variablen (vars)."
+  artikel: "#anmeldung"
+  tags: [cloud, oidc, azure]
+
+- id: cl-cd-005
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne den Mechanismus für schrittweises Ausrollen dem Dienst zu."
+  paare:
+    - ["Azure App Service", "Deployment Slots"]
+    - ["Google Cloud Run", "Revisionen mit Verkehrsaufteilung"]
+    - ["AWS Lambda", "Aliase mit Gewichtung"]
+  erklaerung: "Alle drei erlauben, Verkehr zwischen alter und neuer Version zu verteilen und schnell zurückzuschalten."
+  artikel: "#ziele"
+  tags: [cloud, deployment]
+
+- id: cl-cd-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche Strategie leitet zuerst nur einen kleinen Teil der Nutzer auf die neue Version und entscheidet anhand von Kennzahlen weiter?"
+  optionen: ["Blue-Green", "Canary", "Recreate", "Big Bang"]
+  richtig: [1]
+  erklaerung: "Canary: 5 %, 25 %, 100 % – mit Vergleich von Fehlerrate und Latenz."
+  artikel: "#strategien"
+  tags: [cloud, deployment]
+
+- id: cl-cd-007
+  typ: single
+  schwierigkeit: 3
+  frage: "Während eines Canary-Rollouts entfernt eine Datenbankmigration eine Spalte, die die alte Version noch liest. Was passiert?"
+  optionen:
+    - "Nichts, Canary schützt davor"
+    - "Die Nutzer auf der alten Version bekommen Fehler, obwohl sie gar nicht im Canary sind"
+    - "Nur die Canary-Nutzer sind betroffen"
+    - "Die Migration wird automatisch zurückgerollt"
+  richtig: [1]
+  erklaerung: "Alte und neue Version laufen gleichzeitig. Migrationen müssen abwärtskompatibel sein (erst erweitern, später aufräumen)."
+  artikel: "#strategien"
+  tags: [cloud, deployment, datenbank]
+
+- id: cl-cd-008
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die DORA-Kennzahl ihrer Frage zu."
+  paare:
+    - ["Deployment-Häufigkeit", "Wie oft geht etwas in Produktion?"]
+    - ["Durchlaufzeit für Änderungen", "Wie lange vom Commit bis Produktion?"]
+    - ["Fehlerquote bei Änderungen", "Welcher Anteil der Auslieferungen braucht eine Korrektur?"]
+    - ["Wiederherstellungszeit", "Wie schnell ist ein Fehler behoben?"]
+  erklaerung: "Zwei Kennzahlen messen Tempo, zwei Stabilität."
+  artikel: "#dora"
+  tags: [cloud, dora]
+
+- id: cl-cd-009
+  typ: fehler-finden
+  schwierigkeit: 2
+  frage: "Welche Zeilen dieses Workflows sind problematisch?"
+  sprache: yaml
+  code: |
+    jobs:
+      produktion:
+        runs-on: ubuntu-latest
+        steps:
+          - run: docker build -t registry.example.com/shop:latest . && docker push registry.example.com/shop:latest
+          - uses: aws-actions/configure-aws-credentials@v4
+            with:
+              aws-access-key-id: ${{ secrets.AWS_KEY }}
+              aws-secret-access-key: ${{ secrets.AWS_SECRET }}
+  richtig: [4, 7, 8]
+  erklaerung: "Zeile 5: Für Produktion neu bauen und das Tag latest verwenden – nicht nachvollziehbar und nicht getestet. Zeilen 8 und 9: dauerhafte Schlüssel statt OIDC mit role-to-assume."
+  artikel: "#build-once"
+  tags: [cloud, ci-cd]

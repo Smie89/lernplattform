@@ -1,0 +1,240 @@
+---
+title: Platform Engineering und GitOps
+description: Interne Entwicklerplattformen und Golden Paths, Plattform als Produkt, Backstage; GitOps nach den OpenGitOps-Prinzipien, Pull statt Push, Argo CD und Flux, Sync, Self-Heal und Prune mit Simulation, Aufbau der Repositories mit Kustomize, Geheimnisse, Richtlinien prüfen mit Kyverno und Conftest, Vorschau-Umgebungen pro Pull Request, Rollback per git revert.
+tags: [cloud, platform-engineering, gitops, argo-cd, flux, kubernetes]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import GitOpsSimulator from '@site/src/components/Simulation/GitOpsSimulator';
+import fragen from './09-platform-engineering-gitops.fragen.yaml';
+
+# Platform Engineering und GitOps
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- erklären, was eine **interne Entwicklerplattform** und ein **Golden Path** sind,
+- die vier **GitOps-Prinzipien** nennen und den **Pull-Ansatz** begründen,
+- **Sync**, **Self-Heal** und **Prune** in Argo CD oder Flux richtig einsetzen,
+- ein GitOps-Repository mit **Umgebungen** aufbauen und Geheimnisse sicher ablegen,
+- Manifeste **vor** dem Merge automatisch prüfen.
+:::
+
+## Das Problem \{#problem}
+
+Ein Team soll heute nicht nur programmieren und testen, sondern auch Kubernetes, Terraform, Pipelines, Überwachung,
+Geheimnisse und Kosten beherrschen. Das überfordert – die sogenannte **kognitive Last** steigt. Jedes Team baut sich
+seine eigene Pipeline, jede ein wenig anders, jede mit eigenen Lücken.
+
+**Platform Engineering** setzt hier an: Ein **Plattform-Team** baut eine **interne Entwicklerplattform** (Internal
+Developer Platform, IDP), die die Produktteams **selbst bedienen** können.
+
+## Interne Entwicklerplattform \{#plattform}
+
+| Baustein | Beispiel |
+|---|---|
+| **Golden Path** | Vorlage „neuer .NET-Dienst“: Repository, Pipeline mit Tests und Scans, Dockerfile, Kubernetes-Manifeste, Dashboards – fertig in Minuten |
+| **Self-Service** | Testdatenbank oder Vorschau-Umgebung per Formular oder Pull Request anfordern, ohne Ticket |
+| **Entwicklerportal** | Katalog aller Dienste mit Verantwortlichen, Dokumentation, API-Beschreibungen, Status – häufig mit **Backstage** |
+| **Leitplanken** | Richtlinien, die automatisch geprüft werden: keine öffentlichen Speicher, Ressourcenlimits Pflicht |
+
+```mermaid
+flowchart TB
+  A["Entwicklerportal (z. B. Backstage)"] --> B["Vorlagen: Golden Paths"]
+  A --> C["Katalog: Dienste, Teams, APIs"]
+  B --> D["Repository mit Pipeline, Tests und Manifesten"]
+  D --> E["GitOps-Controller rollt aus"]
+  E --> F["Kubernetes und Cloud-Ressourcen"]
+  F --> G["Überwachung, Kosten, Sicherheitsbefunde"]
+  G --> C
+```
+
+Zwei Grundsätze entscheiden über Erfolg oder Misserfolg:
+
+- **Plattform als Produkt**: Die Produktteams sind Kunden. Das Plattform-Team fragt nach, misst die Nutzung und macht
+  den richtigen Weg zum **bequemsten** Weg – Zwang allein funktioniert nicht.
+- **Golden Path, kein Käfig**: Wer einen guten Grund hat, darf abweichen, trägt dann aber selbst die Verantwortung.
+
+:::tip[Was das für Tester heißt]
+Ein Golden Path mit eingebauter **Testpyramide**, Qualitätsschranken und Testberichten bringt gute Testpraxis in
+**jedes** neue Projekt. Wer als Tester an den Vorlagen mitarbeitet, wirkt in alle Teams hinein.
+:::
+
+## GitOps \{#gitops}
+
+GitOps ist ein Betriebsmodell, in dem **Git die einzige Wahrheit** über den gewünschten Zustand der Systeme ist. Die
+**OpenGitOps**-Initiative fasst es in vier Prinzipien:
+
+1. **Deklarativ** – das System wird als Sollzustand beschrieben, nicht als Abfolge von Befehlen.
+2. **Versioniert und unveränderlich** – der Sollzustand liegt in Git, mit vollständiger Geschichte.
+3. **Automatisch gezogen** – ein Agent holt sich den Sollzustand selbst.
+4. **Laufend abgeglichen** – der Agent vergleicht Soll und Ist ständig und gleicht Abweichungen an.
+
+### Pull statt Push \{#pull}
+
+| | Push (klassische Pipeline) | Pull (GitOps) |
+|---|---|---|
+| Wer rollt aus? | die CI-Pipeline mit `kubectl apply` | ein Controller **im Cluster** |
+| Zugangsdaten zum Cluster | in der Pipeline | bleiben im Cluster |
+| Änderungen von Hand | bleiben unbemerkt | werden als **Drift** erkannt |
+| Rollback | Pipeline erneut laufen lassen | `git revert` |
+| Nachweis, wer was geändert hat | Pipeline-Protokolle | Git-Geschichte und Pull Requests |
+
+Die CI-Pipeline baut und testet weiter das Image ([CI/CD in die Cloud](./08-ci-cd-cloud.mdx)). Am Ende ändert sie aber
+nicht den Cluster, sondern **nur das Image-Tag im GitOps-Repository** – per Commit oder Pull Request.
+
+### Argo CD und Flux \{#werkzeuge}
+
+| | Argo CD | Flux |
+|---|---|---|
+| Oberfläche | ausführliche Web-Oberfläche mit Baumansicht | schlank, vor allem Kommandozeile |
+| Einheit | `Application`, viele auf einmal mit `ApplicationSet` | `Kustomization`, `HelmRelease` |
+| Stärken | Übersicht, Mehrmandanten, Rollouts mit Argo Rollouts | modular, automatische Image-Aktualisierung |
+
+Beide sind Projekte der Cloud Native Computing Foundation und verstehen einfache Manifeste, **Kustomize** und
+**Helm** ([Helm und Ingress](../12-kubernetes/05-helm-ingress.mdx)).
+
+```yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shop-staging
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/beispiel/shop-deploy.git
+    targetRevision: main
+    path: umgebungen/staging
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shop-staging
+  syncPolicy:
+    automated:
+      prune: true      # Ressourcen löschen, die nicht mehr in Git stehen
+      selfHeal: true   # Änderungen von Hand zurückdrehen
+```
+
+## Selbst ausprobieren \{#gitops-simulator}
+
+<GitOpsSimulator />
+
+Aufgaben:
+
+1. Committe **v2** und beobachte: Wann wird der Cluster aktualisiert? Was ändert sich, wenn du **Auto-Sync** ausschaltest?
+2. Schalte Self-Heal aus und skaliere den Cluster mit **kubectl scale 1**. Was zeigt der Status? Schalte dann
+   Self-Heal ein.
+3. Lösche die **ConfigMap** per Commit – einmal ohne, einmal mit **Prune**.
+4. Committe **kaputtes YAML**. Läuft der Cluster weiter? Wie kommst du wieder in einen sauberen Zustand?
+5. Committe **v3**. Warum ist der Status *Synced*, aber *Degraded* – und was ist der richtige Rückweg?
+
+### Sync, Health, Drift \{#begriffe}
+
+| Begriff | Bedeutung |
+|---|---|
+| **Synced / OutOfSync** | stimmt der Cluster mit Git überein? |
+| **Healthy / Degraded** | funktionieren die Ressourcen? Pods bereit, Rollout abgeschlossen |
+| **Drift** | jemand oder etwas hat den Cluster außerhalb von Git geändert |
+| **Self-Heal** | Drift wird automatisch zurückgedreht |
+| **Prune** | Ressourcen, die aus Git entfernt wurden, werden auch im Cluster gelöscht |
+
+Wichtig: **Synced heißt nicht gesund.** GitOps rollt einen fehlerhaften Sollzustand genauso zuverlässig aus wie einen
+richtigen. Die Qualitätssicherung muss **vor** dem Merge passieren – und nach dem Ausrollen über Health-Checks und
+Überwachung.
+
+## Repositories aufbauen \{#repository}
+
+Üblich ist eine Trennung: Das **Anwendungs-Repository** enthält Code und Pipeline, ein **Deploy-Repository** die
+Manifeste aller Umgebungen.
+
+```text
+shop-deploy/
+├── basis/                    # gemeinsame Manifeste
+│   ├── deployment.yaml
+│   ├── service.yaml
+│   └── kustomization.yaml
+└── umgebungen/
+    ├── test/
+    │   └── kustomization.yaml     # 1 Replika, Image-Tag aus jedem Merge
+    ├── staging/
+    │   └── kustomization.yaml     # 2 Replikas, freigegebene Version
+    └── produktion/
+        └── kustomization.yaml     # 4 Replikas, Ressourcenlimits höher
+```
+
+```yaml
+# umgebungen/staging/kustomization.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../basis
+images:
+  - name: shop
+    newName: registry.example.com/shop
+    newTag: 1.8.3
+replicas:
+  - name: shop
+    count: 2
+```
+
+Eine **Beförderung** von Staging nach Produktion ist dann ein Pull Request, der `newTag` in `produktion/` ändert –
+mit Review, Tests und nachvollziehbarer Geschichte.
+
+## Geheimnisse \{#geheimnisse}
+
+Klartext-Passwörter gehören **nie** in Git – auch nicht in ein privates Repository.
+
+| Ansatz | Prinzip |
+|---|---|
+| **External Secrets Operator** | in Git steht nur ein Verweis; der Wert kommt aus Key Vault, Secrets Manager oder Secret Manager |
+| **Sealed Secrets** | mit dem öffentlichen Schlüssel des Clusters verschlüsselt; nur der Cluster kann entschlüsseln |
+| **SOPS** | Werte in der Datei verschlüsselt, Schlüssel z. B. in der Cloud-Schlüsselverwaltung |
+
+## Manifeste testen \{#testen}
+
+Weil Git die Wahrheit ist, wird **der Pull Request zur wichtigsten Qualitätsschranke**:
+
+```bash
+# Kustomize rendern und gegen die Kubernetes-Schemas prüfen
+kustomize build umgebungen/staging | kubeconform -strict -summary
+
+# Eigene Regeln mit Conftest (Open Policy Agent) prüfen
+kustomize build umgebungen/produktion | conftest test -p richtlinien/ -
+
+# Unterschied zum laufenden Cluster anzeigen (Argo CD)
+argocd app diff shop-staging --local umgebungen/staging
+```
+
+Typische Regeln: Ressourcenlimits gesetzt, kein Tag `latest`, Readiness-Probe vorhanden, keine privilegierten
+Container. Im Cluster setzt ein **Admission Controller** wie **Kyverno** dieselben Regeln durch – doppelt hält besser.
+
+**Vorschau-Umgebungen**: Ein `ApplicationSet` mit Pull-Request-Generator legt für jeden offenen Pull Request eine
+eigene Umgebung an und entfernt sie beim Schließen. Ideal für End-to-End-Tests und fachliche Abnahme.
+
+## Rollback \{#rollback}
+
+```bash
+git revert <commit-mit-fehlerhafter-version>
+git push
+```
+
+Der Controller rollt den vorherigen Stand aus. Die Geschichte bleibt vollständig: Man sieht, **was** schiefging und
+**wie** es behoben wurde. Ein schneller Notfall-Eingriff von Hand im Cluster wird bei aktivem Self-Heal sofort
+zurückgedreht – auch Notfälle laufen deshalb über Git, oder Self-Heal wird bewusst und dokumentiert pausiert.
+
+## Typische Fehler \{#typische-fehler}
+
+- Plattform ohne die Nutzer bauen – niemand verwendet sie.
+- Geheimnisse im Klartext im Deploy-Repository.
+- Notfall-Änderungen per `kubectl` bei aktivem Self-Heal – der Fix verschwindet nach Sekunden.
+- Prune ohne Vorsicht eingeschaltet, während Ressourcen noch nicht in Git übernommen sind.
+- „Synced“ für „funktioniert“ halten.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- **Platform Engineering** senkt die kognitive Last: Golden Paths, Self-Service, Entwicklerportal.
+- **GitOps**: deklarativ, versioniert, gezogen, laufend abgeglichen – Git ist die Wahrheit.
+- **Argo CD** und **Flux** ziehen den Sollzustand; **Self-Heal** gegen Drift, **Prune** gegen Überreste.
+- Prüfen **vor** dem Merge: Schema, Richtlinien, Diff; Geheimnisse nur verschlüsselt oder als Verweis.
+- Rollback ist ein **git revert**; Synced heißt nicht Healthy.
+
+<Quiz fragen={fragen} titel="Quiz: Platform Engineering und GitOps" />

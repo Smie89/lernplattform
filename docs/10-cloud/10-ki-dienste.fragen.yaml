@@ -1,0 +1,119 @@
+# Fragen zur Lektion "KI-Dienste in der Cloud"
+
+- id: cl-ki-001
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne die KI-Plattform dem Cloud-Anbieter zu."
+  paare:
+    - ["AWS", "Amazon Bedrock"]
+    - ["Microsoft Azure", "Microsoft Foundry"]
+    - ["Google Cloud", "Vertex AI"]
+  erklaerung: "Alle drei bieten Modellkataloge mehrerer Hersteller mit den Sicherheits- und Abrechnungsfunktionen der Cloud."
+  artikel: "#plattformen"
+  tags: [cloud, ki]
+
+- id: cl-ki-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Support-Assistent schickt je Anfrage 2 000 Eingabe-Token (Systemprompt plus Dokumente) und erhält 300 Ausgabe-Token. Eingabe kostet 3 €, Ausgabe 15 € je 1 Mio. Token. Welcher Posten ist größer?"
+  optionen:
+    - "Die Eingabe"
+    - "Die Ausgabe, weil sie fünfmal so teuer ist"
+    - "Beide sind gleich"
+    - "Das lässt sich nicht berechnen"
+  richtig: [0]
+  erklaerung: "2 000 × 3 € / 1 Mio. = 0,6 ct; 300 × 15 € / 1 Mio. = 0,45 ct. Bei RAG dominiert oft die Eingabe."
+  artikel: "#kosten"
+  tags: [cloud, ki, kosten]
+
+- id: cl-ki-003
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Maßnahmen senken die Kosten eines KI-Dienstes?"
+  optionen:
+    - "Prompt-Caching für den immer gleichen Anfang"
+    - "Batch-Verarbeitung für Aufgaben ohne Zeitdruck"
+    - "Kleineres Modell für einfache Fragen"
+    - "Möglichst viele Dokumente in jeden Prompt packen"
+  richtig: [0, 1, 2]
+  erklaerung: "Mehr Kontext erhöht die Eingabe-Token und damit die Kosten – besser wenige, gute Treffer."
+  artikel: "#kosten"
+  tags: [cloud, ki, kosten]
+
+- id: cl-ki-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Unter Last antwortet der KI-Dienst mit HTTP 429. Was ist die richtige Reaktion der Anwendung?"
+  optionen:
+    - "Sofort in einer Schleife erneut senden"
+    - "Mit exponentiell wachsender Wartezeit und Zufall wiederholen; Quoten prüfen und ggf. erhöhen lassen"
+    - "Den Fehler ignorieren"
+    - "Auf ein anderes Konto mit gleichem Schlüssel ausweichen"
+  richtig: [1]
+  erklaerung: "429 heißt Drosselung wegen Quote. Backoff mit Jitter verhindert, dass alle Clients gleichzeitig erneut anfragen."
+  artikel: "#quoten"
+  tags: [cloud, ki, quoten]
+
+- id: cl-ki-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Personenbezogene Daten dürfen die EU nicht verlassen. Worauf achtest du bei der Bereitstellung des Modells?"
+  optionen:
+    - "Auf den günstigsten Preis, egal wo"
+    - "Region bzw. Datenzone EU wählen und globale oder regionenübergreifende Verarbeitung außerhalb der EU vermeiden"
+    - "Das Modell lokal im Browser ausführen"
+    - "Nichts, Modelle speichern keine Daten"
+  richtig: [1]
+  erklaerung: "Globale Bereitstellungen können Anfragen in anderen Regionen verarbeiten. Dazu kommen Vertrag (AVV) und eigene Logs."
+  artikel: "#datenschutz"
+  tags: [cloud, ki, datenschutz]
+
+- id: cl-ki-006
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe den Ablauf einer RAG-Anfrage in die richtige Reihenfolge."
+  elemente:
+    - "Nutzer stellt eine Frage"
+    - "Ähnlichste Abschnitte im Vektorindex suchen"
+    - "Prompt aus Anweisung, Abschnitten und Frage bauen"
+    - "Sprachmodell antwortet mit Quellenangaben"
+  erklaerung: "Die Dokumente wurden vorher zerlegt, als Embeddings berechnet und indiziert."
+  artikel: "#rag"
+  tags: [cloud, ki, rag]
+
+- id: cl-ki-007
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein interner Assistent zitiert aus Personalakten, auf die der fragende Mitarbeiter keinen Zugriff hat. Wo liegt der Fehler?"
+  optionen:
+    - "Am Sprachmodell"
+    - "An der Suche: Sie beachtet die Berechtigungen des Nutzers nicht"
+    - "An der Temperatur"
+    - "Am Schutzfilter"
+  richtig: [1]
+  erklaerung: "Das Modell kann nur ausgeben, was ihm mitgegeben wird. Die Suche muss nach den Rechten des Nutzers filtern."
+  artikel: "#rag"
+  tags: [cloud, ki, rag, sicherheit]
+
+- id: cl-ki-008
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Ein guter Schutzfilter gegen Prompt-Injection macht es unnötig, die Rechte eines Agenten einzuschränken."
+  richtig: [1]
+  erklaerung: "Falsch. Filter senken das Risiko, aber was ein Agent nicht darf, kann ihm auch eine gelungene Injection nicht ermöglichen."
+  artikel: "#schutzfilter"
+  tags: [cloud, ki, sicherheit]
+
+- id: cl-ki-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie testest du den Code rund um den Modellaufruf bei jedem Commit kostenlos und deterministisch?"
+  optionen:
+    - "Mit echten Modellaufrufen und Temperatur 0"
+    - "Den Modellaufruf durch eine Attrappe mit festen Antworten ersetzen"
+    - "Gar nicht, KI ist nicht testbar"
+    - "Nur manuell in der Produktion"
+  richtig: [1]
+  erklaerung: "Die Antwortqualität prüft man getrennt mit einer Evaluierung – seltener, weil sie Token kostet."
+  artikel: "#testen"
+  tags: [cloud, ki, test]

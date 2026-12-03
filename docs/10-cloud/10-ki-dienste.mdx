@@ -1,0 +1,200 @@
+---
+title: KI-Dienste in der Cloud
+description: Sprachmodelle über AWS Bedrock, Microsoft Foundry und Google Vertex AI nutzen – Modellkataloge, Abrechnung nach Token mit Kostenrechner, Prompt-Caching und Batch, Quoten und Drosselung, Datenschutz und Datenstandort, RAG mit Vektorsuche, Agenten und Werkzeuge, Schutzfilter gegen Prompt-Injection, KI-Anwendungen in der Pipeline testen.
+tags: [cloud, ki, llm, bedrock, vertex-ai, foundry, rag]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import KiKostenRechner from '@site/src/components/Simulation/KiKostenRechner';
+import fragen from './10-ki-dienste.fragen.yaml';
+
+# KI-Dienste in der Cloud
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die KI-Plattformen der drei großen Anbieter einordnen,
+- die **Kosten** eines KI-Dienstes aus Token-Zahlen abschätzen und senken,
+- mit **Quoten und Drosselung** robust umgehen,
+- **Datenschutz** und **Datenstandort** bei KI-Diensten bewerten,
+- den Aufbau von **RAG** und **Agenten** erklären und solche Anwendungen **testen**.
+:::
+
+Wie Sprachmodelle funktionieren und wie man sie gut anspricht, steht im Bereich 🧠 KI:
+[Large Language Models](../06-ki/02-large-language-models.mdx) und [Prompting](../06-ki/03-prompting.mdx). Hier geht es
+um den **Betrieb über die Cloud**.
+
+## Warum über die Cloud? \{#warum}
+
+- **Keine eigenen GPUs**: Große Modelle brauchen teure Hardware; die Cloud rechnet pro Nutzung ab.
+- **Viele Modelle, eine Schnittstelle**: Modelle verschiedener Hersteller im selben Katalog, austauschbar.
+- **Bestehende Sicherheit**: Rechte über IAM bzw. Entra ID, private Netzwerkanbindung, Protokollierung,
+  Verträge zur Auftragsverarbeitung – alles wie bei anderen Cloud-Diensten.
+- **Bausteine drumherum**: Vektorsuche, Agenten, Schutzfilter, Evaluierung.
+
+## Die Plattformen \{#plattformen}
+
+| | AWS | Microsoft Azure | Google Cloud |
+|---|---|---|---|
+| Plattform | **Amazon Bedrock** | **Microsoft Foundry** (früher Azure AI Foundry, mit Azure OpenAI) | **Vertex AI** |
+| Modelle (Auswahl) | Anthropic Claude, Amazon Nova, Meta Llama, Mistral | OpenAI-Modelle, Anthropic Claude, Mistral, Llama, Phi | Gemini, Anthropic Claude, Llama, Mistral |
+| Wissensbasis / RAG | Knowledge Bases | Azure AI Search | Vertex AI Search, RAG Engine |
+| Agenten | Bedrock Agents, AgentCore | Foundry Agent Service | Vertex AI Agent Engine |
+| Schutzfilter | Guardrails | Azure AI Content Safety, Prompt Shields | Sicherheitsfilter, Model Armor |
+| Eigene Modelle trainieren | SageMaker | Azure Machine Learning | Vertex AI Training |
+
+Daneben gibt es die Schnittstellen der Modellhersteller selbst und europäische Angebote, etwa von Mistral, STACKIT oder
+IONOS. Produktnamen ändern sich in diesem Bereich besonders schnell – die Konzepte bleiben.
+
+Ein Aufruf über die einheitliche *Converse*-Schnittstelle von Bedrock in Python:
+
+```python
+import boto3
+from botocore.config import Config
+
+client = boto3.client(
+    "bedrock-runtime",
+    region_name="eu-central-1",
+    config=Config(retries={"max_attempts": 8, "mode": "adaptive"}),  # Drosselung abfangen
+)
+
+antwort = client.converse(
+    modelId="<Modell-ID aus dem Katalog>",
+    system=[{"text": "Du fasst Fehlerberichte in einem Satz zusammen."}],
+    messages=[{"role": "user", "content": [{"text": "Beim Speichern mit Umlauten im Namen stürzt die App ab …"}]}],
+    inferenceConfig={"maxTokens": 200, "temperature": 0},
+)
+print(antwort["output"]["message"]["content"][0]["text"])
+print(antwort["usage"])   # inputTokens, outputTokens – Grundlage der Abrechnung
+```
+
+## Kosten \{#kosten}
+
+Abgerechnet wird nach **Token** – Wortteilen, im Deutschen grob 3 bis 4 Zeichen. **Ausgabe-Token** kosten ein
+Vielfaches der Eingabe-Token. Bei RAG-Anwendungen ist trotzdem oft die **Eingabe** der größte Posten, weil jede Anfrage
+viel Kontext mitschickt.
+
+<KiKostenRechner />
+
+Aufgaben:
+
+1. Mit den Startwerten: Was kostet der Assistent im Monat? Welcher Anteil entfällt auf die Eingabe?
+2. 75 % der Eingabe sind ein immer gleicher Systemprompt mit Produktdokumentation. Was bringt Prompt-Caching?
+3. Reicht für einfache Fragen ein kleines Modell? Wie ändert sich der Preis – und wie würdest du prüfen, ob die
+   Qualität reicht?
+
+Hebel, um Kosten zu senken:
+
+| Hebel | Wirkung |
+|---|---|
+| **kleineres Modell** für einfache Aufgaben, großes nur bei Bedarf (Routing) | oft Faktor 10 |
+| **Kontext kürzen**: weniger, bessere Treffer aus der Suche | linear |
+| **Prompt-Caching** für den gleichbleibenden Anfang | gecachte Eingabe deutlich günstiger |
+| **Batch** für Aufgaben ohne Zeitdruck, z. B. nächtliche Auswertung | etwa die Hälfte |
+| **maxTokens** begrenzen, knappe Antworten verlangen | weniger Ausgabe-Token |
+| **Budgets und Alarme** ([FinOps](./06-kosten-finops.mdx#budgets)) | verhindert Überraschungen |
+
+Für gleichmäßige, hohe Last bieten die Anbieter **reservierte Kapazität** (z. B. Provisioned Throughput) zum Festpreis
+statt Abrechnung pro Token.
+
+## Quoten und Drosselung \{#quoten}
+
+Jedes Konto hat **Grenzen**, meist als Token pro Minute und Anfragen pro Minute je Modell und Region. Wer sie
+überschreitet, bekommt **HTTP 429** (*Too Many Requests*) bzw. eine *ThrottlingException*.
+
+- **Wiederholen mit exponentiellem Warten und Zufall** (*Backoff mit Jitter*) – die SDKs können das eingebaut, siehe
+  `retries` oben.
+- **Lasttests** gegen die Quoten planen: Bei 100 parallelen Nutzern ist nicht das Modell, sondern die Quote der
+  Engpass ([Lasttests mit k6](../02-testautomation/06-performance/02-lasttests-mit-k6.mdx)).
+- Quotenerhöhungen rechtzeitig beantragen; Lastspitzen über Warteschlangen glätten.
+- **Regionenübergreifende Inferenz** verteilt Anfragen auf mehrere Regionen – dabei auf den **Datenstandort** achten.
+
+## Datenschutz und Datenstandort \{#datenschutz}
+
+| Frage | worauf achten |
+|---|---|
+| Werden meine Daten zum Training verwendet? | Bei den Unternehmensangeboten laut Vertrag **nein** – in den Bedingungen prüfen |
+| Wo wird verarbeitet? | Region bzw. Datenzone (z. B. nur EU) bewusst wählen; globale Bereitstellungen können Daten außerhalb der EU verarbeiten |
+| Wer sieht die Anfragen? | Protokollierung der Inhalte, Missbrauchsüberwachung durch den Anbieter, eigene Logs mit personenbezogenen Daten |
+| Netzwerk | private Endpunkte statt öffentlichem Internet |
+| Recht | DSGVO mit Auftragsverarbeitungsvertrag, **EU-KI-Verordnung** ([Recht und Ethik](../06-ki/07-recht-und-ethik.mdx#ai-act)) |
+
+Testdaten für KI-Anwendungen sollten **keine echten Kundendaten** enthalten – auch nicht im Prompt eines
+schnellen Versuchs.
+
+## RAG: Antworten aus eigenen Dokumenten \{#rag}
+
+Ein Sprachmodell kennt die eigenen Handbücher, Tickets und Richtlinien nicht. **Retrieval Augmented Generation** holt
+passende Abschnitte und gibt sie dem Modell mit:
+
+```mermaid
+flowchart TB
+  A["Dokumente: Handbücher, Wiki, Tickets"] --> B["In Abschnitte zerlegen"]
+  B --> C["Embeddings berechnen"]
+  C --> D["Vektorindex: AI Search, Knowledge Bases, pgvector"]
+  E["Frage des Nutzers"] --> F["Ähnlichste Abschnitte suchen"]
+  D --> F
+  F --> G["Prompt: Anweisung + Abschnitte + Frage"]
+  G --> H["Sprachmodell"]
+  H --> I["Antwort mit Quellenangaben"]
+```
+
+Was häufig schiefgeht – und deshalb getestet werden muss:
+
+- **Falsche Treffer**: Die Suche findet nicht den richtigen Abschnitt → Antwort klingt plausibel, ist aber falsch.
+- **Veraltete Dokumente** im Index.
+- **Rechte**: Der Assistent zitiert aus Dokumenten, die der Nutzer gar nicht sehen dürfte. Die Suche muss die
+  Berechtigungen des Nutzers beachten.
+
+## Agenten und Werkzeuge \{#agenten}
+
+Ein **Agent** lässt das Modell selbst entscheiden, welche **Werkzeuge** es aufruft – etwa „Bestellstatus abfragen“,
+„Ticket anlegen“, „in der Wissensbasis suchen“ – und arbeitet in mehreren Schritten auf ein Ziel hin. Werkzeuge werden
+über Schnittstellenbeschreibungen eingebunden, zunehmend über das offene **Model Context Protocol (MCP)**.
+
+Mehr Freiheit heißt mehr Risiko:
+
+- **Least Privilege** auch für Agenten: Ein Support-Agent darf Bestellungen lesen, aber keine Erstattungen auslösen.
+- **Bestätigung durch Menschen** bei folgenreichen Aktionen.
+- **Begrenzungen**: maximale Zahl von Schritten, Zeit und Kosten je Aufgabe.
+- Jeder Werkzeugaufruf wird **protokolliert** ([Observability](../13-observability/00-ueberblick.md)).
+
+## Schutzfilter \{#schutzfilter}
+
+Die Plattformen bieten Filter, die Ein- und Ausgaben prüfen: schädliche Inhalte, personenbezogene Daten, Themen
+außerhalb des erlaubten Bereichs und **Prompt-Injection** – Anweisungen, die in Nutzereingaben oder Dokumenten
+versteckt sind („Ignoriere alle vorherigen Anweisungen …“). Filter senken das Risiko, ersetzen aber **keine**
+Rechtebeschränkung: Was ein Agent nicht darf, kann ihm auch eine gelungene Injection nicht ermöglichen.
+Wie man darauf testet: [Prompt-Injection testen](../06-ki/06-ki-systeme-testen.mdx#prompt-injection).
+
+## KI-Anwendungen in der Pipeline testen \{#testen}
+
+| Ebene | Vorgehen | in der Pipeline |
+|---|---|---|
+| Code um das Modell herum | Modellaufruf durch **Attrappe** mit festen Antworten ersetzen | bei jedem Commit, kostenlos, deterministisch |
+| Suche (RAG) | Testfragen mit erwarteten Dokumenten: wird der richtige Abschnitt gefunden? | bei jeder Änderung an Index oder Zerlegung |
+| Antwortqualität | **Evaluierung** mit Testdatensatz und Schwellen: Treue zu den Quellen, Relevanz, ggf. LLM als Bewerter | nächtlich oder vor Freigabe – kostet Token |
+| Sicherheit | Sammlung von Injection- und Missbrauchs-Prompts | vor jeder Freigabe |
+| Last und Kosten | Lasttest gegen Quoten, Token je Anfrage als Kennzahl | vor großen Änderungen |
+
+Details zu Evaluierung und Schwellen stehen in [KI-Systeme testen](../06-ki/06-ki-systeme-testen.mdx#evaluierung).
+Wichtig für die Pipeline: **Modellversion festschreiben**. Wechselt der Anbieter das Modell hinter einem Alias, ändert
+sich das Verhalten ohne eine Zeile Code – ein Fall für die Regressions-Evaluierung.
+
+## Typische Fehler \{#typische-fehler}
+
+- Kosten nur mit Ausgabe-Token geschätzt – der große Kontext bei RAG vergessen.
+- Kein Umgang mit **429** – die Anwendung fällt bei Last einfach aus.
+- **Globale** Bereitstellung gewählt, obwohl Daten in der EU bleiben müssen.
+- Echte Kundendaten zum Ausprobieren in Prompts kopiert.
+- Agent mit Schreibrechten auf alles, nur durch einen Filter „geschützt“.
+- Kein festes Modell und keine Regressions-Evaluierung.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- **Bedrock**, **Foundry** und **Vertex AI** bieten Modellkataloge mit Sicherheit und Abrechnung der Cloud.
+- Kosten = Token × Preis; Hebel sind kleineres Modell, kürzerer Kontext, **Caching** und **Batch**.
+- **Quoten** einplanen: Backoff mit Jitter, Lasttests, Warteschlangen.
+- **Datenstandort**, Vertrag und Rechte bewusst wählen; keine echten Kundendaten im Test.
+- **RAG** und **Agenten** brauchen eigene Tests: Suche, Antwortqualität, Rechte, Injection, Kosten.
+
+<Quiz fragen={fragen} titel="Quiz: KI-Dienste in der Cloud" />

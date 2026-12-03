@@ -257,7 +257,8 @@ kubectl delete namespace "$NS"               # aufräumen – löscht alles dari
 ```
 
 Vorteile: keine gegenseitige Störung zwischen Teams, gleiche Bedingungen für jeden Lauf, kein „Wer hat die
-Testumgebung kaputt gemacht?“. Werkzeuge wie Argo CD oder Flux automatisieren das (*Preview Environments*).
+Testumgebung kaputt gemacht?“. Werkzeuge wie Argo CD oder Flux automatisieren das (*Preview Environments*, siehe
+[Platform Engineering und GitOps](../10-cloud/09-platform-engineering-gitops.mdx#testen)).
 
 Für Integrationstests einzelner Dienste gibt es außerdem **Testcontainers mit k3s** – ein leichter Cluster pro Testklasse,
 siehe [Testcontainers](../05-docker/05-docker-testautomation.mdx#testcontainers).

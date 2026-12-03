@@ -1,0 +1,190 @@
+---
+title: AWS, Azure und Google Cloud konkret
+description: Die drei großen Cloud-Anbieter im Detail – Kontenstruktur (AWS Organizations und Accounts, Azure Management Groups, Subscriptions und Ressourcengruppen, Google-Cloud-Projekte), Kommandozeilen aws, az und gcloud, erweiterte Dienstübersicht, Rechte und Identitäten im Vergleich, europäische Anbieter und digitale Souveränität, Multi-Cloud, Zertifizierungen und Begriffe aus Stellenanzeigen.
+tags: [cloud, aws, azure, google-cloud, zertifizierung, souveraenitaet]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import fragen from './07-anbieter-aws-azure-gcp.fragen.yaml';
+
+# AWS, Azure und Google Cloud konkret
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die **Kontenstruktur** von AWS, Azure und Google Cloud erklären und vergleichen,
+- mit den Kommandozeilen **aws**, **az** und **gcloud** einfache Aufgaben lösen,
+- Dienste der drei Anbieter **einander zuordnen**,
+- Fragen der **digitalen Souveränität** und europäische Alternativen einordnen,
+- eine passende **Zertifizierung** für den Einstieg wählen.
+:::
+
+Die Grundlagen und eine erste Gegenüberstellung stehen in den [Cloud-Grundlagen](./01-cloud-grundlagen.mdx#anbieter).
+Diese Lektion geht tiefer – so weit, dass du in einem Projekt mit einem der drei Anbieter sofort mitreden kannst.
+
+## Marktlage \{#markt}
+
+| Anbieter | Stärken | typisch in Deutschland |
+|---|---|---|
+| **Amazon Web Services (AWS)** | größtes Angebot, weltweiter Marktführer, sehr ausgereifte Einzeldienste | Start-ups, E-Commerce, Plattformunternehmen |
+| **Microsoft Azure** | enge Verzahnung mit Microsoft 365, Entra ID, Windows und .NET; Azure DevOps | Mittelstand, Konzerne, Behörden mit Microsoft-Umgebung |
+| **Google Cloud** | Daten und Analyse (BigQuery), Kubernetes (GKE stammt vom Kubernetes-Erfinder), KI | datengetriebene Unternehmen, Analytics |
+
+Für Stellenanzeigen heißt das: Wer .NET und WPF testet, landet häufig bei **Azure**; im Java- und
+Web-Umfeld ist **AWS** häufiger. Die Konzepte sind übertragbar – wer einen Anbieter gut kennt, lernt den zweiten schnell.
+
+## Wie Konten organisiert sind \{#kontenstruktur}
+
+Jeder Anbieter ordnet Ressourcen in einer Hierarchie – von oben nach unten: AWS *Organization → Organizational Units →
+Accounts*, Azure *Tenant → Management Groups → Subscriptions → Resource Groups*, Google Cloud *Organization → Folders →
+Projects*. Rechte, Richtlinien und Kosten hängen an dieser Hierarchie und werden nach unten vererbt.
+
+| Begriff | AWS | Azure | Google Cloud |
+|---|---|---|---|
+| Trennung von Umgebungen und Abrechnung | **Account** | **Subscription** | **Project** |
+| Gruppierung darüber | Organizational Unit | Management Group | Folder |
+| Leitplanken für alle darunter | Service Control Policies | Azure Policy | Organization Policies |
+| Gruppierung innerhalb | Tags | **Resource Group** (Pflicht) | Labels |
+
+:::tip[Testumgebungen trennen]
+Bewährt hat sich ein **eigener Account bzw. eine eigene Subscription** für Test, Staging und Produktion. Ein Fehler im
+Test kann dann keine Produktionsdaten treffen, und die Kosten sind sauber getrennt. In Azure lässt sich eine
+Testumgebung elegant abbauen, indem man ihre **Resource Group** löscht.
+:::
+
+## Die Kommandozeilen \{#cli}
+
+Konsolen im Browser sind gut zum Ansehen – automatisiert wird mit der Kommandozeile oder mit
+[Infrastructure as Code](./03-infrastructure-as-code.mdx).
+
+<Tabs groupId="cloud-anbieter">
+<TabItem value="aws" label="AWS">
+
+```bash
+aws configure sso                          # Anmeldung über IAM Identity Center
+aws sts get-caller-identity                # Wer bin ich gerade?
+aws s3 ls                                  # Buckets auflisten
+aws ec2 describe-instances --region eu-central-1 \
+  --query "Reservations[].Instances[].[InstanceId,State.Name]" --output table
+aws logs tail /aws/lambda/bestellung --follow
+```
+
+</TabItem>
+<TabItem value="azure" label="Azure">
+
+```bash
+az login                                   # Anmeldung im Browser
+az account show                            # aktive Subscription
+az group create --name rg-test-pr42 --location germanywestcentral
+az webapp list --resource-group rg-test-pr42 --output table
+az group delete --name rg-test-pr42 --yes --no-wait   # alles darin abbauen
+```
+
+</TabItem>
+<TabItem value="gcp" label="Google Cloud">
+
+```bash
+gcloud auth login
+gcloud config set project shop-test
+gcloud compute instances list
+gcloud run services list --region europe-west3
+gcloud logging read "severity>=ERROR" --limit 20
+```
+
+</TabItem>
+</Tabs>
+
+Alle drei unterstützen eine Ausgabe als **JSON** und Abfragen (`--query`, `--format`) – ideal, um in Testskripten
+Zustände zu prüfen, etwa „ist der Speicher wirklich nicht öffentlich?“.
+
+## Dienste zuordnen \{#dienste}
+
+Ergänzend zur Tabelle in den Grundlagen:
+
+| Aufgabe | AWS | Azure | Google Cloud |
+|---|---|---|---|
+| Web-App ohne Serververwaltung | Elastic Beanstalk, App Runner | **App Service** | App Engine, Cloud Run |
+| Container ohne Kubernetes | ECS mit Fargate | Container Apps | **Cloud Run** |
+| Container-Registry | ECR | Azure Container Registry | Artifact Registry |
+| Nachrichten und Warteschlangen | SQS, SNS, EventBridge | Service Bus, Event Grid | Pub/Sub |
+| NoSQL-Datenbank | DynamoDB | Cosmos DB | Firestore, Bigtable |
+| Data Warehouse | Redshift | Fabric, Synapse | **BigQuery** |
+| Monitoring und Logs | CloudWatch | Azure Monitor, Application Insights | Cloud Monitoring, Cloud Logging |
+| DNS | Route 53 | Azure DNS | Cloud DNS |
+| CDN | CloudFront | Azure Front Door | Cloud CDN |
+| Lasttests als Dienst | Distributed Load Testing (Lösung) | Azure Load Testing | – (z. B. k6, Locust selbst betreiben) |
+| KI-Modelle | Bedrock, SageMaker | Microsoft Foundry | Vertex AI |
+| Pipelines | CodePipeline | **Azure DevOps**, GitHub Actions | Cloud Build |
+
+Mehr zu den KI-Diensten in [KI-Dienste in der Cloud](./10-ki-dienste.mdx).
+
+## Identitäten im Vergleich \{#identitaeten}
+
+| | AWS | Azure | Google Cloud |
+|---|---|---|---|
+| Menschen | IAM Identity Center (SSO) | **Entra ID**-Benutzer und -Gruppen | Google-Konten, Cloud Identity |
+| Maschinen | IAM-Rollen | **Managed Identity**, Service Principal | Service Accounts |
+| Rechte vergeben | Policies (JSON) an Rollen | **Rollen** (RBAC) auf einem Scope | Rollen auf Ressource, Projekt, Folder |
+| CI ohne Schlüssel | OIDC-Provider + Rolle | Workload Identity Federation | Workload Identity Federation |
+
+Gemeinsam ist das Prinzip: **Least Privilege**, keine dauerhaften Schlüssel, Maschinen-Identitäten statt Passwörtern
+([Identitäten und Cloud-Sicherheit](./02-cloud-sicherheit.mdx)).
+
+## Europa und digitale Souveränität \{#souveraenitaet}
+
+Für Behörden, Gesundheitswesen und viele Unternehmen zählt, **wo** Daten liegen und **wer** darauf zugreifen kann.
+
+- **Regionen in Deutschland**: AWS `eu-central-1` (Frankfurt), Azure *Germany West Central* (Frankfurt), Google
+  `europe-west3` (Frankfurt) und `europe-west10` (Berlin).
+- **Datenstandort allein reicht nicht**: US-Anbieter unterliegen US-Recht (CLOUD Act). Dagegen helfen
+  Verschlüsselung mit eigenen Schlüsseln, vertragliche Zusagen wie die **EU Data Boundary** von Microsoft und eigens
+  getrennte Angebote – etwa die **AWS European Sovereign Cloud** mit Sitz in Deutschland oder souveräne Angebote mit
+  deutschen Partnern.
+- **Europäische Anbieter**: STACKIT (Schwarz-Gruppe), IONOS Cloud, Open Telekom Cloud, OVHcloud, Hetzner. Kleinere
+  Dienstauswahl, dafür europäisches Recht und oft einfache Preise.
+- Rechtliche Grundlage für personenbezogene Daten ist die **DSGVO** mit Auftragsverarbeitungsvertrag; für Behörden
+  oft zusätzlich ein Nachweis nach dem **C5**-Katalog des BSI.
+
+## Multi-Cloud \{#multi-cloud}
+
+| Begriff | Bedeutung |
+|---|---|
+| **Multi-Cloud** | mehrere Anbieter parallel, z. B. Azure für die Unternehmens-IT, Google für Datenanalyse |
+| **Hybrid Cloud** | eigenes Rechenzentrum plus öffentliche Cloud |
+| **Cloud-agnostisch** | nur Bausteine, die überall laufen: Container, Kubernetes, Terraform, PostgreSQL |
+
+Multi-Cloud klingt nach Unabhängigkeit, kostet aber: doppeltes Wissen, doppelte Sicherheitskonzepte, Datenverkehr
+zwischen den Anbietern. Für Tests heißt Multi-Cloud oft: **dieselben Tests** gegen Umgebungen bei mehreren Anbietern –
+ein guter Grund, Testumgebungen mit Terraform und Kubernetes anbieterunabhängig zu beschreiben.
+
+## Zertifizierungen \{#zertifizierungen}
+
+| Stufe | AWS | Azure | Google Cloud |
+|---|---|---|---|
+| Einstieg | Cloud Practitioner | **AZ-900** Azure Fundamentals | Cloud Digital Leader |
+| Betrieb und Architektur | Solutions Architect – Associate | AZ-104 Administrator | Associate Cloud Engineer |
+| DevOps | DevOps Engineer – Professional | AZ-400 DevOps Engineer Expert | Professional Cloud DevOps Engineer |
+| KI | AI Practitioner | AI-900 AI Fundamentals | Generative AI Leader |
+
+Die Einstiegsprüfungen sind ohne Praxis machbar und zeigen in Bewerbungen Grundwissen. Für Testautomation mit
+Pipelines ist die **DevOps**-Linie besonders passend. Prüfungscodes und Inhalte ändern sich – vor dem Lernen auf der
+Seite des Anbieters nachsehen. Alle drei bieten **kostenlose Kontingente** zum Üben; ein **Budget-Alarm** gehört
+trotzdem zuerst eingerichtet ([Kosten und FinOps](./06-kosten-finops.mdx#budgets)).
+
+## Typische Fehler \{#typische-fehler}
+
+- Alles in **einem Account** oder einer Subscription – Test und Produktion nicht getrennt.
+- Ressourcen in Azure **ohne Ordnung in Resource Groups** – niemand weiß später, was weg kann.
+- Falsche **Region** gewählt (Standard ist oft USA) – Datenschutzproblem und höhere Latenz.
+- Den Namen eines Dienstes für ein Konzept halten: „S3“ heißt bei Azure „Blob Storage“, das Prinzip ist dasselbe.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- **Account** (AWS), **Subscription** mit **Resource Groups** (Azure), **Project** (Google) trennen Umgebungen und Kosten.
+- Kommandozeilen **aws**, **az**, **gcloud** mit JSON-Ausgabe eignen sich für Skripte und Prüfungen.
+- Dienste lassen sich zuordnen – die Konzepte sind gleich, die Namen nicht.
+- **Souveränität**: Region, Verschlüsselung, Vertrag und europäische Alternativen.
+- Einstieg in Zertifikate: Cloud Practitioner, **AZ-900** oder Cloud Digital Leader.
+
+<Quiz fragen={fragen} titel="Quiz: AWS, Azure und Google Cloud konkret" />

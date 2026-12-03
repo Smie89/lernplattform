@@ -1,0 +1,126 @@
+# Fragen zur Lektion "Platform Engineering und GitOps"
+
+- id: cl-go-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Was ist ein Golden Path?"
+  optionen:
+    - "Eine vorbereitete, empfohlene Vorlage, mit der ein Team z. B. einen neuen Dienst samt Pipeline, Tests und Manifesten in Minuten anlegt"
+    - "Der schnellste Netzwerkweg zwischen zwei Regionen"
+    - "Eine Vorschrift, von der niemand abweichen darf"
+    - "Der Produktions-Branch in Git"
+  richtig: [0]
+  erklaerung: "Der Golden Path macht den richtigen Weg zum bequemsten. Abweichen ist möglich, aber mit eigener Verantwortung."
+  artikel: "#plattform"
+  tags: [cloud, platform-engineering]
+
+- id: cl-go-002
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche gehören zu den vier GitOps-Prinzipien nach OpenGitOps?"
+  optionen:
+    - "Deklarativ"
+    - "Versioniert und unveränderlich"
+    - "Automatisch gezogen"
+    - "Laufend abgeglichen"
+    - "Jede Änderung per kubectl von Hand"
+  richtig: [0, 1, 2, 3]
+  erklaerung: "Änderungen von Hand widersprechen GitOps – sie erzeugen Drift."
+  artikel: "#gitops"
+  tags: [cloud, gitops]
+
+- id: cl-go-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Was ist ein Sicherheitsvorteil des Pull-Ansatzes gegenüber einer Pipeline, die mit kubectl apply ausrollt?"
+  optionen:
+    - "Die Pipeline braucht keine Zugangsdaten zum Cluster; der Controller im Cluster holt sich den Sollzustand selbst"
+    - "Container laufen schneller"
+    - "Es werden keine Images mehr gebraucht"
+    - "Git verschlüsselt den Cluster"
+  richtig: [0]
+  erklaerung: "Die Zugangsdaten bleiben im Cluster. Die Pipeline ändert nur das Deploy-Repository."
+  artikel: "#pull"
+  tags: [cloud, gitops, sicherheit]
+
+- id: cl-go-004
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die Argo-CD-Begriffe zu."
+  paare:
+    - ["OutOfSync", "Cluster weicht vom Stand in Git ab"]
+    - ["Degraded", "Ressourcen funktionieren nicht, z. B. Pods stürzen ab"]
+    - ["Self-Heal", "Änderungen von Hand werden zurückgedreht"]
+    - ["Prune", "Aus Git entfernte Ressourcen werden im Cluster gelöscht"]
+  erklaerung: "Sync-Status und Health sind zwei verschiedene Dinge."
+  artikel: "#begriffe"
+  tags: [cloud, gitops, argo-cd]
+
+- id: cl-go-005
+  typ: single
+  schwierigkeit: 3
+  frage: "Argo CD zeigt Synced, aber Degraded. Was bedeutet das?"
+  optionen:
+    - "Der Controller ist defekt"
+    - "Der Cluster entspricht genau Git – aber der Sollzustand selbst ist fehlerhaft, z. B. eine abstürzende Version"
+    - "Es gibt Drift"
+    - "Prune ist ausgeschaltet"
+  richtig: [1]
+  erklaerung: "GitOps rollt einen fehlerhaften Sollzustand genauso treu aus. Rückweg: git revert."
+  artikel: "#begriffe"
+  tags: [cloud, gitops]
+
+- id: cl-go-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Bei aktivem Self-Heal ändert jemand nachts im Notfall per kubectl das Image. Was passiert?"
+  optionen:
+    - "Die Änderung bleibt dauerhaft"
+    - "Der Controller dreht sie zurück auf den Stand in Git"
+    - "Git wird automatisch angepasst"
+    - "Der Cluster wird gelöscht"
+  richtig: [1]
+  erklaerung: "Auch Notfälle laufen über Git – oder Self-Heal wird bewusst und dokumentiert pausiert."
+  artikel: "#rollback"
+  tags: [cloud, gitops]
+
+- id: cl-go-007
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Wie bringt man Datenbankpasswörter sicher in ein GitOps-Setup?"
+  optionen:
+    - "External Secrets Operator mit Verweis auf Key Vault oder Secrets Manager"
+    - "Sealed Secrets, verschlüsselt mit dem Schlüssel des Clusters"
+    - "SOPS-verschlüsselte Dateien"
+    - "Klartext in einem privaten Repository"
+  richtig: [0, 1, 2]
+  erklaerung: "Klartext gehört nie in Git – auch privat nicht, denn die Geschichte vergisst nichts."
+  artikel: "#geheimnisse"
+  tags: [cloud, gitops, secrets]
+
+- id: cl-go-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Womit prüfst du im Pull Request, ob die gerenderten Manifeste gültige Kubernetes-Objekte sind?"
+  optionen:
+    - "kustomize build … | kubeconform"
+    - "git log"
+    - "kubectl delete"
+    - "docker push"
+  richtig: [0]
+  erklaerung: "kubeconform prüft gegen die Schemas. Eigene Regeln kommen mit Conftest oder Kyverno dazu."
+  artikel: "#testen"
+  tags: [cloud, gitops, test]
+
+- id: cl-go-009
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe eine Auslieferung mit GitOps in die richtige Reihenfolge."
+  elemente:
+    - "CI baut und testet das Image und legt es in der Registry ab"
+    - "Pull Request ändert das Image-Tag im Deploy-Repository"
+    - "Prüfungen und Review im Pull Request, dann Merge"
+    - "Controller erkennt den neuen Commit und gleicht den Cluster an"
+  erklaerung: "Die Pipeline berührt den Cluster nicht – sie ändert nur Git."
+  artikel: "#pull"
+  tags: [cloud, gitops]

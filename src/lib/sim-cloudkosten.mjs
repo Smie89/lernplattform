@@ -50,3 +50,23 @@ export function gleichstand(e, p = PREISE) {
   }
   return hi;
 }
+
+/** Beispielpreise für ein Sprachmodell in € je 1 Mio. Token – nur zum Lernen, echte Preise je Modell beim Anbieter. */
+export const KI_PREISE = {
+  gross: {name: 'großes Modell', eingabe: 3, ausgabe: 15},
+  mittel: {name: 'mittleres Modell', eingabe: 1, ausgabe: 5},
+  klein: {name: 'kleines Modell', eingabe: 0.25, ausgabe: 1.25},
+};
+
+/**
+ * Kosten eines KI-Dienstes nach Token. cacheAnteil: Anteil der Eingabe, der aus dem Prompt-Cache kommt
+ * (zu cachePreis × Eingabepreis abgerechnet); batch: Stapelverarbeitung mit 50 % Rabatt.
+ */
+export function kiKosten({anfragenProTag, eingabeTokens, ausgabeTokens, preis, cacheAnteil = 0, cachePreis = 0.1, batch = false, tage = 30}) {
+  const faktor = batch ? 0.5 : 1;
+  const eingabeFaktor = (1 - cacheAnteil) + cacheAnteil * cachePreis;
+  const eingabeTag = ((anfragenProTag * eingabeTokens) / 1e6) * preis.eingabe * eingabeFaktor * faktor;
+  const ausgabeTag = ((anfragenProTag * ausgabeTokens) / 1e6) * preis.ausgabe * faktor;
+  const tag = eingabeTag + ausgabeTag;
+  return {eingabeTag, ausgabeTag, tag, monat: tag * tage, proAnfrage: anfragenProTag ? tag / anfragenProTag : 0};
+}

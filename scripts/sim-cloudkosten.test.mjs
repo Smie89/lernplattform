@@ -40,3 +40,15 @@ test('Egress: erste 100 GB frei', () => {
 test('längere Anfragen brauchen mehr VMs', () => {
   assert.ok(vm({aufrufe: 3e8, dauerMs: 1000}).anzahl > vm({aufrufe: 3e8, dauerMs: 120}).anzahl);
 });
+
+test('KI-Kosten: Beispiel Support-Assistent', async () => {
+  const {kiKosten, KI_PREISE} = await import('../src/lib/sim-cloudkosten.mjs');
+  const k = kiKosten({anfragenProTag: 20_000, eingabeTokens: 2000, ausgabeTokens: 300, preis: KI_PREISE.gross});
+  assert.equal(Math.round(k.eingabeTag), 120);
+  assert.equal(Math.round(k.ausgabeTag), 90);
+  assert.equal(Math.round(k.monat), 6300);
+  const mitCache = kiKosten({anfragenProTag: 20_000, eingabeTokens: 2000, ausgabeTokens: 300, preis: KI_PREISE.gross, cacheAnteil: 0.75});
+  assert.equal(Math.round(mitCache.eingabeTag), 39, '25 % voll + 75 % zu 10 %');
+  const batch = kiKosten({anfragenProTag: 20_000, eingabeTokens: 2000, ausgabeTokens: 300, preis: KI_PREISE.gross, batch: true});
+  assert.equal(Math.round(batch.tag), 105);
+});
