@@ -1,0 +1,124 @@
+# Fragen zur Lektion "Performance und Ausführungspläne"
+
+- id: db-pf-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Was bedeutet 'SCAN bestellungen' im Ausführungsplan?"
+  optionen:
+    - "Die Datenbank sucht gezielt über einen Index"
+    - "Jede Zeile der Tabelle wird gelesen"
+    - "Die Tabelle wird auf Viren geprüft"
+    - "Das Ergebnis wird sortiert"
+  richtig: [1]
+  erklaerung: "SCAN (PostgreSQL: Seq Scan, SQL Server: Table Scan) heißt: kompletter Durchlauf ohne Index."
+  artikel: "#plaene-lesen"
+  tags: [sql, explain]
+
+- id: db-pf-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Es gibt einen Index auf status, trotzdem zeigt der Plan für WHERE status = 'offen' einen SCAN. 25 % der Zeilen sind offen. Warum?"
+  optionen:
+    - "Der Index ist kaputt"
+    - "Bei so vielen Treffern ist es billiger, die Tabelle am Stück zu lesen, als jede Zeile einzeln über den Index zu holen"
+    - "Indizes funktionieren nur mit Zahlen"
+    - "Der Planer nutzt Indizes nur bei JOINs"
+  richtig: [1]
+  erklaerung: "Geringe Selektivität: Der Planer schätzt die Kosten und nimmt den Scan. Das ist korrekt, kein Fehler."
+  artikel: "#selektivitaet"
+  tags: [sql, index, selektivitaet]
+
+- id: db-pf-003
+  typ: fehler-finden
+  schwierigkeit: 2
+  frage: "Auf bestellungen.datum liegt ein Index. Welche Zeile verhindert, dass er genutzt wird?"
+  sprache: sql
+  code: |
+    SELECT id, kunde_id, datum
+    FROM bestellungen
+    WHERE strftime('%Y', datum) = '2026'
+      AND status <> 'storniert'
+    ORDER BY datum;
+  richtig: [2]
+  erklaerung: "Die Funktion verändert die Spalte, der Index kennt nur die Originalwerte. Besser: datum >= '2026-01-01' AND datum < '2027-01-01'."
+  artikel: "#funktionen"
+  tags: [sql, index]
+
+- id: db-pf-004
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Index idx_kunde_datum ON bestellungen (kunde_id, datum). Welche Abfragen können ihn nutzen?"
+  optionen:
+    - "WHERE kunde_id = 42"
+    - "WHERE kunde_id = 42 AND datum >= '2026-01-01'"
+    - "WHERE datum = '2026-11-02'"
+    - "WHERE datum >= '2026-01-01' AND kunde_id = 42"
+  richtig: [0, 1, 3]
+  erklaerung: "Linkspräfix-Regel: Die erste Spalte muss in der Bedingung vorkommen. Die Reihenfolge im WHERE ist egal, die im Index nicht."
+  artikel: "#linkspraefix"
+  tags: [sql, index, linkspraefix]
+
+- id: db-pf-005
+  typ: single
+  schwierigkeit: 3
+  frage: "Häufige Abfrage: WHERE status = 'offen' AND datum BETWEEN … Welcher zusammengesetzte Index ist besser?"
+  optionen:
+    - "(status, datum) – Gleichheit vorn, Bereich hinten"
+    - "(datum, status) – Bereich vorn, Gleichheit hinten"
+    - "Beide sind gleich gut"
+    - "Zusammengesetzte Indizes helfen bei AND nicht"
+  richtig: [0]
+  erklaerung: "Nach einer Bereichsbedingung kann der Index nicht weiter eingrenzen. Mit (status, datum) springt er zu 'offen' und liest dort nur den Datumsbereich."
+  artikel: "#linkspraefix"
+  tags: [sql, index]
+
+- id: db-pf-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Was ist ein abdeckender Index (covering index)?"
+  optionen:
+    - "Ein Index auf allen Spalten jeder Tabelle"
+    - "Ein Index, der alle für die Abfrage nötigen Spalten enthält, sodass die Tabelle nicht gelesen werden muss"
+    - "Ein Index, der vor SQL-Injection schützt"
+    - "Ein Index, der automatisch angelegt wird"
+  richtig: [1]
+  erklaerung: "SQLite zeigt dann USING COVERING INDEX, PostgreSQL einen Index Only Scan."
+  artikel: "#covering"
+  tags: [sql, index]
+
+- id: db-pf-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Eine Liste blättert mit LIMIT 20 OFFSET n. Ab Seite 10 000 wird sie langsam. Was hilft?"
+  optionen:
+    - "OFFSET durch Keyset-Paginierung ersetzen: WHERE id > letzte_id ORDER BY id LIMIT 20"
+    - "LIMIT auf 1000 erhöhen"
+    - "Einen Index auf OFFSET anlegen"
+    - "Die Tabelle sortiert speichern"
+  richtig: [0]
+  erklaerung: "OFFSET liest alle übersprungenen Zeilen mit und wirft sie weg. Keyset springt über den Index direkt an die richtige Stelle."
+  artikel: "#paginierung"
+  tags: [sql, paginierung]
+
+- id: db-pf-008
+  typ: single
+  schwierigkeit: 2
+  frage: "EXPLAIN ANALYZE zeigt rows=20 (geschätzt) und rows=380000 (tatsächlich). Was ist die wahrscheinlichste Ursache für einen schlechten Plan?"
+  optionen:
+    - "Veraltete Statistiken – nach großen Importen ANALYZE ausführen"
+    - "Zu wenig Arbeitsspeicher"
+    - "Ein Tippfehler in der Abfrage"
+    - "Die Tabelle hat keinen Primärschlüssel"
+  richtig: [0]
+  erklaerung: "Der Planer entscheidet auf Basis von Statistiken. Liegt die Schätzung um Größenordnungen daneben, wählt er oft den falschen Weg."
+  artikel: "#plaene-lesen"
+  tags: [sql, explain, statistiken]
+
+- id: db-pf-009
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Mehr Indizes machen eine Datenbank immer schneller."
+  richtig: [1]
+  erklaerung: "Falsch. Jeder Index muss bei INSERT, UPDATE und DELETE mitgepflegt werden und kostet Speicher."
+  artikel: "#typische-fehler"
+  tags: [sql, index]

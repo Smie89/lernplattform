@@ -20,6 +20,10 @@ Empfohlene Reihenfolge:
 2. [JOINs und Auswertungen](./02-joins-aggregation.mdx) – INNER und LEFT JOIN, GROUP BY, HAVING, Unterabfragen
 3. [Daten ändern, Constraints und Transaktionen](./03-daten-aendern-transaktionen.mdx) – INSERT, UPDATE, DELETE, ACID, Indizes
 4. [Datenbanken in automatisierten Tests](./04-datenbanken-im-test.mdx) – Testdaten, Isolation, Testcontainers, Prüfungen in der Datenbank
+5. [Datenmodellierung und Normalisierung](./05-datenmodellierung.mdx) – Entitäten, Kardinalitäten, Schlüssel, Anomalien, 1NF bis 3NF
+6. [Performance und Ausführungspläne](./06-performance-ausfuehrungsplaene.mdx) – Abfrageplaner, Selektivität, Linkspräfix, Paginierung, mit Index-Simulation
+7. [Migrationen und Testdaten](./07-migrationen-testdaten.mdx) – Flyway, Liquibase, Expand-Contract, Builder, Faker, DSGVO
+8. [NoSQL im Überblick](./08-nosql.mdx) – Dokument, Key-Value, Spaltenfamilien, Graph, CAP, Testen mit Testcontainers
 
 :::tip[SQL ist überall fast gleich]
 Die Beispiele nutzen SQLite. Die Grundbefehle funktionieren genauso in PostgreSQL, SQL Server, MySQL und Oracle;

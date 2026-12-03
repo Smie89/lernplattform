@@ -1,0 +1,164 @@
+---
+title: Datenmodellierung und Normalisierung
+description: Vom Fachproblem zum Tabellenmodell – Entitäten, Beziehungen und Kardinalitäten, ER-Diagramme, Primär-, Fremd- und natürliche Schlüssel, Anomalien und die Normalformen 1NF bis 3NF, bewusste Denormalisierung.
+tags: [sql, datenmodellierung, normalisierung]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './05-datenmodellierung.fragen.yaml';
+
+# Datenmodellierung und Normalisierung
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- aus einer fachlichen Beschreibung **Entitäten, Attribute und Beziehungen** ableiten,
+- **Kardinalitäten** (1:1, 1:n, n:m) erkennen und in Tabellen umsetzen,
+- **Schlüssel** sinnvoll wählen,
+- **Anomalien** in schlecht modellierten Tabellen erkennen,
+- ein Modell bis zur **dritten Normalform** bringen – und begründen, wann man davon abweicht.
+:::
+
+Warum interessiert das Tester? Weil ein schlechtes Datenmodell **Fehlerklassen** erzeugt, die man mit Tests nur mühsam
+findet: widersprüchliche Daten, verlorene Informationen beim Löschen, Updates, die nur die Hälfte erwischen. Wer das Modell
+lesen kann, findet diese Lücken schon im Review.
+
+## Vom Fachtext zum Modell \{#vom-text-zum-modell}
+
+Ausgangspunkt ist eine fachliche Beschreibung, zum Beispiel:
+
+> Kunden geben Bestellungen auf. Eine Bestellung enthält mehrere Produkte in einer bestimmten Menge. Produkte gehören zu
+> einer Kategorie. Jeder Kunde hat genau ein Kundenkonto mit Login-Daten.
+
+Daraus liest man ab:
+
+| Fachbegriff | Rolle im Modell |
+|---|---|
+| Hauptwörter mit eigener Identität (Kunde, Bestellung, Produkt, Kategorie) | **Entitäten** → Tabellen |
+| Eigenschaften (Name, Preis, Datum) | **Attribute** → Spalten |
+| Verben („gibt auf“, „enthält“, „gehört zu“) | **Beziehungen** → Fremdschlüssel oder Verbindungstabellen |
+| Mengenangaben („mehrere“, „genau ein“) | **Kardinalitäten** |
+
+## Kardinalitäten \{#kardinalitaeten}
+
+| Kardinalität | Beispiel | Umsetzung |
+|---|---|---|
+| **1:1** | Kunde – Kundenkonto | Fremdschlüssel mit `UNIQUE` auf einer Seite (oder gleiche Tabelle) |
+| **1:n** | Kunde – Bestellungen | Fremdschlüssel auf der **n-Seite**: `bestellungen.kunde_id` |
+| **n:m** | Bestellungen – Produkte | **Verbindungstabelle** mit zwei Fremdschlüsseln: `positionen` |
+
+Die Verbindungstabelle ist oft mehr als eine technische Krücke: In `positionen` stehen auch **Menge** und
+**Einzelpreis zum Bestellzeitpunkt** – Attribute, die weder zur Bestellung noch zum Produkt allein gehören.
+
+```mermaid
+erDiagram
+  kunden ||--|| konten : "hat"
+  kunden ||--o{ bestellungen : "gibt auf"
+  bestellungen ||--|{ positionen : "enthält"
+  produkte ||--o{ positionen : "kommt vor in"
+  kategorien ||--o{ produkte : "gruppiert"
+```
+
+Lesehilfe für die Krähenfuß-Notation: `||` heißt „genau eins“, `o{` „null bis viele“, `|{` „eins bis viele“.
+Eine Bestellung ohne Position ergibt fachlich keinen Sinn – deshalb `|{`.
+
+## Schlüssel \{#schluessel}
+
+| Begriff | Bedeutung | Beispiel |
+|---|---|---|
+| **Primärschlüssel** | identifiziert jede Zeile eindeutig, nie `NULL` | `kunden.id` |
+| **natürlicher Schlüssel** | kommt aus der Fachwelt | E-Mail, Artikelnummer, IBAN |
+| **Surrogatschlüssel** | künstlich, ohne Bedeutung | fortlaufende Zahl, UUID |
+| **zusammengesetzter Schlüssel** | mehrere Spalten gemeinsam | `positionen (bestellung_id, produkt_id)` |
+| **Fremdschlüssel** | verweist auf den Primärschlüssel einer anderen Tabelle | `bestellungen.kunde_id` |
+
+:::tip[Surrogat als Primärschlüssel, natürlichen Schlüssel als UNIQUE]
+Natürliche Schlüssel ändern sich öfter, als man denkt (E-Mail-Adresse, Artikelnummer nach Sortimentsumstellung). Ein
+Surrogatschlüssel bleibt stabil, Fremdschlüssel müssen nie nachgezogen werden. Die fachliche Eindeutigkeit sichert man
+trotzdem ab: `email TEXT NOT NULL UNIQUE`.
+:::
+
+## Anomalien: Was schiefgeht ohne Normalisierung \{#anomalien}
+
+Eine Tabelle, wie sie oft aus einer Excel-Liste entsteht:
+
+| bestell_nr | datum | kunde | kunde_email | produkte | kategorie |
+|---|---|---|---|---|---|
+| 1001 | 2026-11-02 | Anna Berg | anna@example.org | Kabel (2), Monitor (1) | Zubehör, Bildschirme |
+| 1002 | 2026-11-03 | Anna Berg | anna@example.org | Maus (1) | Zubehör |
+| 1003 | 2026-11-03 | Bernd Kurz | bernd@example.org | Monitor (1) | Bildschirme |
+
+| Anomalie | Was passiert |
+|---|---|
+| **Änderungsanomalie** | Anna ändert ihre E-Mail. Wird nur Zeile 1002 angepasst, hat sie zwei Adressen – welche stimmt? |
+| **Einfügeanomalie** | Ein neues Produkt ohne Bestellung lässt sich gar nicht speichern – es braucht eine Bestellnummer. |
+| **Löschanomalie** | Bernd storniert Bestellung 1003 und die Zeile wird gelöscht – damit ist auch Bernd als Kunde verschwunden. |
+
+Dazu kommt die Spalte `produkte` mit mehreren Werten: Wie viele Monitore wurden insgesamt verkauft? Mit SQL kaum zu
+beantworten.
+
+## Normalformen \{#normalformen}
+
+Normalisieren heißt: Tabellen so aufteilen, dass **jede Information genau einmal** gespeichert ist.
+
+### 1. Normalform: atomare Werte \{#1nf}
+
+Jede Zelle enthält **genau einen Wert**, keine Listen, keine Wiederholungsgruppen (`produkt1`, `produkt2`, …).
+Die Spalte `produkte` verletzt das. Lösung: pro Produkt eine eigene Zeile (später eine eigene Tabelle `positionen`).
+
+### 2. Normalform: voll vom Schlüssel abhängig \{#2nf}
+
+Gilt für Tabellen mit **zusammengesetztem Schlüssel**: Jede Nicht-Schlüssel-Spalte hängt vom **ganzen** Schlüssel ab,
+nicht nur von einem Teil.
+
+In `positionen (bestellung_id, produkt_id, menge, produktname)` hängt `produktname` nur von `produkt_id` ab →
+gehört in die Tabelle `produkte`. `menge` dagegen hängt von beidem ab und bleibt.
+
+### 3. Normalform: keine transitiven Abhängigkeiten \{#3nf}
+
+Keine Nicht-Schlüssel-Spalte hängt von einer **anderen Nicht-Schlüssel-Spalte** ab.
+
+In `bestellungen (id, kunde_id, kunde_email)` hängt `kunde_email` von `kunde_id` ab, nicht von der Bestellung →
+gehört in `kunden`.
+
+Merksatz (frei nach William Kent): Jedes Attribut hängt vom **Schlüssel**, vom **ganzen Schlüssel** und von **nichts als
+dem Schlüssel** ab.
+
+```mermaid
+flowchart TB
+  A["Excel-Liste: Mehrfachwerte, Wiederholungen"] -->|"atomare Werte"| B["1NF"]
+  B -->|"Teilabhängigkeiten auslagern"| C["2NF"]
+  C -->|"transitive Abhängigkeiten auslagern"| D["3NF: kunden, bestellungen, positionen, produkte, kategorien"]
+```
+
+Das Ergebnis ist genau das Schema des Mini-Shops aus [Lektion 1](./01-sql-grundlagen.mdx).
+
+## Bewusst denormalisieren \{#denormalisieren}
+
+3NF ist der Normalfall, kein Dogma. Gute Gründe für Redundanz:
+
+- **Historische Werte:** `positionen.einzelpreis` speichert den Preis **zum Bestellzeitpunkt**. Das sieht redundant zu
+  `produkte.preis` aus, ist es aber nicht – der Produktpreis ändert sich, die alte Rechnung darf es nicht.
+- **Leseleistung:** Berichte und Dashboards lesen aus vorberechneten Tabellen (Data Warehouse, materialisierte Sichten).
+- **Dokumentdatenbanken** speichern zusammengehörige Daten absichtlich zusammen ([NoSQL](./08-nosql.mdx)).
+
+:::warning[Redundanz braucht eine Regel]
+Wer Daten doppelt speichert, muss festlegen, **welche Kopie führend ist** und wann die andere nachgezogen wird. Genau
+dort entstehen Fehler – und genau dort lohnen sich Tests.
+:::
+
+## Was Tester am Modell prüfen \{#tester}
+
+- Sind fachliche Regeln als **Constraints** umgesetzt (`NOT NULL`, `UNIQUE`, `CHECK`, Fremdschlüssel) – oder nur im Code?
+- Was passiert beim **Löschen** eines Kunden mit Bestellungen (`ON DELETE RESTRICT`, `CASCADE`, `SET NULL`)?
+- Wo gibt es **Redundanz**, und wer hält sie konsistent?
+- Passen die **Kardinalitäten** zur Fachlichkeit? (Darf ein Kunde wirklich nur eine Adresse haben?)
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Entitäten werden Tabellen, Beziehungen werden Fremdschlüssel, **n:m braucht eine Verbindungstabelle**.
+- Surrogatschlüssel als Primärschlüssel, fachliche Eindeutigkeit per `UNIQUE`.
+- Fehlende Normalisierung führt zu **Änderungs-, Einfüge- und Löschanomalien**.
+- **1NF** atomar, **2NF** ganzer Schlüssel, **3NF** nichts als der Schlüssel.
+- Denormalisierung ist erlaubt, wenn sie begründet und abgesichert ist.
+
+<Quiz fragen={fragen} titel="Quiz: Datenmodellierung und Normalisierung" />

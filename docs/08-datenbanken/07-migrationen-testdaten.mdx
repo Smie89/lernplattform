@@ -1,0 +1,282 @@
+---
+title: Migrationen und Testdaten
+description: Schemaänderungen versioniert ausrollen mit Flyway und Liquibase, Expand-Contract für Änderungen ohne Ausfallzeit, Migrationen in der Pipeline testen, Testdaten mit Buildern und Fakern erzeugen, große Datenmengen generieren, Produktivdaten anonymisieren und pseudonymisieren nach DSGVO.
+tags: [sql, migrationen, flyway, liquibase, testdaten, dsgvo]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import fragen from './07-migrationen-testdaten.fragen.yaml';
+
+# Migrationen und Testdaten
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- erklären, wie **Migrationswerkzeuge** wie Flyway und Liquibase Schemaänderungen verwalten,
+- Änderungen mit **Expand-Contract** so planen, dass die Anwendung währenddessen weiterläuft,
+- Migrationen **automatisiert testen**,
+- Testdaten mit **Buildern** und **Fakern** lesbar und reproduzierbar erzeugen,
+- beurteilen, wann Produktivdaten im Test **erlaubt** sind – und wie man sie **anonymisiert**.
+:::
+
+[Lektion 4](./04-datenbanken-im-test.mdx#migrationen) hat Migrationen und Testdaten kurz angerissen. Hier geht es um
+die Werkzeuge und Muster aus dem Projektalltag.
+
+## Warum Migrationen? \{#warum}
+
+Das Datenbankschema ändert sich mit jeder Version der Anwendung. Ohne Werkzeug passiert das per Hand – mit
+SQL-Skripten, die auf Testsystem A ausgeführt wurden, auf B vergessen und auf Produktion in anderer Reihenfolge.
+
+Ein **Migrationswerkzeug** löst das:
+
+- Jede Änderung ist eine **versionierte Datei** im Git-Repository, neben dem Code.
+- Eine Tabelle in der Datenbank (`flyway_schema_history`, `DATABASECHANGELOG`) merkt sich, **welche Migrationen
+  bereits gelaufen sind**.
+- Beim Start werden nur die **fehlenden** Migrationen in fester Reihenfolge ausgeführt.
+- Jede Umgebung – vom Testcontainer bis Produktion – kommt so auf **denselben Stand**.
+
+```mermaid
+flowchart TB
+  A["Datenbank auf Version 3"] --> B["Werkzeug liest Historientabelle"]
+  B --> C["Dateien V4 und V5 noch nicht ausgeführt"]
+  C --> D["V4 ausführen und eintragen"]
+  D --> E["V5 ausführen und eintragen"]
+  E --> F["Datenbank auf Version 5"]
+```
+
+## Flyway und Liquibase \{#werkzeuge}
+
+<Tabs groupId="migration">
+<TabItem value="flyway" label="Flyway" default>
+
+Flyway arbeitet mit **reinen SQL-Dateien**, deren Name die Version enthält:
+
+```text
+db/migration/
+  V1__kunden_anlegen.sql
+  V2__bestellungen_anlegen.sql
+  V3__index_bestellungen_kunde.sql
+  V4__kunden_telefon.sql
+```
+
+```sql
+-- V4__kunden_telefon.sql
+ALTER TABLE kunden ADD COLUMN telefon TEXT;
+```
+
+Flyway speichert zu jeder Datei eine **Prüfsumme**. Wird eine bereits ausgeführte Datei nachträglich geändert, bricht
+`flyway migrate` mit einem Fehler ab – gewollt, denn sonst hätten Umgebungen unbemerkt verschiedene Schemata.
+
+</TabItem>
+<TabItem value="liquibase" label="Liquibase">
+
+Liquibase beschreibt Änderungen als **Changesets** (YAML, XML, JSON oder SQL) und kann daraus SQL für verschiedene
+Datenbanken erzeugen:
+
+```yaml
+databaseChangeLog:
+  - changeSet:
+      id: 4-kunden-telefon
+      author: team-shop
+      changes:
+        - addColumn:
+            tableName: kunden
+            columns:
+              - column:
+                  name: telefon
+                  type: varchar(30)
+      rollback:
+        - dropColumn:
+            tableName: kunden
+            columnName: telefon
+```
+
+Ein Changeset wird über `id` + `author` + Datei erkannt. Rollbacks lassen sich direkt mitbeschreiben.
+
+</TabItem>
+</Tabs>
+
+Weitere verbreitete Werkzeuge: **EF Core Migrations** (.NET), **Alembic** (Python), **Rails/Django-Migrations**.
+Das Prinzip ist überall gleich.
+
+:::warning[Ausgeführte Migrationen nie ändern]
+Ist eine Migration einmal auf einer gemeinsamen Umgebung gelaufen, ist sie **unveränderlich**. Fehler korrigiert man
+mit einer **neuen** Migration (`V5__telefon_laenge_korrigieren.sql`).
+:::
+
+## Expand-Contract: Änderungen ohne Ausfallzeit \{#expand-contract}
+
+Problem: Bei einem Rolling Update laufen **alte und neue Version der Anwendung gleichzeitig** gegen dieselbe Datenbank
+(siehe [Rolling Updates in Kubernetes](../12-kubernetes/02-konfiguration-betrieb.mdx#rolling-update)). Benennt die Migration eine Spalte um, stürzt die
+alte Version sofort ab.
+
+Lösung: die Änderung in **mehrere kompatible Schritte** zerlegen. Beispiel: `name` soll in `vorname` und `nachname`
+aufgeteilt werden.
+
+| Schritt | Datenbank | Anwendung |
+|---|---|---|
+| 1. **Expand** | neue Spalten `vorname`, `nachname` anlegen (nullable) | alte Version liest und schreibt weiter `name` |
+| 2. **Migrieren** | bestehende Daten kopieren | neue Version schreibt **beide** Formate, liest neu |
+| 3. **Umstellen** | – | alle Instanzen laufen auf der neuen Version |
+| 4. **Contract** | `name` entfernen, `NOT NULL` auf die neuen Spalten | – |
+
+Jeder Schritt ist ein eigenes Release. Das dauert länger, aber jederzeit läuft eine Kombination, die funktioniert.
+
+## Migrationen testen \{#migrationen-testen}
+
+| Test | Wie |
+|---|---|
+| **Leere Datenbank** | Alle Migrationen gegen einen frischen [Testcontainer](../05-docker/05-docker-testautomation.mdx#testcontainers) – in jedem Pipeline-Lauf |
+| **Befüllte Datenbank** | Migration gegen einen Datenbestand im Stand der Vorversion – findet `NOT NULL` ohne Standardwert, verletzte Constraints, lange Sperren |
+| **Dauer** | Auf produktionsgroßen Daten messen: Ein `ALTER TABLE` kann Tabellen minutenlang sperren |
+| **Rückweg** | Rollback oder Folge-Migration einmal wirklich ausführen |
+| **Schema-Vergleich** | Schema nach Migration mit dem erwarteten Modell vergleichen (z. B. `liquibase diff`) |
+
+```python
+def test_migration_v4_mit_bestandsdaten(container_db):
+    flyway(container_db, ziel="3")
+    container_db.execute("INSERT INTO kunden (name, email) VALUES ('Anna', 'anna@example.org')")
+    flyway(container_db, ziel="4")
+    zeile = container_db.execute("SELECT telefon FROM kunden WHERE email = 'anna@example.org'").fetchone()
+    assert zeile == (None,)  # Bestandskunden haben noch keine Nummer, aber sind noch da
+```
+
+## Testdaten erzeugen \{#testdaten-erzeugen}
+
+### Builder: nur das Wichtige im Test \{#builder}
+
+Ein Test sollte nur die Werte zeigen, auf die es **ankommt**. Den Rest füllt ein **Testdaten-Builder** mit gültigen
+Standardwerten:
+
+<Tabs groupId="sprache">
+<TabItem value="python" label="Python" default>
+
+```python
+def ein_kunde(**abweichungen):
+    standard = {"name": "Test Kunde", "email": f"kunde-{uuid4()}@example.org", "stammkunde": 0}
+    return {**standard, **abweichungen}
+
+def test_stammkunde_bekommt_rabatt(shop):
+    kunde = shop.anlegen(ein_kunde(stammkunde=1))   # nur das Relevante steht im Test
+    assert shop.rabatt(kunde, betrag=100) == 10
+```
+
+</TabItem>
+<TabItem value="csharp" label="C#">
+
+```csharp
+public class KundeBuilder
+{
+    private string _name = "Test Kunde";
+    private string _email = $"kunde-{Guid.NewGuid()}@example.org";
+    private bool _stammkunde;
+
+    public KundeBuilder AlsStammkunde() { _stammkunde = true; return this; }
+    public KundeBuilder MitEmail(string email) { _email = email; return this; }
+    public Kunde Build() => new(_name, _email, _stammkunde);
+}
+
+var kunde = new KundeBuilder().AlsStammkunde().Build();
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+Kunde kunde = KundeBuilder.einKunde()
+    .alsStammkunde()
+    .build();
+```
+
+</TabItem>
+</Tabs>
+
+Die eindeutige E-Mail per UUID sorgt dafür, dass parallel laufende Tests sich nicht in die Quere kommen
+([Isolation](./04-datenbanken-im-test.mdx#isolation)).
+
+### Faker: realistische Zufallswerte \{#faker}
+
+Bibliotheken wie **Faker** (Python), **Bogus** (.NET) oder **Datafaker** (Java) erzeugen glaubwürdige Namen, Adressen,
+IBANs und Telefonnummern – auch mit deutschem Format:
+
+```python
+from faker import Faker
+fake = Faker("de_DE")
+Faker.seed(4711)   # gleicher Startwert -> gleiche Daten in jedem Lauf
+
+kunde = {"name": fake.name(), "email": fake.unique.email(), "plz": fake.postcode()}
+```
+
+:::tip[Immer mit festem Seed]
+Zufällige Testdaten ohne festen Seed machen Fehler **nicht reproduzierbar**: Der Test scheitert einmal mit einem Namen
+wie „O'Brien“ und nie wieder. Mit Seed (und dem Seed im Log) lässt sich jeder Lauf exakt wiederholen.
+:::
+
+Bewusst einbauen sollte man trotzdem die **Sonderfälle**: Umlaute, Apostrophe, sehr lange Namen, leere optionale Felder,
+Datumsgrenzen.
+
+### Große Datenmengen generieren \{#testdaten-generieren}
+
+Für [Performancetests](./06-performance-ausfuehrungsplaene.mdx#im-test) braucht man Millionen Zeilen. Am schnellsten
+direkt in SQL:
+
+```sql
+-- PostgreSQL: 1 Million Bestellungen mit realistischer Verteilung
+INSERT INTO bestellungen (kunde_id, datum, status)
+SELECT
+  1 + (random() * 49999)::int,
+  DATE '2024-01-01' + (random() * 1095)::int,
+  (ARRAY['offen','bezahlt','versendet','storniert'])[1 + (random() * 3)::int]
+FROM generate_series(1, 1000000);
+ANALYZE bestellungen;
+```
+
+Wichtig ist eine **realistische Verteilung**: Wenn alle Bestellungen denselben Status haben, verhält sich der
+Abfrageplaner anders als in Produktion.
+
+## Produktivdaten und DSGVO \{#dsgvo}
+
+„Wir nehmen einfach eine Kopie von Produktion“ ist bequem – und mit personenbezogenen Daten meist **nicht zulässig**.
+Die DSGVO verlangt **Zweckbindung** und **Datenminimierung** (Art. 5): Kundendaten wurden für den Shop erhoben, nicht
+für Tests. Dazu kommt, dass Testumgebungen selten so gut geschützt sind wie Produktion.
+
+| Verfahren | Was passiert | Personenbezug |
+|---|---|---|
+| **Synthetische Daten** | komplett erzeugt (Faker, Generatoren) | keiner – erste Wahl |
+| **Anonymisierung** | Daten so verändert, dass niemand mehr bestimmbar ist – auch nicht mit Zusatzwissen | keiner mehr, DSGVO gilt nicht |
+| **Pseudonymisierung** | Identifikatoren ersetzt, Zuordnung über einen getrennt verwahrten Schlüssel möglich | **bleibt** – DSGVO gilt weiter |
+| **Maskierung** | Teile unkenntlich (`a***@example.org`, `DE89 **** **** 3000`) | je nach Umfang |
+
+:::warning[Anonymisieren ist schwerer als gedacht]
+Namen ersetzen reicht nicht. Postleitzahl + Geburtsdatum + Geschlecht identifizieren in vielen Fällen eine einzelne
+Person. Auch Freitextfelder (Lieferhinweise, Kommentare), Logs und Dateianhänge enthalten personenbezogene Daten.
+:::
+
+Praxisregeln:
+
+1. **Synthetische Daten** bevorzugen; Produktionsdaten nur mit Begründung, Freigabe (Datenschutzbeauftragte) und
+   dokumentiertem Verfahren.
+2. Anonymisierung **automatisiert** in der Pipeline, nicht per Hand – und **vor** dem Verlassen der Produktionsumgebung.
+3. **Beziehungen erhalten:** Wird eine Kunden-ID ersetzt, muss sie in allen Tabellen gleich ersetzt werden, sonst
+   brechen die Fremdschlüssel.
+4. Formate erhalten: Eine maskierte IBAN muss weiter die Prüfziffer bestehen, wenn die Anwendung sie prüft.
+
+## Typische Fehler \{#typische-fehler}
+
+- Bereits ausgeführte Migrationsdatei nachträglich ändern.
+- Spalte in **einem** Schritt umbenennen, während alte Instanzen noch laufen.
+- Migrationen nur gegen eine leere Datenbank testen.
+- Zufallsdaten ohne festen Seed.
+- Echte Kundendaten im Testsystem, „weil es schneller ging“.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Migrationswerkzeuge (Flyway, Liquibase) führen **versionierte** Schemaänderungen in fester Reihenfolge aus und merken
+  sich den Stand.
+- **Expand-Contract** zerlegt inkompatible Änderungen in Schritte, die mit alter und neuer Version funktionieren.
+- Migrationen gegen **leere und befüllte** Datenbanken testen, Dauer auf großen Daten messen.
+- **Builder** zeigen im Test nur das Relevante, **Faker** liefert realistische Werte – immer mit **Seed**.
+- Produktivdaten nur **anonymisiert**; pseudonymisierte Daten bleiben personenbezogen.
+
+<Quiz fragen={fragen} titel="Quiz: Migrationen und Testdaten" />

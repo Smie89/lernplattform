@@ -1,0 +1,217 @@
+---
+title: Performance und Ausführungspläne
+description: Wie der Abfrageplaner entscheidet – Ausführungspläne lesen, B-Baum-Indizes, Selektivität, zusammengesetzte Indizes und Linkspräfix-Regel, Funktionen auf Spalten, abdeckende Indizes, Paginierung mit OFFSET und Keyset, Index-Simulation zum Ausprobieren.
+tags: [sql, performance, index, explain]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import IndexSimulator from '@site/src/components/Simulation/IndexSimulator';
+import fragen from './06-performance-ausfuehrungsplaene.fragen.yaml';
+
+# Performance und Ausführungspläne
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- einen **Ausführungsplan** lesen und erkennen, ob ein Index genutzt wird,
+- erklären, warum ein vorhandener Index **trotzdem ignoriert** werden kann,
+- **zusammengesetzte Indizes** in der richtigen Spaltenreihenfolge anlegen,
+- typische Bremsen wie **Funktionen auf Spalten** und **große OFFSETs** vermeiden,
+- Performanceprobleme mit realistischen Datenmengen **im Test** sichtbar machen.
+:::
+
+In [Lektion 3](./03-daten-aendern-transaktionen.mdx#index) kam der Index als „Register eines Buchs“ vor. Hier geht es
+darum, **wann** die Datenbank ihn tatsächlich benutzt – und warum dieselbe Abfrage mit 1 000 Zeilen schnell und mit
+10 Millionen Zeilen unbrauchbar ist.
+
+## Der Abfrageplaner \{#planer}
+
+SQL beschreibt **was** man haben will, nicht **wie**. Den Weg wählt der **Abfrageplaner** (Optimizer): Er schätzt für
+mehrere mögliche Pläne die Kosten und nimmt den billigsten. Grundlage der Schätzung sind **Statistiken** über die Daten
+(Anzahl Zeilen, Verteilung der Werte).
+
+```mermaid
+flowchart TB
+  A["SQL-Abfrage"] --> B["Parser: Syntax prüfen"]
+  B --> C["Planer: mögliche Pläne erzeugen"]
+  C --> D["Kosten schätzen (Statistiken)"]
+  D --> E["billigsten Plan ausführen"]
+```
+
+| Datenbank | Plan anzeigen | Statistiken aktualisieren |
+|---|---|---|
+| SQLite | `EXPLAIN QUERY PLAN …` | `ANALYZE` |
+| PostgreSQL | `EXPLAIN …`, mit echter Laufzeit `EXPLAIN ANALYZE …` | `ANALYZE` |
+| MySQL | `EXPLAIN …` | `ANALYZE TABLE` |
+| SQL Server | „Tatsächlichen Ausführungsplan einschließen“ | `UPDATE STATISTICS` |
+
+## Pläne lesen \{#plaene-lesen}
+
+Die wichtigste Unterscheidung:
+
+| Plan-Baustein | Bedeutung |
+|---|---|
+| `SCAN tabelle` / *Seq Scan* / *Table Scan* | jede Zeile wird gelesen |
+| `SEARCH … USING INDEX` / *Index Scan* / *Index Seek* | gezielter Zugriff über einen Index |
+| `USING COVERING INDEX` / *Index Only Scan* | Antwort kommt komplett aus dem Index, die Tabelle wird nicht angefasst |
+| `USE TEMP B-TREE FOR ORDER BY` / *Sort* | Ergebnis muss nachträglich sortiert werden |
+
+Beispiel aus PostgreSQL mit `EXPLAIN ANALYZE`:
+
+```text
+Index Scan using idx_bestellungen_kunde on bestellungen  (cost=0.43..8.79 rows=20 width=40)
+                                                          (actual time=0.031..0.058 rows=18 loops=1)
+  Index Cond: (kunde_id = 42)
+Planning Time: 0.112 ms
+Execution Time: 0.081 ms
+```
+
+`rows=20` ist die **Schätzung**, `rows=18` das **tatsächliche** Ergebnis. Liegen beide weit auseinander (Faktor 100 und
+mehr), sind die Statistiken veraltet – dann wählt der Planer oft einen schlechten Plan.
+
+## Wie ein Index aufgebaut ist \{#b-baum}
+
+Die meisten Indizes sind **B-Bäume**: sortierte Einträge, verteilt auf Seiten, mit wenigen Ebenen darüber. Weil jede
+Indexseite auf viele (hier: 100) Seiten darunter verweist, wächst die Höhe nur **logarithmisch**:
+
+| Zeilen | Ebenen bis zum Eintrag |
+|---|---|
+| 1 000 | 2 |
+| 1 000 000 | 3 |
+| 10 000 000 | 4 |
+
+Für eine Zeile unter Millionen braucht der Index also nur eine Handvoll Seitenzugriffe – der Scan dagegen alle.
+
+## Selektivität: Wann sich ein Index nicht lohnt \{#selektivitaet}
+
+Ein Index ist ein **Umweg**: erst den Eintrag finden, dann für **jeden Treffer** die Tabellenzeile holen – jeweils ein
+gezielter, vergleichsweise teurer Zugriff. Bei wenigen Treffern ist das unschlagbar. Trifft die Bedingung aber einen
+großen Teil der Tabelle, ist es billiger, alles **am Stück** zu lesen.
+
+| Bedingung | Anteil der Zeilen | typischer Plan |
+|---|---|---|
+| `kunde_id = 42` | sehr klein | Index |
+| `datum` an zwei Tagen | ca. 0,2 % | Index |
+| `status = 'offen'` | 25 % | **Scan**, obwohl ein Index existiert |
+
+Ein Index auf einer Spalte mit wenigen verschiedenen Werten (Status, Geschlecht, Ja/Nein) hilft deshalb selten allein.
+
+## Was einen Index unbrauchbar macht \{#index-killer}
+
+### Funktionen auf der Spalte \{#funktionen}
+
+```sql
+-- Index auf datum wird NICHT genutzt: der Index kennt nur die Originalwerte
+SELECT * FROM bestellungen WHERE strftime('%Y', datum) = '2026';
+
+-- Gleiche Bedeutung, nutzt den Index
+SELECT * FROM bestellungen WHERE datum >= '2026-01-01' AND datum < '2027-01-01';
+```
+
+Dasselbe gilt für `LOWER(email) = …`, `menge * 2 > 10` und implizite Typumwandlungen (Zahl gegen Textspalte). Abhilfe:
+Bedingung umformen oder einen **Funktionsindex** anlegen (`CREATE INDEX … ON kunden (lower(email))`).
+
+### Platzhalter am Anfang \{#like}
+
+`WHERE name LIKE 'Ber%'` kann einen Index nutzen, `WHERE name LIKE '%berg'` nicht – der Anfang ist unbekannt. Für
+Volltextsuche gibt es eigene Indexarten.
+
+## Zusammengesetzte Indizes und die Linkspräfix-Regel \{#linkspraefix}
+
+```sql
+CREATE INDEX idx_kunde_datum ON bestellungen (kunde_id, datum);
+```
+
+Der Index ist sortiert **erst nach `kunde_id`, dann nach `datum`** – wie ein Telefonbuch nach Nachname, dann Vorname.
+
+| Abfrage | nutzt den Index? |
+|---|---|
+| `WHERE kunde_id = 42` | ja (erste Spalte) |
+| `WHERE kunde_id = 42 AND datum >= '2026-01-01'` | ja, **beide** Spalten |
+| `WHERE datum = '2026-11-02'` | **nein** – ohne Nachname hilft die Sortierung nach Vorname nicht |
+
+Faustregeln für die Spaltenreihenfolge:
+
+1. Spalten mit **Gleichheitsbedingung** (`=`) nach vorn, **Bereiche** (`>`, `BETWEEN`) ans Ende – nach einem Bereich
+   kann der Index nicht weiter eingrenzen.
+2. Ein Index `(kunde_id, datum)` macht einen eigenen Index nur auf `kunde_id` meist überflüssig.
+
+### Abdeckende Indizes \{#covering}
+
+Enthält der Index **alle** Spalten, die die Abfrage braucht, muss die Tabelle gar nicht gelesen werden:
+
+```sql
+EXPLAIN QUERY PLAN SELECT datum FROM bestellungen WHERE kunde_id = 42;
+-- SEARCH bestellungen USING COVERING INDEX idx_kunde_datum (kunde_id=?)
+```
+
+Ein Grund mehr, `SELECT *` zu vermeiden.
+
+## Selbst ausprobieren \{#index-simulator}
+
+Wähle eine Abfrage, lege Indizes an und ändere die Tabellengröße. Achte darauf, wann der Planer den Index **ignoriert**.
+
+<IndexSimulator />
+
+Aufgaben:
+
+1. `kunde_id = 42` ohne Index bei 10 Millionen Zeilen – dann `idx_kunde` dazu. Um welchen Faktor wird es schneller?
+2. `status = 'offen'` mit `idx_status`: Warum bleibt es beim Scan?
+3. `strftime(…)` mit `idx_datum`: Was ist hier anders als bei den zwei Tagen?
+4. `datum = '2026-11-02'` nur mit `idx_kunde_datum` – und dann zusätzlich mit `idx_datum`.
+5. Alle vier Indizes an: Was kostet jetzt ein INSERT?
+
+## Paginierung: OFFSET gegen Keyset \{#paginierung}
+
+```sql
+-- Seite 5 000 mit OFFSET: die Datenbank liest 100 000 Zeilen und wirft 99 980 weg
+SELECT * FROM bestellungen ORDER BY id LIMIT 20 OFFSET 99980;
+
+-- Keyset-Paginierung: "ab der letzten gesehenen ID" – nutzt den Index, immer gleich schnell
+SELECT * FROM bestellungen WHERE id > 99980 ORDER BY id LIMIT 20;
+```
+
+| | OFFSET | Keyset |
+|---|---|---|
+| Aufwand für späte Seiten | wächst linear | konstant |
+| direkt zu Seite 4 711 springen | möglich | nicht möglich |
+| neue Zeilen während des Blätterns | Einträge doppelt oder übersprungen | stabil |
+
+Für Tester: Bei OFFSET-Paginierung lohnt ein Test, der während des Blätterns Daten einfügt – doppelte oder fehlende
+Einträge sind ein klassischer Fehler.
+
+## Performance im Test sichtbar machen \{#im-test}
+
+- **Realistische Datenmengen:** Mit 50 Testzeilen ist jede Abfrage schnell. Für Performancetests die Datenbank mit
+  Millionen generierter Zeilen füllen (siehe [Testdaten](./07-migrationen-testdaten.mdx#testdaten-generieren)).
+- **Pläne prüfen statt Zeiten messen:** Ein Test kann den Ausführungsplan kritischer Abfragen abfragen und auf
+  `SCAN` prüfen – stabiler als Zeitgrenzen.
+- **Abfragen zählen:** Gegen das [N+1-Problem](./04-datenbanken-im-test.mdx#n-plus-1) hilft ein Test, der die Anzahl
+  der SQL-Befehle pro Anfrage begrenzt.
+- **Slow-Query-Log** in Test- und Lastumgebungen einschalten (PostgreSQL: `log_min_duration_statement`).
+
+```python
+def test_bestellungen_eines_kunden_nutzen_index(db):
+    plan = db.execute(
+        "EXPLAIN QUERY PLAN SELECT * FROM bestellungen WHERE kunde_id = ?", (1,)
+    ).fetchall()
+    beschreibung = " ".join(zeile[-1] for zeile in plan)
+    assert "USING INDEX" in beschreibung, beschreibung
+```
+
+## Typische Fehler \{#typische-fehler}
+
+- Für jede Spalte einen eigenen Index „auf Vorrat“ – kostet bei jedem Schreiben.
+- Zusammengesetzten Index in der falschen Reihenfolge anlegen.
+- Funktionen oder Typumwandlungen auf indizierten Spalten in `WHERE`.
+- Performance nur mit Mini-Testdaten prüfen.
+- Statistiken nach großen Datenimporten nicht aktualisieren.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Der **Planer** wählt anhand von Statistiken den billigsten Plan; `EXPLAIN` zeigt ihn.
+- **SCAN** liest alles, **SEARCH/Index Scan** gezielt; bei vielen Treffern ist der Scan billiger.
+- Funktionen auf Spalten und `LIKE '%…'` verhindern die Indexnutzung.
+- Zusammengesetzte Indizes folgen der **Linkspräfix-Regel**: Gleichheit vorn, Bereich hinten.
+- Große Tabellen mit **Keyset** statt `OFFSET` blättern.
+
+<Quiz fragen={fragen} titel="Quiz: Performance und Ausführungspläne" />

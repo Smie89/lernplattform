@@ -1,0 +1,193 @@
+---
+title: NoSQL im Überblick
+description: Dokument-, Key-Value-, Spaltenfamilien- und Graphdatenbanken mit Beispielen aus MongoDB, Redis, Cassandra und Neo4j, Modellierung nach Zugriffsmustern, CAP-Theorem und eventual consistency, Auswahlkriterien und wie man NoSQL-Datenbanken mit Testcontainers testet.
+tags: [nosql, mongodb, redis, datenbanken, cap]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './08-nosql.fragen.yaml';
+
+# NoSQL im Überblick
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die vier großen **NoSQL-Familien** unterscheiden und typische Vertreter nennen,
+- erklären, warum man NoSQL **nach Zugriffsmustern** statt nach Normalformen modelliert,
+- das **CAP-Theorem** und **eventual consistency** in eigenen Worten erklären,
+- begründen, wann eine relationale Datenbank die bessere Wahl bleibt,
+- NoSQL-Datenbanken in **automatisierten Tests** einsetzen.
+:::
+
+„NoSQL“ heißt heute meist **„not only SQL“**: Datenbanken, die nicht auf Tabellen mit festem Schema setzen. Sie
+entstanden, als Webdienste mehr Daten und Zugriffe hatten, als ein einzelner relationaler Server bewältigen konnte.
+
+## Die vier Familien \{#familien}
+
+| Familie | Datenmodell | Vertreter | typisch für |
+|---|---|---|---|
+| **Dokument** | JSON-ähnliche Dokumente, flexibles Schema | MongoDB, Couchbase, Azure Cosmos DB | Produktkataloge, Inhalte, Profile |
+| **Key-Value** | Schlüssel → Wert, extrem schnell | Redis, Valkey, DynamoDB | Cache, Sitzungen, Zähler, Warteschlangen |
+| **Spaltenfamilien** (Wide Column) | Zeilen mit vielen, dünn besetzten Spalten, verteilt | Cassandra, ScyllaDB, HBase | Messwerte, Ereignisse, riesige Schreiblast |
+| **Graph** | Knoten und Kanten | Neo4j, Amazon Neptune | Empfehlungen, Netzwerke, Betrugserkennung |
+
+### Dokumentdatenbank \{#dokument}
+
+Zusammengehörige Daten liegen **in einem Dokument** – das, was relational auf vier Tabellen verteilt wäre:
+
+```json
+{
+  "_id": "bestellung-1001",
+  "datum": "2026-11-02",
+  "status": "bezahlt",
+  "kunde": { "id": 1, "name": "Anna Berg" },
+  "positionen": [
+    { "produkt": "kabel", "menge": 2, "einzelpreis": 9.99 },
+    { "produkt": "monitor", "menge": 1, "einzelpreis": 189.00 }
+  ]
+}
+```
+
+```javascript
+// MongoDB: alle bezahlten Bestellungen von Kunde 1
+db.bestellungen.find({ "kunde.id": 1, status: "bezahlt" })
+```
+
+Eine Bestellung ist mit **einem Lesezugriff** komplett da, ohne JOIN. Dafür steht der Kundenname in jeder Bestellung –
+ändert er sich, muss man entscheiden, ob alte Bestellungen nachgezogen werden ([Denormalisierung](./05-datenmodellierung.mdx#denormalisieren)).
+
+### Key-Value-Speicher \{#key-value}
+
+```text
+SET sitzung:8f3a "{\"kunde\": 1, \"warenkorb\": [\"kabel\"]}" EX 1800
+GET sitzung:8f3a
+INCR aufrufe:startseite
+```
+
+Redis hält die Daten im Arbeitsspeicher und antwortet in Bruchteilen einer Millisekunde. `EX 1800` lässt den Eintrag
+nach 30 Minuten verfallen – ideal für Sitzungen und Caches.
+
+### Spaltenfamilien \{#spalten}
+
+Cassandra verteilt Daten über viele Knoten anhand eines **Partitionsschlüssels**. Abfragen sind nur effizient, wenn sie
+den Partitionsschlüssel enthalten:
+
+```sql
+-- CQL (Cassandra Query Language) – sieht aus wie SQL, ist aber eingeschränkt
+CREATE TABLE messwerte (
+  sensor_id text, zeit timestamp, wert double,
+  PRIMARY KEY ((sensor_id), zeit)
+) WITH CLUSTERING ORDER BY (zeit DESC);
+
+SELECT * FROM messwerte WHERE sensor_id = 'zaehler-7' LIMIT 100;  -- schnell
+-- SELECT * FROM messwerte WHERE wert > 230;  -- abgelehnt: müsste alle Knoten durchsuchen
+```
+
+### Graphdatenbank \{#graph}
+
+```text
+// Neo4j (Cypher): Was kauften Kunden, die auch einen Monitor kauften?
+MATCH (:Produkt {id: 'monitor'})<-[:KAUFTE]-(k:Kunde)-[:KAUFTE]->(p:Produkt)
+WHERE p.id <> 'monitor'
+RETURN p.name, count(k) AS anzahl ORDER BY anzahl DESC LIMIT 5
+```
+
+Relational bräuchte das mehrere Selbst-JOINs, die mit jeder weiteren „Ebene“ teurer werden.
+
+## Modellieren nach Zugriffsmustern \{#zugriffsmuster}
+
+Relational modelliert man **die Daten** (Normalformen) und schreibt beliebige Abfragen dazu. In NoSQL-Datenbanken ist es
+umgekehrt: Man fragt zuerst **„Welche Abfragen braucht die Anwendung?“** und legt die Daten so ab, dass jede davon mit
+möglichst einem Zugriff beantwortet wird.
+
+| | relational | NoSQL |
+|---|---|---|
+| Ausgangspunkt | fachliches Datenmodell | Zugriffsmuster der Anwendung |
+| Redundanz | vermeiden | bewusst einsetzen |
+| neue, unvorhergesehene Abfrage | einfach mit SQL | oft teuer oder Umbau nötig |
+| Schema | in der Datenbank erzwungen | meist in der Anwendung (Schema-on-Read) |
+
+:::warning[Schemalos heißt nicht ohne Schema]
+Prüft die Datenbank kein Schema, steckt es im Code – und alte Dokumente haben oft ein **anderes** als neue. Tests
+sollten deshalb auch Dokumente im alten Format lesen. MongoDB kann mit JSON-Schema-Validierung zumindest Pflichtfelder
+erzwingen.
+:::
+
+## CAP-Theorem und eventual consistency \{#cap}
+
+Verteilte Datenbanken laufen auf vielen Knoten. Fällt die Verbindung zwischen Knoten aus (**Partition**), muss das
+System wählen:
+
+- **Konsistenz (C):** Lieber eine Fehlermeldung als veraltete Daten.
+- **Verfügbarkeit (A):** Lieber antworten, auch wenn der Wert veraltet sein könnte.
+
+Da Netzwerkpartitionen (**P**) in verteilten Systemen nicht auszuschließen sind, heißt die praktische Frage: **C oder A
+im Fehlerfall?**
+
+```mermaid
+flowchart TB
+  A["Schreiben auf Knoten 1"] --> B{"Verbindung zu Knoten 2?"}
+  B -->|"ja"| C["Knoten 2 wird aktualisiert"]
+  B -->|"nein: Partition"| D{"System wählt"}
+  D -->|"Konsistenz"| E["Knoten 2 verweigert Lesen"]
+  D -->|"Verfügbarkeit"| F["Knoten 2 liefert alten Wert"]
+```
+
+Viele NoSQL-Systeme setzen auf **eventual consistency**: Alle Knoten werden *irgendwann* gleich, aber kurz nach dem
+Schreiben kann ein Lesezugriff noch den alten Wert sehen. Oft lässt sich das pro Abfrage einstellen (Cassandra:
+Consistency Level `ONE`, `QUORUM`, `ALL`; MongoDB: Read/Write Concern).
+
+:::tip[Für Tester: der klassische Flaky-Test]
+„Speichern, sofort lesen, Wert prüfen“ funktioniert lokal mit einem Knoten immer – und schlägt im Cluster gelegentlich
+fehl. Die Lösung ist nicht `sleep(2)`, sondern auf den erwarteten Zustand zu **warten** (Polling mit Zeitgrenze, siehe
+[Flaky Tests](../02-testautomation/01-grundlagen/02-flaky-tests.mdx)) oder für den Test eine stärkere Konsistenz zu
+wählen.
+:::
+
+## Wann was? \{#auswahl}
+
+| Anforderung | gute Wahl |
+|---|---|
+| Geld, Bestände, Buchungen – Transaktionen über mehrere Datensätze | **relational** |
+| viele unterschiedliche, nicht vorhersehbare Auswertungen | **relational** |
+| Objekte mit wechselnder Struktur, als Ganzes gelesen | Dokument |
+| Cache, Sitzungen, Rate Limiting | Key-Value |
+| sehr hohe Schreiblast, Zeitreihen, viele Rechenzentren | Spaltenfamilien |
+| Beziehungen über mehrere Ebenen | Graph |
+
+Relationale Datenbanken haben aufgeholt: PostgreSQL speichert und indiziert JSON (`jsonb`), viele NoSQL-Datenbanken
+kennen inzwischen Transaktionen. In der Praxis kombinieren Systeme oft beides – **polyglotte Persistenz**: PostgreSQL für
+Bestellungen, Redis als Cache, Elasticsearch für die Suche.
+
+## NoSQL testen \{#testen}
+
+Wie bei relationalen Datenbanken gilt: im Test **dieselbe Datenbank** wie in Produktion, frisch im Container.
+[Testcontainers](../05-docker/05-docker-testautomation.mdx#testcontainers) hat fertige Module:
+
+```python
+from testcontainers.mongodb import MongoDbContainer
+from testcontainers.redis import RedisContainer
+
+def test_warenkorb_verfaellt_nach_ablauf():
+    with RedisContainer("redis:7") as redis:
+        client = redis.get_client()
+        client.set("sitzung:test", "{}", ex=1)
+        assert client.exists("sitzung:test")
+        warte_bis(lambda: not client.exists("sitzung:test"), zeitgrenze=5)
+```
+
+Worauf man besonders achtet:
+
+- **Ablaufzeiten** (TTL) und Cache-Invalidierung: Wird nach einer Änderung der alte Cache-Wert ausgeliefert?
+- **Alte Dokumentformate** in der Datenbank, die der neue Code noch lesen muss.
+- **Eventual consistency**: Tests warten auf Zustände statt feste Pausen.
+- **Abfragen ohne Index** fallen in MongoDB erst mit vielen Dokumenten auf (`explain()` zeigt `COLLSCAN`).
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Vier Familien: **Dokument**, **Key-Value**, **Spaltenfamilien**, **Graph** – jede für andere Zugriffsmuster.
+- NoSQL modelliert man **nach Abfragen**, mit bewusster Redundanz; das Schema steckt oft im Code.
+- **CAP:** Bei einer Netzwerkpartition muss ein verteiltes System zwischen Konsistenz und Verfügbarkeit wählen.
+- **Eventual consistency** erfordert Tests, die auf Zustände warten.
+- Für Transaktionen und freie Auswertungen bleibt die **relationale Datenbank** meist die beste Wahl.
+
+<Quiz fragen={fragen} titel="Quiz: NoSQL im Überblick" />

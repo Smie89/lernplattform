@@ -1,0 +1,107 @@
+# Fragen zur Lektion "NoSQL im Überblick"
+
+- id: db-no-001
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne jeder NoSQL-Familie einen typischen Vertreter zu."
+  paare:
+    - ["Dokument", "MongoDB"]
+    - ["Key-Value", "Redis"]
+    - ["Spaltenfamilien", "Cassandra"]
+    - ["Graph", "Neo4j"]
+  erklaerung: "Jede Familie ist für andere Zugriffsmuster gebaut."
+  artikel: "#familien"
+  tags: [nosql]
+
+- id: db-no-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Wofür eignet sich ein Key-Value-Speicher wie Redis besonders?"
+  optionen:
+    - "Komplexe Auswertungen über viele Tabellen"
+    - "Cache und Sitzungsdaten mit Ablaufzeit"
+    - "Buchhaltung mit Transaktionen über viele Konten"
+    - "Beziehungen über mehrere Ebenen"
+  richtig: [1]
+  erklaerung: "Redis hält Daten im Arbeitsspeicher, antwortet extrem schnell und kann Einträge automatisch verfallen lassen (TTL)."
+  artikel: "#key-value"
+  tags: [nosql, redis]
+
+- id: db-no-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie geht man beim Modellieren einer Dokument- oder Spaltenfamilien-Datenbank typischerweise vor?"
+  optionen:
+    - "Erst bis zur dritten Normalform normalisieren"
+    - "Von den Abfragen der Anwendung ausgehen und die Daten so ablegen, dass jede mit möglichst einem Zugriff beantwortet wird"
+    - "Für jede Klasse im Code eine Collection anlegen"
+    - "Alle Daten in ein einziges Dokument schreiben"
+  richtig: [1]
+  erklaerung: "Modellieren nach Zugriffsmustern, Redundanz ist dabei bewusst erlaubt."
+  artikel: "#zugriffsmuster"
+  tags: [nosql, modellierung]
+
+- id: db-no-004
+  typ: single
+  schwierigkeit: 3
+  frage: "Was besagt das CAP-Theorem in der Praxis?"
+  optionen:
+    - "Eine Datenbank kann nie konsistent sein"
+    - "Bei einer Netzwerkpartition muss ein verteiltes System zwischen Konsistenz und Verfügbarkeit wählen"
+    - "NoSQL-Datenbanken sind immer schneller"
+    - "Man braucht mindestens drei Knoten"
+  richtig: [1]
+  erklaerung: "Partitionen lassen sich in verteilten Systemen nicht ausschließen. Dann heißt es: Fehlermeldung (C) oder möglicherweise veraltete Antwort (A)."
+  artikel: "#cap"
+  tags: [nosql, cap]
+
+- id: db-no-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Test speichert einen Wert und liest ihn sofort wieder. Im Cluster schlägt er gelegentlich fehl. Was ist die beste Lösung?"
+  optionen:
+    - "sleep(2) vor dem Lesen"
+    - "Auf den erwarteten Zustand warten (Polling mit Zeitgrenze) oder für den Test stärkere Konsistenz wählen"
+    - "Den Test dreimal wiederholen"
+    - "Den Test löschen"
+  richtig: [1]
+  erklaerung: "Eventual consistency: Der Wert kommt verzögert an. Feste Pausen sind entweder zu lang oder zu kurz."
+  artikel: "#cap"
+  tags: [nosql, flaky]
+
+- id: db-no-006
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Wofür bleibt eine relationale Datenbank meist die bessere Wahl?"
+  optionen:
+    - "Buchungen mit Transaktionen über mehrere Datensätze"
+    - "Viele unterschiedliche, nicht vorhersehbare Auswertungen"
+    - "Sitzungs-Cache mit Ablaufzeit"
+    - "Empfehlungen über Freunde von Freunden"
+  richtig: [0, 1]
+  erklaerung: "ACID-Transaktionen und freie SQL-Abfragen sind die Stärken relationaler Datenbanken. Cache und Graph-Abfragen gehören zu Key-Value bzw. Graph."
+  artikel: "#auswahl"
+  tags: [nosql, auswahl]
+
+- id: db-no-007
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "In einer schemalosen Dokumentdatenbank muss man sich um das Datenformat nicht kümmern."
+  richtig: [1]
+  erklaerung: "Falsch. Das Schema steckt dann im Code, und alte Dokumente haben oft ein anderes Format als neue. Tests sollten auch alte Formate lesen."
+  artikel: "#zugriffsmuster"
+  tags: [nosql, schema]
+
+- id: db-no-008
+  typ: single
+  schwierigkeit: 2
+  frage: "In Cassandra wird SELECT * FROM messwerte WHERE wert > 230 abgelehnt. Warum?"
+  optionen:
+    - "CQL kennt keinen >-Operator"
+    - "Die Abfrage enthält den Partitionsschlüssel nicht und müsste alle Knoten durchsuchen"
+    - "Die Tabelle ist leer"
+    - "wert ist ein reserviertes Wort"
+  richtig: [1]
+  erklaerung: "Cassandra verteilt Daten nach dem Partitionsschlüssel. Effiziente Abfragen müssen ihn enthalten."
+  artikel: "#spalten"
+  tags: [nosql, cassandra]

@@ -1,0 +1,106 @@
+# Fragen zur Lektion "Migrationen und Testdaten"
+
+- id: db-mi-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Woher weiß Flyway, welche Migrationen auf einer Datenbank noch fehlen?"
+  optionen:
+    - "Es vergleicht das Datum der Dateien"
+    - "Aus einer Historientabelle in der Datenbank (flyway_schema_history)"
+    - "Es führt immer alle Migrationen erneut aus"
+    - "Der Entwickler trägt es in eine Konfigurationsdatei ein"
+  richtig: [1]
+  erklaerung: "Jede ausgeführte Migration wird mit Version und Prüfsumme eingetragen. Ausgeführt werden nur die fehlenden, in Versionsreihenfolge."
+  artikel: "#warum"
+  tags: [sql, migrationen, flyway]
+
+- id: db-mi-002
+  typ: single
+  schwierigkeit: 2
+  frage: "In V3__index.sql, die schon auf der Testumgebung lief, steckt ein Fehler. Was ist richtig?"
+  optionen:
+    - "V3 korrigieren und neu ausrollen"
+    - "Eine neue Migration V4 schreiben, die den Fehler behebt"
+    - "Die Historientabelle löschen"
+    - "Die Datenbank manuell anpassen"
+  richtig: [1]
+  erklaerung: "Ausgeführte Migrationen sind unveränderlich. Flyway würde wegen der geänderten Prüfsumme ohnehin abbrechen."
+  artikel: "#werkzeuge"
+  tags: [sql, migrationen]
+
+- id: db-mi-003
+  typ: reihenfolge
+  schwierigkeit: 3
+  frage: "Die Spalte name soll durch vorname und nachname ersetzt werden, ohne Ausfallzeit. Bringe die Schritte in die richtige Reihenfolge."
+  elemente:
+    - "Neue Spalten vorname und nachname (nullable) anlegen"
+    - "Bestandsdaten kopieren; neue Version schreibt beide Formate"
+    - "Alle Instanzen auf die neue Version umstellen"
+    - "Spalte name entfernen und NOT NULL auf die neuen Spalten setzen"
+  erklaerung: "Expand-Contract: Erst erweitern, dann umstellen, zuletzt aufräumen. In jedem Schritt funktionieren alte und neue Version."
+  artikel: "#expand-contract"
+  tags: [sql, migrationen, expand-contract]
+
+- id: db-mi-004
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Fehler findet man nur, wenn man eine Migration gegen eine befüllte Datenbank testet?"
+  optionen:
+    - "Neue NOT-NULL-Spalte ohne Standardwert scheitert an vorhandenen Zeilen"
+    - "Ein neuer UNIQUE-Constraint scheitert an vorhandenen Duplikaten"
+    - "Ein Syntaxfehler im SQL"
+    - "Die Migration sperrt eine große Tabelle minutenlang"
+  richtig: [0, 1, 3]
+  erklaerung: "Syntaxfehler fallen schon auf der leeren Datenbank auf. Probleme mit Bestandsdaten und Laufzeit zeigen sich erst mit Daten."
+  artikel: "#migrationen-testen"
+  tags: [sql, migrationen, testen]
+
+- id: db-mi-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Wozu dient ein Testdaten-Builder?"
+  optionen:
+    - "Er erzeugt Testdaten mit gültigen Standardwerten, sodass im Test nur die relevanten Abweichungen stehen"
+    - "Er baut die Datenbank auf"
+    - "Er ersetzt die Datenbank im Test"
+    - "Er anonymisiert Produktivdaten"
+  richtig: [0]
+  erklaerung: "Der Test zeigt nur, worauf es ankommt (z. B. Stammkunde). Ändert sich ein Pflichtfeld, passt man nur den Builder an."
+  artikel: "#builder"
+  tags: [testdaten, builder]
+
+- id: db-mi-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Test mit Faker-Daten schlägt einmalig fehl und lässt sich nicht nachstellen. Was fehlt?"
+  optionen:
+    - "Ein fester Seed für den Zufallsgenerator"
+    - "Mehr Testdaten"
+    - "Eine schnellere Datenbank"
+    - "Ein Retry"
+  richtig: [0]
+  erklaerung: "Mit festem Seed (und dem Seed im Log) erzeugt jeder Lauf dieselben Daten – der Fehler ist reproduzierbar."
+  artikel: "#faker"
+  tags: [testdaten, faker]
+
+- id: db-mi-007
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jedem Verfahren die passende Beschreibung zu."
+  paare:
+    - ["Synthetische Daten", "Komplett erzeugt, nie personenbezogen"]
+    - ["Anonymisierung", "Niemand ist mehr bestimmbar, die DSGVO gilt nicht mehr"]
+    - ["Pseudonymisierung", "Zuordnung über getrennten Schlüssel möglich, die DSGVO gilt weiter"]
+    - ["Maskierung", "Teile eines Werts unkenntlich, z. B. a***@example.org"]
+  erklaerung: "Nur wirklich anonymisierte oder synthetische Daten fallen aus der DSGVO heraus."
+  artikel: "#dsgvo"
+  tags: [testdaten, dsgvo]
+
+- id: db-mi-008
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Wenn Name und E-Mail ersetzt sind, ist ein Datensatz anonymisiert."
+  richtig: [1]
+  erklaerung: "Falsch. Kombinationen wie Postleitzahl, Geburtsdatum und Geschlecht oder Freitextfelder können eine Person weiter bestimmbar machen."
+  artikel: "#dsgvo"
+  tags: [testdaten, dsgvo]

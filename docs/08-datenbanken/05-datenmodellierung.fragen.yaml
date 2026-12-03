@@ -1,0 +1,102 @@
+# Fragen zur Lektion "Datenmodellierung und Normalisierung"
+
+- id: db-mo-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Bestellungen enthalten mehrere Produkte, ein Produkt kommt in vielen Bestellungen vor. Wie setzt man das um?"
+  optionen:
+    - "Eine Spalte produkte in bestellungen mit einer Liste der Produkt-IDs"
+    - "Eine Verbindungstabelle mit Fremdschlüsseln auf bestellungen und produkte"
+    - "Einen Fremdschlüssel bestellung_id in produkte"
+    - "Die Spalten produkt1 bis produkt10 in bestellungen"
+  richtig: [1]
+  erklaerung: "n:m-Beziehungen brauchen eine Verbindungstabelle (hier: positionen). Sie kann zusätzlich eigene Attribute wie Menge und Einzelpreis tragen."
+  artikel: "#kardinalitaeten"
+  tags: [sql, datenmodellierung]
+
+- id: db-mo-002
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jeder Beziehung die passende Umsetzung zu."
+  paare:
+    - ["1:1 (Kunde – Kundenkonto)", "Fremdschlüssel mit UNIQUE"]
+    - ["1:n (Kunde – Bestellungen)", "Fremdschlüssel auf der n-Seite"]
+    - ["n:m (Bestellungen – Produkte)", "Verbindungstabelle mit zwei Fremdschlüsseln"]
+  erklaerung: "Der Fremdschlüssel steht immer auf der Seite, die auf genau einen Partner zeigt."
+  artikel: "#kardinalitaeten"
+  tags: [sql, datenmodellierung]
+
+- id: db-mo-003
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jede Anomalie ihrem Beispiel zu."
+  paare:
+    - ["Änderungsanomalie", "Die E-Mail eines Kunden steht in vielen Zeilen und wird nur teilweise geändert"]
+    - ["Einfügeanomalie", "Ein neues Produkt kann nicht gespeichert werden, solange es keine Bestellung gibt"]
+    - ["Löschanomalie", "Mit der letzten Bestellung verschwindet auch der Kunde"]
+  erklaerung: "Alle drei entstehen, weil Informationen über verschiedene Dinge in einer Tabelle vermischt sind."
+  artikel: "#anomalien"
+  tags: [sql, normalisierung]
+
+- id: db-mo-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Tabelle positionen (bestellung_id, produkt_id, menge, produktname) mit Schlüssel (bestellung_id, produkt_id). Welche Normalform ist verletzt?"
+  optionen:
+    - "1NF, weil menge eine Zahl ist"
+    - "2NF, weil produktname nur von einem Teil des Schlüssels abhängt"
+    - "3NF, weil menge von produktname abhängt"
+    - "Keine – die Tabelle ist sauber"
+  richtig: [1]
+  erklaerung: "produktname hängt nur von produkt_id ab (Teilabhängigkeit) und gehört in die Tabelle produkte."
+  artikel: "#2nf"
+  tags: [sql, normalisierung]
+
+- id: db-mo-005
+  typ: single
+  schwierigkeit: 2
+  frage: "bestellungen (id, kunde_id, kunde_email): Was ist das Problem?"
+  optionen:
+    - "Verletzung der 1NF"
+    - "Transitive Abhängigkeit: kunde_email hängt von kunde_id ab, nicht von der Bestellung (3NF verletzt)"
+    - "Der Primärschlüssel fehlt"
+    - "Kein Problem"
+  richtig: [1]
+  erklaerung: "Die E-Mail gehört in die Tabelle kunden. Sonst entstehen Änderungsanomalien."
+  artikel: "#3nf"
+  tags: [sql, normalisierung]
+
+- id: db-mo-006
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die Schritte der Normalisierung in die richtige Reihenfolge."
+  elemente:
+    - "Mehrfachwerte in Zellen auflösen (atomare Werte)"
+    - "Spalten auslagern, die nur von einem Teil des Schlüssels abhängen"
+    - "Spalten auslagern, die von anderen Nicht-Schlüssel-Spalten abhängen"
+  erklaerung: "1NF → 2NF → 3NF: Jede Stufe setzt die vorherige voraus."
+  artikel: "#normalformen"
+  tags: [sql, normalisierung]
+
+- id: db-mo-007
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "positionen.einzelpreis ist eine überflüssige Kopie von produkte.preis und sollte entfernt werden."
+  richtig: [1]
+  erklaerung: "Der Einzelpreis hält den Preis zum Bestellzeitpunkt fest. Ändert sich der Produktpreis, muss die alte Bestellung unverändert bleiben – eine bewusste, fachlich begründete Redundanz."
+  artikel: "#denormalisieren"
+  tags: [sql, datenmodellierung]
+
+- id: db-mo-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum nimmt man als Primärschlüssel oft einen Surrogatschlüssel statt der E-Mail-Adresse?"
+  optionen:
+    - "E-Mail-Adressen dürfen nicht UNIQUE sein"
+    - "Natürliche Schlüssel können sich ändern; dann müssten alle Fremdschlüssel nachgezogen werden"
+    - "Zahlen sind immer sicherer als Text"
+    - "SQL erlaubt keinen Text als Primärschlüssel"
+  richtig: [1]
+  erklaerung: "Der Surrogatschlüssel bleibt stabil. Die fachliche Eindeutigkeit sichert man zusätzlich mit UNIQUE ab."
+  artikel: "#schluessel"
+  tags: [sql, schluessel]
