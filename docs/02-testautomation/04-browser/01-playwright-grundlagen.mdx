@@ -6,6 +6,7 @@ tags: [playwright, browser, csharp]
 
 import Quiz from '@site/src/components/Quiz';
 import fragen from './01-playwright-grundlagen.fragen.yaml';
+import {LocatorWerkstatt} from '@site/src/components/Simulation/Testautomation';
 
 # Playwright – Grundlagen
 
@@ -85,6 +86,10 @@ Ein **Locator** beschreibt, *wie* ein Element gefunden wird – er wird erst bei
 :::tip[Praxis]
 Bitte die Entwickler früh um `data-testid`-Attribute für schwer greifbare Elemente. Das ist günstiger als jeder fragile XPath.
 :::
+
+### Selbst ausprobieren \{#locator-werkstatt}
+
+<LocatorWerkstatt />
 
 ## Auto-Waiting \{#auto-waiting}
 

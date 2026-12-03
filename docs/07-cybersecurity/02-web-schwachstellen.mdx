@@ -8,6 +8,7 @@ import Quiz from '@site/src/components/Quiz';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import fragen from './02-web-schwachstellen.fragen.yaml';
+import {SqlInjectionLabor} from '@site/src/components/Simulation/Security';
 
 # Web-Schwachstellen verstehen und beheben
 
@@ -131,6 +132,14 @@ sinnvolle **zusätzliche** Schicht.
 Dasselbe Prinzip gilt für alle **Injection**-Arten: Betriebssystembefehle (`subprocess` mit Liste statt `shell=True`),
 LDAP, XPath, Template-Engines – und auch **Prompt-Injection** bei LLMs, wo Daten und Anweisungen leider nicht sauber
 trennbar sind (siehe [KI-Systeme testen](../06-ki/06-ki-systeme-testen.mdx#prompt-injection)).
+
+### Selbst ausprobieren \{#sql-injection-labor}
+
+Probiere die Angriffe zuerst gegen den unsicheren Code, dann gegen den sicheren. Achte auf den markierten Teil im SQL:
+Dort wird aus deiner Eingabe Code. Und teste den Kunden mit Apostroph im Namen – SQL-Injection ist nicht nur eine
+Sicherheitslücke, sondern auch ein ganz normaler Bug.
+
+<SqlInjectionLabor />
 
 ## Cross-Site-Scripting (XSS) \{#xss}
 

@@ -6,6 +6,7 @@ tags: [flaky, grundlagen, stabilitaet]
 
 import Quiz from '@site/src/components/Quiz';
 import fragen from './02-flaky-tests.fragen.yaml';
+import {WarteSimulator} from '@site/src/components/Simulation/Testautomation';
 
 # Flaky Tests
 
@@ -54,6 +55,14 @@ var meldung = wait.Until(d => d.FindElement(By.Id("erfolg"))).Text;
 :::tip[Regel]
 Warte **auf einen Zustand**, nicht **eine Zeit**. Playwright macht das mit Auto-Waiting automatisch, Selenium mit `WebDriverWait`. Details in [Selenium WebDriver](../04-browser/02-selenium-webdriver.mdx) und [Playwright – Grundlagen](../04-browser/01-playwright-grundlagen.mdx).
 :::
+
+### Selbst ausprobieren \{#warte-simulator}
+
+Stell eine feste Wartezeit ein, die auf dem Laptop immer reicht – und schalte dann auf den CI-Server um. Vergleiche
+danach mit explizitem Warten und Auto-Waiting: Wie viele Läufe sind rot, und wie lange dauert die Suite? Was machen
+Retries mit dem Problem?
+
+<WarteSimulator />
 
 ## Ursache 2: Gemeinsamer Zustand \{#gemeinsamer-zustand}
 

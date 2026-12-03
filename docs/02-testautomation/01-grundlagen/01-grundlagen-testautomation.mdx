@@ -6,6 +6,7 @@ tags: [grundlagen, teststrategie]
 
 import Quiz from '@site/src/components/Quiz';
 import Testpyramide from '@site/src/components/Grafik/Testpyramide';
+import {PyramidenRechner} from '@site/src/components/Simulation/Testautomation';
 import fragen from './01-grundlagen-testautomation.fragen.yaml';
 
 # Grundlagen der Testautomation
@@ -75,6 +76,13 @@ Folgen: Die Testsuite läuft **stundenlang**, Fehler werden **spät** gefunden, 
 :::warning[Typische Ursache]
 „Wir automatisieren einfach die manuellen Testfälle 1:1 im Browser.“ Besser: Prüfe für jeden Testfall, auf **welcher Ebene** er am günstigsten geprüft werden kann. Eine Rabattregel braucht keinen Browser.
 :::
+
+### Selbst ausprobieren \{#pyramiden-rechner}
+
+Vergleiche die Vorlagen und verschiebe dann die Regler: Was kostet ein zusätzlicher E2E-Test an Laufzeit und
+Stabilität, und was bringt er an gefundenen Fehlern?
+
+<PyramidenRechner />
 
 ## Was soll man automatisieren? \{#was-automatisieren}
 

@@ -6,6 +6,7 @@ tags: [security, authentifizierung, passwort, kryptografie, tls]
 
 import Quiz from '@site/src/components/Quiz';
 import fragen from './03-authentifizierung-kryptografie.fragen.yaml';
+import {PasswortRechner, JwtWerkstatt} from '@site/src/components/Simulation/Security';
 
 # Authentifizierung, Passwörter und Kryptografie
 
@@ -110,6 +111,13 @@ wird auch bei scrypt gefunden. Langsames Hashing macht **jeden Versuch teuer**, 
 jeder Liste steht. Dagegen helfen nur **Sperrlisten** bei der Passwortwahl, **Anmeldelimits** und **MFA**.
 :::
 
+### Selbst ausprobieren \{#passwort-rechner}
+
+Vergleiche ein typisches „sicheres“ Passwort wie `Kaffee2024!` mit einer langen Passphrase und einem zufälligen
+Passwort – und beobachte, wie viel das Hash-Verfahren ausmacht.
+
+<PasswortRechner />
+
 ### Vergleich in konstanter Zeit \{#konstante-zeit}
 
 `hmac.compare_digest` vergleicht immer **alle** Zeichen. Ein normales `==` bricht beim ersten Unterschied ab – über
@@ -157,6 +165,13 @@ Abgelaufenes Token → 401. Token mit verändertem Inhalt (z. B. `"rolle": "admi
 Abmelden ist die alte Session-ID ungültig. Nach der Anmeldung hat sich die Session-ID geändert. Fehlermeldung bei falschem
 Benutzernamen und bei falschem Passwort ist **gleich** („Benutzername oder Passwort falsch“).
 :::
+
+### Selbst ausprobieren \{#jwt-werkstatt}
+
+Stell ein Token aus und greif es an. Schalte dann den Server auf „nachlässig“ und den Schlüssel auf „secret“ – welche
+Angriffe gelingen jetzt? Genau diese Fälle gehören in die Testfälle oben.
+
+<JwtWerkstatt />
 
 ## Kryptografie in Kürze \{#kryptografie}
 
