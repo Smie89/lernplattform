@@ -1,0 +1,114 @@
+# Fragen zur Lektion "Ausbildereignung (AEVO)"
+
+- id: et-m4a-001
+  typ: reihenfolge
+  schwierigkeit: 1
+  frage: "Bringe die vier Handlungsfelder der AEVO in die richtige Reihenfolge."
+  elemente:
+    - "Ausbildungsvoraussetzungen prüfen und Ausbildung planen"
+    - "Ausbildung vorbereiten und bei der Einstellung mitwirken"
+    - "Ausbildung durchführen"
+    - "Ausbildung abschließen"
+  erklaerung: "Die Handlungsfelder folgen dem Weg einer Ausbildung von der Planung bis zum Abschluss."
+  artikel: "#handlungsfelder"
+  tags: [meister, aevo]
+
+- id: et-m4a-002
+  typ: single
+  schwierigkeit: 1
+  frage: "Wie lang darf die Probezeit in einem Berufsausbildungsverhältnis sein?"
+  optionen:
+    - "1 bis 4 Monate"
+    - "höchstens 6 Monate"
+    - "genau 3 Monate"
+    - "2 Wochen bis 2 Monate"
+  richtig: [0]
+  erklaerung: "§ 20 BBiG: mindestens einen Monat, höchstens vier Monate."
+  artikel: "#rechtsrahmen"
+  tags: [meister, bbig]
+
+- id: et-m4a-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Auszubildender im zweiten Jahr kommt wiederholt zu spät. Darf der Betrieb ordentlich mit 4 Wochen Frist kündigen?"
+  optionen:
+    - "Ja, wie bei jedem Arbeitnehmer"
+    - "Nein, nach der Probezeit nur aus wichtigem Grund, schriftlich mit Angabe der Gründe – meist nach Abmahnungen"
+    - "Ja, aber nur zum Ende des Ausbildungsjahres"
+    - "Nein, Auszubildende sind unkündbar"
+  richtig: [1]
+  erklaerung: "§ 22 BBiG: Nach der Probezeit kann der Ausbildende nur aus wichtigem Grund fristlos kündigen."
+  artikel: "#rechtsrahmen"
+  tags: [meister, bbig]
+
+- id: et-m4a-004
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Pflichten hat der Ausbildungsbetrieb?"
+  optionen:
+    - "Werkzeug und Ausbildungsmittel kostenlos stellen"
+    - "Für den Berufsschulunterricht freistellen"
+    - "Den Ausbildungsnachweis regelmäßig durchsehen"
+    - "Den Auszubildenden vor allem Lager aufräumen lassen"
+  richtig: [0, 1, 2]
+  erklaerung: "Übertragen werden dürfen nur Aufgaben, die dem Ausbildungszweck dienen (§ 14 BBiG)."
+  artikel: "#rechtsrahmen"
+  tags: [meister, bbig]
+
+- id: et-m4a-005
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die Lernziele dem Lernzielbereich zu."
+  paare:
+    - ["Die fünf Sicherheitsregeln nennen", "kognitiv"]
+    - ["Eine Aderendhülse fachgerecht crimpen", "psychomotorisch"]
+    - ["Von sich aus vor jeder Arbeit die Spannungsfreiheit feststellen", "affektiv"]
+  erklaerung: "Wissen, Können und Haltung."
+  artikel: "#lernziele"
+  tags: [meister, didaktik]
+
+- id: et-m4a-006
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die Stufen der Vier-Stufen-Methode in die richtige Reihenfolge."
+  elemente:
+    - "Vorbereiten"
+    - "Vormachen und erklären"
+    - "Nachmachen und erklären lassen"
+    - "Üben"
+  erklaerung: "Geeignet für einfache Fertigkeiten und Anfänger."
+  artikel: "#methoden"
+  tags: [meister, methoden]
+
+- id: et-m4a-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Auszubildender im dritten Jahr soll selbstständig einen Wohnungsverteiler planen und bestücken. Welche Methode passt am besten?"
+  optionen:
+    - "Vier-Stufen-Methode"
+    - "Leittextmethode"
+    - "Frontalvortrag"
+    - "Reines Zuschauen"
+  richtig: [1]
+  erklaerung: "Die Leittextmethode fördert die vollständige Handlung: informieren, planen, entscheiden, ausführen, kontrollieren, bewerten."
+  artikel: "#methoden"
+  tags: [meister, methoden]
+
+- id: et-m4a-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Ausbilder bewertet einen Auszubildenden in allen Punkten gut, weil er besonders pünktlich und höflich ist. Welcher Beurteilungsfehler ist das?"
+  optionen: ["Halo-Effekt", "Tendenz zur Mitte", "Nikolaus-Effekt", "Strengefehler"]
+  richtig: [0]
+  erklaerung: "Beim Halo-Effekt überstrahlt ein auffälliges Merkmal die übrigen."
+  artikel: "#beurteilung"
+  tags: [meister, beurteilung]
+
+- id: et-m4a-009
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Arbeitet ein Geselle nach bestandener Prüfung ohne Absprache einfach weiter, entsteht ein unbefristetes Arbeitsverhältnis."
+  richtig: [0]
+  erklaerung: "§ 24 BBiG."
+  artikel: "#abschluss"
+  tags: [meister, bbig]

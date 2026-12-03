@@ -1,0 +1,105 @@
+# Fragen zur Lektion "Buchführung, Steuern und Finanzierung"
+
+- id: et-m3b-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Welcher Betrieb muss eine Bilanz aufstellen?"
+  optionen:
+    - "Jede GmbH, unabhängig von der Größe"
+    - "Nur Betriebe mit mehr als 50 Mitarbeitern"
+    - "Kein Handwerksbetrieb"
+    - "Nur Betriebe mit Ladengeschäft"
+  richtig: [0]
+  erklaerung: "Kapitalgesellschaften sind immer zur doppelten Buchführung verpflichtet. Kleine Einzelunternehmen dürfen die Einnahmen-Überschuss-Rechnung nutzen."
+  artikel: "#buchfuehrung"
+  tags: [meister, buchfuehrung]
+
+- id: et-m3b-002
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die Posten der richtigen Bilanzseite zu."
+  paare:
+    - ["Montagefahrzeug", "Aktiva – Anlagevermögen"]
+    - ["Offene Rechnung an einen Kunden", "Aktiva – Umlaufvermögen"]
+    - ["Kredit der Hausbank", "Passiva – Fremdkapital"]
+    - ["Einlage des Inhabers", "Passiva – Eigenkapital"]
+  erklaerung: "Aktiva zeigen, wo das Kapital steckt, Passiva, woher es kommt."
+  artikel: "#bilanz"
+  tags: [meister, bilanz]
+
+- id: et-m3b-003
+  typ: lueckentext
+  schwierigkeit: 2
+  frage: "Ein Transporter kostet 48 000 € netto und wird über 6 Jahre linear abgeschrieben. Wie hoch ist die jährliche Abschreibung?"
+  text: "AfA pro Jahr: ___ €"
+  luecken:
+    - ["8000", "8.000", "8 000"]
+  erklaerung: "48 000 € ÷ 6 Jahre = 8 000 € Aufwand pro Jahr."
+  artikel: "#afa"
+  tags: [meister, abschreibung]
+
+- id: et-m3b-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Umsatzsteuer aus Rechnungen 3 800 €, Vorsteuer aus Materialeinkäufen 1 520 €. Wie hoch ist die Zahllast?"
+  optionen: ["5 320 €", "2 280 €", "3 800 €", "1 520 €"]
+  richtig: [1]
+  erklaerung: "Zahllast = Umsatzsteuer − Vorsteuer = 3 800 € − 1 520 € = 2 280 €."
+  artikel: "#umsatzsteuer"
+  tags: [meister, umsatzsteuer]
+
+- id: et-m3b-005
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein Elektrobetrieb installiert als Nachunternehmer eines Bauunternehmens die Elektrik in einem Neubau. Was gilt für die Umsatzsteuer?"
+  optionen:
+    - "Der Elektrobetrieb weist 19 % aus wie immer"
+    - "Der Bauunternehmer schuldet die Umsatzsteuer (Reverse-Charge nach § 13b UStG); die Rechnung enthält einen Hinweis statt Steuerbetrag"
+    - "Bauleistungen sind steuerfrei"
+    - "Es gilt der ermäßigte Satz von 7 %"
+  richtig: [1]
+  erklaerung: "Bei Bauleistungen an Unternehmer, die selbst nachhaltig Bauleistungen erbringen, geht die Steuerschuld auf den Leistungsempfänger über."
+  artikel: "#umsatzsteuer"
+  tags: [meister, umsatzsteuer]
+
+- id: et-m3b-006
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Angaben gehören auf eine Rechnung an einen Privatkunden für Arbeiten in seinem Haus?"
+  optionen:
+    - "Fortlaufende Rechnungsnummer"
+    - "Zeitpunkt der Leistung"
+    - "Hinweis, dass der Kunde die Rechnung 2 Jahre aufbewahren muss"
+    - "Die Steuer-ID des Kunden"
+  richtig: [0, 1, 2]
+  erklaerung: "Die Steuer-ID des Kunden ist keine Pflichtangabe. Die Aufbewahrungspflicht des Kunden gilt bei Leistungen im Zusammenhang mit einem Grundstück."
+  artikel: "#rechnung"
+  tags: [meister, rechnung]
+
+- id: et-m3b-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Der Kontostand eines jungen Betriebs sieht gut aus, doch nach der Umsatzsteuer-Voranmeldung fehlt Geld. Was ist der typische Fehler?"
+  optionen:
+    - "Die eingenommene Umsatzsteuer wurde als eigenes Geld ausgegeben"
+    - "Die Bank hat sich verrechnet"
+    - "Zu viele Abschlagsrechnungen"
+    - "Zu hohe Abschreibungen"
+  richtig: [0]
+  erklaerung: "Umsatzsteuer ist durchlaufendes Geld für das Finanzamt. Am besten auf ein separates Konto legen."
+  artikel: "#umsatzsteuer"
+  tags: [meister, liquiditaet]
+
+- id: et-m3b-008
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was verbessert die Liquidität bei einem großen PV-Auftrag mit hohem Materialanteil?"
+  optionen:
+    - "Anzahlung für das Material vereinbaren"
+    - "Abschlagsrechnungen nach Baufortschritt"
+    - "Schlussrechnung erst Monate nach der Abnahme schreiben"
+    - "Zahlungsziele beim Großhändler nutzen"
+  richtig: [0, 1, 3]
+  erklaerung: "Geld früher hereinholen und später zahlen verbessert die Liquidität. Eine verspätete Rechnung verschlechtert sie."
+  artikel: "#liquiditaet"
+  tags: [meister, liquiditaet]

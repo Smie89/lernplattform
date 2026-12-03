@@ -1,0 +1,128 @@
+---
+title: Gründung und Rechtsformen
+description: Meisterprüfung Teil III – Meisterpflicht nach Handwerksordnung, Eintragung in die Handwerksrolle und das Installateurverzeichnis des Netzbetreibers, Anmeldungen bei Gewerbeamt, Finanzamt und Berufsgenossenschaft, Rechtsformen vom Einzelunternehmen bis zur GmbH, Haftung, Versicherungen, Businessplan, Betriebsübernahme.
+tags: [elektrotechnik, meister, gruendung, rechtsform, handwerksordnung]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './01-gruendung-rechtsformen.fragen.yaml';
+
+# Gründung und Rechtsformen
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- erklären, wer einen **Elektrobetrieb** führen darf,
+- die nötigen **Anmeldungen und Eintragungen** in der richtigen Reihenfolge nennen,
+- **Rechtsformen** nach Haftung, Kapital und Aufwand vergleichen,
+- die wichtigsten **Versicherungen** eines Elektrobetriebs benennen,
+- einen **Businessplan** gliedern.
+:::
+
+:::info[Zur Meisterprüfung]
+Teil III der Meisterprüfung prüft betriebswirtschaftliche, kaufmännische und rechtliche Kenntnisse, Teil IV die
+berufs- und arbeitspädagogischen Kenntnisse (Ausbildereignung). Beide Teile sind für alle Handwerke gleich und werden oft
+in eigenen Kursen vorbereitet. Diese Lektionen konzentrieren sich auf das, was im Elektrohandwerk besonders zählt. Gesetze
+ändern sich – Zahlenwerte gelten mit Stand Ende 2026 und sind vor Entscheidungen zu prüfen.
+:::
+
+## Wer darf einen Elektrobetrieb führen? \{#meisterpflicht}
+
+Das Elektrotechniker-Handwerk ist in **Anlage A der Handwerksordnung (HwO)** aufgeführt – ein **zulassungspflichtiges**
+Handwerk. Selbstständig betreiben darf es nur, wer in die **Handwerksrolle** eingetragen ist. Voraussetzung ist in der
+Regel:
+
+- die **Meisterprüfung** im Elektrotechniker-Handwerk, oder
+- eine gleichwertige Qualifikation (z. B. Ingenieurstudium der Elektrotechnik, staatlich geprüfter Techniker mit
+  Berufserfahrung) oder
+- eine **Ausübungsberechtigung** für erfahrene Gesellen in leitender Stellung (§ 7b HwO) bzw. eine Ausnahmebewilligung.
+
+Der Betrieb kann auch von einem **Betriebsleiter** mit diesen Voraussetzungen fachlich geleitet werden – dann muss der
+Inhaber selbst nicht Meister sein.
+
+### Installateurverzeichnis \{#installateurverzeichnis}
+
+Arbeiten an der elektrischen Anlage **hinter der Hausanschlusssicherung** (außer im Rahmen von Instandhaltung) darf nur
+ein **in das Installateurverzeichnis eines Netzbetreibers eingetragenes** Installationsunternehmen ausführen
+(Niederspannungsanschlussverordnung, § 13 NAV). Ohne Eintragung keine Fertigmeldung, kein Zählersetzen, keine
+PV-Anmeldung. Der Netzbetreiber prüft dafür Fachkunde (Meister oder gleichwertig) und Ausstattung (Messgeräte, Normen).
+
+## Anmeldungen bei der Gründung \{#anmeldungen}
+
+```mermaid
+flowchart TB
+  A["Handwerkskammer: Eintragung in die Handwerksrolle"] --> B["Gewerbeamt: Gewerbeanmeldung"]
+  B --> C["Finanzamt: Fragebogen zur steuerlichen Erfassung, Steuernummer"]
+  B --> D["Berufsgenossenschaft ETEM: Pflichtmitgliedschaft"]
+  C --> E["Netzbetreiber: Installateurverzeichnis"]
+  D --> F["Mit Mitarbeitern: Betriebsnummer, Krankenkassen, Sozialversicherung"]
+```
+
+Das Gewerbeamt informiert viele Stellen automatisch, verlassen sollte man sich darauf nicht. Die Handwerksrolle kommt
+**vor** der Gewerbeanmeldung, weil das Gewerbeamt die Eintragung für zulassungspflichtige Handwerke verlangt.
+
+## Rechtsformen \{#rechtsformen}
+
+| Rechtsform | Gründer | Mindestkapital | Haftung | Aufwand |
+|---|---|---|---|---|
+| **Einzelunternehmen** (e. K. optional) | 1 | keines | **unbeschränkt**, auch mit Privatvermögen | gering |
+| **GbR** | ab 2 | keines | alle Gesellschafter unbeschränkt und gesamtschuldnerisch | gering |
+| **OHG** | ab 2 | keines | unbeschränkt | Handelsregister |
+| **KG** | ab 2 | keines | Komplementär unbeschränkt, Kommanditist bis zur Einlage | Handelsregister |
+| **GmbH** | ab 1 | 25 000 € Stammkapital | Gesellschaft mit ihrem Vermögen | Notar, Handelsregister, Bilanzierung |
+| **UG (haftungsbeschränkt)** | ab 1 | ab 1 € | wie GmbH | wie GmbH, 25 % des Gewinns als Rücklage, bis 25 000 € erreicht |
+| **GmbH & Co. KG** | ab 2 (eine GmbH) | GmbH-Kapital | Komplementär-GmbH beschränkt | hoch |
+
+:::warning[Haftungsbeschränkung hat Grenzen]
+Auch bei der GmbH haftet der Geschäftsführer persönlich, wenn er Pflichten verletzt – etwa Sozialversicherungsbeiträge
+nicht abführt oder Insolvenz verschleppt. Banken verlangen für Kredite oft trotzdem eine **persönliche Bürgschaft**.
+Und für fehlerhafte Arbeit an einer elektrischen Anlage kann der Ausführende auch **strafrechtlich** verantwortlich sein
+(fahrlässige Körperverletzung, Brandstiftung).
+:::
+
+Typischer Weg im Handwerk: Start als **Einzelunternehmen** (wenig Aufwand), Wechsel in die **GmbH**, wenn Umsatz,
+Mitarbeiterzahl und Haftungsrisiko steigen.
+
+## Versicherungen \{#versicherungen}
+
+| Versicherung | Pflicht? | deckt |
+|---|---|---|
+| **Gesetzliche Unfallversicherung** (BG ETEM) | ja | Arbeits- und Wegeunfälle der Beschäftigten (Unternehmer: freiwillig oder per Satzung) |
+| **Betriebshaftpflicht** | praktisch ja (Netzbetreiber und Auftraggeber verlangen sie) | Personen- und Sachschäden bei Kunden, z. B. Brand durch fehlerhafte Klemme |
+| **Inhalts-/Elektronikversicherung** | nein | Werkstatt, Lager, Messgeräte, Fahrzeuginhalt |
+| **Kfz-Versicherung** | ja | Firmenfahrzeuge |
+| **Betriebsunterbrechung** | nein | laufende Kosten nach Schaden |
+| **Gesetzliche Rentenversicherung** | ja für eingetragene Einzelunternehmer und Personengesellschafter (Handwerkerpflichtversicherung), Befreiung nach 18 Jahren Beiträgen möglich | Altersvorsorge |
+
+## Businessplan \{#businessplan}
+
+Banken, Förderprogramme (z. B. KfW, Meistergründungsprämie einzelner Länder) und die eigene Klarheit verlangen einen
+Businessplan:
+
+1. **Zusammenfassung** – Idee, Ziel, Kapitalbedarf
+2. **Gründer** – Qualifikation, Erfahrung
+3. **Leistungsangebot** – z. B. Installation, PV und Speicher, Wallboxen, Prüfungen nach DGUV V3
+4. **Markt und Wettbewerb** – Zielkunden, Region, Konkurrenz, Preise
+5. **Marketing** – Website, Empfehlungen, Kooperationen mit anderen Gewerken
+6. **Organisation und Personal**
+7. **Finanzplan** – Investitionen (Fahrzeug, Werkzeug, Messgeräte), Kapitalbedarf, Umsatz- und Rentabilitätsvorschau,
+   **Liquiditätsplan** ([Buchführung und Finanzierung](./03-buchfuehrung-steuern-finanzierung.mdx#liquiditaet))
+8. **Chancen und Risiken**
+
+## Betriebsübernahme \{#uebernahme}
+
+Viele Elektrobetriebe suchen Nachfolger. Eine Übernahme bringt Kunden, Personal und Eintragungen mit – aber auch Risiken:
+
+- **Betriebsübergang (§ 613a BGB):** Die Arbeitsverhältnisse gehen mit allen Rechten auf den Erwerber über.
+- **Kaufpreis:** Ertragswert statt Inventarwert; Abhängigkeit vom bisherigen Inhaber berücksichtigen.
+- **Haftung:** Bei Fortführung der Firma kann der Erwerber für alte Verbindlichkeiten haften (§ 25 HGB).
+- **Gewährleistung:** Wer übernimmt Mängel an Anlagen, die der Vorgänger errichtet hat?
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Elektrotechniker ist **zulassungspflichtig**: Handwerksrolle mit Meister, gleichwertiger Qualifikation oder Betriebsleiter.
+- Für Arbeiten hinter dem Hausanschluss ist das **Installateurverzeichnis** des Netzbetreibers nötig.
+- Reihenfolge: **Handwerkskammer → Gewerbeamt → Finanzamt und BG ETEM → Netzbetreiber**.
+- Einzelunternehmen und GbR haften **unbeschränkt**, GmbH und UG mit dem Gesellschaftsvermögen.
+- **Betriebshaftpflicht** ist im Elektrohandwerk faktisch Pflicht; der Businessplan endet mit dem **Liquiditätsplan**.
+
+<Quiz fragen={fragen} titel="Quiz: Gründung und Rechtsformen" />

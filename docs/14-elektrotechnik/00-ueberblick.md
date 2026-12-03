@@ -65,7 +65,16 @@ gilt immer die **aktuelle Fassung** der Norm und der Technischen Anschlussbeding
 4. [Gebäudeautomation mit KNX](./05-moderne-anlagen/04-knx.mdx) – Busleitung, Adressen, Gruppenadressen, ETS, Fehlersuche
 5. [Speicherprogrammierbare Steuerungen](./05-moderne-anlagen/05-sps.mdx) – Zyklus, 4–20 mA, IEC 61131-3, Selbsthaltung zum Ausprobieren, NOT-HALT
 
-**🧮 [Rechner](./06-rechner.mdx)** – Spannungsfall, Leiterauswahl, Abschaltbedingung, Kompensation und Messwert-Check an einem Ort.
+**6. Meister Teil III und IV**
+
+1. [Gründung und Rechtsformen](./06-meister-teil-3-4/01-gruendung-rechtsformen.mdx) – Meisterpflicht, Handwerksrolle, Installateurverzeichnis, Rechtsformen, Versicherungen, Businessplan
+2. [Kosten und Kalkulation](./06-meister-teil-3-4/02-kalkulation.mdx) – Stundenverrechnungssatz mit Rechner, Angebot, Nachkalkulation, Deckungsbeitrag
+3. [Buchführung, Steuern und Finanzierung](./06-meister-teil-3-4/03-buchfuehrung-steuern-finanzierung.mdx) – EÜR und Bilanz, Umsatzsteuer, Rechnungen, Liquidität, Mahnwesen
+4. [Werkvertrag, VOB/B und Mängelrechte](./06-meister-teil-3-4/04-werkvertrag-vob.mdx) – Abnahme, Verjährung, Widerruf, Nachträge, Sicherheiten
+5. [Personal, Arbeitsrecht und Arbeitsschutz](./06-meister-teil-3-4/05-personal-arbeitsrecht.mdx) – Arbeitsvertrag, Arbeitszeit, Kündigung, Gefährdungsbeurteilung, Jugendarbeitsschutz
+6. [Ausbildereignung (AEVO)](./06-meister-teil-3-4/06-ausbildereignung.mdx) – Handlungsfelder, BBiG, Methoden, Beurteilung, Prüfung
+
+**🧮 [Rechner](./07-rechner.mdx)** – Spannungsfall, Leiterauswahl, Abschaltbedingung, Kompensation und Messwert-Check an einem Ort.
 
 Querverbindung: Die Rechenlogik der Rechner ist mit **automatisierten Tests** abgesichert – nach denselben Prinzipien wie
 in der [Testautomation](../02-testautomation/00-ueberblick.md).

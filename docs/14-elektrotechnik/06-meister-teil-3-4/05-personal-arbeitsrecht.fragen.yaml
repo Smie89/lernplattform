@@ -1,0 +1,101 @@
+# Fragen zur Lektion "Personal, Arbeitsrecht und Arbeitsschutz"
+
+- id: et-m3a-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Wie muss eine Kündigung des Arbeitsverhältnisses erfolgen?"
+  optionen:
+    - "Schriftlich mit eigenhändiger Unterschrift"
+    - "Per E-Mail genügt"
+    - "Mündlich vor Zeugen"
+    - "Per Messenger mit Lesebestätigung"
+  richtig: [0]
+  erklaerung: "§ 623 BGB verlangt die Schriftform. Elektronische Form ist ausgeschlossen."
+  artikel: "#kuendigung"
+  tags: [meister, arbeitsrecht]
+
+- id: et-m3a-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Geselle ist seit 6 Jahren im Betrieb. Mit welcher Frist kann der Arbeitgeber ordentlich kündigen (ohne abweichenden Tarif)?"
+  optionen:
+    - "4 Wochen zum 15. oder Monatsende"
+    - "1 Monat zum Monatsende"
+    - "2 Monate zum Monatsende"
+    - "3 Monate zum Monatsende"
+  richtig: [2]
+  erklaerung: "§ 622 Abs. 2 BGB: ab 5 Jahren Betriebszugehörigkeit 2 Monate zum Monatsende."
+  artikel: "#kuendigungsfristen"
+  tags: [meister, arbeitsrecht]
+
+- id: et-m3a-003
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Wann gilt das Kündigungsschutzgesetz für einen Mitarbeiter?"
+  optionen:
+    - "Der Betrieb beschäftigt mehr als 10 Arbeitnehmer"
+    - "Das Arbeitsverhältnis besteht länger als 6 Monate"
+    - "Der Mitarbeiter ist älter als 25 Jahre"
+    - "Der Betrieb ist Mitglied der Innung"
+  richtig: [0, 1]
+  erklaerung: "Beide Voraussetzungen müssen erfüllt sein. Auszubildende zählen bei der Betriebsgröße nicht mit."
+  artikel: "#kuendigungsschutz"
+  tags: [meister, arbeitsrecht]
+
+- id: et-m3a-004
+  typ: lueckentext
+  schwierigkeit: 2
+  frage: "Ergänze die Regeln des Arbeitszeitgesetzes."
+  text: "Werktäglich höchstens ___ Stunden, verlängerbar auf 10 Stunden. Zwischen zwei Arbeitstagen mindestens ___ Stunden Ruhezeit."
+  luecken:
+    - ["8", "acht"]
+    - ["11", "elf"]
+  erklaerung: "§ 3 und § 5 ArbZG."
+  artikel: "#arbeitszeit"
+  tags: [meister, arbeitszeit]
+
+- id: et-m3a-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie viele Urlaubstage stehen einem Vollzeitbeschäftigten mit 5-Tage-Woche mindestens zu?"
+  optionen: ["18", "20", "24", "30"]
+  richtig: [1]
+  erklaerung: "24 Werktage bei 6-Tage-Woche entsprechen 20 Arbeitstagen bei 5-Tage-Woche."
+  artikel: "#arbeitszeit"
+  tags: [meister, urlaub]
+
+- id: et-m3a-006
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe den Arbeitsschutz-Kreislauf in die richtige Reihenfolge."
+  elemente:
+    - "Gefährdungen ermitteln und beurteilen"
+    - "Maßnahmen nach STOP festlegen"
+    - "Beschäftigte unterweisen"
+    - "Wirksamkeit prüfen und dokumentieren"
+  erklaerung: "Die Gefährdungsbeurteilung (§ 5 ArbSchG) ist der Ausgangspunkt, die Kontrolle führt zurück zu ihr."
+  artikel: "#arbeitsschutz"
+  tags: [meister, arbeitsschutz]
+
+- id: et-m3a-007
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Eine Unterweisung genügt einmalig bei der Einstellung."
+  richtig: [1]
+  erklaerung: "Falsch. Unterweisung vor Aufnahme der Tätigkeit und danach mindestens einmal jährlich, dokumentiert."
+  artikel: "#arbeitsschutz"
+  tags: [meister, arbeitsschutz]
+
+- id: et-m3a-008
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was gilt für einen 16-jährigen Auszubildenden?"
+  optionen:
+    - "Höchstens 8 Stunden täglich und 40 Stunden wöchentlich"
+    - "12 Stunden Ruhezeit"
+    - "Ärztliche Erstuntersuchung vor Beginn der Ausbildung"
+    - "Arbeiten unter Spannung allein auf der Baustelle sind erlaubt"
+  richtig: [0, 1, 2]
+  erklaerung: "Das JArbSchG schützt Jugendliche. Gefährliche Arbeiten nur, wenn für die Ausbildung nötig und unter fachkundiger Aufsicht."
+  artikel: "#jugendarbeitsschutz"
+  tags: [meister, jugendarbeitsschutz]

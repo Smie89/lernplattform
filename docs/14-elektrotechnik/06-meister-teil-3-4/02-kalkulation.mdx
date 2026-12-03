@@ -1,0 +1,135 @@
+---
+title: Kosten und Kalkulation
+description: Meisterprüfung Teil III – Kostenarten, fixe und variable Kosten, Stundenverrechnungssatz nach Zuschlagsschema mit Rechner, Angebotskalkulation mit Materialzuschlag, Vor- und Nachkalkulation, Deckungsbeitrag und Gewinnschwelle, Pauschalpreis gegen Einheitspreis, Handwerkerbonus nach § 35a EStG.
+tags: [elektrotechnik, meister, kalkulation, stundensatz, deckungsbeitrag]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import KalkulationsRechner from '@site/src/components/Elektro/KalkulationsRechner';
+import fragen from './02-kalkulation.fragen.yaml';
+
+# Kosten und Kalkulation
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- **Kostenarten** unterscheiden und zuordnen,
+- einen **Stundenverrechnungssatz** herleiten und begründen,
+- ein **Angebot** kalkulieren und mit der **Nachkalkulation** vergleichen,
+- mit **Deckungsbeitrag** und **Gewinnschwelle** argumentieren,
+- typische Kalkulationsfehler im Elektrohandwerk vermeiden.
+:::
+
+## Kostenarten \{#kostenarten}
+
+| Einteilung | Beispiel im Elektrobetrieb |
+|---|---|
+| **Einzelkosten** – einem Auftrag direkt zurechenbar | Material der Baustelle, Arbeitsstunden auf der Baustelle, Kranmiete |
+| **Gemeinkosten** – nicht direkt zurechenbar | Büro, Miete, Fahrzeuge, Messgeräte, Software, Weiterbildung, Inhaberzeit im Büro |
+| **fixe Kosten** – unabhängig von der Auslastung | Miete, Leasing, Versicherungen, Gehalt Bürokraft |
+| **variable Kosten** – steigen mit der Leistung | Material, Kraftstoff, Fremdleistungen |
+
+Die **Lohnzusatzkosten** – Arbeitgeberanteile zur Sozialversicherung, Beiträge zur Berufsgenossenschaft, bezahlte
+Feiertage, Urlaub, Krankheit – machen aus 21 € Grundlohn schnell über 35 € Kosten je bezahlter Stunde.
+
+## Der Stundenverrechnungssatz \{#stundensatz}
+
+Der Kunde sieht nur den Stundensatz. Er muss **alles** tragen, was nicht als Material berechnet wird:
+
+$$
+\text{Stundensatz}_\text{netto} = \frac{\text{Lohn} \cdot (1 + \text{Lohnzusatz}) \cdot (1 + \text{Gemeinkosten})}{\text{Anteil verrechenbarer Stunden}} \cdot (1 + \text{Wagnis und Gewinn})
+$$
+
+Der Anteil **verrechenbarer Stunden** ist der unterschätzte Hebel: Fahrten ohne Berechnung, Lager, Angebote, Aufmaß,
+Nacharbeit und Gewährleistung sind bezahlte Arbeitszeit, die kein Kunde direkt bezahlt.
+
+### Selbst ausprobieren \{#kalkulationsrechner}
+
+<KalkulationsRechner />
+
+Aufgaben:
+
+1. Mit den Startwerten: Wie hoch ist der Nettosatz, wie viel davon ist der Grundlohn?
+2. Die verrechenbaren Stunden sinken von 80 % auf 70 %. Um wie viel Euro steigt der notwendige Satz?
+3. Ein Wettbewerber bietet 65 € netto an. Welche Annahmen müssten dafür stimmen?
+4. Kalkuliere das Angebot mit 20 Stunden und 1 400 € Material. Wie viel kann der Privatkunde nach § 35a EStG abziehen?
+
+## Angebotskalkulation \{#angebot}
+
+```mermaid
+flowchart TB
+  A["Aufmaß und Leistungsverzeichnis"] --> B["Mengen: Leitungen, Dosen, Geräte, Verteiler"]
+  B --> C["Material: Einkaufspreis plus Materialzuschlag"]
+  B --> D["Zeit: Richtzeiten je Position mal Stundensatz"]
+  C --> E["Angebot: Positionen, Netto, Umsatzsteuer"]
+  D --> E
+  E --> F["Auftrag ausführen, Stunden und Material erfassen"]
+  F --> G["Nachkalkulation: Soll mit Ist vergleichen"]
+  G -->|"Richtzeiten und Zuschläge anpassen"| D
+```
+
+Der **Materialzuschlag** (oft 15–30 %) deckt Beschaffung, Lager, Transport, Verschnitt, Kapitalbindung und das Risiko
+der Gewährleistung für das Material. Wer Material „zum Einkaufspreis“ weitergibt, verschenkt diese Kosten.
+
+Elektrobetriebe arbeiten meist mit **Richtzeiten** je Position (z. B. Minuten je Steckdose unter Putz inklusive Schlitz,
+Dose, Leitung, Klemmen), aus Kalkulationshilfen der Verbände oder aus eigener Nachkalkulation.
+
+### Nachkalkulation \{#nachkalkulation}
+
+Erst die Nachkalkulation zeigt, ob ein Auftrag Geld gebracht hat. Abweichungen haben fast immer Ursachen, die sich
+beim nächsten Angebot berücksichtigen lassen: Altbau mit Überraschungen, unklare Schnittstellen zu anderen Gewerken,
+Wartezeiten, Nacharbeiten.
+
+## Einheitspreis oder Pauschale? \{#preisarten}
+
+| Vertrag | Abrechnung | Risiko |
+|---|---|---|
+| **Einheitspreisvertrag** | tatsächliche Mengen × vereinbarte Einheitspreise (Aufmaß) | Mengenrisiko beim Auftraggeber |
+| **Pauschalpreisvertrag** | fester Betrag für eine beschriebene Leistung | Mengenrisiko beim Auftragnehmer |
+| **Stundenlohnarbeiten** | Stunden × Satz plus Material, mit Stundenzetteln | nur vereinbart abrechenbar; Stundenzettel zeitnah abzeichnen lassen |
+
+Bei Pauschalen gehört eine genaue **Leistungsbeschreibung** in das Angebot – sonst wird jede zusätzliche Steckdose zum
+Streit. Zusätzliche Leistungen sind **Nachträge** und sollten vor der Ausführung schriftlich beauftragt werden
+([Werkvertrag und VOB/B](./04-werkvertrag-vob.mdx#nachtraege)).
+
+## Deckungsbeitrag und Gewinnschwelle \{#deckungsbeitrag}
+
+Der **Deckungsbeitrag** ist, was ein Auftrag nach Abzug seiner **variablen** Kosten zur Deckung der Fixkosten beiträgt:
+
+$$
+\text{Deckungsbeitrag} = \text{Erlös} - \text{variable Kosten}
+$$
+
+Die **Gewinnschwelle** (Break-even) ist erreicht, wenn die Summe der Deckungsbeiträge die Fixkosten deckt.
+
+Beispiel: Fixkosten 180 000 € im Jahr. Jede verkaufte Gesellenstunde bringt 83 € Erlös bei 37 € variablen Kosten
+(Lohn mit Lohnzusatzkosten, Fahrzeugkilometer) – also 46 € Deckungsbeitrag. Gewinnschwelle:
+180 000 € ÷ 46 €/h ≈ 3 913 verkaufte Stunden im Jahr, bei 1 300 verrechenbaren Stunden je Geselle also etwa drei Gesellen
+in voller Auslastung.
+
+Kurzfristig kann ein Auftrag mit niedrigerem Preis sinnvoll sein, solange er einen **positiven Deckungsbeitrag** bringt
+und die Kapazität sonst ungenutzt bliebe. Dauerhaft muss der Preis **alle** Kosten decken.
+
+## Handwerkerbonus \{#handwerkerbonus}
+
+Privatkunden können **20 % der Arbeitskosten** (einschließlich Umsatzsteuer, ohne Material) von der Einkommensteuer
+abziehen, höchstens **1 200 € im Jahr** (§ 35a EStG). Voraussetzung: Rechnung mit **getrennt ausgewiesenen**
+Arbeits-, Fahrt- und Materialkosten und **unbarer** Zahlung. Ein guter Grund, das in jeder Rechnung an Privatkunden
+sauber zu trennen.
+
+## Typische Fehler \{#typische-fehler}
+
+- Stundensatz von der Konkurrenz abschreiben statt selbst kalkulieren.
+- Nicht verrechenbare Zeiten und Inhaberzeit im Büro vergessen.
+- Material ohne Zuschlag weitergeben.
+- Pauschalangebot ohne genaue Leistungsbeschreibung.
+- Keine Nachkalkulation – dieselben Fehler im nächsten Angebot.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Einzelkosten direkt, Gemeinkosten über **Zuschläge** verrechnen.
+- Stundensatz = Lohn × Lohnzusatz × Gemeinkosten ÷ **verrechenbarer Anteil** × Wagnis und Gewinn.
+- Angebot aus Material mit Zuschlag und Richtzeiten; die **Nachkalkulation** verbessert die Richtzeiten.
+- **Deckungsbeitrag** = Erlös − variable Kosten; die Gewinnschwelle ist erreicht, wenn die Fixkosten gedeckt sind.
+- Arbeits- und Materialkosten auf Rechnungen an Privatkunden **getrennt** ausweisen (§ 35a EStG).
+
+<Quiz fragen={fragen} titel="Quiz: Kosten und Kalkulation" />

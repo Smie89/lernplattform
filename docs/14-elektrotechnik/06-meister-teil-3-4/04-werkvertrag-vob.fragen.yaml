@@ -1,0 +1,106 @@
+# Fragen zur Lektion "Werkvertrag, VOB/B und Mängelrechte"
+
+- id: et-m3v-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Was schuldet ein Elektrobetrieb beim Werkvertrag?"
+  optionen:
+    - "Ein funktionierendes, vertragsgemäßes Ergebnis"
+    - "Nur die vereinbarten Arbeitsstunden"
+    - "Nur das Material"
+    - "Bemühen nach bestem Wissen"
+  richtig: [0]
+  erklaerung: "Beim Werkvertrag (§ 631 BGB) wird ein Erfolg geschuldet. Beim Dienstvertrag nur das Tätigwerden."
+  artikel: "#werkvertrag"
+  tags: [meister, recht]
+
+- id: et-m3v-002
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Folgen hat die Abnahme?"
+  optionen:
+    - "Die Vergütung wird fällig"
+    - "Die Verjährung der Mängelansprüche beginnt"
+    - "Die Beweislast für Mängel geht auf den Kunden über"
+    - "Der Kunde verliert alle Mängelrechte"
+  richtig: [0, 1, 2]
+  erklaerung: "Mängelrechte bleiben bis zur Verjährung bestehen – nur die Beweislast wechselt."
+  artikel: "#abnahme"
+  tags: [meister, abnahme]
+
+- id: et-m3v-003
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die Verjährungsfrist für Mängelansprüche zu (ohne abweichende Vereinbarung)."
+  paare:
+    - ["Elektroinstallation im Neubau, BGB-Vertrag", "5 Jahre"]
+    - ["Elektroinstallation im Neubau, VOB/B-Vertrag", "4 Jahre"]
+    - ["Reparatur einer Waschmaschine", "2 Jahre"]
+  erklaerung: "§ 634a BGB: 5 Jahre bei Bauwerken, 2 Jahre bei Sachen. VOB/B § 13 Abs. 4: 4 Jahre bei Bauwerken."
+  artikel: "#verjaehrung"
+  tags: [meister, gewaehrleistung]
+
+- id: et-m3v-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Kunde meldet einen Mangel und beauftragt sofort einen anderen Elektriker, ohne dem ersten Betrieb eine Frist zu setzen. Was gilt in der Regel?"
+  optionen:
+    - "Der erste Betrieb muss die Kosten erstatten"
+    - "Der Kunde trägt die Kosten selbst, weil er dem Betrieb keine Gelegenheit zur Nacherfüllung gegeben hat"
+    - "Die Kosten werden geteilt"
+    - "Der Vertrag ist automatisch rückabgewickelt"
+  richtig: [1]
+  erklaerung: "Vorrang hat die Nacherfüllung. Selbstvornahme (§ 637 BGB) setzt den erfolglosen Ablauf einer angemessenen Frist voraus."
+  artikel: "#maengel"
+  tags: [meister, gewaehrleistung]
+
+- id: et-m3v-005
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Unterschreibt ein Verbraucher ein Angebot zur Sanierung seiner Elektroanlage bei sich zu Hause, kann er den Vertrag in der Regel 14 Tage lang widerrufen."
+  richtig: [0]
+  erklaerung: "Außerhalb von Geschäftsräumen geschlossene Verträge (§ 312b BGB) haben ein 14-tägiges Widerrufsrecht. Ausnahme: ausdrücklich angeforderte dringende Reparaturen."
+  artikel: "#widerruf"
+  tags: [meister, verbraucher]
+
+- id: et-m3v-006
+  typ: single
+  schwierigkeit: 3
+  frage: "Bei einem VOB/B-Vertrag soll der Elektriker zusätzlich zehn Netzwerkdosen setzen, die nicht im Leistungsverzeichnis stehen. Was muss er tun, um die Vergütung zu sichern?"
+  optionen:
+    - "Nichts, zusätzliche Leistungen werden immer bezahlt"
+    - "Den Vergütungsanspruch vor Beginn der Ausführung ankündigen, am besten mit schriftlichem Nachtragsangebot"
+    - "Die Dosen erst nach der Abnahme einbauen"
+    - "Den Preis in der Schlussrechnung frei festsetzen"
+  richtig: [1]
+  erklaerung: "§ 2 Abs. 6 VOB/B: Der Anspruch auf besondere Vergütung muss vor Beginn der Ausführung angekündigt werden."
+  artikel: "#nachtraege"
+  tags: [meister, vob]
+
+- id: et-m3v-007
+  typ: single
+  schwierigkeit: 3
+  frage: "Eine Bauträger-GmbH zahlt Abschläge schleppend. Welches Mittel gibt das BGB dem Elektrobetrieb, um die offene Vergütung abzusichern?"
+  optionen:
+    - "Eigentumsvorbehalt an den eingebauten Leitungen"
+    - "Bauhandwerkersicherung nach § 650f BGB"
+    - "Widerruf des Vertrags"
+    - "Kleinunternehmerregelung"
+  richtig: [1]
+  erklaerung: "Der Unternehmer kann Sicherheit verlangen und bei Verweigerung die Arbeit einstellen. Eingebaute Leitungen werden Gebäudebestandteil, ein Eigentumsvorbehalt hilft dort nicht."
+  artikel: "#sicherheiten"
+  tags: [meister, sicherheiten]
+
+- id: et-m3v-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein unverbindlicher Kostenanschlag über 4 000 € wird voraussichtlich deutlich überschritten. Was muss der Betrieb tun?"
+  optionen:
+    - "Weiterarbeiten und am Ende den Mehrbetrag berechnen"
+    - "Den Kunden unverzüglich informieren; er kann dann kündigen"
+    - "Die Arbeiten sofort einstellen"
+    - "Nichts, ein Kostenanschlag ist unverbindlich"
+  richtig: [1]
+  erklaerung: "§ 649 BGB: Bei wesentlicher Überschreitung muss der Unternehmer dies unverzüglich anzeigen. Der Besteller kann kündigen und zahlt das bisher Geleistete."
+  artikel: "#kostenanschlag"
+  tags: [meister, kostenanschlag]

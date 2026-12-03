@@ -1,0 +1,168 @@
+---
+title: Werkvertrag, VOB/B und Mängelrechte
+description: Meisterprüfung Teil III – Werkvertrag nach BGB, Bauvertrag und Verbraucherbauvertrag, VOB/B, Abnahme und fiktive Abnahme, Mängelrechte und Verjährung, Kostenanschlag, Widerrufsrecht bei Verträgen beim Kunden zu Hause, Nachträge, Abschlagszahlungen und Sicherheiten, AGB.
+tags: [elektrotechnik, meister, recht, werkvertrag, vob, gewaehrleistung]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './04-werkvertrag-vob.fragen.yaml';
+
+# Werkvertrag, VOB/B und Mängelrechte
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- erklären, warum der Elektriker einen **Erfolg** schuldet und nicht nur Arbeitszeit,
+- die Bedeutung der **Abnahme** begründen,
+- **Mängelrechte** und **Verjährungsfristen** nach BGB und VOB/B unterscheiden,
+- **Nachträge** und **Widerrufsrecht** sicher handhaben,
+- sich mit **Abschlägen und Sicherheiten** vor Zahlungsausfall schützen.
+:::
+
+:::note[Keine Rechtsberatung]
+Diese Lektion gibt einen Überblick für die Prüfungsvorbereitung. Im Einzelfall entscheiden der genaue Vertrag und die
+Rechtsprechung – bei Streit hilft die Rechtsberatung der Handwerkskammer oder des Fachverbands.
+:::
+
+## Der Werkvertrag \{#werkvertrag}
+
+Fast jeder Auftrag eines Elektrobetriebs ist ein **Werkvertrag** (§ 631 BGB): Der Unternehmer schuldet ein
+**funktionierendes Ergebnis** – eine Unterverteilung, die den Normen entspricht, eine Wallbox, die lädt. Beim
+Dienstvertrag (z. B. reine Beratung nach Stunden) wird dagegen nur das Tätigwerden geschuldet.
+
+| Vertragsart | Anwendung |
+|---|---|
+| **Werkvertrag** (§§ 631 ff. BGB) | Reparatur, Prüfung, Installation |
+| **Bauvertrag** (§ 650a BGB) | Herstellung, Umbau oder Instandhaltung eines **Bauwerks** – etwa die Elektroinstallation im Neubau |
+| **Verbraucherbauvertrag** (§ 650i BGB) | Bau eines neuen Gebäudes oder erhebliche Umbauten für einen Verbraucher – mit Baubeschreibung, Widerrufsrecht und Abschlagsgrenze |
+| **Kaufvertrag mit Montageverpflichtung** | Lieferung steht im Vordergrund, etwa ein Gerät mit einfachem Anschluss |
+
+Zum Werk gehört im Elektrohandwerk auch die **Erstprüfung nach DIN VDE 0100-600** mit Prüfprotokoll. Ohne Prüfung ist die
+Anlage nicht vollständig hergestellt.
+
+## Abnahme \{#abnahme}
+
+Die **Abnahme** (§ 640 BGB) ist die Erklärung des Kunden, dass das Werk im Wesentlichen vertragsgemäß ist. Sie ist der
+wichtigste Moment des Vertrags:
+
+```mermaid
+flowchart TB
+  A["Abnahme"] --> B["Vergütung wird fällig"]
+  A --> C["Gefahr geht auf den Kunden über"]
+  A --> D["Verjährung der Mängelansprüche beginnt"]
+  A --> E["Beweislast für Mängel wechselt zum Kunden"]
+```
+
+- Der Kunde darf die Abnahme nur wegen **wesentlicher** Mängel verweigern. Kleine Mängel werden im Abnahmeprotokoll
+  festgehalten und nachgebessert.
+- **Fiktive Abnahme** (§ 640 Abs. 2 BGB): Setzt der Unternehmer nach Fertigstellung eine angemessene Frist und der Kunde
+  reagiert nicht oder ohne Mängel zu nennen, gilt das Werk als abgenommen. Bei Verbrauchern nur, wenn er in Textform auf
+  diese Folge hingewiesen wurde.
+- Immer ein **Abnahmeprotokoll** mit Datum, Unterschrift, Vorbehalten und dem Prüfprotokoll anfertigen.
+
+## Mängelrechte \{#maengel}
+
+Ist das Werk mangelhaft, hat der Kunde nach § 634 BGB nacheinander folgende Rechte:
+
+1. **Nacherfüllung** (§ 635 BGB) – der Unternehmer darf zuerst selbst nachbessern oder neu herstellen und wählt, wie
+2. nach erfolglosem Fristablauf: **Selbstvornahme** auf Kosten des Unternehmers (§ 637 BGB), **Rücktritt** oder
+   **Minderung**
+3. zusätzlich **Schadensersatz**, wenn der Unternehmer den Mangel zu vertreten hat – etwa Folgeschäden durch einen
+   Kabelbrand
+
+Für das „Recht der zweiten Andienung“ muss der Kunde eine **Frist zur Nacherfüllung** setzen. Beauftragt er sofort
+einen anderen Betrieb, bleibt er in der Regel auf den Kosten sitzen.
+
+### Verjährung \{#verjaehrung}
+
+Die Fristen beginnen mit der **Abnahme**:
+
+| Werk | BGB (§ 634a) | VOB/B (§ 13 Abs. 4), wenn nichts anderes vereinbart |
+|---|---|---|
+| Arbeiten an einem **Bauwerk** (Elektroinstallation im Gebäude, fest montierte PV-Anlage auf dem Dach in der Regel) | **5 Jahre** | **4 Jahre** |
+| Arbeiten an einer **Sache** (Reparatur eines Geräts, Wartung) | **2 Jahre** | 2 Jahre |
+| Elektrotechnische Anlagenteile, bei denen die **Wartung** Einfluss auf Sicherheit und Funktion hat | – | **2 Jahre**, wenn der Auftraggeber dem Unternehmer die Wartung nicht für diese Zeit überträgt |
+
+:::tip[Wartungsvertrag anbieten]
+Bei VOB/B-Verträgen über Brandmeldeanlagen, Aufzugssteuerungen oder Sicherheitsbeleuchtung lohnt es sich, einen
+**Wartungsvertrag** anzubieten – für den Kunden verlängert er die Gewährleistung, für den Betrieb bringt er laufende
+Aufträge.
+:::
+
+## VOB/B \{#vob}
+
+Die **Vergabe- und Vertragsordnung für Bauleistungen Teil B** ist kein Gesetz, sondern eine Sammlung von
+Vertragsbedingungen, die vereinbart werden muss. Öffentliche Auftraggeber verwenden sie immer, viele Generalunternehmer
+auch. Teil C enthält die technischen Vertragsbedingungen, für Elektroarbeiten die **DIN 18382**.
+
+| Thema | VOB/B |
+|---|---|
+| Behinderung | **Behinderungsanzeige** schriftlich und unverzüglich (§ 6), sonst kein Anspruch auf Bauzeitverlängerung |
+| Abnahme | fiktiv 12 Werktage nach schriftlicher Fertigstellungsmitteilung oder 6 Werktage nach Inbenutzungnahme (§ 12) |
+| Mängel | 4 Jahre Verjährung, schriftliche Mängelrüge setzt eine neue Frist von 2 Jahren in Gang (§ 13 Abs. 5) |
+| Abrechnung | prüfbare Schlussrechnung mit Aufmaß (§ 14) |
+| Sicherheiten | Vertragserfüllungs- und Mängelsicherheit, meist 5 % (§ 17) |
+
+Gegenüber **Verbrauchern** wird die VOB/B wie normale Allgemeine Geschäftsbedingungen geprüft; einzelne für den Kunden
+nachteilige Regeln sind dann unwirksam. Für Privatkunden ist das BGB-Bauvertragsrecht meist die sicherere Grundlage.
+
+## Kostenanschlag und Angebot \{#kostenanschlag}
+
+- Ein **Angebot** mit festen Preisen bindet den Betrieb.
+- Ein **Kostenanschlag** ist eine unverbindliche fachliche Schätzung. Zeigt sich, dass er **wesentlich überschritten**
+  wird (die Rechtsprechung nennt meist 15–20 %), muss der Unternehmer den Kunden **unverzüglich** informieren
+  (§ 649 BGB). Der Kunde darf dann kündigen und zahlt nur das bisher Geleistete.
+- Ob der Kostenvoranschlag selbst bezahlt wird, muss **vorher vereinbart** sein – im Zweifel ist er kostenlos
+  (§ 632 Abs. 3 BGB).
+
+## Widerrufsrecht beim Kunden zu Hause \{#widerruf}
+
+Schließt ein Elektriker mit einem Verbraucher einen Vertrag **außerhalb seiner Geschäftsräume** – typisch: Angebot beim
+Kunden besprochen und dort unterschrieben – hat der Kunde ein **Widerrufsrecht von 14 Tagen** (§§ 312b, 312g, 355 BGB).
+
+- Ohne ordnungsgemäße **Widerrufsbelehrung** verlängert sich die Frist auf 12 Monate und 14 Tage.
+- Beginnt der Betrieb vor Fristablauf, braucht er das **ausdrückliche Verlangen** des Kunden und eine Belehrung über den
+  Wertersatz – sonst kann der Kunde widerrufen und muss für die erbrachte Leistung nichts zahlen.
+- Ausnahme: Der Kunde hat den Betrieb **ausdrücklich zu dringenden Reparaturen** gerufen (§ 312g Abs. 2 Nr. 11 BGB) –
+  etwa der Notdienst bei Stromausfall.
+
+Ein Vertrag, den der Kunde nach einem Termin **im Betrieb oder per E-Mail** annimmt, ist kein Haustürgeschäft, kann
+aber als Fernabsatzvertrag ebenfalls ein Widerrufsrecht auslösen.
+
+## Nachträge \{#nachtraege}
+
+Auf jeder Baustelle kommt etwas dazu: zusätzliche Steckdosen, geänderte Leuchtenpositionen, ein größerer
+Hausanschluss. Solche **Nachträge** sind ein Hauptgrund für Streit.
+
+- **BGB-Bauvertrag:** Der Besteller darf Änderungen anordnen (§ 650b BGB); die Vergütung wird angepasst (§ 650c BGB).
+- **VOB/B:** Bei geänderten Leistungen wird ein neuer Preis vereinbart (§ 2 Abs. 5). Für **zusätzliche** Leistungen
+  muss der Anspruch **vor Beginn der Ausführung angekündigt** werden (§ 2 Abs. 6).
+- Praxis: **Nachtragsangebot schriftlich**, möglichst vor der Ausführung beauftragen lassen; Stundenlohnarbeiten mit
+  täglich abgezeichneten Stundenzetteln.
+
+## Zahlungen und Sicherheiten \{#sicherheiten}
+
+| Mittel | Regel |
+|---|---|
+| **Abschlagszahlungen** (§ 632a BGB) | in Höhe des Wertes der erbrachten Leistung; beim **Verbraucherbauvertrag** höchstens 90 % der Gesamtvergütung (§ 650m BGB), und der Verbraucher erhält bei der ersten Abschlagszahlung eine Sicherheit von 5 % |
+| **Bauhandwerkersicherung** (§ 650f BGB) | der Unternehmer kann vom Auftraggeber Sicherheit (meist Bankbürgschaft) für die noch offene Vergütung verlangen – **nicht** gegenüber Verbrauchern beim Verbraucherbauvertrag und nicht gegenüber öffentlichen Auftraggebern |
+| **Sicherungshypothek** (§ 650e BGB) | Eintragung ins Grundbuch des Bestellers, wenn dieser Eigentümer ist |
+| **Eigentumsvorbehalt** | wirkt nur bei Material, das nicht fest eingebaut ist – eingebaute Leitungen werden Bestandteil des Gebäudes |
+| **Sicherheitseinbehalt** des Auftraggebers | oft 5 % für die Mängelzeit; durch **Gewährleistungsbürgschaft** ablösbar |
+
+## AGB \{#agb}
+
+Eigene **Allgemeine Geschäftsbedingungen** regeln Zahlungsfristen, Abschläge, Materialpreisanpassungen und
+Haftungsfragen. Gegenüber Verbrauchern sind viele Klauseln unwirksam – etwa ein Ausschluss der Haftung für
+Körperschäden oder eine Verkürzung der Verjährung bei Bauwerken. Vorlagen der Fachverbände sind geprüft und eine gute
+Grundlage.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Der Elektriker schuldet ein **funktionierendes, geprüftes Werk** (§ 631 BGB).
+- Die **Abnahme** macht die Vergütung fällig und startet die Verjährung: **5 Jahre** BGB bzw. **4 Jahre** VOB/B bei
+  Bauwerken, 2 Jahre bei Sachen.
+- Mängelrechte beginnen mit der **Nacherfüllung** – der Kunde muss eine Frist setzen.
+- Bei Verträgen beim Kunden zu Hause: **Widerrufsbelehrung** und ausdrückliches Verlangen für einen frühen Beginn.
+- **Nachträge** schriftlich und vorher; Zahlungen über **Abschläge** und die **Bauhandwerkersicherung** sichern.
+
+<Quiz fragen={fragen} titel="Quiz: Werkvertrag, VOB/B und Mängelrechte" />

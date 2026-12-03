@@ -1,0 +1,99 @@
+# Fragen zur Lektion "Kosten und Kalkulation"
+
+- id: et-m3k-001
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne die Kosten eines Elektrobetriebs zu."
+  paare:
+    - ["Kabel für die Baustelle Müller", "Einzelkosten"]
+    - ["Miete der Werkstatt", "Gemeinkosten, fix"]
+    - ["Kraftstoff der Montagefahrzeuge", "Gemeinkosten, variabel"]
+    - ["Arbeitgeberanteil zur Sozialversicherung", "Lohnzusatzkosten"]
+  erklaerung: "Einzelkosten lassen sich einem Auftrag direkt zurechnen, Gemeinkosten werden über Zuschläge verteilt."
+  artikel: "#kostenarten"
+  tags: [meister, kosten]
+
+- id: et-m3k-002
+  typ: lueckentext
+  schwierigkeit: 3
+  frage: "Grundlohn 20 €/h, Lohnzusatzkosten 80 %, Gemeinkosten 50 % auf die Lohnkosten, 75 % verrechenbare Stunden, kein Gewinnzuschlag. Wie hoch sind die Selbstkosten je verrechneter Stunde?"
+  text: "Selbstkosten: ___ €"
+  luecken:
+    - ["72", "72,00", "72.00", "72,0"]
+  erklaerung: "20 × 1,8 = 36 € Lohnkosten; × 1,5 = 54 €; ÷ 0,75 = 72 € je verrechneter Stunde."
+  artikel: "#stundensatz"
+  tags: [meister, stundensatz]
+
+- id: et-m3k-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum steigt der notwendige Stundensatz, wenn der Anteil verrechenbarer Stunden sinkt?"
+  optionen:
+    - "Weil die Umsatzsteuer steigt"
+    - "Weil alle bezahlten, aber nicht berechneten Stunden von den verrechneten Stunden mitgetragen werden müssen"
+    - "Weil der Grundlohn steigt"
+    - "Er steigt nicht"
+  richtig: [1]
+  erklaerung: "Fahrten, Lager, Angebote und Nacharbeit sind bezahlte Arbeitszeit. Je weniger Stunden verkauft werden, desto mehr muss jede einzelne tragen."
+  artikel: "#stundensatz"
+  tags: [meister, stundensatz]
+
+- id: et-m3k-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Was deckt der Materialzuschlag?"
+  optionen:
+    - "Nur den Gewinn"
+    - "Beschaffung, Lager, Transport, Verschnitt, Kapitalbindung und Gewährleistungsrisiko für das Material"
+    - "Die Umsatzsteuer"
+    - "Die Arbeitszeit für den Einbau"
+  richtig: [1]
+  erklaerung: "Wer Material zum Einkaufspreis weitergibt, trägt diese Kosten selbst."
+  artikel: "#angebot"
+  tags: [meister, kalkulation]
+
+- id: et-m3k-005
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jeder Vertragsart zu, wer das Mengenrisiko trägt."
+  paare:
+    - ["Einheitspreisvertrag", "Auftraggeber – abgerechnet wird nach Aufmaß"]
+    - ["Pauschalpreisvertrag", "Auftragnehmer – fester Preis für die beschriebene Leistung"]
+    - ["Stundenlohnarbeiten", "Auftraggeber – nach nachgewiesenen Stunden, nur wenn vereinbart"]
+  erklaerung: "Bei Pauschalen ist eine genaue Leistungsbeschreibung entscheidend, sonst wird jede Mehrleistung zum Streitfall."
+  artikel: "#preisarten"
+  tags: [meister, vertrag]
+
+- id: et-m3k-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Auftrag bringt 9 000 € Erlös bei 6 500 € variablen Kosten. Wie hoch ist der Deckungsbeitrag?"
+  optionen: ["15 500 €", "2 500 €", "9 000 €", "−2 500 €"]
+  richtig: [1]
+  erklaerung: "Deckungsbeitrag = Erlös − variable Kosten = 9 000 € − 6 500 € = 2 500 €. Er trägt zur Deckung der Fixkosten bei."
+  artikel: "#deckungsbeitrag"
+  tags: [meister, deckungsbeitrag]
+
+- id: et-m3k-007
+  typ: single
+  schwierigkeit: 3
+  frage: "Fixkosten 150 000 € im Jahr, Deckungsbeitrag 50 € je verkaufter Stunde. Ab wie vielen verkauften Stunden ist die Gewinnschwelle erreicht?"
+  optionen: ["1 500", "3 000", "7 500", "300"]
+  richtig: [1]
+  erklaerung: "150 000 € ÷ 50 €/h = 3 000 Stunden. Jede weitere Stunde bringt Gewinn."
+  artikel: "#deckungsbeitrag"
+  tags: [meister, break-even]
+
+- id: et-m3k-008
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was muss eine Rechnung an Privatkunden erfüllen, damit sie den Handwerkerbonus nach § 35a EStG nutzen können?"
+  optionen:
+    - "Arbeits- und Fahrtkosten getrennt vom Material ausweisen"
+    - "Zahlung unbar, z. B. per Überweisung"
+    - "Barzahlung mit Quittung"
+    - "Die Leistung im Haushalt des Kunden erbracht"
+  richtig: [0, 1, 3]
+  erklaerung: "20 % der Arbeitskosten, höchstens 1 200 € im Jahr – nur bei unbarer Zahlung und getrenntem Ausweis."
+  artikel: "#handwerkerbonus"
+  tags: [meister, steuern]

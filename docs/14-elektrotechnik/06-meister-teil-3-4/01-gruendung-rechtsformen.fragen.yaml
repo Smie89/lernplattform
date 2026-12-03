@@ -1,0 +1,106 @@
+# Fragen zur Lektion "Gründung und Rechtsformen"
+
+- id: et-m3g-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Warum darf nicht jeder einen Elektroinstallationsbetrieb eröffnen?"
+  optionen:
+    - "Weil Elektrotechniker ein zulassungspflichtiges Handwerk nach Anlage A der Handwerksordnung ist"
+    - "Weil es zu viele Betriebe gibt"
+    - "Weil nur GmbHs Elektroarbeiten ausführen dürfen"
+    - "Weil das Finanzamt es verbietet"
+  richtig: [0]
+  erklaerung: "Für zulassungspflichtige Handwerke ist die Eintragung in die Handwerksrolle nötig – in der Regel mit Meisterprüfung oder gleichwertiger Qualifikation."
+  artikel: "#meisterpflicht"
+  tags: [meister, handwerksordnung]
+
+- id: et-m3g-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Betrieb ist in der Handwerksrolle eingetragen, aber nicht im Installateurverzeichnis des Netzbetreibers. Was darf er nicht?"
+  optionen:
+    - "Leuchten in einer bestehenden Anlage tauschen"
+    - "Eine neue Anlage hinter der Hausanschlusssicherung errichten und beim Netzbetreiber fertigmelden"
+    - "Rechnungen schreiben"
+    - "Auszubildende einstellen"
+  richtig: [1]
+  erklaerung: "Errichtung und Erweiterung von Anlagen hinter dem Hausanschluss dürfen nur eingetragene Installationsunternehmen ausführen (§ 13 NAV)."
+  artikel: "#installateurverzeichnis"
+  tags: [meister, netzbetreiber]
+
+- id: et-m3g-003
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die Schritte der Gründung in eine sinnvolle Reihenfolge."
+  elemente:
+    - "Eintragung in die Handwerksrolle bei der Handwerkskammer"
+    - "Gewerbeanmeldung beim Gewerbeamt"
+    - "Steuerliche Erfassung beim Finanzamt"
+    - "Eintragung in das Installateurverzeichnis des Netzbetreibers"
+  erklaerung: "Das Gewerbeamt verlangt für zulassungspflichtige Handwerke die Eintragung in die Handwerksrolle; Steuernummer und Gewerbe braucht man für das Installateurverzeichnis."
+  artikel: "#anmeldungen"
+  tags: [meister, gruendung]
+
+- id: et-m3g-004
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jeder Rechtsform die Haftung zu."
+  paare:
+    - ["Einzelunternehmen", "Unbeschränkt, auch mit dem Privatvermögen"]
+    - ["GbR", "Alle Gesellschafter unbeschränkt und gesamtschuldnerisch"]
+    - ["GmbH", "Gesellschaft mit ihrem Vermögen, Stammkapital 25 000 €"]
+    - ["Kommanditist einer KG", "Bis zur Höhe seiner Einlage"]
+  erklaerung: "Die Haftung ist das wichtigste Unterscheidungsmerkmal – neben Kapital und Gründungsaufwand."
+  artikel: "#rechtsformen"
+  tags: [meister, rechtsform]
+
+- id: et-m3g-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Was ist bei der UG (haftungsbeschränkt) besonders?"
+  optionen:
+    - "Sie braucht 50 000 € Stammkapital"
+    - "Sie kann mit 1 € gegründet werden, muss aber 25 % des Jahresüberschusses als Rücklage bilden, bis 25 000 € erreicht sind"
+    - "Die Gesellschafter haften unbeschränkt"
+    - "Sie ist im Handwerk verboten"
+  richtig: [1]
+  erklaerung: "Die UG ist eine GmbH-Variante mit geringem Startkapital, die Rücklage soll das Kapital langsam aufbauen."
+  artikel: "#rechtsformen"
+  tags: [meister, rechtsform]
+
+- id: et-m3g-006
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Als Geschäftsführer einer GmbH kann man persönlich nie haftbar gemacht werden."
+  richtig: [1]
+  erklaerung: "Falsch. Bei Pflichtverletzungen – z. B. nicht abgeführten Sozialversicherungsbeiträgen oder Insolvenzverschleppung – haftet der Geschäftsführer persönlich. Strafrechtliche Verantwortung für fehlerhafte Arbeit bleibt ohnehin."
+  artikel: "#rechtsformen"
+  tags: [meister, haftung]
+
+- id: et-m3g-007
+  typ: single
+  schwierigkeit: 1
+  frage: "Welche Versicherung ist für einen Elektrobetrieb faktisch unverzichtbar, auch wenn sie nicht gesetzlich vorgeschrieben ist?"
+  optionen:
+    - "Betriebshaftpflichtversicherung"
+    - "Rechtsschutzversicherung"
+    - "Reisegepäckversicherung"
+    - "Glasversicherung"
+  richtig: [0]
+  erklaerung: "Sie deckt Personen- und Sachschäden bei Kunden. Netzbetreiber und Auftraggeber verlangen in der Regel einen Nachweis."
+  artikel: "#versicherungen"
+  tags: [meister, versicherung]
+
+- id: et-m3g-008
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein Meister übernimmt einen Elektrobetrieb mit fünf Gesellen. Was gilt für deren Arbeitsverhältnisse?"
+  optionen:
+    - "Sie enden automatisch mit dem Verkauf"
+    - "Sie gehen mit allen Rechten und Pflichten auf den Erwerber über (§ 613a BGB)"
+    - "Der Erwerber darf sie frei neu verhandeln"
+    - "Sie gelten nur noch sechs Monate"
+  richtig: [1]
+  erklaerung: "Beim Betriebsübergang tritt der Erwerber in die bestehenden Arbeitsverhältnisse ein. Kündigungen wegen des Übergangs sind unwirksam."
+  artikel: "#uebernahme"
+  tags: [meister, uebernahme]

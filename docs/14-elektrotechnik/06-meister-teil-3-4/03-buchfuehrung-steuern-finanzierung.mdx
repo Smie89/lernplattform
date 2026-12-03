@@ -1,0 +1,155 @@
+---
+title: Buchführung, Steuern und Finanzierung
+description: Meisterprüfung Teil III – Einnahmen-Überschuss-Rechnung und doppelte Buchführung, Bilanz und Gewinn- und Verlustrechnung, Abschreibung, Umsatzsteuer und Kleinunternehmerregelung, Rechnungspflichtangaben und E-Rechnung, Einkommen-, Gewerbe- und Körperschaftsteuer im Überblick, Liquiditätsplanung, Finanzierung, Investitionsrechnung, Mahnwesen und Kennzahlen.
+tags: [elektrotechnik, meister, buchfuehrung, steuern, finanzierung, liquiditaet]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './03-buchfuehrung-steuern-finanzierung.fragen.yaml';
+
+# Buchführung, Steuern und Finanzierung
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- **Einnahmen-Überschuss-Rechnung** und **Bilanzierung** unterscheiden,
+- **Bilanz** und **Gewinn- und Verlustrechnung** lesen,
+- die wichtigsten **Steuern** eines Handwerksbetriebs einordnen,
+- eine **Rechnung** mit allen Pflichtangaben schreiben,
+- **Liquidität** planen, Investitionen bewerten und Forderungen eintreiben.
+:::
+
+## Wer muss wie buchen? \{#buchfuehrung}
+
+| Verfahren | für wen | Ergebnis |
+|---|---|---|
+| **Einnahmen-Überschuss-Rechnung (EÜR)** | Einzelunternehmer und Personengesellschaften unter den Grenzen des § 141 AO (Umsatz bis 800 000 €, Gewinn bis 80 000 €) | Gewinn = Betriebseinnahmen − Betriebsausgaben (nach Zahlungseingang/-ausgang) |
+| **Doppelte Buchführung** | alle Kapitalgesellschaften (GmbH, UG), eingetragene Kaufleute, alle über den Grenzen | **Bilanz** und **Gewinn- und Verlustrechnung** |
+
+Belege müssen geordnet aufbewahrt werden – Buchungsbelege wie Rechnungen **8 Jahre**, Bücher und Jahresabschlüsse
+**10 Jahre**. Viele Betriebe übergeben die Buchhaltung an Steuerberater; verstehen muss der Meister sie trotzdem.
+
+## Bilanz und GuV \{#bilanz}
+
+Die **Bilanz** zeigt zu einem Stichtag, **woher** das Kapital kommt und **wo** es steckt:
+
+| Aktiva (Mittelverwendung) | Passiva (Mittelherkunft) |
+|---|---|
+| **Anlagevermögen:** Fahrzeuge, Werkzeug, Messgeräte, Gebäude | **Eigenkapital** |
+| **Umlaufvermögen:** Material im Lager, Forderungen an Kunden, unfertige Aufträge, Bank, Kasse | **Fremdkapital:** Kredite, Verbindlichkeiten bei Lieferanten, Rückstellungen |
+
+Die Summen beider Seiten sind immer gleich. Die **Gewinn- und Verlustrechnung** (GuV) zeigt dagegen den **Zeitraum**:
+Erträge minus Aufwendungen = Jahresüberschuss oder -fehlbetrag.
+
+### Abschreibung \{#afa}
+
+Ein Montagefahrzeug für 48 000 € ist kein Aufwand im Kaufjahr, sondern wird über die **Nutzungsdauer** verteilt
+(**AfA**, Absetzung für Abnutzung). Bei 6 Jahren linear: 8 000 € Aufwand pro Jahr. Geringwertige Wirtschaftsgüter bis
+800 € netto (z. B. ein Akkuschrauber) dürfen sofort abgeschrieben werden.
+
+## Steuern \{#steuern}
+
+| Steuer | wer | worauf |
+|---|---|---|
+| **Umsatzsteuer** | alle Unternehmer (außer Kleinunternehmer) | 19 % auf Leistungen; Vorsteuer aus Einkäufen wird abgezogen |
+| **Einkommensteuer** | Einzelunternehmer, Gesellschafter von Personengesellschaften | Gewinn als Einkommen |
+| **Körperschaftsteuer** | GmbH, UG | 15 % auf den Gewinn (plus Solidaritätszuschlag) |
+| **Gewerbesteuer** | alle Gewerbebetriebe | Gewinn nach Hinzurechnungen; Freibetrag 24 500 € für Einzelunternehmen und Personengesellschaften; Hebesatz der Gemeinde |
+| **Lohnsteuer** | Arbeitgeber für Beschäftigte | einbehalten und abführen |
+
+### Umsatzsteuer \{#umsatzsteuer}
+
+Der Betrieb kassiert die Umsatzsteuer für das Finanzamt und zieht die gezahlte Vorsteuer ab. Abgeführt wird nur die
+Differenz – per **Umsatzsteuer-Voranmeldung**, meist monatlich oder vierteljährlich.
+
+Beispiel: Rechnung an Kunden 10 000 € netto + 1 900 € USt; Material eingekauft 4 000 € netto + 760 € Vorsteuer →
+Zahllast 1 900 € − 760 € = **1 140 €**.
+
+:::warning[Die Umsatzsteuer gehört nicht dem Betrieb]
+Ein häufiger Fehler junger Betriebe: Der Kontostand sieht gut aus, weil die eingenommene Umsatzsteuer darin steckt. Wer
+sie ausgibt, hat bei der Voranmeldung ein Liquiditätsproblem.
+:::
+
+**Kleinunternehmer** (§ 19 UStG): Wer im Vorjahr höchstens 25 000 € und im laufenden Jahr voraussichtlich höchstens
+100 000 € Umsatz hat, kann auf die Umsatzsteuer verzichten – darf dann aber auch keine Vorsteuer abziehen. Für
+materialintensive Elektrobetriebe selten sinnvoll.
+
+**Bauleistungen an andere Bauunternehmer** (§ 13b UStG): Hier schuldet der **Leistungsempfänger** die Umsatzsteuer
+(Reverse-Charge). Die Rechnung des Elektrikers an den Generalunternehmer enthält dann keine Umsatzsteuer, sondern den
+Hinweis „Steuerschuldnerschaft des Leistungsempfängers“.
+
+## Rechnungen \{#rechnung}
+
+Pflichtangaben nach § 14 UStG:
+
+- vollständiger Name und Anschrift von Betrieb und Kunde
+- Steuernummer oder Umsatzsteuer-Identifikationsnummer
+- Rechnungsdatum und fortlaufende **Rechnungsnummer**
+- Menge und Art der Leistung, **Zeitpunkt der Leistung**
+- Nettobetrag, Steuersatz, Steuerbetrag, Bruttobetrag
+- bei Privatkunden und Arbeiten am Grundstück: Hinweis auf die **Aufbewahrungspflicht von 2 Jahren** für den Kunden
+- für den Handwerkerbonus: Arbeits- und Materialkosten getrennt ([Kalkulation](./02-kalkulation.mdx#handwerkerbonus))
+
+**E-Rechnung:** Zwischen Unternehmen in Deutschland müssen Rechnungen schrittweise elektronisch in einem strukturierten
+Format (XRechnung, ZUGFeRD) ausgestellt werden. Empfangen können müssen sie alle Unternehmen seit 2025; die Pflicht zum
+Ausstellen gilt ab 2027 für größere und ab 2028 für alle Betriebe. Ein PDF per E-Mail ist **keine** E-Rechnung in
+diesem Sinne. Rechnungen an Privatkunden sind nicht betroffen.
+
+## Liquidität \{#liquiditaet}
+
+Mehr Betriebe scheitern an fehlender **Zahlungsfähigkeit** als an fehlendem Gewinn. Gerade im Elektrohandwerk liegt
+viel Geld vorne: Material für eine PV-Anlage oder einen Verteiler wird bezahlt, lange bevor der Kunde zahlt.
+
+| Monat | Einnahmen | Ausgaben | Saldo | Kontostand |
+|---|---|---|---|---|
+| Januar | 32 000 € | 41 000 € (Material Großauftrag, Löhne) | −9 000 € | 6 000 € |
+| Februar | 18 000 € | 29 000 € | −11 000 € | **−5 000 €** |
+| März | 55 000 € (Schlussrechnung) | 30 000 € | +25 000 € | 20 000 € |
+
+Gegenmittel:
+
+- **Abschlagsrechnungen** nach Baufortschritt (§ 632a BGB) und Anzahlungen für Material
+- kurze **Zahlungsziele**, sofortige Rechnungsstellung nach Abnahme
+- **Kontokorrentkredit** als Puffer – teuer, nur kurzfristig
+- **Skonto** bei Lieferanten nutzen: 2 % Skonto bei 10 statt 30 Tagen entspricht einem Jahreszins von über 30 %
+
+## Finanzierung und Investitionen \{#finanzierung}
+
+| Finanzierung | Beispiel |
+|---|---|
+| Eigenkapital | Ersparnisse, Gewinne im Betrieb lassen |
+| Kredit | Investitionskredit der Hausbank, Förderkredit (KfW, Landesförderbanken) |
+| Leasing | Fahrzeuge, Messgeräte – planbare Raten, keine Kapitalbindung |
+| Lieferantenkredit | Zahlungsziel beim Großhändler |
+
+**Investitionsrechnung** mit der Amortisationszeit: Ein Installationstester mit Anlagenprüfung kostet 3 600 € und spart
+gegenüber Leihgeräten und Fremdprüfungen 150 € im Monat → amortisiert nach 24 Monaten.
+
+## Mahnwesen \{#mahnwesen}
+
+1. Zahlungserinnerung freundlich nach Fälligkeit
+2. Mahnung mit Frist
+3. Letzte Mahnung, Ankündigung gerichtlicher Schritte
+4. **Gerichtliches Mahnverfahren** (online über das Mahngericht) → Vollstreckungsbescheid
+
+Verzug tritt spätestens **30 Tage** nach Fälligkeit und Zugang der Rechnung ein, bei Verbrauchern nur, wenn darauf in
+der Rechnung hingewiesen wurde (§ 286 BGB). Ab Verzug können Verzugszinsen verlangt werden. Bei Bauaufträgen schützen
+außerdem Abschlagszahlungen und die **Bauhandwerkersicherung** ([Werkvertrag](./04-werkvertrag-vob.mdx#sicherheiten)).
+
+## Kennzahlen \{#kennzahlen}
+
+| Kennzahl | Berechnung | sagt |
+|---|---|---|
+| **Eigenkapitalquote** | Eigenkapital ÷ Gesamtkapital | Stabilität, Kreditwürdigkeit |
+| **Umsatzrendite** | Gewinn ÷ Umsatz | wie viel vom Umsatz bleibt |
+| **Liquidität 2. Grades** | (flüssige Mittel + kurzfristige Forderungen) ÷ kurzfristige Verbindlichkeiten | ≥ 100 %: kurzfristig zahlungsfähig |
+| **Forderungsreichweite** | Forderungen ÷ Umsatz × 365 | wie lange Kunden im Schnitt brauchen |
+
+## Zusammenfassung \{#zusammenfassung}
+
+- **EÜR** für kleine Einzelunternehmen, **Bilanz und GuV** für GmbH und größere Betriebe.
+- Investitionen werden über die Nutzungsdauer **abgeschrieben**.
+- Umsatzsteuer ist **durchlaufendes Geld**; bei Bauleistungen an Bauunternehmer gilt Reverse-Charge.
+- Rechnungen brauchen alle **Pflichtangaben**; zwischen Unternehmen kommt die **E-Rechnung**.
+- **Liquidität** sichern mit Abschlägen, schneller Rechnungsstellung und konsequentem Mahnwesen.
+
+<Quiz fragen={fragen} titel="Quiz: Buchführung, Steuern und Finanzierung" />
