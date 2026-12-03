@@ -7,6 +7,8 @@
  * Je öfter eine Frage hintereinander sitzt, desto seltener kommt sie wieder.
  */
 
+import {AKTIVITAET_KEY, aktivitaetErfassen} from '../../lib/lernstatistik.mjs';
+
 export const SPEICHER_KEY = 'lernplattform.fortschritt.v1';
 const INTERVALLE_TAGE = [1, 3, 7, 14, 30, 60];
 const TAG = 24 * 60 * 60 * 1000;
@@ -20,6 +22,15 @@ function tagesbeginn(datum) {
 export function ladeFortschritt() {
   try {
     return JSON.parse(window.localStorage.getItem(SPEICHER_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+/** Antworten je Tag – für Lernstatistik und Lernserie. */
+export function ladeAktivitaet() {
+  try {
+    return JSON.parse(window.localStorage.getItem(AKTIVITAET_KEY)) || {};
   } catch {
     return {};
   }
@@ -60,6 +71,7 @@ export function speichereErgebnis(id, korrekt) {
     eintrag.zuletztRichtig = korrekt;
     daten[id] = eintrag;
     window.localStorage.setItem(SPEICHER_KEY, JSON.stringify(daten));
+    window.localStorage.setItem(AKTIVITAET_KEY, JSON.stringify(aktivitaetErfassen(ladeAktivitaet(), korrekt, jetzt)));
   } catch {
     // Speicher nicht verfügbar (z. B. privater Modus) – Quiz funktioniert trotzdem.
   }

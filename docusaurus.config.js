@@ -124,7 +124,18 @@ const config = {
         },
         items: [
           {type: 'docSidebar', sidebarId: 'lernSidebar', position: 'left', label: 'Lernbereiche'},
-          {to: '/wiederholen', label: '🔁 Wiederholen', position: 'left'},
+          {
+            type: 'dropdown',
+            label: '🔁 Üben',
+            to: '/wiederholen',
+            position: 'left',
+            items: [
+              {to: '/wiederholen', label: '🔁 Wiederholen'},
+              {to: '/karteikarten', label: '🗂️ Karteikarten'},
+              {to: '/statistik', label: '📊 Lernstatistik'},
+              {to: '/fortschritt', label: '💾 Fortschritt übertragen'},
+            ],
+          },
           {to: '/stichwortverzeichnis', label: '📇 Index', position: 'left'},
           {
             href: 'https://github.com/Smie89/lernplattform',

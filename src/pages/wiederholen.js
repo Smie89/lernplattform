@@ -4,29 +4,11 @@ import Link from '@docusaurus/Link';
 import clsx from 'clsx';
 import Quiz from '@site/src/components/Quiz';
 import {ladeFortschritt, istFaellig, plan} from '@site/src/components/Quiz/fortschritt';
+import {ALLE_FRAGEN, BEREICHE, zufaellig} from '@site/src/components/Quiz/alleFragen';
 import quizStyles from '@site/src/components/Quiz/styles.module.css';
 import styles from './wiederholen.module.css';
 
-// Alle Fragen aller Lektionen – der fragen-loader ergänzt Lektion, Bereich und Seite.
-const kontext = require.context('../../docs', true, /\.fragen\.yaml$/);
-const ALLE_FRAGEN = (() => {
-  const gesehen = new Map();
-  for (const schluessel of kontext.keys()) {
-    for (const frage of kontext(schluessel).default) gesehen.set(frage.id, frage);
-  }
-  return [...gesehen.values()];
-})();
-const BEREICHE = [...new Set(ALLE_FRAGEN.map((f) => f.bereich))];
 const RUNDENGROESSE = 20;
-
-function zufaellig(liste, anzahl) {
-  const kopie = [...liste];
-  for (let i = kopie.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [kopie[i], kopie[j]] = [kopie[j], kopie[i]];
-  }
-  return kopie.slice(0, anzahl);
-}
 
 function Kennzahl({wert, text}) {
   return (
@@ -138,7 +120,9 @@ export default function Wiederholen() {
                 )}
 
                 <p className={styles.hinweis}>
-                  Lernst du auf Handy und PC? <Link to="/fortschritt">💾 Fortschritt übertragen</Link>
+                  Lieber ohne Antwortauswahl? <Link to="/karteikarten">🗂️ Karteikarten</Link> · Wo stehst du?{' '}
+                  <Link to="/statistik">📊 Lernstatistik</Link> · Lernst du auf Handy und PC?{' '}
+                  <Link to="/fortschritt">💾 Fortschritt übertragen</Link>
                 </p>
               </>
             )}

@@ -90,3 +90,13 @@ test('verständliche Fehlermeldungen', async () => {
   await assert.rejects(dekodieren(code.slice(0, -8)), /unvollständig oder beschädigt/);          // abgeschnitten
   await assert.rejects(dekodieren('{"format":"anders","daten":{}}'), /nicht von der Lernplattform/);
 });
+
+test('Lernaktivität je Tag wird zusammengeführt, nicht überschrieben', () => {
+  const lokal = {'lernplattform.aktivitaet.v1': {'2026-12-01': {richtig: 4, falsch: 1}}};
+  const fremd = {'lernplattform.aktivitaet.v1': {'2026-12-01': {richtig: 2, falsch: 3}, '2026-12-02': {richtig: 7, falsch: 0}}};
+  const {daten} = zusammenfuehren(lokal, fremd);
+  assert.deepEqual(daten['lernplattform.aktivitaet.v1'], {
+    '2026-12-01': {richtig: 4, falsch: 3},
+    '2026-12-02': {richtig: 7, falsch: 0},
+  });
+});

@@ -4,6 +4,7 @@
  * Alles, was die Plattform speichert, liegt im localStorage unter Schlüsseln mit "lernplattform.":
  *   lernplattform.fortschritt.v1       Wiederholungsplan je Frage   {id: {richtig, falsch, zuletzt, stufe, faellig, …}}
  *   lernplattform.pruefung.<Name>      Prüfungssimulation           {verlauf: [...], laufend?: {...}}
+ *   lernplattform.aktivitaet.v1        Antworten je Tag             {"2026-12-03": {richtig, falsch}}
  *
  * Export: alles einsammeln → JSON → gzip → Base64 mit Präfix "LP1:" (ein kopierbarer Code) oder als Datei.
  * Import: führt zusammen statt zu überschreiben – pro Frage gewinnt der neuere Stand, Prüfungsergebnisse werden
@@ -12,10 +13,13 @@
  * Bewusst ohne Abhängigkeiten von React oder dem Browser-Speicher: scripts/uebertragung.test.mjs testet es mit Node.
  */
 
+import {aktivitaetZusammenfuehren} from './lernstatistik.mjs';
+
 export const PRAEFIX = 'lernplattform.';
 export const FORMAT = 'lernplattform-sicherung';
 const FORTSCHRITT = 'lernplattform.fortschritt.v1';
 const PRUEFUNG = 'lernplattform.pruefung.';
+const AKTIVITAET = 'lernplattform.aktivitaet.v1';
 const VERLAUF_MAX = 20;
 
 /** Sammelt alle Einträge der Plattform aus einem Storage-ähnlichen Objekt (localStorage). */
@@ -85,6 +89,7 @@ export function zusammenfuehren(lokal, fremd) {
     if (!schluessel.startsWith(PRAEFIX)) continue;
     if (schluessel === FORTSCHRITT) daten[schluessel] = fortschrittZusammenfuehren(lokal[schluessel], wert, bericht);
     else if (schluessel.startsWith(PRUEFUNG)) daten[schluessel] = pruefungZusammenfuehren(lokal[schluessel], wert, bericht);
+    else if (schluessel === AKTIVITAET) daten[schluessel] = aktivitaetZusammenfuehren(lokal[schluessel], wert);
     else if (!(schluessel in daten)) daten[schluessel] = wert;   // Unbekanntes nur ergänzen, nie überschreiben
   }
   return {daten, bericht};

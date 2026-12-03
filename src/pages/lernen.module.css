@@ -1,0 +1,223 @@
+/* Gemeinsame Stile für Karteikarten und Lernstatistik */
+.seite {
+  max-width: 860px;
+}
+
+.klein {
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.fuss {
+  margin-top: 2rem;
+}
+
+.filterzeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 1rem 0;
+}
+
+.filterzeile label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ---------- Karteikarten ---------- */
+.karte {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.kartenkopf {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 0.6rem;
+}
+
+.kartenfrage {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.optionen {
+  margin-bottom: 0.8rem;
+}
+
+.begriffe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.begriffe span {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.code {
+  white-space: pre;
+  overflow-x: auto;
+  font-size: 0.85rem;
+}
+
+.luecke {
+  font-family: var(--ifm-font-family-monospace);
+  background: var(--ifm-code-background);
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+}
+
+.markiert {
+  background: var(--ifm-color-success-contrast-background);
+  color: var(--ifm-color-success-contrast-foreground);
+  border-radius: 4px;
+  padding: 0 0.25rem;
+  font-weight: 700;
+}
+
+.fehlerZeile {
+  background: var(--ifm-color-danger-contrast-background);
+  color: var(--ifm-color-danger-contrast-foreground);
+}
+
+.rueckseite {
+  border-top: 2px dashed var(--ifm-color-emphasis-300);
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+}
+
+.antwortText {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.antwortListe li {
+  font-weight: 600;
+}
+
+.paare td {
+  padding: 0.25rem 0.6rem;
+}
+
+.erklaerung {
+  margin-top: 0.6rem;
+}
+
+.gewusst {
+  border-color: var(--ifm-color-success) !important;
+  color: var(--ifm-color-success-darkest);
+}
+
+.nichtGewusst {
+  border-color: var(--ifm-color-danger) !important;
+  color: var(--ifm-color-danger-darkest);
+}
+
+[data-theme='dark'] .gewusst {
+  color: var(--ifm-color-success-lightest);
+}
+
+[data-theme='dark'] .nichtGewusst {
+  color: var(--ifm-color-danger-lightest);
+}
+
+/* ---------- Lernstatistik ---------- */
+.kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.kennzahl {
+  display: flex;
+  flex-direction: column;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+}
+
+.kennzahlWert {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.kennzahlText {
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.aktivitaet {
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  display: block;
+}
+
+.tabelle {
+  display: table;
+  width: 100%;
+  font-size: 0.92rem;
+}
+
+.balken {
+  display: inline-block;
+  flex: 1 1 120px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--ifm-color-emphasis-200);
+  overflow: hidden;
+  min-width: 80px;
+}
+
+.balken span {
+  display: block;
+  height: 100%;
+}
+
+.bereich {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
+  padding: 0.5rem 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.bereich summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+.bereichName {
+  font-weight: 600;
+  flex: 0 1 230px;
+}
+
+.bereichZahl {
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+  white-space: nowrap;
+}
+
+.schwierig li {
+  margin-bottom: 0.5rem;
+}
