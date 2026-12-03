@@ -6,6 +6,7 @@ tags: [softwareentwicklung, git, versionsverwaltung]
 
 import Quiz from '@site/src/components/Quiz';
 import fragen from './07-git-grundlagen.fragen.yaml';
+import GitSimulator from '@site/src/components/Simulation/GitSimulator';
 
 # Git – Grundlagen
 
@@ -227,6 +228,13 @@ Merge abbrechen und zum Stand vor dem Merge zurück: `git merge --abort`.
 :::danger[Goldene Regel]
 **Niemals Commits rebasen, die schon geteilt (gepusht) und von anderen verwendet werden.** Rebase erzeugt neue Commits; wer die alten hat, bekommt Chaos. Rebase ist für die **eigenen, lokalen** Commits gedacht – z. B. um den eigenen Feature-Branch vor dem Pull Request auf den aktuellen `main` zu setzen.
 :::
+
+### Selbst ausprobieren \{#git-simulator}
+
+Leg einen Branch an, committe auf dem Branch **und** auf `main`, und probiere dann beide Wege aus: einmal mergen, einmal
+(nach „Zurücksetzen") erst rebasen und dann mergen. Achte auf die Commit-IDs – nach dem Rebase sind sie neu.
+
+<GitSimulator />
 
 ## Änderungen rückgängig machen \{#rueckgaengig}
 

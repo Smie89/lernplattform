@@ -137,3 +137,71 @@ test('Körperstromwirkung: Stufen nach Stromstärke', () => {
   assert.equal(koerperstromWirkung(0.1, null).stufe, 3);
   assert.equal(koerperstromWirkung(0.1, 30).stufe, 2);
 });
+
+import {energiefluss, pvLeistung, hausLast, stopSignal, selbsthaltungZyklus} from '../src/lib/sim-elektro.mjs';
+
+test('PV: nachts 0, mittags im Sommer 10 kWp · 0,78 = 7,8 kW', () => {
+  assert.equal(pvLeistung(2, 10, 'sommer'), 0);
+  nahe(pvLeistung((5.5 + 21) / 2, 10, 'sommer'), 7.8, 1e-9);
+});
+
+test('Haushalt: rund 10 kWh am Tag', () => {
+  let e = 0;
+  for (let n = 0; n < 96; n++) e += hausLast(n * 0.25 + 0.125) * 0.25;
+  nahe(e, 10.35, 0.01);
+});
+
+test('Ohne PV: alles aus dem Netz, Autarkie 0', () => {
+  const r = energiefluss({kwp: 0, jahreszeit: 'sommer'});
+  nahe(r.summe.bezug, r.summe.verbrauch, 1e-9);
+  assert.equal(r.autarkie, 0);
+});
+
+test('Energiebilanz geht auf: PV = direkt + Ladung + Einspeisung; Verbrauch = direkt + Entladung + Bezug', () => {
+  const r = energiefluss({kwp: 10, jahreszeit: 'uebergang', speicher: 10, auto: 20, laden: 'pv'});
+  const s = r.summe;
+  nahe(s.pv, s.direkt + s.ladung + s.einspeisung, 1e-6);
+  nahe(s.verbrauch, s.direkt + s.entladung + s.bezug, 1e-6);
+});
+
+test('Speicher erhöht Autarkie und Eigenverbrauch', () => {
+  const ohne = energiefluss({kwp: 10, jahreszeit: 'sommer'});
+  const mit = energiefluss({kwp: 10, jahreszeit: 'sommer', speicher: 10});
+  assert.ok(mit.autarkie > ohne.autarkie + 0.2);
+  assert.ok(mit.eigenverbrauchsquote > ohne.eigenverbrauchsquote);
+});
+
+test('PV-Überschussladen statt Sofortladen: mehr Eigenverbrauch, weniger Netzbezug, Auto trotzdem voll', () => {
+  const sofort = energiefluss({kwp: 10, jahreszeit: 'sommer', auto: 15, laden: 'sofort'});
+  const pv = energiefluss({kwp: 10, jahreszeit: 'sommer', auto: 15, laden: 'pv'});
+  assert.ok(pv.eigenverbrauchsquote > sofort.eigenverbrauchsquote + 0.1);
+  assert.ok(pv.summe.bezug < sofort.summe.bezug - 8);
+  nahe(pv.summe.auto, 15, 1e-6);
+  nahe(sofort.summe.auto, 15, 1e-6);
+});
+
+test('Selbsthaltung: Start setzt, K1 hält sich, Stop löscht', () => {
+  const opt = {stopAlsOeffner: true, f1Ausgeloest: false};
+  const frei = stopSignal({gedrueckt: false, drahtbruch: false, stopAlsOeffner: true});
+  let k1 = selbsthaltungZyklus({...opt, k1: false, s1: true, s0Signal: frei});
+  assert.equal(k1, true);
+  k1 = selbsthaltungZyklus({...opt, k1, s1: false, s0Signal: frei});
+  assert.equal(k1, true);
+  const stop = stopSignal({gedrueckt: true, drahtbruch: false, stopAlsOeffner: true});
+  k1 = selbsthaltungZyklus({...opt, k1, s1: false, s0Signal: stop});
+  assert.equal(k1, false);
+});
+
+test('Drahtbruch im Stop-Kreis: Öffner schaltet ab, Schließer läuft weiter (gefährlich)', () => {
+  const oe = selbsthaltungZyklus({k1: true, s1: false, f1Ausgeloest: false, stopAlsOeffner: true,
+    s0Signal: stopSignal({gedrueckt: false, drahtbruch: true, stopAlsOeffner: true})});
+  const sl = selbsthaltungZyklus({k1: true, s1: false, f1Ausgeloest: false, stopAlsOeffner: false,
+    s0Signal: stopSignal({gedrueckt: true, drahtbruch: true, stopAlsOeffner: false})});
+  assert.equal(oe, false);
+  assert.equal(sl, true);
+});
+
+test('Motorschutz ausgelöst: K1 fällt ab, auch wenn Start gedrückt', () => {
+  const k1 = selbsthaltungZyklus({k1: true, s1: true, s0Signal: true, f1Ausgeloest: true, stopAlsOeffner: true});
+  assert.equal(k1, false);
+});

@@ -57,7 +57,15 @@ gilt immer die **aktuelle Fassung** der Norm und der Technischen Anschlussbeding
 3. [Verteiler und Schaltschrank bauen](./04-praxis/03-verteiler-schaltschrank.mdx) – DIN EN 61439, Aufbau, N-Zuordnung, Stückprüfung, Industrie
 4. [Altbau und Zweidrahtleitungen](./04-praxis/04-altbau.mdx) – klassische Nullung, Bestandsschutz, Nachrüsten, Aluminium, Sanierung
 
-**🧮 [Rechner](./05-rechner.mdx)** – Spannungsfall, Leiterauswahl, Abschaltbedingung, Kompensation und Messwert-Check an einem Ort.
+**5. Moderne Anlagen**
+
+1. [Photovoltaik und Batteriespeicher](./05-moderne-anlagen/01-photovoltaik-speicher.mdx) – DC-Seite, Netzanschluss, Speicher, Ersatzstrom, Energiefluss-Simulation
+2. [Ladeinfrastruktur für E-Autos](./05-moderne-anlagen/02-ladeinfrastruktur.mdx) – Lademodi, DIN VDE 0100-722, RCD, Schieflast, Lastmanagement
+3. [Wärmepumpe und § 14a EnWG](./05-moderne-anlagen/03-waermepumpe-14a.mdx) – Anschluss, steuerbare Verbraucher, Netzentgelt-Module, SG-Ready
+4. [Gebäudeautomation mit KNX](./05-moderne-anlagen/04-knx.mdx) – Busleitung, Adressen, Gruppenadressen, ETS, Fehlersuche
+5. [Speicherprogrammierbare Steuerungen](./05-moderne-anlagen/05-sps.mdx) – Zyklus, 4–20 mA, IEC 61131-3, Selbsthaltung zum Ausprobieren, NOT-HALT
+
+**🧮 [Rechner](./06-rechner.mdx)** – Spannungsfall, Leiterauswahl, Abschaltbedingung, Kompensation und Messwert-Check an einem Ort.
 
 Querverbindung: Die Rechenlogik der Rechner ist mit **automatisierten Tests** abgesichert – nach denselben Prinzipien wie
 in der [Testautomation](../02-testautomation/00-ueberblick.md).

@@ -236,3 +236,112 @@ const fmt = (x) => {
   const s = a >= 100 ? 0 : a >= 10 ? 1 : 2;
   return x.toFixed(s).replace('.', ',');
 };
+
+// ---------- Moderne Anlagen: Energiefluss über einen Tag ----------
+
+export const JAHRESZEITEN = {
+  sommer: {name: 'Sommer', auf: 5.5, unter: 21, spitze: 0.78},
+  uebergang: {name: 'Frühjahr/Herbst', auf: 7, unter: 19, spitze: 0.6},
+  winter: {name: 'Winter', auf: 8.25, unter: 16.5, spitze: 0.32},
+};
+
+/** PV-Leistung in kW zur Tageszeit t (h): Sinusbogen zwischen Sonnenauf- und -untergang. */
+export function pvLeistung(t, kwp, jahreszeit, wetter = 1) {
+  const j = JAHRESZEITEN[jahreszeit];
+  if (t <= j.auf || t >= j.unter) return 0;
+  return kwp * j.spitze * wetter * Math.sin((Math.PI * (t - j.auf)) / (j.unter - j.auf));
+}
+
+/** Haushaltslast in kW (ohne Auto): Grundlast plus Morgen-, Mittags- und Abendspitze; etwa 10 kWh am Tag. */
+export function hausLast(t) {
+  let p = 0.2;
+  if (t >= 6.5 && t < 8) p += 1.0;
+  if (t >= 11.5 && t < 13) p += 1.2;
+  if (t >= 17.5 && t < 22) p += 0.5;
+  return p;
+}
+
+/**
+ * Energiefluss in Viertelstunden über 24 h.
+ * speicher: Kapazität in kWh (0 = keiner), Lade-/Entladeleistung höchstens 4 kW, Wirkungsgrad je Richtung 95 %, Start 20 %.
+ * auto: Energiebedarf in kWh; laden 'sofort' (ab 18 Uhr mit 11 kW) oder 'pv' (tagsüber nur mit Überschuss, mindestens 1,4 kW;
+ * was bis 18 Uhr fehlt, wird danach mit 11 kW aus dem Netz nachgeladen).
+ */
+export function energiefluss({kwp, jahreszeit, wetter = 1, speicher = 0, auto = 0, laden = 'sofort', preis = 0.35, verguetung = 0.08}) {
+  const dt = 0.25;
+  const leistung = 4;
+  const eta = 0.95;
+  let soc = speicher * 0.2;
+  let autoRest = auto;
+  const verlauf = [];
+  const summe = {pv: 0, verbrauch: 0, direkt: 0, ladung: 0, entladung: 0, einspeisung: 0, bezug: 0, auto: 0};
+  for (let n = 0; n < 96; n++) {
+    const t = n * dt + dt / 2;
+    const pv = pvLeistung(t, kwp, jahreszeit, wetter);
+    const haus = hausLast(t);
+    let pAuto = 0;
+    if (autoRest > 0) {
+      if (laden === 'sofort' && t >= 18) pAuto = Math.min(11, autoRest / dt);
+      if (laden === 'pv') {
+        if (t < 18) {
+          const ueberschuss = pv - haus;
+          if (ueberschuss >= 1.4) pAuto = Math.min(11, ueberschuss, autoRest / dt);
+        } else pAuto = Math.min(11, autoRest / dt);
+      }
+    }
+    autoRest -= pAuto * dt;
+    const last = haus + pAuto;
+    const direkt = Math.min(pv, last);
+    let rest = pv - direkt; // Überschuss
+    let fehlt = last - direkt; // Defizit
+    let laden_ = 0;
+    let entladen = 0;
+    if (speicher > 0 && rest > 0) {
+      laden_ = Math.min(rest, leistung, (speicher - soc) / (eta * dt));
+      soc += laden_ * eta * dt;
+      rest -= laden_;
+    }
+    if (speicher > 0 && fehlt > 0) {
+      entladen = Math.min(fehlt, leistung, (soc * eta) / dt);
+      soc -= (entladen / eta) * dt;
+      fehlt -= entladen;
+    }
+    verlauf.push({t, pv, haus, auto: pAuto, einspeisung: rest, bezug: fehlt, soc: speicher ? soc / speicher : 0});
+    summe.pv += pv * dt;
+    summe.verbrauch += last * dt;
+    summe.auto += pAuto * dt;
+    summe.direkt += direkt * dt;
+    summe.ladung += laden_ * dt;
+    summe.entladung += entladen * dt;
+    summe.einspeisung += rest * dt;
+    summe.bezug += fehlt * dt;
+  }
+  const eigenverbrauch = summe.direkt + summe.ladung;
+  return {
+    verlauf,
+    summe,
+    eigenverbrauchsquote: summe.pv > 0 ? eigenverbrauch / summe.pv : 0,
+    autarkie: summe.verbrauch > 0 ? (summe.direkt + summe.entladung) / summe.verbrauch : 0,
+    kosten: summe.bezug * preis - summe.einspeisung * verguetung,
+    kostenOhnePv: summe.verbrauch * preis,
+  };
+}
+
+// ---------- SPS: Selbsthaltung ----------
+
+/**
+ * Ein SPS-Zyklus der Selbsthaltung K1 := (S1 ODER K1) UND S0 UND NICHT F1.
+ * Eingänge sind die Signale an der SPS (true = 24 V am Eingang).
+ * Hardware: S0 Stop-Taster, S1 Start-Taster, F1 Motorschutz-Hilfskontakt.
+ * stopAlsOeffner: S0 als Öffner verdrahtet (Signal 1 im Ruhezustand) – drahtbruchsicher.
+ */
+export function stopSignal({gedrueckt, drahtbruch, stopAlsOeffner}) {
+  if (drahtbruch) return false;
+  return stopAlsOeffner ? !gedrueckt : gedrueckt;
+}
+
+export function selbsthaltungZyklus({k1, s1, s0Signal, f1Ausgeloest, stopAlsOeffner}) {
+  // Bei Öffner-Verdrahtung bedeutet Signal 1 "nicht gedrückt"; bei Schließer bedeutet Signal 1 "Stop gedrückt".
+  const stopFrei = stopAlsOeffner ? s0Signal : !s0Signal;
+  return (s1 || k1) && stopFrei && !f1Ausgeloest;
+}

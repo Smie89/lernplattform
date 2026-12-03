@@ -1,0 +1,135 @@
+# Fragen zur Lektion "Wärmepumpe und steuerbare Verbraucher"
+
+- id: et-wpu-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Eine Wärmepumpe nimmt 2 kW elektrisch auf und gibt 7 kW Wärme ab. Wie groß ist der COP?"
+  optionen:
+    - "0,29"
+    - "3,5"
+    - "5"
+    - "9"
+  richtig: [1]
+  erklaerung: "COP = 7 kW / 2 kW = 3,5."
+  artikel: "#prinzip"
+  tags: [elektrotechnik, waermepumpe]
+
+- id: et-wpu-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum ist die Jahresarbeitszahl aussagekräftiger als der COP?"
+  optionen:
+    - "Weil sie immer höher ist"
+    - "Weil sie Wärme und Strom über ein ganzes Jahr mit allen Betriebszuständen ins Verhältnis setzt"
+    - "Weil der COP nur für Erdwärmepumpen gilt"
+    - "Weil sie vom Netzbetreiber gemessen wird"
+  richtig: [1]
+  erklaerung: "Der COP gilt für einen Betriebspunkt, die JAZ für den realen Betrieb über das Jahr."
+  artikel: "#prinzip"
+  tags: [elektrotechnik, waermepumpe]
+
+- id: et-wpu-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Auf welche Leistung darf der Netzbetreiber eine neue Wallbox nach § 14a EnWG höchstens herunterregeln?"
+  optionen:
+    - "0 kW – er darf abschalten"
+    - "1,4 kW"
+    - "4,2 kW"
+    - "11 kW"
+  richtig: [2]
+  erklaerung: "Mindestens 4,2 kW bleiben garantiert; abschalten darf er nicht."
+  artikel: "#paragraph-14a"
+  tags: [elektrotechnik, paragraph-14a]
+
+- id: et-wpu-004
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Der Netzbetreiber darf den Anschluss einer neuen Wärmepumpe verweigern, wenn sein Netz ausgelastet ist."
+  richtig: [1]
+  erklaerung: "Falsch. Nach § 14a EnWG darf er den Anschluss nicht verweigern, sondern bei Bedarf die Leistung begrenzen."
+  artikel: "#paragraph-14a"
+  tags: [elektrotechnik, paragraph-14a]
+
+- id: et-wpu-005
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die Netzentgelt-Module zu."
+  paare:
+    - ["Modul 1", "pauschale Reduzierung pro Jahr"]
+    - ["Modul 2", "60 % weniger Arbeitspreis, eigener Zähler"]
+    - ["Modul 3", "zeitvariables Netzentgelt zusätzlich zu Modul 1"]
+  erklaerung: "Die Wahl beeinflusst den Aufbau des Zählerschranks."
+  artikel: "#module"
+  tags: [elektrotechnik, paragraph-14a, netzentgelt]
+
+- id: et-wpu-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Kunde wählt Modul 2. Was muss der Elektriker vorsehen?"
+  optionen:
+    - "Nichts Besonderes"
+    - "Einen eigenen Zählerplatz für die steuerbare Verbrauchseinrichtung"
+    - "Einen Notstromgenerator"
+    - "Eine zweite Hauseinführung"
+  richtig: [1]
+  erklaerung: "Modul 2 rechnet nur den separat gemessenen Verbrauch der steuerbaren Einrichtung günstiger ab."
+  artikel: "#module"
+  tags: [elektrotechnik, paragraph-14a, zaehlerplatz]
+
+- id: et-wpu-007
+  typ: single
+  schwierigkeit: 3
+  frage: "Wer legt fest, ob für eine Wärmepumpe ein RCD Typ A, F oder B nötig ist?"
+  optionen:
+    - "Der Netzbetreiber"
+    - "Der Hersteller der Wärmepumpe in der Installationsanleitung"
+    - "Der Heizungsbauer nach Geschmack"
+    - "Es ist immer Typ AC"
+  richtig: [1]
+  erklaerung: "Welche Fehlerstromformen der Umrichter erzeugen kann, weiß nur der Hersteller."
+  artikel: "#anschluss"
+  tags: [elektrotechnik, waermepumpe, rcd]
+
+- id: et-wpu-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Was bedeutet SG-Ready-Zustand 3?"
+  optionen:
+    - "Sperre"
+    - "Normalbetrieb"
+    - "Einschaltempfehlung, z. B. bei PV-Überschuss"
+    - "Störung"
+  richtig: [2]
+  erklaerung: "Die Wärmepumpe darf dann z. B. den Speicher höher aufheizen."
+  artikel: "#sg-ready"
+  tags: [elektrotechnik, waermepumpe, sg-ready]
+
+- id: et-wpu-009
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Geräte zählen ab 4,2 kW als steuerbare Verbrauchseinrichtungen?"
+  optionen:
+    - "Wärmepumpen"
+    - "Wallboxen"
+    - "Elektroherde"
+    - "Klimageräte"
+    - "Batteriespeicher beim Laden aus dem Netz"
+  richtig: [0, 1, 3, 4]
+  erklaerung: "Haushaltsgeräte wie der Herd sind ausgenommen."
+  artikel: "#paragraph-14a"
+  tags: [elektrotechnik, paragraph-14a]
+
+- id: et-wpu-010
+  typ: single
+  schwierigkeit: 3
+  frage: "Warum darf im Schutzbereich einer R290-Wärmepumpe keine Steckdose sitzen?"
+  optionen:
+    - "Wegen Spritzwasser"
+    - "R290 (Propan) ist brennbar – eine Steckdose kann beim Stecken einen Funken als Zündquelle erzeugen"
+    - "Wegen der Lautstärke"
+    - "Weil das Außengerät magnetisch ist"
+  richtig: [1]
+  erklaerung: "Bei einer Leckage kann sich im Schutzbereich ein zündfähiges Gemisch bilden."
+  artikel: "#prinzip"
+  tags: [elektrotechnik, waermepumpe, kaeltemittel]

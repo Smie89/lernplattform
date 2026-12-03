@@ -6,6 +6,7 @@ tags: [netzwerk, tcp, udp, ports]
 
 import Quiz from '@site/src/components/Quiz';
 import fragen from './02-tcp-udp-ports.fragen.yaml';
+import TcpTlsSimulator from '@site/src/components/Simulation/TcpTlsSimulator';
 
 # TCP, UDP und Ports
 
@@ -55,6 +56,13 @@ Danach sorgt TCP dafür, dass Daten **vollständig, in der richtigen Reihenfolge
 
 Das kostet Zeit: Vor dem ersten Byte Daten vergeht eine volle Hin-und-Rück-Zeit (bei HTTPS kommt der TLS-Handshake dazu).
 Deshalb halten Clients Verbindungen offen und verwenden sie wieder (**Keep-Alive**, **Verbindungspools**).
+
+### Selbst ausprobieren \{#tcp-simulator}
+
+Geh den Verbindungsaufbau Schritt für Schritt durch und achte auf **seq** und **ack**. Dann die Fehlerfälle: Wie
+unterscheiden sich „Port geschlossen“ und „Firewall verwirft“ – in der Meldung **und** in der Zeit bis zur Meldung?
+
+<TcpTlsSimulator />
 
 ## UDP: schnell und einfach \{#udp}
 

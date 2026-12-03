@@ -6,6 +6,7 @@ tags: [netzwerk, http, tls, https]
 
 import Quiz from '@site/src/components/Quiz';
 import fragen from './04-http-tls.fragen.yaml';
+import TcpTlsSimulator from '@site/src/components/Simulation/TcpTlsSimulator';
 
 # HTTP und TLS im Detail
 
@@ -155,6 +156,13 @@ sequenceDiagram
   C->>S: verschlüsselte HTTP-Anfrage
   S->>C: verschlüsselte Antwort
 ```
+
+### Selbst ausprobieren \{#tls-simulator}
+
+Vergleiche TLS 1.3 und 1.2: Wie viele Hin-und-Rück-Zeiten vergehen bis zur ersten Antwort? Probiere dann die
+Zertifikatsfehler aus – an welcher Stelle bricht der Client ab, und wurde schon HTTP gesendet?
+
+<TcpTlsSimulator />
 
 ## Proxys und Load Balancer \{#proxy}
 

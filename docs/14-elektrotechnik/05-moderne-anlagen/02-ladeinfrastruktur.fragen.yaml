@@ -1,0 +1,134 @@
+# Fragen zur Lektion "Ladeinfrastruktur für E-Autos"
+
+- id: et-wb-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Welche Leistung hat eine Wallbox mit 3 × 16 A?"
+  optionen:
+    - "3,7 kW"
+    - "7,4 kW"
+    - "11 kW"
+    - "22 kW"
+  richtig: [2]
+  erklaerung: "√3 · 400 V · 16 A ≈ 11 kW."
+  artikel: "#lademodi"
+  tags: [elektrotechnik, wallbox]
+
+- id: et-wb-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Eine Wallbox hat keine eingebaute DC-Fehlerstromerkennung. Welcher RCD ist mindestens erforderlich?"
+  optionen:
+    - "Typ AC mit 300 mA"
+    - "Typ A mit 30 mA"
+    - "Typ B mit 30 mA"
+    - "Kein RCD, der LS genügt"
+  richtig: [2]
+  erklaerung: "Ohne 6-mA-DC-Erkennung muss ein RCD Typ B die glatten Gleichfehlerströme erfassen."
+  artikel: "#errichten"
+  tags: [elektrotechnik, wallbox, rcd]
+
+- id: et-wb-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Was ist für eine Wallbox mit 22 kW beim Netzbetreiber nötig?"
+  optionen:
+    - "Nichts"
+    - "Nur eine Anmeldung"
+    - "Eine vorherige Zustimmung (Genehmigung)"
+    - "Eine Baugenehmigung"
+  richtig: [2]
+  erklaerung: "Bis 11 kW anmelden, darüber muss der Netzbetreiber vorher zustimmen."
+  artikel: "#anmeldung"
+  tags: [elektrotechnik, wallbox, anmeldung]
+
+- id: et-wb-004
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Eine Wallbox darf an einen bestehenden Steckdosenstromkreis der Garage angeschlossen werden, wenn der LS groß genug ist."
+  richtig: [1]
+  erklaerung: "Falsch. Jeder Ladepunkt braucht einen eigenen Endstromkreis."
+  artikel: "#errichten"
+  tags: [elektrotechnik, wallbox]
+
+- id: et-wb-005
+  typ: single
+  schwierigkeit: 3
+  frage: "Warum darf eine Wallbox nicht hinter einem Gruppen-RCD Typ A hängen, der auch andere Stromkreise schützt?"
+  optionen:
+    - "Weil der RCD zu laut schaltet"
+    - "Weil Gleichfehlerströme aus dem Fahrzeug diesen RCD blind machen können – dann fehlt auch den anderen Stromkreisen der Schutz"
+    - "Weil die Wallbox mehr als 30 mA Betriebsstrom hat"
+    - "Weil Typ A nur für Licht zugelassen ist"
+  richtig: [1]
+  erklaerung: "Ein glatter Gleichfehlerstrom kann den Kern eines Typ-A-RCD vormagnetisieren; er löst dann bei Wechselfehlerströmen nicht mehr zuverlässig aus."
+  artikel: "#errichten"
+  tags: [elektrotechnik, wallbox, rcd]
+
+- id: et-wb-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Fahrzeug lädt nur einphasig. Auf welchen Strom wird die Wallbox wegen der Schieflastgrenze typischerweise begrenzt?"
+  optionen:
+    - "6 A"
+    - "16 A"
+    - "20 A"
+    - "32 A"
+  richtig: [2]
+  erklaerung: "4,6 kVA / 230 V = 20 A."
+  artikel: "#schieflast"
+  tags: [elektrotechnik, wallbox, schieflast]
+
+- id: et-wb-007
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne die Lademodi zu."
+  paare:
+    - ["Mode 2", "Ladekabel mit Steuerbox an Haushalts- oder CEE-Steckdose"]
+    - ["Mode 3", "Wallbox mit Control-Pilot-Kommunikation"]
+    - ["Mode 4", "Gleichstrom-Schnellladen"]
+  erklaerung: "Mode 1 ist für Autos nicht zulässig."
+  artikel: "#lademodi"
+  tags: [elektrotechnik, wallbox, lademodi]
+
+- id: et-wb-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Wozu dient ein Prüfadapter bei der Prüfung einer Wallbox?"
+  optionen:
+    - "Er ersetzt die Isolationsmessung"
+    - "Er simuliert ein Fahrzeug, damit die Wallbox zuschaltet, und macht die Spannung hinter dem Ladeschütz messbar"
+    - "Er lädt das Fahrzeug schneller"
+    - "Er misst den Ladezustand der Batterie"
+  richtig: [1]
+  erklaerung: "Ohne Fahrzeug bzw. Simulation bleibt das Ladekabel spannungsfrei – Zs und RCD ließen sich nicht am Ladepunkt messen."
+  artikel: "#pruefen"
+  tags: [elektrotechnik, wallbox, pruefung]
+
+- id: et-wb-009
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Faktoren beeinflussen den Leitungsquerschnitt für eine Wallbox?"
+  optionen:
+    - "Ladestrom als Dauerlast"
+    - "Leitungslänge und Spannungsfall"
+    - "Verlegeart, Häufung und Umgebungstemperatur"
+    - "Farbe der Wallbox"
+  richtig: [0, 1, 2]
+  erklaerung: "Laden läuft stundenlang mit vollem Strom – ein Gleichzeitigkeitsfaktor ist nicht anwendbar."
+  artikel: "#leitung"
+  tags: [elektrotechnik, wallbox, leitungsbemessung]
+
+- id: et-wb-010
+  typ: single
+  schwierigkeit: 2
+  frage: "Was macht dynamisches Lastmanagement?"
+  optionen:
+    - "Es lädt nur nachts"
+    - "Es misst den aktuellen Hausverbrauch und gibt den Wallboxen nur die verbleibende Leistung"
+    - "Es verteilt eine fest eingestellte Leistung gleichmäßig"
+    - "Es schaltet bei Gewitter ab"
+  richtig: [1]
+  erklaerung: "So bleibt der Hausanschluss geschützt, ohne die Ladeleistung dauerhaft zu niedrig einzustellen."
+  artikel: "#lastmanagement"
+  tags: [elektrotechnik, wallbox, lastmanagement]

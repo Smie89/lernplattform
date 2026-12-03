@@ -1,0 +1,151 @@
+---
+title: Wärmepumpe und steuerbare Verbraucher (§ 14a EnWG)
+description: Wärmepumpen elektrisch anschließen – Funktionsprinzip, COP und Jahresarbeitszahl, Monoblock und Split, eigener Stromkreis, Anlaufstrom, RCD-Typ nach Herstellerangabe, Heizstab, Außeneinheit, Grenze zum Kältekreis; steuerbare Verbrauchseinrichtungen nach § 14a EnWG mit Mindestleistung 4,2 kW, Netzentgelt-Module 1 bis 3, Steuerbox und Smart-Meter-Gateway, Energiemanagement und SG-Ready.
+tags: [elektrotechnik, waermepumpe, paragraph-14a, smart-meter, energiemanagement]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './03-waermepumpe-14a.fragen.yaml';
+
+# Wärmepumpe und steuerbare Verbraucher (§ 14a EnWG)
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- erklären, wie eine **Wärmepumpe** arbeitet und was **COP** und **Jahresarbeitszahl** aussagen,
+- eine Wärmepumpe **elektrisch anschließen** und die Schnittstellen zum Heizungsbauer kennen,
+- die Regeln für **steuerbare Verbrauchseinrichtungen nach § 14a EnWG** anwenden,
+- Kunden zu **Netzentgelt-Modulen**, Zählerplatz und **Energiemanagement** beraten.
+:::
+
+## Wie eine Wärmepumpe arbeitet \{#prinzip}
+
+Eine Wärmepumpe „pumpt" Wärme von einem niedrigen auf ein höheres Temperaturniveau – wie ein Kühlschrank, nur andersherum:
+
+1. **Verdampfer:** Das Kältemittel nimmt Wärme aus Luft, Erdreich oder Grundwasser auf und verdampft.
+2. **Verdichter:** Der elektrisch angetriebene Verdichter presst den Dampf zusammen – Druck und Temperatur steigen.
+3. **Verflüssiger:** Das heiße Kältemittel gibt seine Wärme an das Heizungswasser ab und wird wieder flüssig.
+4. **Expansionsventil:** Der Druck sinkt, das Kältemittel kühlt ab – der Kreislauf beginnt neu.
+
+$$
+\text{COP} = \frac{\text{abgegebene Wärmeleistung}}{\text{aufgenommene elektrische Leistung}}
+$$
+
+Ein **COP von 4** heißt: Aus 1 kW Strom werden 4 kW Wärme. Der COP gilt für einen Betriebspunkt (z. B. A2/W35: Luft 2 °C,
+Vorlauf 35 °C). Aussagekräftiger ist die **Jahresarbeitszahl (JAZ)**: Wärme und Strom über ein ganzes Jahr. Je niedriger
+die Vorlauftemperatur (Fußbodenheizung, große Heizkörper), desto besser.
+
+| Bauart | Merkmal | Für den Elektriker |
+|---|---|---|
+| **Luft-Wasser, Monoblock** | Kältekreis komplett im Außengerät, nur Wasserleitungen ins Haus | Leistung zum Außengerät, Steuerleitung |
+| **Luft-Wasser, Split** | Außen- und Inneneinheit mit Kältemittelleitungen dazwischen | Kältemittelleitungen verlegt und befüllt nur ein zertifizierter Kältetechniker |
+| **Sole-Wasser, Wasser-Wasser** | Erdsonde, Flächenkollektor oder Brunnen | Gerät steht innen; Sole- bzw. Brunnenpumpe mit anschließen |
+
+:::warning[Grenze zum Kältekreis]
+Arbeiten am Kältekreis (öffnen, befüllen, Dichtheitsprüfung) dürfen nur Personen mit **Sachkundenachweis nach
+F-Gase-Verordnung** bzw. für brennbare Kältemittel wie **R290 (Propan)** entsprechend geschult. Bei R290-Geräten gibt der
+Hersteller **Schutzbereiche** um das Außengerät vor, in denen keine Zündquellen sein dürfen – dazu zählen auch Steckdosen,
+Schalter und Lampen.
+:::
+
+## Elektrischer Anschluss \{#anschluss}
+
+- **Eigene Stromkreise** für Verdichter, Heizstab und Steuerung – je nach Gerät 1-phasig oder 3-phasig. Die Absicherung und
+  den Querschnitt gibt der Hersteller vor; die Leitung wird trotzdem nach [Leitungsbemessung](../02-errichten/03-leitungsbemessung.mdx)
+  geprüft (Verlegeart, Häufung, Spannungsfall).
+- **Anlaufstrom:** Ältere Geräte mit Festdrehzahl-Verdichter ziehen beim Start ein Vielfaches des Nennstroms. Die TAB des
+  Netzbetreibers begrenzen das; Abhilfe sind Sanftanlauf oder Inverter-Verdichter, die heute Standard sind.
+- **Fehlerschutz:** Ob ein RCD Typ A genügt oder **Typ F** bzw. **Typ B** nötig ist, entscheidet der Hersteller anhand des
+  Umrichters – die Installationsanleitung ist bindend.
+- **Heizstab** (Elektro-Heizeinsatz) als Notheizung bzw. für Spitzen: eigener Stromkreis, oft 3 × 2 kW bis 3 × 3 kW.
+- **Außengerät:** UV- und witterungsbeständige Leitung, Reparaturschalter in Sichtweite falls vom Hersteller gefordert,
+  Schutzpotentialausgleich bzw. Schutzleiter an Gehäuse und Rohrleitungen, Überspannungsschutz.
+- **Steuerleitungen** zum Außenfühler, zu Pufferspeicher-Fühlern und zur Netzbetreiber-Steuerung getrennt von
+  Leistungsleitungen führen.
+
+## Steuerbare Verbrauchseinrichtungen nach § 14a EnWG \{#paragraph-14a}
+
+Seit **1. Januar 2024** gelten für neu angeschlossene **Wärmepumpen, Wallboxen, Klimageräte und Batteriespeicher
+(Strombezug)** mit einer Leistung **über 4,2 kW** die Regeln der Bundesnetzagentur nach § 14a EnWG:
+
+- Der Netzbetreiber **darf den Anschluss nicht verweigern** oder verzögern, auch wenn das Netz knapp ist.
+- Im Gegenzug darf er bei **drohender Überlastung** die Leistung **vorübergehend begrenzen** – nicht abschalten.
+  Garantiert bleiben mindestens **4,2 kW** je Gerät. Bei großen Wärmepumpen und Klimageräten über 11 kW liegt die
+  Mindestleistung höher (ein fester Anteil der Nennleistung).
+- Mit einem **Energiemanagementsystem (EMS)** darf die Begrenzung auf die **Summe** aller steuerbaren Geräte am
+  Netzanschluss wirken; das EMS verteilt sie selbst (z. B. Wallbox runter, Wärmepumpe weiter).
+- Der Haushaltsstrom (Licht, Kochen) wird **nie** begrenzt.
+- Anlagen, die vor 2024 mit einer alten Sperrvereinbarung angeschlossen wurden, haben Übergangsregeln.
+
+### Netzentgelt-Module \{#module}
+
+Als Ausgleich zahlt der Kunde weniger Netzentgelt:
+
+| Modul | Wie | Zähler |
+|---|---|---|
+| **Modul 1** | **pauschale Reduzierung** pro Jahr (Betrag je Netzbetreiber) | gemeinsamer Zähler mit dem Haushalt möglich |
+| **Modul 2** | **Arbeitspreis des Netzentgelts um 60 % reduziert** | **eigener Zähler** für die steuerbare Einrichtung nötig |
+| **Modul 3** | **zeitvariables Netzentgelt** (Niedrig-, Standard-, Hochtarif nach Uhrzeit), nur zusammen mit Modul 1 | intelligentes Messsystem nötig |
+
+Für den Elektriker heißt das: **Die Wahl des Moduls entscheidet über den Zählerschrank.** Modul 2 braucht einen zweiten
+Zählerplatz – das muss bei der Planung klar sein.
+
+### Steuerung technisch \{#steuerung}
+
+```mermaid
+flowchart TB
+  NB[Netzbetreiber] -->|Steuersignal| SMGW[Smart-Meter-Gateway]
+  SMGW --> SB[Steuerbox]
+  SB -->|Relaiskontakt oder digitale Schnittstelle| EMS[Energiemanagement]
+  EMS --> WP[Wärmepumpe]
+  EMS --> WB[Wallbox]
+  SB -.->|ohne EMS direkt| WP
+```
+
+- Ziel ist die Steuerung über **Smart-Meter-Gateway (SMGW) und Steuerbox**. Die Steuerbox gibt das Signal per
+  **Relaiskontakt** oder digital (z. B. EEBUS) an das Gerät bzw. an das EMS.
+- Bis das intelligente Messsystem verbaut ist, nutzen viele Netzbetreiber übergangsweise **Rundsteuerempfänger** oder
+  Relais.
+- Im Zählerschrank braucht es dafür Platz: **Raum für Zusatzanwendungen** bzw. den Steuergeräte-Platz nach TAB und
+  VDE-AR-N 4100 (heute meist mit **APZ-Feld** für Kommunikation).
+
+### SG-Ready und Energiemanagement \{#sg-ready}
+
+Viele Wärmepumpen haben eine **SG-Ready-Schnittstelle** mit zwei potentialfreien Eingängen. Daraus ergeben sich vier
+Betriebszustände:
+
+| Zustand | Bedeutung |
+|---|---|
+| 1 | Sperre bzw. Begrenzung (z. B. Netzbetreiber-Signal) |
+| 2 | Normalbetrieb |
+| 3 | Einschaltempfehlung – z. B. bei PV-Überschuss Speicher etwas höher aufheizen |
+| 4 | Einschaltbefehl – maximal aufheizen |
+
+So kann ein EMS die Wärmepumpe mit PV-Überschuss betreiben: Das Gebäude und der Warmwasserspeicher werden zum
+**thermischen Speicher**. Wie viel Überschuss eine PV-Anlage hat, zeigt die
+[Energiefluss-Simulation](./01-photovoltaik-speicher.mdx#energiefluss).
+
+## Prüfen und übergeben \{#pruefen}
+
+1. Erstprüfung aller Stromkreise nach DIN VDE 0100-600, Drehfeld prüfen (falsches Drehfeld kann Verdichter beschädigen,
+   viele Geräte haben eine Drehfeldüberwachung).
+2. Funktionsprüfung **zusammen mit dem Heizungsbauer**: Verdichter, Heizstab, Pumpen, Fühler.
+3. **Steuerung testen:** Netzbetreiber-Signal bzw. SG-Ready-Kontakt simulieren – begrenzt das Gerät wirklich?
+4. Anmeldung beim Netzbetreiber mit Angabe der steuerbaren Leistung und des gewählten Moduls; Dokumentation.
+
+## Typische Fehler \{#typische-fehler}
+
+- Modul 2 gewünscht, aber kein zweiter Zählerplatz vorgesehen.
+- RCD Typ A eingebaut, obwohl der Hersteller Typ B fordert.
+- Steckdose oder Außenleuchte im Schutzbereich einer R290-Wärmepumpe.
+- Steuerkontakt des Netzbetreibers nicht angeschlossen oder falsch parametriert – die Wärmepumpe ignoriert die Begrenzung.
+- Steuerleitungen parallel zu Leistungsleitungen – Fühlerwerte springen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Wärmepumpe: Verdampfer, Verdichter, Verflüssiger, Expansionsventil; COP für einen Punkt, JAZ übers Jahr.
+- Anschluss nach Herstellerangaben: eigene Stromkreise, RCD-Typ, Anlaufstrom, Außengerät; Kältekreis nur mit Sachkunde.
+- § 14a EnWG seit 2024: Anschluss darf nicht verweigert werden, Leistung kann auf mindestens 4,2 kW begrenzt werden.
+- Module 1, 2, 3 senken das Netzentgelt; Modul 2 braucht einen eigenen Zähler.
+- Steuerung über SMGW und Steuerbox, mit EMS gemeinsam für alle Geräte; SG-Ready für PV-Überschuss.
+
+<Quiz fragen={fragen} titel="Quiz: Wärmepumpe und § 14a" />

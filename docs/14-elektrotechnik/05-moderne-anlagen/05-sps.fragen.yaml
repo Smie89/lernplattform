@@ -1,0 +1,134 @@
+# Fragen zur Lektion "Speicherprogrammierbare Steuerungen"
+
+- id: et-sps-001
+  typ: reihenfolge
+  schwierigkeit: 1
+  frage: "Bring die Schritte eines SPS-Zyklus in die richtige Reihenfolge."
+  elemente:
+    - "Eingänge ins Prozessabbild lesen"
+    - "Programm abarbeiten"
+    - "Prozessabbild der Ausgänge ausgeben"
+    - "Kommunikation und Selbsttest"
+  erklaerung: "Danach beginnt der Zyklus von vorn."
+  artikel: "#zyklus"
+  tags: [elektrotechnik, sps]
+
+- id: et-sps-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Drucksensor 0–10 bar liefert 12 mA. Welcher Druck liegt an?"
+  optionen:
+    - "1,2 bar"
+    - "5 bar"
+    - "6 bar"
+    - "7,5 bar"
+  richtig: [1]
+  erklaerung: "(12 − 4) / 16 · 10 bar = 5 bar."
+  artikel: "#ein-ausgaenge"
+  tags: [elektrotechnik, sps, analog]
+
+- id: et-sps-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Am Analogeingang 4–20 mA misst die SPS 0 mA. Was bedeutet das?"
+  optionen:
+    - "Messwert 0 %"
+    - "Drahtbruch oder Sensor ausgefallen"
+    - "Messwert 100 %"
+    - "Der Sensor ist überlastet"
+  richtig: [1]
+  erklaerung: "0 % entsprechen 4 mA (Live Zero). Unter etwa 3,6 mA liegt ein Fehler vor."
+  artikel: "#ein-ausgaenge"
+  tags: [elektrotechnik, sps, analog]
+
+- id: et-sps-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum wird ein Stop-Taster als Öffner an die SPS angeschlossen?"
+  optionen:
+    - "Weil Öffner billiger sind"
+    - "Damit ein Drahtbruch wie „Stop gedrückt“ wirkt und die Anlage sicher abschaltet"
+    - "Weil die SPS nur Öffner lesen kann"
+    - "Damit der Taster leiser ist"
+  richtig: [1]
+  erklaerung: "Bei einem Schließer bliebe ein Drahtbruch unbemerkt – Stop wäre wirkungslos."
+  artikel: "#oeffner-prinzip"
+  tags: [elektrotechnik, sps, drahtbruchsicherheit]
+
+- id: et-sps-005
+  typ: single
+  schwierigkeit: 3
+  frage: "Der Stop-Taster ist als Öffner verdrahtet. Welches KOP-Symbol fragt ihn im Strompfad der Selbsthaltung ab?"
+  optionen:
+    - "Öffner-Symbol (abfragen auf 0)"
+    - "Schließer-Symbol (abfragen auf 1)"
+    - "Spule"
+    - "Flankenauswertung"
+  richtig: [1]
+  erklaerung: "Im Normalzustand liegt 1 an; der Pfad soll dann leiten. Das Symbol fragt den Signalzustand ab, nicht die Bauform."
+  artikel: "#oeffner-prinzip"
+  tags: [elektrotechnik, sps, kop]
+
+- id: et-sps-006
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne die Sprachen der IEC 61131-3 zu."
+  paare:
+    - ["KOP", "Strompfade mit Kontakten und Spulen"]
+    - ["FUP", "Logikbausteine als Kästchen"]
+    - ["ST", "Textsprache ähnlich Pascal"]
+    - ["AS", "Schritte und Übergänge"]
+  erklaerung: "AWL gilt in der aktuellen Norm als veraltet."
+  artikel: "#sprachen"
+  tags: [elektrotechnik, sps, iec-61131]
+
+- id: et-sps-007
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Ein NOT-HALT darf wie ein normaler Stop-Taster auf einen Standard-Eingang der SPS gelegt und im Programm ausgewertet werden."
+  richtig: [1]
+  erklaerung: "Falsch. NOT-HALT gehört in eine Sicherheitsschaltung (Sicherheitsrelais oder Sicherheits-SPS), unabhängig vom Standardprogramm."
+  artikel: "#not-halt"
+  tags: [elektrotechnik, sps, sicherheitstechnik]
+
+- id: et-sps-008
+  typ: single
+  schwierigkeit: 3
+  frage: "Welche Stoppkategorie nach EN 60204-1 ist für NOT-HALT nicht zulässig?"
+  optionen:
+    - "Stoppkategorie 0"
+    - "Stoppkategorie 1"
+    - "Stoppkategorie 2"
+    - "Alle sind zulässig"
+  richtig: [2]
+  erklaerung: "Bei Kategorie 2 bleibt die Energie nach dem Stillsetzen anstehen."
+  artikel: "#not-halt"
+  tags: [elektrotechnik, sps, sicherheitstechnik]
+
+- id: et-sps-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum rechnet das Programm mit einem Prozessabbild statt die Eingänge direkt zu lesen?"
+  optionen:
+    - "Damit das Programm innerhalb eines Zyklus mit einem einheitlichen, unveränderlichen Zustand rechnet"
+    - "Weil direkte Zugriffe verboten sind"
+    - "Damit die SPS weniger Strom braucht"
+    - "Damit Drahtbrüche erkannt werden"
+  richtig: [0]
+  erklaerung: "Sonst könnte sich ein Eingang mitten im Programm ändern und widersprüchliche Ergebnisse erzeugen."
+  artikel: "#zyklus"
+  tags: [elektrotechnik, sps]
+
+- id: et-sps-010
+  typ: single
+  schwierigkeit: 2
+  frage: "Was ist nach dem Entriegeln eines NOT-HALT-Tasters gefordert?"
+  optionen:
+    - "Die Maschine läuft sofort weiter"
+    - "Die Maschine darf erst nach einem bewussten Startbefehl wieder anlaufen"
+    - "Die SPS muss neu programmiert werden"
+    - "Der Motorschutz muss getauscht werden"
+  richtig: [1]
+  erklaerung: "Unerwarteter Wiederanlauf ist eine typische Unfallursache."
+  artikel: "#not-halt"
+  tags: [elektrotechnik, sps, sicherheitstechnik]

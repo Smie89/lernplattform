@@ -1,0 +1,121 @@
+---
+title: Ladeinfrastruktur für E-Autos
+description: Wallboxen planen und errichten – Lademodi 1 bis 4, Ladeleistung und Phasen, Anmelde- und Genehmigungspflicht beim Netzbetreiber, DIN VDE 0100-722 mit eigenem Stromkreis, RCD Typ A plus DC-Fehlerstromerkennung oder Typ B, Leitungsbemessung für Dauerlast, Schieflast bei einphasigem Laden, Lastmanagement, PV-Überschussladen, Steuerbarkeit nach § 14a EnWG, Mehrfamilienhaus und Prüfung mit Adapter.
+tags: [elektrotechnik, wallbox, e-mobilitaet, laden, din-vde-0100-722]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './02-ladeinfrastruktur.fragen.yaml';
+
+# Ladeinfrastruktur für E-Autos
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die **Lademodi** und typische **Ladeleistungen** unterscheiden,
+- eine **Wallbox** normgerecht anschließen und absichern,
+- **Anmeldung, Schieflast und Lastmanagement** berücksichtigen,
+- eine Ladeeinrichtung **prüfen** und den Kunden beraten.
+:::
+
+## Lademodi \{#lademodi}
+
+| Modus | Wie | Typische Leistung | Bewertung |
+|---|---|---|---|
+| **Mode 1** | Fahrzeug direkt an Haushaltssteckdose, ohne Kommunikation | – | für Autos nicht zulässig, nur Kleinfahrzeuge |
+| **Mode 2** | Ladekabel mit integrierter Schutz- und Steuereinrichtung (IC-CPD) an Schutzkontakt- oder CEE-Steckdose | 2,3 kW (Schuko), bis 11 kW (CEE) | Notlösung; Schutzkontaktsteckdosen sind für stundenlange Dauerlast nur bedingt geeignet |
+| **Mode 3** | **Wallbox** bzw. Ladesäule mit fest angeschlagenem Kabel oder Typ-2-Steckdose, Kommunikation über Control Pilot | 3,7–22 kW AC | Standard zu Hause und im Betrieb |
+| **Mode 4** | Gleichstrom-Schnellladen, Ladegerät in der Säule | 50–400 kW DC | öffentliche Schnellladestationen |
+
+Über den **Control Pilot (CP)** teilt die Wallbox dem Fahrzeug mit einem PWM-Signal mit, wie viel Strom es höchstens ziehen
+darf. Erst wenn das Fahrzeug sicher verbunden ist, schaltet die Wallbox Spannung auf das Kabel.
+
+Wie schnell geladen wird, bestimmt das **schwächste Glied**: Wallbox, Absicherung **und** das Ladegerät im Fahrzeug. Viele
+Fahrzeuge laden AC nur mit 11 kW (3 × 16 A); manche nur ein- oder zweiphasig.
+
+| Anschluss | Leistung | Strom |
+|---|---|---|
+| 1 × 16 A | 3,7 kW | 16 A auf einem Außenleiter |
+| 3 × 16 A | 11 kW | 16 A je Außenleiter |
+| 3 × 32 A | 22 kW | 32 A je Außenleiter |
+
+## Anmeldung beim Netzbetreiber \{#anmeldung}
+
+- Ladeeinrichtungen bis **11 kW** sind beim Netzbetreiber **anmeldepflichtig**.
+- Über **11 kW** brauchen sie vorher eine **Zustimmung** (Genehmigung) – der Netzanschluss muss die Leistung tragen.
+- Neue Wallboxen über 4,2 kW sind **steuerbare Verbrauchseinrichtungen** nach **§ 14a EnWG**: Der Netzbetreiber darf ihre
+  Leistung bei Netzengpässen auf eine Mindestleistung begrenzen; dafür gibt es ein reduziertes Netzentgelt
+  ([Wärmepumpe und § 14a](./03-waermepumpe-14a.mdx#paragraph-14a)).
+
+## Errichten nach DIN VDE 0100-722 \{#errichten}
+
+- **Jeder Ladepunkt bekommt einen eigenen Endstromkreis** mit eigenem Überstromschutz – keine weiteren Verbraucher daran.
+- **Fehlerschutz:** Jeder Ladepunkt hat einen eigenen **RCD mit höchstens 30 mA**, mindestens **Typ A**. Weil das Fahrzeug
+  glatte Gleichfehlerströme erzeugen kann, die einen Typ-A-RCD blind machen, braucht es zusätzlich eine
+  **DC-Fehlerstromerkennung ab 6 mA** (RDC-DD) – oder einen **RCD Typ B**. Viele Wallboxen haben die 6-mA-DC-Erkennung
+  eingebaut; dann genügt davor ein Typ A. Was nötig ist, steht in der Installationsanleitung der Wallbox.
+- Ist im Verteiler vor dem Wallbox-RCD ein weiterer RCD Typ A (z. B. Gruppen-RCD), kann der Gleichfehlerstrom diesen
+  vorgeschalteten RCD beeinträchtigen. Die Wallbox gehört deshalb nicht hinter einen Typ-A-RCD, der auch andere Stromkreise
+  schützt.
+- **Steckdosen** am Ladepunkt (Schutzkontakt oder Typ 2) brauchen jeweils eigenen Schutz.
+- **Außen:** Schutzart und Anfahrschutz beachten; Überspannungsschutz nach DIN VDE 0100-443/-534.
+
+### Leitung bemessen \{#leitung}
+
+Laden ist **Dauerlast** über Stunden – ohne Gleichzeitigkeitsfaktor. Die Leitung wird für den vollen Ladestrom bemessen
+([Leitungsbemessung](../02-errichten/03-leitungsbemessung.mdx)):
+
+- Typisch für 11 kW: **5 × 2,5 mm²** bis zu mittleren Längen, bei Häufung, Wärmedämmung oder langen Wegen **5 × 4** bzw.
+  **5 × 6 mm²** – entscheidend sind Verlegeart, Umgebungstemperatur und **Spannungsfall** (Endstromkreis höchstens 3 %).
+- Für 22 kW (32 A): meist **5 × 6** oder **5 × 10 mm²**.
+- Wer heute 11 kW installiert, legt die Leitung oft gleich für 22 kW aus – Nachrüsten ist teurer als ein größerer Querschnitt.
+
+### Schieflast \{#schieflast}
+
+Lädt ein Fahrzeug **einphasig**, belastet es nur einen Außenleiter. Die TAR bzw. TAB begrenzen die Schieflast typischerweise
+auf **4,6 kVA** (20 A) zwischen den Außenleitern. Eine einphasig ladende Wallbox wird deshalb auf 20 A begrenzt, auch wenn
+Fahrzeug und Leitung mehr könnten.
+
+## Lastmanagement \{#lastmanagement}
+
+Mehrere Wallboxen, Wärmepumpe und Herd gleichzeitig können den Hausanschluss überlasten. Lösungen:
+
+- **Statisches Lastmanagement:** Die Wallboxen teilen sich eine fest eingestellte Gesamtleistung.
+- **Dynamisches Lastmanagement:** Ein Zähler am Hausanschluss misst den aktuellen Verbrauch; die Wallboxen bekommen den Rest.
+- **PV-Überschussladen:** Die Wallbox lädt nur mit dem Strom, der sonst eingespeist würde. Wegen des Mindestladestroms von
+  6 A (1,4 kW einphasig bzw. 4,1 kW dreiphasig) schalten gute Wallboxen automatisch zwischen ein- und dreiphasigem Laden um.
+  Wie viel das bringt, zeigt die [Energiefluss-Simulation](./01-photovoltaik-speicher.mdx#energiefluss).
+
+## Mehrfamilienhaus und Betrieb \{#mehrfamilienhaus}
+
+- Mieter und Wohnungseigentümer haben einen Anspruch auf eine Ladeeinrichtung. Planen statt einzeln nachrüsten:
+  **Leerrohre** bzw. Kabeltrassen, ausreichend dimensionierter **Hausanschluss**, zentrales **Lastmanagement**.
+- **Abrechnung:** Bei Abrechnung an Dritte müssen Zähler **eichrechtskonform** sein (MID-Zähler bzw. eichrechtskonforme
+  Ladestation).
+- Bei Firmen- und öffentlichen Ladepunkten kommen Zugangskontrolle (RFID, App) und die Ladesäulenverordnung hinzu.
+
+## Prüfen \{#pruefen}
+
+1. Erstprüfung des Stromkreises nach DIN VDE 0100-600 (Niederohm, Isolation, Schleifenimpedanz).
+2. **RCD-Prüfung** am Ladepunkt; bei Typ B bzw. integrierter DC-Erkennung auch mit **Gleichfehlerstrom**, sofern das
+   Messgerät das kann.
+3. **Funktionsprüfung mit einem Prüfadapter**: Er simuliert ein Fahrzeug (CP-Zustände A bis E), lässt die Wallbox zuschalten und
+   leitet die Netzspannung zu Messbuchsen – so lassen sich Schleifenimpedanz und RCD **hinter dem Ladeschütz** messen.
+4. Dokumentation mit Prüfprotokoll; Wiederholungsprüfung nach DGUV Vorschrift 3, wenn gewerblich genutzt.
+
+## Typische Fehler \{#typische-fehler}
+
+- Wallbox hinter einem Gruppen-RCD Typ A, an dem auch andere Stromkreise hängen.
+- Leitung nur nach Nennstrom ausgelegt, Dauerlast und Häufung im Verteiler übersehen.
+- Mode-2-Ladekabel dauerhaft an einer alten Schutzkontaktsteckdose – Klemmen werden heiß.
+- Wallbox nicht angemeldet; Vorbereitung für die Steuerung nach § 14a fehlt.
+- Einphasiges Laden mit 32 A eingestellt – Schieflastgrenze überschritten.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Mode 3 mit Wallbox ist Standard; Leistung bestimmt das schwächste Glied (Wallbox, Absicherung, Fahrzeug).
+- Bis 11 kW anmelden, darüber Zustimmung; ab 4,2 kW steuerbar nach § 14a EnWG.
+- Eigener Stromkreis je Ladepunkt, RCD 30 mA Typ A plus 6-mA-DC-Erkennung oder Typ B.
+- Leitung für Dauerlast und Spannungsfall bemessen; einphasig höchstens 4,6 kVA Schieflast.
+- Lastmanagement und PV-Überschussladen; Prüfen mit Prüfadapter.
+
+<Quiz fragen={fragen} titel="Quiz: Ladeinfrastruktur" />

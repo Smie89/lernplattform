@@ -8,6 +8,7 @@ import Quiz from '@site/src/components/Quiz';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import fragen from './03-daten-aendern-transaktionen.fragen.yaml';
+import TransaktionsSimulator from '@site/src/components/Simulation/TransaktionsSimulator';
 
 # Daten ändern, Constraints und Transaktionen
 
@@ -179,6 +180,14 @@ Datenbanken bieten dafür **Isolationsstufen** (z. B. Read Committed, Repeatable
 Beispiel nutzt einen eleganten Trick gegen Lost Updates: `SET bestand = bestand - ?` rechnet **in der Datenbank** statt
 „lesen, im Programm rechnen, zurückschreiben“. Dieselbe Fehlerklasse – Prüfen und Handeln nicht atomar – steckte übrigens
 hinter dem [Fehler SHOP-1](../01-softwaretest/07-fehlermanagement-agil.mdx#lebenszyklus) im Mini-Shop.
+
+### Selbst ausprobieren \{#transaktions-simulator}
+
+Zwei Sitzungen arbeiten gleichzeitig auf denselben Daten. Spiel jedes Szenario auf mehreren Isolationsstufen durch:
+Ab welcher Stufe verschwindet das Problem – und was kostet es? (Tipp: Abgebrochene Transaktionen muss die Anwendung
+wiederholen.) Vergleiche besonders **Lost Update** mit **Atomares UPDATE**.
+
+<TransaktionsSimulator />
 
 ## Indizes \{#index}
 

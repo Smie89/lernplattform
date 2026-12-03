@@ -1,5 +1,5 @@
-import React, {useMemo, useState} from 'react';
-import {rlcReihe, drehstromLast, regelkreis, fehlerschutz, FEHLERFAELLE, STANDORTE} from '@site/src/lib/sim-elektro.mjs';
+import React, {useEffect, useMemo, useState} from 'react';
+import {rlcReihe, drehstromLast, regelkreis, fehlerschutz, FEHLERFAELLE, STANDORTE, energiefluss, JAHRESZEITEN, stopSignal, selbsthaltungZyklus} from '@site/src/lib/sim-elektro.mjs';
 import {Rahmen, Schieber, Knoepfe, Meldung, Diagramm, Legende, FARBEN, zahl, styles} from '../Simulation/Bausteine';
 import {FARBE, Leiter} from './Bild';
 
@@ -9,6 +9,8 @@ import {FARBE, Leiter} from './Bild';
  *   <DrehstromSimulator />    Schieflast und Neutralleiterunterbrechung
  *   <RegelkreisSimulator />   Sprungantwort mit P, PI, PID und Zweipunktregler
  *   <FehlerschutzSimulator /> Fehlerfälle im TN-S-System mit LS und RCD
+ *   <EnergieflussSim />       PV, Speicher und Wallbox über einen Tag
+ *   <SpsSelbsthaltung />      Selbsthaltung in KOP und ST, Drahtbruch
  */
 
 function Pfeil({x1, y1, x2, y2, farbe, text, textDx = 6, textDy = 0, breite = 3}) {
@@ -392,6 +394,183 @@ export function FehlerschutzSimulator() {
             {r.koerperstrom > 0 ? <> · Körperstrom <strong>{zahl(r.koerperstrom * 1000, 0)} mA</strong>: {r.wirkung.text}</> : null}
           </p>
         )}
+      </div>
+    </Rahmen>
+  );
+}
+
+// ---------- Energiefluss: PV, Speicher, Wallbox ----------
+
+export function EnergieflussSim() {
+  const [kwp, setKwp] = useState(10);
+  const [jahreszeit, setJahreszeit] = useState('sommer');
+  const [wetter, setWetter] = useState(1);
+  const [speicher, setSpeicher] = useState(0);
+  const [auto, setAuto] = useState(15);
+  const [laden, setLaden] = useState('sofort');
+  const r = energiefluss({kwp, jahreszeit, wetter, speicher, auto, laden});
+  const s = r.summe;
+  const v = r.verlauf;
+  const yMax = Math.max(4, ...v.map((p) => Math.max(p.pv, p.haus + p.auto))) * 1.05;
+  const kwh = (x) => `${zahl(x, 1)} kWh`;
+
+  return (
+    <Rahmen titel="Energiefluss im Haus über einen Tag" symbol="☀️">
+      <Knoepfe titel="Jahreszeit" wert={jahreszeit} setze={setJahreszeit} optionen={Object.entries(JAHRESZEITEN).map(([k, j]) => [k, j.name])} />
+      <Knoepfe titel="Wetter" wert={wetter} setze={setWetter} optionen={[[1, 'sonnig'], [0.55, 'wechselhaft'], [0.25, 'bedeckt']]} />
+      <div className={styles.raster}>
+        <Schieber label="PV-Anlage" wert={kwp} setze={setKwp} min={0} max={20} schritt={0.5} anzeige={`${zahl(kwp, 1)} kWp`} />
+        <Schieber label="Batteriespeicher" wert={speicher} setze={setSpeicher} min={0} max={20} anzeige={speicher ? `${speicher} kWh` : 'keiner'} />
+        <Schieber label="E-Auto laden" wert={auto} setze={setAuto} min={0} max={40} anzeige={auto ? `${auto} kWh` : 'nicht'} />
+      </div>
+      {auto > 0 && <Knoepfe titel="Laden" wert={laden} setze={setLaden} optionen={[['sofort', 'sofort ab 18 Uhr (11 kW)'], ['pv', 'mit PV-Überschuss']]} />}
+
+      <Diagramm
+        label="Leistungen über den Tag"
+        linien={[
+          {name: 'pv', punkte: v.map((p) => [p.t, p.pv]), farbe: FARBEN.orange},
+          {name: 'last', punkte: v.map((p) => [p.t, p.haus + p.auto]), farbe: FARBEN.blau},
+          {name: 'bezug', punkte: v.map((p) => [p.t, p.bezug]), farbe: FARBEN.rot, breite: 1.5, gestrichelt: true},
+        ]}
+        xMax={24}
+        yMax={yMax}
+        xText="Uhrzeit"
+        yText="kW"
+        xFormat={(x) => `${zahl(x, 0)} h`}
+        hoehe={210}
+      />
+      <Legende eintraege={[[FARBEN.orange, 'PV-Erzeugung'], [FARBEN.blau, 'Verbrauch mit Auto'], [FARBEN.rot, 'Netzbezug', true]]} />
+      {speicher > 0 && (
+        <>
+          <Diagramm label="Ladezustand des Speichers" linien={[{name: 'soc', punkte: v.map((p) => [p.t, p.soc * 100]), farbe: FARBEN.gruen}]} xMax={24} yMax={100} xText="Uhrzeit" yText="Speicher %" xFormat={(x) => `${zahl(x, 0)} h`} yFormat={(y) => zahl(y, 0)} hoehe={140} />
+        </>
+      )}
+
+      <div className={styles.ergebnis}>
+        <div style={{overflowX: 'auto'}}>
+          <table style={{fontSize: '0.88rem'}}>
+            <tbody>
+              <tr><th>PV-Ertrag</th><td>{kwh(s.pv)}</td><th>Verbrauch</th><td>{kwh(s.verbrauch)}</td></tr>
+              <tr><th>Eingespeist</th><td>{kwh(s.einspeisung)}</td><th>Netzbezug</th><td>{kwh(s.bezug)}</td></tr>
+              <tr><th>Eigenverbrauchsquote</th><td><strong>{zahl(r.eigenverbrauchsquote * 100, 0)} %</strong></td><th>Autarkiegrad</th><td><strong>{zahl(r.autarkie * 100, 0)} %</strong></td></tr>
+              <tr><th>Stromkosten heute</th><td>{zahl(r.kosten, 2)} €</td><th>ohne PV</th><td>{zahl(r.kostenOhnePv, 2)} €</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className={styles.klein}>
+          Eigenverbrauchsquote = Anteil des PV-Stroms, der im Haus bleibt. Autarkiegrad = Anteil des Verbrauchs, der nicht aus dem Netz kommt.
+          Angenommen: 35 ct/kWh Bezug, 8 ct/kWh Vergütung, Speicher mit 4 kW und 95 % Wirkungsgrad je Richtung.
+        </p>
+        {kwp === 0 ? (
+          <Meldung zustand="neutral">Ohne PV kommt alles aus dem Netz.</Meldung>
+        ) : r.eigenverbrauchsquote < 0.3 && auto > 0 && laden === 'sofort' ? (
+          <Meldung zustand="warnung">Mittags wird viel eingespeist, abends lädt das Auto aus dem Netz. Stell auf „mit PV-Überschuss“ um und vergleiche Netzbezug und Kosten.</Meldung>
+        ) : r.eigenverbrauchsquote < 0.35 ? (
+          <Meldung zustand="neutral">Ein Großteil des PV-Stroms geht ins Netz – für wenige Cent. Speicher oder verschiebbare Verbraucher (Auto, Wärmepumpe, Waschmaschine) heben den Eigenverbrauch.</Meldung>
+        ) : (
+          <Meldung>Viel Eigenverbrauch: {zahl(r.eigenverbrauchsquote * 100, 0)} % des PV-Stroms werden im Haus genutzt. Probier den Winter – dann sieht es ganz anders aus.</Meldung>
+        )}
+      </div>
+    </Rahmen>
+  );
+}
+
+// ---------- SPS: Selbsthaltung ----------
+
+function Kontakt({x, y, name, oeffner, leitet, beschriftung}) {
+  const farbe = leitet ? FARBEN.gruen : 'currentColor';
+  return (
+    <g>
+      <line x1={x} y1={y - 14} x2={x} y2={y + 14} stroke={farbe} strokeWidth="2.5" />
+      <line x1={x + 22} y1={y - 14} x2={x + 22} y2={y + 14} stroke={farbe} strokeWidth="2.5" />
+      {oeffner && <line x1={x - 2} y1={y + 12} x2={x + 24} y2={y - 12} stroke={farbe} strokeWidth="2" />}
+      <text x={x + 11} y={y - 20} fontSize="11" textAnchor="middle" fill="currentColor" fontWeight="700">{name}</text>
+      {beschriftung && <text x={x + 11} y={y + 28} fontSize="9" textAnchor="middle" fill="currentColor">{beschriftung}</text>}
+    </g>
+  );
+}
+
+export function SpsSelbsthaltung() {
+  const [k1, setK1] = useState(false);
+  const [startGedrueckt, setStart] = useState(false);
+  const [stopGedrueckt, setStop] = useState(false);
+  const [f1, setF1] = useState(false);
+  const [drahtbruch, setDrahtbruch] = useState(false);
+  const [stopAlsOeffner, setStopAlsOeffner] = useState(true);
+
+  const s0Signal = stopSignal({gedrueckt: stopGedrueckt, drahtbruch, stopAlsOeffner});
+  // Die SPS rechnet zyklisch; hier genügt es, den Zyklus nach jeder Änderung zweimal auszuführen.
+  const zyklus = (zustand) => selbsthaltungZyklus({k1: zustand, s1: startGedrueckt, s0Signal, f1Ausgeloest: f1, stopAlsOeffner});
+  const neu = zyklus(zyklus(k1));
+  useEffect(() => {
+    if (neu !== k1) setK1(neu);
+  }, [neu, k1]);
+
+  const stopFrei = stopAlsOeffner ? s0Signal : !s0Signal;
+  const y = 70;
+  const strom1 = startGedrueckt || k1;
+  const halteweg = k1;
+
+  return (
+    <Rahmen titel="SPS: Selbsthaltung" symbol="🔌">
+      <div style={{display: 'flex', gap: '0.4rem', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '0.5rem'}}>
+        <button type="button" className="button button--success button--sm" onPointerDown={() => setStart(true)} onPointerUp={() => setStart(false)} onPointerLeave={() => setStart(false)} onKeyDown={(e) => e.key === ' ' && setStart(true)} onKeyUp={() => setStart(false)}>
+          S1 Start (gedrückt halten)
+        </button>
+        <button type="button" className="button button--danger button--sm" onPointerDown={() => setStop(true)} onPointerUp={() => setStop(false)} onPointerLeave={() => setStop(false)} onKeyDown={(e) => e.key === ' ' && setStop(true)} onKeyUp={() => setStop(false)}>
+          S0 Stop (gedrückt halten)
+        </button>
+      </div>
+      <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center'}} className={styles.klein}>
+        <label><input type="checkbox" checked={f1} onChange={(e) => setF1(e.target.checked)} /> Motorschutz F1 ausgelöst</label>
+        <label><input type="checkbox" checked={drahtbruch} onChange={(e) => setDrahtbruch(e.target.checked)} /> Drahtbruch an S0</label>
+      </div>
+      <Knoepfe titel="Stop-Taster verdrahtet als" wert={stopAlsOeffner} setze={setStopAlsOeffner} optionen={[[true, 'Öffner (richtig)'], [false, 'Schließer']]} />
+
+      <svg viewBox="0 0 400 150" className={styles.netz} style={{maxWidth: 500}} role="img" aria-label={`Kontaktplan der Selbsthaltung, K1 ist ${k1 ? 'an' : 'aus'}`}>
+        {/* Stromschienen */}
+        <line x1="15" y1="20" x2="15" y2="135" stroke="currentColor" strokeWidth="3" />
+        <line x1="385" y1="20" x2="385" y2="135" stroke="currentColor" strokeWidth="3" />
+        {/* Netzwerk: S1 parallel K1, dann S0, F1, Spule K1 */}
+        <line x1="15" y1={y} x2="60" y2={y} stroke={FARBEN.gruen} strokeWidth="2.5" />
+        <Kontakt x={60} y={y} name="S1" leitet={startGedrueckt} beschriftung="E0.1 Start" />
+        <line x1="40" y1={y} x2="40" y2={y + 45} stroke={FARBEN.gruen} strokeWidth="2.5" />
+        <line x1="40" y1={y + 45} x2="60" y2={y + 45} stroke={FARBEN.gruen} strokeWidth="2.5" />
+        <Kontakt x={60} y={y + 45} name="K1" leitet={halteweg} beschriftung="Selbsthaltung" />
+        <line x1="82" y1={y + 45} x2="110" y2={y + 45} stroke={halteweg ? FARBEN.gruen : 'currentColor'} strokeWidth="2.5" />
+        <line x1="110" y1={y + 45} x2="110" y2={y} stroke={halteweg ? FARBEN.gruen : 'currentColor'} strokeWidth="2.5" />
+        <line x1="82" y1={y} x2="140" y2={y} stroke={strom1 ? FARBEN.gruen : 'currentColor'} strokeWidth="2.5" />
+        <Kontakt x={140} y={y} name="S0" oeffner={!stopAlsOeffner ? true : false} leitet={strom1 && stopFrei} beschriftung="E0.0 Stop" />
+        <line x1="162" y1={y} x2="210" y2={y} stroke={strom1 && stopFrei ? FARBEN.gruen : 'currentColor'} strokeWidth="2.5" />
+        <Kontakt x={210} y={y} name="F1" oeffner leitet={strom1 && stopFrei && !f1} beschriftung="E0.2 Motorschutz" />
+        <line x1="232" y1={y} x2="300" y2={y} stroke={k1 ? FARBEN.gruen : 'currentColor'} strokeWidth="2.5" />
+        <circle cx="315" cy={y} r="15" fill={k1 ? FARBEN.gruen : 'none'} stroke="currentColor" strokeWidth="2.5" />
+        <text x="315" y={y + 4} fontSize="11" textAnchor="middle" fill={k1 ? '#fff' : 'currentColor'} fontWeight="700">K1</text>
+        <text x="315" y={y - 22} fontSize="10" textAnchor="middle" fill="currentColor">A0.0 Motor</text>
+        <line x1="330" y1={y} x2="385" y2={y} stroke="currentColor" strokeWidth="2.5" />
+        {drahtbruch && <text x="151" y={y - 32} fontSize="14" textAnchor="middle" fill={FARBEN.rot} fontWeight="700">✕ Draht</text>}
+      </svg>
+
+      <pre style={{fontSize: '0.8rem'}}>
+        {stopAlsOeffner
+          ? '(* Structured Text, IEC 61131-3 *)\n%Q0.0 := (%I0.1 OR %Q0.0) AND %I0.0 AND NOT %I0.2;'
+          : '(* Stop als Schließer – Signal 1 heißt "Stop gedrückt" *)\n%Q0.0 := (%I0.1 OR %Q0.0) AND NOT %I0.0 AND NOT %I0.2;'}
+      </pre>
+
+      <div className={styles.ergebnis}>
+        <p>
+          Eingang E0.0 (Stop): <strong>{s0Signal ? '1' : '0'}</strong> · Motor K1: <strong className={k1 ? styles.ok : undefined}>{k1 ? 'läuft' : 'steht'}</strong>
+        </p>
+        {drahtbruch && !stopAlsOeffner && k1 ? (
+          <Meldung zustand="gefahr">Drahtbruch, und der Motor läuft weiter: Mit einem Schließer als Stop-Taster kann man ihn jetzt nicht mehr ausschalten. Deshalb werden Stop-Taster immer als Öffner angeschlossen.</Meldung>
+        ) : drahtbruch && stopAlsOeffner ? (
+          <Meldung>Drahtbruch: Am Eingang fehlt das Signal – für die SPS sieht das aus wie „Stop gedrückt“. Der Motor bleibt sicher aus. Das ist Drahtbruchsicherheit.</Meldung>
+        ) : f1 ? (
+          <Meldung zustand="warnung">Der Motorschutz hat ausgelöst – der Motor lässt sich nicht starten, bis F1 zurückgesetzt ist.</Meldung>
+        ) : (
+          <Meldung zustand="neutral">Drück kurz Start: K1 zieht an und hält sich über den eigenen Kontakt, auch wenn du loslässt. Stop unterbricht den Pfad. Probier dann den Drahtbruch – einmal mit Öffner, einmal mit Schließer.</Meldung>
+        )}
+        <p className={styles.klein}>NOT-HALT ist mehr als ein Stop-Taster: Er gehört in eine Sicherheitsschaltung (Sicherheitsrelais oder Sicherheits-SPS) und wirkt unabhängig vom Standardprogramm.</p>
       </div>
     </Rahmen>
   );

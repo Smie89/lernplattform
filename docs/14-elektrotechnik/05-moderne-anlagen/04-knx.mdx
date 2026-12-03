@@ -1,0 +1,143 @@
+---
+title: Gebäudeautomation mit KNX
+description: KNX verstehen und installieren – Unterschied zur konventionellen Installation, Sensoren und Aktoren, Busleitung mit SELV, Spannungsversorgung mit Drossel, physikalische Adresse Bereich.Linie.Teilnehmer, Linien und Koppler, Gruppenadressen, Telegramme, ETS-Programmierung, Leitungslängen, Trennung zu 230 V, KNX IP und Funk, Inbetriebnahme, Fehlersuche und Dokumentation.
+tags: [elektrotechnik, knx, gebaeudeautomation, smart-home, bus]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './04-knx.fragen.yaml';
+
+# Gebäudeautomation mit KNX
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- den Unterschied zwischen **konventioneller** und **Bus-Installation** erklären,
+- eine **KNX-Linie** aufbauen und adressieren,
+- **Gruppenadressen** sinnvoll strukturieren,
+- KNX normgerecht neben 230 V verlegen, in Betrieb nehmen und Fehler suchen.
+:::
+
+## Konventionell gegen Bus \{#idee}
+
+In der konventionellen Installation schaltet der Schalter die **Last direkt**: Die 230-V-Leitung geht vom Verteiler über den
+Schalter zur Lampe. Wer später eine Zentral-Aus-Funktion möchte, muss neue Leitungen ziehen.
+
+Bei **KNX** sind **Steuerung und Energie getrennt**:
+
+- **Sensoren** (Taster, Präsenzmelder, Wetterstation) senden Befehle über eine **Busleitung**.
+- **Aktoren** (Schalt-, Dimm-, Jalousieaktor) im Verteiler schalten die Lasten.
+- Welcher Taster welchen Aktor steuert, legt die **Programmierung** fest – nicht die Verdrahtung.
+
+Damit lassen sich Funktionen ändern, ohne eine Leitung anzufassen: Zentral-Aus, Szenen, Anwesenheitssimulation,
+Beschattung nach Sonnenstand, Heizung je Raum. KNX ist ein **herstellerübergreifender Standard** (EN 50090, ISO/IEC 14543-3):
+Geräte verschiedener Hersteller arbeiten zusammen.
+
+## Aufbau einer Linie \{#linie}
+
+```mermaid
+flowchart TB
+  NT[KNX-Spannungsversorgung mit Drossel] --> BUS((Busleitung))
+  BUS --> T1[Taster 1.1.1]
+  BUS --> T2[Präsenzmelder 1.1.2]
+  BUS --> A1[Schaltaktor 1.1.3]
+  BUS --> A2[Jalousieaktor 1.1.4]
+  BUS --> LK[Linienkoppler 1.1.0]
+  LK --> HL((Hauptlinie))
+```
+
+- **Spannungsversorgung:** KNX TP (Twisted Pair) arbeitet mit **etwa 30 V DC als SELV**. Die Spannungsversorgung enthält eine
+  **Drossel**, damit die Daten (aufmodulierte Wechselspannungsimpulse) nicht vom Netzteil kurzgeschlossen werden.
+- **Busleitung:** typisch **J-Y(St)Y 2 × 2 × 0,8** mit KNX-Zertifizierung, meist **grüner Mantel**. Das Adernpaar
+  **rot (+) / schwarz (−)** ist der Bus, **gelb / weiß** ist Reserve (z. B. für eine zweite Linie oder Zusatzspannung).
+- **Busankoppler** in jedem Gerät; Anschluss mit der **Busklemme**, durchgeschleift von Gerät zu Gerät.
+- **Topologie:** Linie, Baum oder Stern – aber **kein Ring**.
+
+### Grenzen einer Linie \{#grenzen}
+
+| Größe | Typischer Grenzwert |
+|---|---|
+| Teilnehmer je Liniensegment | **64** (mit Linienverstärkern bis 256 je Linie) |
+| Leitungslänge je Liniensegment | **1000 m** gesamt |
+| Spannungsversorgung bis Teilnehmer | **350 m** |
+| Teilnehmer bis Teilnehmer | **700 m** |
+
+Die Werte stammen aus den Planungsrichtlinien der KNX Association; neuere Spannungsversorgungen erlauben teilweise
+abweichende Werte – maßgebend sind die Herstellerangaben.
+
+### Physikalische Adresse \{#physikalische-adresse}
+
+Jedes Gerät bekommt eine eindeutige **physikalische Adresse** in der Form **Bereich.Linie.Teilnehmer**, z. B. **1.2.15**:
+
+- bis zu 15 **Bereiche**, verbunden über die Bereichslinie,
+- je Bereich bis zu 15 **Linien**, verbunden über **Linienkoppler** (Teilnehmernummer 0, z. B. 1.2.0),
+- je Linie die Teilnehmer.
+
+Koppler **filtern** Telegramme: Ein Telegramm, das nur in Linie 1.2 gebraucht wird, belastet die anderen Linien nicht.
+Heute werden Linien oft über **KNX IP** (IP-Router) statt über eine Hauptlinie gekoppelt.
+
+## Gruppenadressen und Telegramme \{#gruppenadressen}
+
+Geräte sprechen über **Gruppenadressen** miteinander, z. B. **1/0/1** (Hauptgruppe/Mittelgruppe/Untergruppe):
+
+- Ein **Kommunikationsobjekt** eines Tasters („Schalten Wippe links") wird mit einer Gruppenadresse verbunden.
+- Dieselbe Gruppenadresse wird im Schaltaktor mit „Kanal A schalten" verbunden.
+- Drückt man den Taster, sendet er ein **Telegramm** „1/0/1 = Ein" – alle Geräte, die auf 1/0/1 hören, reagieren.
+- Ein Objekt kann auf mehrere Gruppenadressen hören (z. B. zusätzlich auf **Zentral-Aus 1/0/0**), sendet aber nur über eine.
+
+Bewährte Struktur:
+
+| Ebene | Beispiel |
+|---|---|
+| Hauptgruppe = Gewerk | 1 = Licht, 2 = Jalousie, 3 = Heizung |
+| Mittelgruppe = Etage oder Funktion | 1/0 = EG schalten, 1/1 = EG Rückmeldung |
+| Untergruppe = Raum bzw. Kanal | 1/0/3 = Küche Decke schalten |
+
+**Rückmeldeobjekte** sind wichtig: Schaltet die Zentral-Aus das Licht, muss die LED am Taster in der Küche den neuen Zustand
+kennen.
+
+## Programmieren mit der ETS \{#ets}
+
+Die Projektierung erfolgt herstellerneutral mit der **ETS** (Engineering Tool Software):
+
+1. Gebäudestruktur anlegen (Gebäude, Etagen, Räume, Verteiler).
+2. Geräte aus den Produktdaten der Hersteller einfügen, **Parameter** einstellen (z. B. Dimmgeschwindigkeit, Treppenhausfunktion).
+3. Gruppenadressen anlegen und Objekte verknüpfen.
+4. Gerät für Gerät **physikalische Adresse** programmieren (Programmiertaste am Gerät drücken), dann **Applikation** laden.
+5. Projekt **sichern** und dem Kunden übergeben.
+
+## Installation neben 230 V \{#installation}
+
+- Die Busleitung ist **SELV**. Sie darf mit 230-V-Leitungen in einer Dose oder einem Verteiler liegen, wenn sie die
+  geforderte **Isolation** hat – zertifizierte KNX-Busleitung ist dafür ausgelegt.
+- **Einzeladern** der Busleitung dürfen nicht ungeschützt neben blanken 230-V-Adern liegen: Mantel möglichst bis an die
+  Busklemme führen, Abstand halten oder abdecken, wie es die Installationsanleitung vorgibt.
+- **Unterputz:** Taster sitzen auf einem **Busankoppler** in der Gerätedose; für den Fall einer Doppeldose (KNX + Steckdose)
+  Trennsteg bzw. Trennwand nutzen.
+- **Schirm** der Busleitung wird nicht aufgelegt (kein Erdanschluss nötig), nur sauber gekürzt.
+- **Kennzeichnung**: Busleitungen und Busklemmen eindeutig, damit niemand 230 V auf den Bus legt – ein häufiger, teurer Fehler.
+
+## KNX IP, Funk und Sicherheit \{#ip-funk}
+
+- **KNX IP:** Telegramme über das Ethernet; IP-Router koppeln Linien schnell und verbinden Visualisierungen.
+- **KNX RF:** Funk für Nachrüstung, wo keine Leitung gezogen werden kann.
+- **KNX Secure:** verschlüsselte und authentifizierte Telegramme. Ohne Secure darf ein KNX-IP-Netz **nie direkt ins Internet**
+  gestellt werden – Fernzugriff nur über VPN oder ein abgesichertes Gateway.
+
+## Inbetriebnahme und Fehlersuche \{#fehlersuche}
+
+- **Busspannung messen:** an jeder Linie etwa 28–30 V DC. Deutlich weniger: zu viele Teilnehmer, Kurzschluss, falsche Polung.
+- **Gruppenmonitor** bzw. Busmonitor in der ETS: Wird beim Tastendruck ein Telegramm gesendet? Kommt es im Aktor an?
+- Typische Fehler: Gerät ohne Applikation, Gruppenadresse vertauscht, Rückmeldung fehlt, Koppler-Filtertabelle veraltet,
+  Programmiertaste vergessen.
+- Für ein **Prüfprotokoll** gehört der KNX-Teil zur Funktionsprüfung; die 230-V-Stromkreise werden wie gewohnt nach
+  DIN VDE 0100-600 geprüft.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- KNX trennt Steuerung (Bus, SELV) und Energie (230 V, Aktoren im Verteiler).
+- Linie: Spannungsversorgung mit Drossel, bis 64 Teilnehmer je Segment, 1000 m, kein Ring.
+- Physikalische Adresse Bereich.Linie.Teilnehmer; Gruppenadressen verbinden Funktionen.
+- Programmierung mit der ETS; Projekt sichern und übergeben.
+- Busleitung sauber von 230 V trennen, kennzeichnen; KNX IP nie ungeschützt ins Internet.
+
+<Quiz fragen={fragen} titel="Quiz: KNX" />

@@ -1,0 +1,137 @@
+# Fragen zur Lektion "Gebäudeautomation mit KNX"
+
+- id: et-knx-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Was ist der Grundgedanke von KNX gegenüber der konventionellen Installation?"
+  optionen:
+    - "Alle Lampen laufen mit 24 V"
+    - "Steuerung über den Bus und Energieversorgung der Lasten sind getrennt; die Zuordnung legt die Programmierung fest"
+    - "Es braucht keinen Verteiler mehr"
+    - "Jeder Schalter hat ein eigenes Netzteil"
+  richtig: [1]
+  erklaerung: "Sensoren senden Befehle über den Bus, Aktoren schalten die 230-V-Lasten."
+  artikel: "#idee"
+  tags: [elektrotechnik, knx]
+
+- id: et-knx-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Welches Adernpaar der KNX-Busleitung J-Y(St)Y 2 × 2 × 0,8 ist der Bus?"
+  optionen:
+    - "gelb/weiß"
+    - "rot/schwarz"
+    - "grün/gelb"
+    - "blau/braun"
+  richtig: [1]
+  erklaerung: "Rot ist plus, schwarz minus; gelb/weiß ist Reserve."
+  artikel: "#linie"
+  tags: [elektrotechnik, knx, busleitung]
+
+- id: et-knx-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Wozu hat die KNX-Spannungsversorgung eine Drossel?"
+  optionen:
+    - "Um die Spannung auf 230 V zu erhöhen"
+    - "Damit das Netzteil die Datenimpulse auf dem Bus nicht kurzschließt"
+    - "Als Überspannungsschutz bei Blitz"
+    - "Um den Bus zu erden"
+  richtig: [1]
+  erklaerung: "Die Drossel lässt den Gleichstrom durch, sperrt aber die schnellen Datenimpulse."
+  artikel: "#linie"
+  tags: [elektrotechnik, knx]
+
+- id: et-knx-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Was bedeutet die physikalische Adresse 1.3.0?"
+  optionen:
+    - "Bereich 1, Linie 3, Linienkoppler"
+    - "Gruppenadresse für Licht"
+    - "Hauptgruppe 1, Mittelgruppe 3"
+    - "Teilnehmer 3 in Bereich 0"
+  richtig: [0]
+  erklaerung: "Teilnehmernummer 0 ist dem Koppler der Linie vorbehalten."
+  artikel: "#physikalische-adresse"
+  tags: [elektrotechnik, knx, adressierung]
+
+- id: et-knx-005
+  typ: single
+  schwierigkeit: 1
+  frage: "Wie viele Teilnehmer darf ein KNX-Liniensegment typischerweise haben?"
+  optionen:
+    - "15"
+    - "64"
+    - "256"
+    - "1000"
+  richtig: [1]
+  erklaerung: "64 je Segment; mit Linienverstärkern bis 256 je Linie."
+  artikel: "#grenzen"
+  tags: [elektrotechnik, knx]
+
+- id: et-knx-006
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Eine KNX-Busleitung darf als Ring verlegt werden, damit bei einer Unterbrechung alle Geräte erreichbar bleiben."
+  richtig: [1]
+  erklaerung: "Falsch. KNX TP erlaubt Linie, Baum und Stern, aber keinen Ring."
+  artikel: "#linie"
+  tags: [elektrotechnik, knx, topologie]
+
+- id: et-knx-007
+  typ: single
+  schwierigkeit: 3
+  frage: "Nach Zentral-Aus zeigt die LED am Küchentaster weiterhin „Ein“. Was fehlt am wahrscheinlichsten?"
+  optionen:
+    - "Die physikalische Adresse"
+    - "Die Verknüpfung des Status- bzw. Rückmeldeobjekts mit dem Taster"
+    - "Die Drossel"
+    - "Der Schirm der Busleitung"
+  richtig: [1]
+  erklaerung: "Der Taster muss die Rückmeldung des Aktors bekommen, um seinen Zustand nachzuführen."
+  artikel: "#gruppenadressen"
+  tags: [elektrotechnik, knx, gruppenadressen]
+
+- id: et-knx-008
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bring die Schritte der KNX-Inbetriebnahme mit der ETS in eine sinnvolle Reihenfolge."
+  elemente:
+    - "Gebäudestruktur anlegen"
+    - "Geräte einfügen und parametrieren"
+    - "Gruppenadressen anlegen und Objekte verknüpfen"
+    - "Physikalische Adressen programmieren"
+    - "Applikationen laden"
+    - "Projekt sichern und übergeben"
+  erklaerung: "Erst planen, dann adressieren und laden, am Ende sichern."
+  artikel: "#ets"
+  tags: [elektrotechnik, knx, ets]
+
+- id: et-knx-009
+  typ: single
+  schwierigkeit: 2
+  frage: "An einer Linie messen Sie 12 V Busspannung. Was ist eine plausible Ursache?"
+  optionen:
+    - "Alles in Ordnung"
+    - "Zu viele Teilnehmer, ein Kurzschluss oder eine Fehlverdrahtung belastet den Bus"
+    - "Der Schirm ist nicht geerdet"
+    - "Die Gruppenadressen sind falsch"
+  richtig: [1]
+  erklaerung: "Normal sind etwa 28–30 V. Gruppenadressen beeinflussen die Spannung nicht."
+  artikel: "#fehlersuche"
+  tags: [elektrotechnik, knx, fehlersuche]
+
+- id: et-knx-010
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie wird eine KNX-IP-Anlage ohne KNX Secure sicher fernbedient?"
+  optionen:
+    - "Port-Weiterleitung des IP-Routers ins Internet"
+    - "Über VPN oder ein abgesichertes Gateway"
+    - "Gar nicht – Fernzugriff ist bei KNX verboten"
+    - "Über eine zweite Busleitung"
+  richtig: [1]
+  erklaerung: "Ungeschützte KNX-Telegramme dürfen nie direkt aus dem Internet erreichbar sein."
+  artikel: "#ip-funk"
+  tags: [elektrotechnik, knx, it-sicherheit]

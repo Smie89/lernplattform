@@ -1,0 +1,151 @@
+# Fragen zur Lektion "Photovoltaik und Batteriespeicher"
+
+- id: et-pv-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Warum ist ein abgeklemmter PV-String bei Tageslicht nicht spannungsfrei?"
+  optionen:
+    - "Weil der Wechselrichter Spannung zurückspeist"
+    - "Weil die Module erzeugen, sobald Licht darauf fällt – sie lassen sich nicht abschalten"
+    - "Weil der Netzbetreiber Spannung auf die DC-Seite gibt"
+    - "Er ist spannungsfrei, sobald der LS aus ist"
+  richtig: [1]
+  erklaerung: "Freischalten trennt nur den Wechselrichter. Die Module selbst liefern Spannung, solange Licht einfällt."
+  artikel: "#dc-seite"
+  tags: [elektrotechnik, photovoltaik, sicherheit]
+
+- id: et-pv-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum ist das Ziehen eines DC-Steckers unter Last gefährlicher als bei Wechselstrom?"
+  optionen:
+    - "Gleichstrom hat keinen Nulldurchgang – ein Lichtbogen kann stehen bleiben"
+    - "Gleichstrom ist immer höher als Wechselstrom"
+    - "DC-Stecker haben keinen Berührungsschutz"
+    - "Es ist nicht gefährlicher"
+  richtig: [0]
+  erklaerung: "Wechselstrom-Lichtbögen erlöschen meist im Nulldurchgang. Deshalb DC-Steckverbinder nur lastfrei trennen."
+  artikel: "#dc-seite"
+  tags: [elektrotechnik, photovoltaik, lichtbogen]
+
+- id: et-pv-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein String ist für Sommertemperaturen ausgelegt. Was droht an einem klaren, kalten Wintermorgen?"
+  optionen:
+    - "Zu wenig Spannung, der Wechselrichter startet nicht"
+    - "Die Leerlaufspannung steigt und kann die maximale Eingangsspannung des Wechselrichters überschreiten"
+    - "Die Module frieren ein"
+    - "Der Strom steigt stark an"
+  richtig: [1]
+  erklaerung: "Die Modulspannung steigt mit sinkender Temperatur. Die Auslegung muss die tiefste zu erwartende Temperatur berücksichtigen."
+  artikel: "#aufbau"
+  tags: [elektrotechnik, photovoltaik, auslegung]
+
+- id: et-pv-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Bis zu welcher Leistung dürfen Erzeuger einphasig an einem Außenleiter einspeisen (Schieflastgrenze nach VDE-AR-N 4105)?"
+  optionen:
+    - "2,3 kVA"
+    - "4,6 kVA"
+    - "11 kVA"
+    - "30 kVA"
+  richtig: [1]
+  erklaerung: "Darüber muss dreiphasig eingespeist werden, damit die Außenleiter gleichmäßig belastet bleiben."
+  artikel: "#netzanschluss"
+  tags: [elektrotechnik, photovoltaik, schieflast]
+
+- id: et-pv-005
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was gehört zur Anmeldung einer neuen PV-Anlage?"
+  optionen:
+    - "Anmeldung beim Netzbetreiber vor Inbetriebnahme"
+    - "Registrierung im Marktstammdatenregister"
+    - "Genehmigung durch die Feuerwehr"
+    - "Nachweise wie Einheiten- bzw. Anlagenzertifikate nach VDE-AR-N 4105"
+  richtig: [0, 1, 3]
+  erklaerung: "Netzbetreiber und Marktstammdatenregister sind Pflicht; die Feuerwehr genehmigt nichts, braucht aber Kennzeichnung und Pläne."
+  artikel: "#anmeldung"
+  tags: [elektrotechnik, photovoltaik, anmeldung]
+
+- id: et-pv-006
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein Kunde will bei Stromausfall das ganze Haus aus PV und Speicher versorgen. Was ist zwingend?"
+  optionen:
+    - "Eine Notstromsteckdose am Wechselrichter"
+    - "Eine Umschalteinrichtung, die allpolig einschließlich N vom Netz trennt, und eine im Inselbetrieb wirksame Schutzmaßnahme"
+    - "Ein größerer LS-Schalter"
+    - "Nichts – der Wechselrichter läuft bei Netzausfall einfach weiter"
+  richtig: [1]
+  erklaerung: "Rückspeisung ins Netz muss ausgeschlossen sein, und LS-Schalter lösen am Wechselrichter mit begrenztem Kurzschlussstrom oft nicht aus."
+  artikel: "#ersatzstrom"
+  tags: [elektrotechnik, speicher, ersatzstrom]
+
+- id: et-pv-007
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die Begriffe zu."
+  paare:
+    - ["Eigenverbrauchsquote", "Anteil des PV-Stroms, der im Haus genutzt wird"]
+    - ["Autarkiegrad", "Anteil des Verbrauchs, der nicht aus dem Netz kommt"]
+    - ["kWp", "Nennleistung der Module unter Standardtestbedingungen"]
+    - ["MPP-Tracker", "sucht den Arbeitspunkt mit maximaler Leistung"]
+  erklaerung: "Eigenverbrauch und Autarkie werden oft verwechselt – sie beziehen sich auf verschiedene Größen."
+  artikel: "#aufbau"
+  tags: [elektrotechnik, photovoltaik, begriffe]
+
+- id: et-pv-008
+  typ: reihenfolge
+  schwierigkeit: 3
+  frage: "Bring die Prüfschritte der DC-Seite in eine sinnvolle Reihenfolge."
+  elemente:
+    - "Besichtigen: Module, Stecker, Leitungsführung, Kennzeichnung"
+    - "Durchgängigkeit der Schutz- und Potentialausgleichsleiter"
+    - "Polarität jedes Strings prüfen"
+    - "Leerlaufspannung je String messen und vergleichen"
+    - "Strom je String messen"
+    - "Isolationswiderstand der DC-Seite"
+    - "Funktionsprüfung Wechselrichter und NA-Schutz"
+  erklaerung: "Polarität vor dem Zuschalten – ein verpolter String kann den Wechselrichter zerstören."
+  artikel: "#pruefen"
+  tags: [elektrotechnik, photovoltaik, pruefung]
+
+- id: et-pv-009
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Steckverbinder verschiedener Hersteller dürfen kombiniert werden, wenn sie mechanisch zusammenpassen."
+  richtig: [1]
+  erklaerung: "Falsch. Kreuzstecken führt zu Übergangswiderständen und ist eine häufige Brandursache."
+  artikel: "#dc-seite"
+  tags: [elektrotechnik, photovoltaik, stecker]
+
+- id: et-pv-010
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum führt man Plus- und Minusleitung eines Strings eng nebeneinander?"
+  optionen:
+    - "Damit weniger Material gebraucht wird"
+    - "Damit keine große Leiterschleife entsteht, in die Blitzeinschläge hohe Spannungen induzieren"
+    - "Damit der Wechselrichter die Polarität erkennt"
+    - "Wegen der Optik auf dem Dach"
+  richtig: [1]
+  erklaerung: "Die induzierte Spannung wächst mit der Fläche der Schleife."
+  artikel: "#errichten"
+  tags: [elektrotechnik, photovoltaik, ueberspannung]
+
+- id: et-pv-011
+  typ: single
+  schwierigkeit: 2
+  frage: "Welcher Speichertyp eignet sich besonders zum Nachrüsten an einer bestehenden PV-Anlage?"
+  optionen:
+    - "DC-gekoppelt am vorhandenen Wechselrichter"
+    - "AC-gekoppelt mit eigenem Batteriewechselrichter"
+    - "Ein Bleiakku ohne Wechselrichter"
+    - "Keiner – Speicher lassen sich nicht nachrüsten"
+  richtig: [1]
+  erklaerung: "Der AC-gekoppelte Speicher arbeitet unabhängig vom vorhandenen PV-Wechselrichter."
+  artikel: "#speicher"
+  tags: [elektrotechnik, speicher]

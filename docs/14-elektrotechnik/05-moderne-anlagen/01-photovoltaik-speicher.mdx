@@ -1,0 +1,173 @@
+---
+title: Photovoltaik und Batteriespeicher
+description: PV-Anlagen planen, errichten und prüfen – Aufbau mit Modulen, Strings und Wechselrichter, Gefahren der DC-Seite, DIN VDE 0100-712, Anschluss nach VDE-AR-N 4105 mit NA-Schutz und Schieflastgrenze, Anmeldung und Marktstammdatenregister, Steckersolargeräte, Überspannungs- und Brandschutz, Prüfung nach DIN EN 62446-1, AC- und DC-gekoppelte Speicher, Notstrom und Ersatzstrom, Eigenverbrauch und Autarkie mit Energiefluss-Simulation.
+tags: [elektrotechnik, photovoltaik, pv, speicher, wechselrichter, eigenverbrauch]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './01-photovoltaik-speicher.fragen.yaml';
+import {EnergieflussSim} from '@site/src/components/Elektro/Simulationen';
+
+# Photovoltaik und Batteriespeicher
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- den **Aufbau** einer PV-Anlage von Modul bis Zählerplatz erklären,
+- die **Gefahren der DC-Seite** benennen und sicher arbeiten,
+- die Anforderungen an **Anschluss, Anmeldung und Schutz** einordnen,
+- **Speicher** und **Ersatzstrom** richtig planen,
+- **Eigenverbrauch** und **Autarkie** abschätzen.
+:::
+
+## Aufbau \{#aufbau}
+
+```mermaid
+flowchart TB
+  M["PV-Module<br/>in Strings in Reihe"] -->|"DC, bis ca. 1000 V"| GAK["ggf. Generatoranschlusskasten<br/>DC-Freischalter, SPD"]
+  GAK --> WR["Wechselrichter<br/>MPP-Tracker, NA-Schutz"]
+  WR -->|"AC 230/400 V"| V["Unterverteilung<br/>eigener Stromkreis mit LS"]
+  V --> Z["Zählerplatz<br/>Zweirichtungszähler"]
+  Z --> N["Netz"]
+```
+
+- **Modul:** viele Solarzellen in Reihe, typisch 400–450 Wp, Leerlaufspannung um 40–50 V. Kenndaten bei Standardtestbedingungen
+  (STC: 1000 W/m², 25 °C Zelltemperatur).
+- **String:** Module in Reihe – die Spannungen addieren sich. 15 Module ergeben schnell über 600 V Gleichspannung.
+- **Wechselrichter:** sucht mit dem **MPP-Tracker** den Punkt maximaler Leistung, wandelt in Wechselstrom und überwacht das Netz.
+  Mehrere MPP-Tracker erlauben Strings mit verschiedener Ausrichtung oder Verschattung.
+- **Kälte erhöht die Spannung:** Die Leerlaufspannung steigt bei tiefen Temperaturen. Die Stringauslegung muss deshalb auch an
+  einem kalten, sonnigen Wintermorgen unter der maximalen Eingangsspannung des Wechselrichters bleiben.
+
+| Kenngröße | Bedeutung |
+|---|---|
+| kWp (Kilowatt-Peak) | Nennleistung aller Module unter STC |
+| spezifischer Ertrag | kWh pro kWp und Jahr – in Deutschland grob 850–1100 |
+| Eigenverbrauchsquote | Anteil des PV-Stroms, der im Haus verbraucht wird |
+| Autarkiegrad | Anteil des Verbrauchs, der nicht aus dem Netz kommt |
+
+## Gefahren der DC-Seite \{#dc-seite}
+
+Die DC-Seite ist das Neue für viele Elektriker – und tückisch:
+
+- **Module lassen sich nicht abschalten.** Sobald Licht darauf fällt, liegt Spannung an. Ein offener Stecker oder
+  ein abgeklemmter String ist **nicht spannungsfrei**. Die fünf Sicherheitsregeln funktionieren auf der DC-Seite nur
+  eingeschränkt: Freischalten trennt nur den Wechselrichter, nicht die Module.
+- **Gleichstrom-Lichtbögen** erlöschen nicht im Nulldurchgang. Ein Stecker, der unter Last gezogen wird, kann einen stehenden
+  Lichtbogen bilden. DC-Steckverbinder nur **lastfrei** trennen – erst den Wechselrichter abschalten bzw. den DC-Freischalter
+  öffnen.
+- **Steckverbinder** nur vom selben Hersteller und Typ kombinieren („Kreuzstecken“ verschiedener Fabrikate ist eine häufige
+  Brandursache) und mit dem passenden Werkzeug crimpen.
+- **Fehlerströme** gegen Erde und Isolationsfehler auf der DC-Seite überwacht der Wechselrichter (Isolationsmessung vor dem
+  Zuschalten, Fehlerstromüberwachung). Ob zusätzlich ein RCD Typ A genügt oder Typ B nötig ist, sagt der Hersteller des
+  Wechselrichters.
+- **Absturz** und **Dacharbeiten**: Arbeitsschutz für Arbeiten auf dem Dach ist oft die größere Gefahr als der Strom.
+
+## Errichten \{#errichten}
+
+Maßgeblich sind **DIN VDE 0100-712** (PV-Stromversorgungssysteme), die **VDE-AR-N 4105** (Erzeugungsanlagen am
+Niederspannungsnetz) und die TAB des Netzbetreibers.
+
+- **Leitungen** auf der DC-Seite: spezielle Solarleitungen (UV- und witterungsbeständig, doppelt isoliert), Plus und Minus
+  **eng beieinander** führen – große Leiterschleifen fangen bei Blitzeinschlägen hohe Spannungen ein.
+- **DC-Freischalter** zum lastfreien Trennen der Strings vom Wechselrichter, meist im Wechselrichter integriert.
+- **AC-Seite:** eigener Stromkreis vom Wechselrichter zur Verteilung mit eigenem Schutzorgan; keine Verbraucher dazwischen.
+- **Überspannungsschutz** auf der AC- und der DC-Seite nach Risikobewertung, bei äußerem Blitzschutz mit Trennungsabstand
+  bzw. Blitzschutz-Potentialausgleich.
+- **Kennzeichnung:** Hinweisschild am Hausanschluss bzw. Zählerplatz und an der Verteilung, dass eine PV-Anlage einspeist
+  (für Feuerwehr und spätere Arbeiten), Stromlaufplan und Lageplan der DC-Leitungen.
+
+### Netzanschluss \{#netzanschluss}
+
+| Thema | Inhalt |
+|---|---|
+| **NA-Schutz** | Netz- und Anlagenschutz: trennt die Anlage bei Spannungs- oder Frequenzabweichung vom Netz. Bis 30 kVA meist im Wechselrichter integriert, darüber als **zentraler NA-Schutz** mit Kuppelschalter. |
+| **Schieflast** | Einphasig angeschlossene Erzeuger höchstens **4,6 kVA** je Außenleiter – größere Anlagen speisen dreiphasig ein. |
+| **Blindleistung** | Der Netzbetreiber kann Blindleistungsfahrweisen vorgeben (z. B. cos φ(P)) zur Spannungshaltung. |
+| **Einspeisebegrenzung** | Je nach Anschlusssituation und Vorgaben kann die Einspeiseleistung begrenzt bzw. steuerbar sein. |
+
+## Anmeldung \{#anmeldung}
+
+- **Netzbetreiber:** Anmeldung vor Inbetriebnahme über den eingetragenen Installateur, mit Datenblättern, Einheiten- und
+  Anlagenzertifikaten nach VDE-AR-N 4105; ein Zweirichtungszähler bzw. intelligentes Messsystem wird gesetzt.
+- **Marktstammdatenregister** der Bundesnetzagentur: Registrierung jeder Anlage und jedes Speichers durch den Betreiber.
+- **Steckersolargeräte** („Balkonkraftwerke“): Seit dem Solarpaket I gelten vereinfachte Regeln – Wechselrichterleistung bis
+  **800 VA**, Modulleistung bis 2000 Wp, Registrierung nur im Marktstammdatenregister. Die Produktnorm für Geräte mit
+  Schutzkontaktstecker ist in Arbeit; empfohlen bleibt ein eigener Stromkreis bzw. eine spezielle Einspeisesteckdose.
+  Vor dem Anschluss an Altanlagen (Zweidraht, Nullung) die Installation prüfen.
+
+## Batteriespeicher \{#speicher}
+
+| Kopplung | Aufbau | Stärke |
+|---|---|---|
+| **DC-gekoppelt** | Speicher am Hybrid-Wechselrichter, lädt direkt aus dem PV-Generator | weniger Umwandlungsverluste, kompakt – gut für Neuanlagen |
+| **AC-gekoppelt** | eigener Batteriewechselrichter am Hausnetz | unabhängig vom PV-Wechselrichter – gut zum Nachrüsten |
+
+- Lithium-Eisenphosphat (LFP) hat sich für Heimspeicher durchgesetzt: thermisch stabil, viele Ladezyklen.
+- Aufstellort nach Herstellerangabe: Temperaturbereich, Abstand zu brennbaren Stoffen, nicht in Fluchtwegen. Hinweise zur
+  Sicherheit von Heimspeichern gibt die **VDE-AR-E 2510-2**.
+- Speicher werden ebenfalls angemeldet und im Marktstammdatenregister registriert.
+
+### Notstrom und Ersatzstrom \{#ersatzstrom}
+
+Fällt das Netz aus, schaltet der Wechselrichter aus Sicherheitsgründen ab – auch bei Sonne. Strom gibt es nur mit einer
+**Ersatzstromfunktion**:
+
+- **Notstromsteckdose:** eine einzelne Steckdose am Wechselrichter – einfach, aber begrenzt.
+- **Ersatzstromversorgung des Hauses:** Eine **Umschalteinrichtung** trennt das Haus **allpolig, auch den Neutralleiter**,
+  vom Netz und baut ein Inselnetz auf. Rückspeisung ins öffentliche Netz muss ausgeschlossen sein – dort arbeiten
+  Monteure, die die Leitung für spannungsfrei halten.
+- Im Inselnetz muss die **Schutzmaßnahme** weiter funktionieren: Der Wechselrichter liefert nur begrenzten Kurzschlussstrom,
+  LS-Schalter lösen dann oft nicht aus. Das Konzept braucht eine eigene Erdung bzw. N-PE-Verbindung im Inselbetrieb und
+  RCDs – nach Herstellervorgabe und DIN VDE 0100-551.
+
+## Eigenverbrauch und Autarkie \{#eigenverbrauch}
+
+PV-Strom ist am wertvollsten, wenn er im Haus bleibt: Er spart den Bezugspreis, während die Einspeisevergütung nur wenige Cent
+bringt. Typische Werte ohne Speicher: **20–30 % Eigenverbrauch**. Mit Speicher, Wärmepumpe und E-Auto, das mit Überschuss
+lädt, steigt er deutlich.
+
+### Selbst ausprobieren \{#energiefluss}
+
+Stell Anlagengröße, Jahreszeit, Speicher und E-Auto ein und beobachte, wann eingespeist und wann bezogen wird. Vergleiche
+das Sofortladen am Abend mit dem Laden aus PV-Überschuss.
+
+<EnergieflussSim />
+
+Die Simulation ist ein Modell mit idealisierten Kurven – für eine echte Auslegung braucht man Lastgänge und Wetterdaten
+des Standorts.
+
+## Prüfen und Inbetriebnahme \{#pruefen}
+
+Die Prüfung der AC-Seite folgt DIN VDE 0100-600 wie jeder andere Stromkreis. Für die DC-Seite beschreibt
+**DIN EN 62446-1** die Prüfungen und die Dokumentation:
+
+1. **Besichtigen:** Module, Befestigung, Steckverbinder, Leitungsführung, Kennzeichnung.
+2. **Durchgängigkeit** der Schutz- und Potentialausgleichsleiter.
+3. **Polarität** jedes Strings – vor dem Zuschalten des Wechselrichters!
+4. **Leerlaufspannung** U<sub>oc</sub> je String messen und mit dem erwarteten Wert vergleichen (Modulzahl × U<sub>oc</sub> des
+   Moduls, temperaturkorrigiert) – ein fehlendes oder verpoltes Modul fällt sofort auf.
+5. **Kurzschlussstrom** bzw. Betriebsstrom je String (mit geeignetem Messgerät oder Zange).
+6. **Isolationswiderstand** der DC-Seite mit einem für PV geeigneten Messgerät.
+7. **Funktionsprüfung** von Wechselrichter, NA-Schutz und Freischalter; Dokumentation an den Betreiber.
+
+Weitergehend: **Kennlinienmessung** (I-U-Kennlinie) und **Thermografie** finden defekte Zellen, Bypassdioden und
+Verschattungen.
+
+## Typische Fehler \{#typische-fehler}
+
+- DC-Stecker unter Last ziehen – Lichtbogen.
+- Steckverbinder verschiedener Hersteller kombinieren.
+- Strings nur bei Sommertemperaturen ausgelegt – im Winter wird die Eingangsspannung des Wechselrichters überschritten.
+- Plus- und Minusleitung getrennt über das Dach geführt (große Schleife).
+- „Notstrom“ versprochen, aber nur eine Steckdose oder keine allpolige Netztrennung geplant.
+- Einphasigen Wechselrichter über 4,6 kVA geplant.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Module in Strings, Wechselrichter mit MPP-Tracker und NA-Schutz, eigener AC-Stromkreis, Zweirichtungszähler.
+- DC-Seite: lässt sich nicht abschalten, Lichtbogengefahr – nur lastfrei trennen, Stecker nicht mischen.
+- DIN VDE 0100-712, VDE-AR-N 4105 (NA-Schutz, Schieflast 4,6 kVA), Anmeldung beim Netzbetreiber und im Marktstammdatenregister.
+- Speicher AC- oder DC-gekoppelt; Ersatzstrom nur mit allpoliger Netztrennung und funktionierender Schutzmaßnahme im Inselnetz.
+- Prüfung der DC-Seite nach DIN EN 62446-1: Polarität, Leerlaufspannung, Strom, Isolation.
+
+<Quiz fragen={fragen} titel="Quiz: Photovoltaik und Batteriespeicher" />

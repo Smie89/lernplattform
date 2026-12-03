@@ -1,0 +1,150 @@
+---
+title: Speicherprogrammierbare Steuerungen (SPS)
+description: SPS-Grundlagen für Elektriker – Aufbau, zyklische Programmbearbeitung mit Prozessabbild, digitale und analoge Ein- und Ausgänge, 24 V DC, 4–20 mA mit Live Zero, Programmiersprachen nach IEC 61131-3 (KOP, FUP, ST, AS), Selbsthaltung mit Simulation, Öffner-Prinzip und Drahtbruchsicherheit, Unterschied zwischen Stop und NOT-HALT, Sicherheitstechnik nach EN ISO 13849 und EN 60204-1, Inbetriebnahme und Fehlersuche.
+tags: [elektrotechnik, sps, automatisierung, iec-61131, sicherheitstechnik]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './05-sps.fragen.yaml';
+import {SpsSelbsthaltung} from '@site/src/components/Elektro/Simulationen';
+
+# Speicherprogrammierbare Steuerungen (SPS)
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- erklären, wie eine **SPS zyklisch** arbeitet und was das **Prozessabbild** ist,
+- **digitale und analoge** Signale richtig anschließen,
+- eine **Selbsthaltung** in KOP und ST lesen und das **Öffner-Prinzip** begründen,
+- **Stop** und **NOT-HALT** sauber unterscheiden und eine SPS-Anlage in Betrieb nehmen.
+:::
+
+## Von der Schützsteuerung zur SPS \{#idee}
+
+Früher bestand eine Steuerung aus **Schützen, Relais und Zeitrelais**, verdrahtet nach Stromlaufplan. Jede Änderung hieß:
+umverdrahten. Eine **SPS** (speicherprogrammierbare Steuerung) ersetzt diese Logik durch ein **Programm**:
+
+- **Eingänge** lesen Taster, Endschalter, Sensoren.
+- Das **Programm** verknüpft die Signale.
+- **Ausgänge** schalten Schütze, Ventile, Meldeleuchten.
+
+Die Verdrahtung bleibt einfach – jeder Geber auf einen Eingang, jeder Aktor auf einen Ausgang. Die Logik steckt in der
+Software und lässt sich ändern, testen und kopieren.
+
+## Zyklische Programmbearbeitung \{#zyklus}
+
+Eine SPS arbeitet in einer Endlosschleife, dem **Zyklus**:
+
+```mermaid
+flowchart TB
+  A[Eingänge lesen ins Prozessabbild der Eingänge] --> B[Programm abarbeiten]
+  B --> C[Prozessabbild der Ausgänge an die Ausgänge schreiben]
+  C --> D[Kommunikation, Selbsttest]
+  D --> A
+```
+
+- Das **Prozessabbild** ist eine Momentaufnahme: Während das Programm läuft, ändern sich die gelesenen Eingangswerte nicht.
+  So rechnet das Programm innerhalb eines Zyklus mit einem einheitlichen Zustand.
+- Die **Zykluszeit** liegt typischerweise bei wenigen Millisekunden. Ein Signal, das kürzer ist als ein Zyklus, kann die
+  SPS übersehen – dafür gibt es **Alarmeingänge** oder schnelle Zähler.
+- Eine **Zykluszeitüberwachung** (Watchdog) stoppt die SPS, wenn ein Zyklus zu lange dauert, z. B. bei einer Endlosschleife.
+
+## Ein- und Ausgänge anschließen \{#ein-ausgaenge}
+
+| Signal | Typisch | Hinweis |
+|---|---|---|
+| **Digitaler Eingang** | **24 V DC**, „1" ab etwa 15 V | Taster, Endschalter, Näherungsschalter (PNP = plusschaltend in Europa üblich) |
+| **Digitaler Ausgang** | 24 V DC Transistor, ca. 0,5 A, oder Relaisausgang | Schützspulen mit **Freilaufdiode** bzw. Löschglied beschalten |
+| **Analoger Eingang** | **4–20 mA** oder 0–10 V | Druck, Temperatur, Füllstand |
+| **Analoger Ausgang** | 4–20 mA oder 0–10 V | Frequenzumrichter-Sollwert, Stellventil |
+
+**4–20 mA mit „Live Zero":** 0 % des Messbereichs entsprechen 4 mA, nicht 0 mA. Fließt **0 mA**, weiß die SPS: Das ist kein
+Messwert, sondern ein **Drahtbruch**. Stromsignale sind außerdem unempfindlich gegen Leitungswiderstand und Störungen.
+
+$$
+\text{Messwert} = \text{Anfang} + \frac{I - 4\,\text{mA}}{16\,\text{mA}} \cdot (\text{Ende} - \text{Anfang})
+$$
+
+Beispiel: Drucksensor 0–10 bar, gemessen 12 mA → 0 + (8 / 16) · 10 bar = **5 bar**.
+
+Die **24-V-Versorgung** wird als **PELV** ausgeführt (der Minuspol ist geerdet bzw. mit dem Schutzleiter verbunden), damit ein
+Erdschluss nicht unbemerkt einen Ausgang ansteuern kann. Steuerleitungen werden getrennt von Leistungsleitungen geführt
+(EMV), Analogleitungen geschirmt.
+
+## Programmiersprachen nach IEC 61131-3 \{#sprachen}
+
+| Sprache | Darstellung | Typisch für |
+|---|---|---|
+| **KOP** – Kontaktplan | Strompfade mit Kontakten und Spulen, wie ein gedrehter Stromlaufplan | Elektriker, Verknüpfungen |
+| **FUP** – Funktionsplan | Logikbausteine (UND, ODER, Zeitglieder) als Kästchen | Verknüpfungen, Übersicht |
+| **ST** – Strukturierter Text | Programmiersprache ähnlich Pascal | Berechnungen, Schleifen, Datenverarbeitung |
+| **AS** – Ablaufsprache | Schritte und Übergänge (Schrittkette) | Abläufe: Füllen → Heizen → Rühren → Leeren |
+
+Die frühere **Anweisungsliste (AWL/IL)** gilt in der aktuellen Norm als veraltet.
+
+## Selbsthaltung \{#selbsthaltung}
+
+Die Selbsthaltung ist das „Hallo Welt" der Steuerungstechnik: Ein kurzer Druck auf **Start** schaltet den Motor ein, und
+er bleibt an, bis **Stop** gedrückt wird oder der **Motorschutz** auslöst.
+
+```text
+Motor := (Start ODER Motor) UND Stop_nicht_gedrückt UND Motorschutz_nicht_ausgelöst
+```
+
+Der Trick: Der Ausgang **K1** wird parallel zum Start-Taster selbst abgefragt – sobald er einmal an ist, hält er sich.
+
+### Öffner-Prinzip und Drahtbruchsicherheit \{#oeffner-prinzip}
+
+Stop-Taster, Endschalter für Halt und Motorschutzkontakte werden als **Öffner** angeschlossen:
+
+- Im Normalzustand liegt am Eingang **1** (Strom fließt).
+- Wird Stop gedrückt **oder bricht der Draht**, fällt der Eingang auf **0** – die SPS schaltet ab.
+- Mit einem **Schließer** wäre ein Drahtbruch unsichtbar: Der Stop-Taster würde einfach nicht mehr wirken.
+
+:::tip[Klassische Prüfungsfalle]
+Ein in Hardware als **Öffner** angeschlossener Stop-Taster wird im KOP mit einem **Schließer-Symbol** (abfragen auf 1)
+programmiert. Das Symbol im Programm fragt den **Signalzustand** ab, nicht die Bauform des Tasters.
+:::
+
+### Selbst ausprobieren \{#simulation}
+
+Drück kurz auf Start, dann auf Stop. Schalte danach den **Drahtbruch** ein – einmal mit Öffner, einmal mit Schließer.
+
+<SpsSelbsthaltung />
+
+## Stop ist nicht NOT-HALT \{#not-halt}
+
+Ein normaler Stop-Taster wirkt über das **Standard-Programm**. Fällt die SPS aus oder hängt das Programm, kann ein Ausgang
+eingeschaltet bleiben. Für Funktionen, die Menschen schützen, reicht das nicht:
+
+- **NOT-HALT** (Not-Halt-Taster nach EN ISO 13850) wird über ein **Sicherheitsrelais** oder eine **Sicherheits-SPS**
+  ausgewertet – zweikanalig, mit Querschlusserkennung, unabhängig vom Standardprogramm.
+- **Stoppkategorien nach EN 60204-1:**
+  - **0** – sofortiges Abschalten der Energie (ungesteuertes Stillsetzen),
+  - **1** – gesteuertes Stillsetzen, danach Energie weg (z. B. Bremsen über den Umrichter, dann Freischalten),
+  - **2** – gesteuertes Stillsetzen, Energie bleibt (nicht für NOT-HALT zulässig).
+- Wie zuverlässig eine Sicherheitsfunktion sein muss, ergibt sich aus der **Risikobeurteilung** und wird als
+  **Performance Level (PL a–e)** nach **EN ISO 13849** angegeben.
+- Nach dem Entriegeln des NOT-HALT darf die Maschine **nicht von selbst anlaufen** – es braucht einen bewussten Startbefehl.
+
+## Inbetriebnahme und Fehlersuche \{#inbetriebnahme}
+
+1. **Verdrahtung prüfen** ohne Programm: jeden Eingang betätigen und in der Online-Ansicht kontrollieren („Signaltest").
+2. **Ausgänge einzeln** forcen bzw. steuern – mit Vorsicht, nur wenn die Mechanik das gefahrlos erlaubt.
+3. **Programm** laden, Sicherheitsfunktionen zuerst testen und dokumentieren (Validierung).
+4. **Simulation und Abnahme:** Vorab im Büro mit Simulation testen (virtuelle Inbetriebnahme), dann Werksabnahme (**FAT**)
+   beim Hersteller und Abnahme vor Ort (**SAT**).
+5. Bei Fehlern: **Online beobachten** (Status der Kontakte im KOP), Diagnosepuffer lesen, LED-Anzeigen der Baugruppen
+   prüfen. Häufig: fehlende 24 V an einer Baugruppe, Sensor-Polarität PNP/NPN vertauscht, Schirm falsch aufgelegt.
+
+Das Testen von SPS-Programmen folgt denselben Ideen wie in der Softwareentwicklung – Testfälle, Grenzwerte, Regression.
+Siehe [Testautomation](../../02-testautomation/00-ueberblick.md).
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Eine SPS liest Eingänge ins Prozessabbild, rechnet das Programm, schreibt die Ausgänge – zyklisch.
+- Digitale Signale meist 24 V DC, analoge 4–20 mA mit Live Zero zur Drahtbrucherkennung.
+- IEC 61131-3: KOP, FUP, ST, AS; AWL ist veraltet.
+- Stop- und Halt-Geber als Öffner anschließen: drahtbruchsicher.
+- NOT-HALT gehört in eine Sicherheitsschaltung; Stoppkategorien nach EN 60204-1, PL nach EN ISO 13849.
+
+<Quiz fragen={fragen} titel="Quiz: SPS" />
