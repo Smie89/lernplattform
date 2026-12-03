@@ -1,0 +1,153 @@
+---
+title: Zentrale Logs
+description: Logs aus vielen Diensten zentral sammeln – Log-Pipeline mit Agenten, Loki und Elasticsearch/OpenSearch im Vergleich, Labels und Kardinalität, LogQL-Abfragen, Log-Level und Sampling, Aufbewahrung und Kosten, personenbezogene Daten, Logs in Testläufen auswerten.
+tags: [observability, logs, loki, elasticsearch, logql]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './04-zentrale-logs.fragen.yaml';
+
+# Zentrale Logs
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- den Weg eines Logs vom Container bis zur Suchoberfläche beschreiben,
+- **Loki** und **Elasticsearch/OpenSearch** einordnen,
+- Logs mit **LogQL** gezielt durchsuchen und auswerten,
+- **Log-Level, Aufbewahrung und Kosten** bewusst planen,
+- zentrale Logs im **Test** nutzen – und auf Datenschutz prüfen.
+:::
+
+[Strukturierte Logs](./01-observability-grundlagen.mdx#logs) sind die Grundlage. Bei zwanzig Diensten mit je drei Pods
+hilft `kubectl logs` aber nicht mehr: Man braucht **einen Ort**, an dem alle Logs ankommen und durchsuchbar sind.
+
+## Die Log-Pipeline \{#pipeline}
+
+```mermaid
+flowchart TB
+  A["Anwendung schreibt JSON auf stdout"] --> B["Container-Laufzeit speichert die Ausgabe auf dem Knoten"]
+  B --> C["Agent pro Knoten liest, ergänzt Metadaten (Pod, Namespace)"]
+  C --> D["Verarbeitung: filtern, maskieren, Felder extrahieren"]
+  D --> E["Speicher: Loki oder Elasticsearch/OpenSearch"]
+  E --> F["Abfrage und Dashboards: Grafana oder Kibana/OpenSearch Dashboards"]
+```
+
+| Baustein | Beispiele |
+|---|---|
+| Agent / Sammler | Grafana Alloy, Fluent Bit, Vector, OpenTelemetry Collector |
+| Speicher | Grafana Loki, Elasticsearch, OpenSearch, Cloud-Dienste (CloudWatch Logs, Azure Monitor Logs) |
+| Oberfläche | Grafana, Kibana, OpenSearch Dashboards |
+
+Grundregel für Container: Die Anwendung schreibt nach **stdout/stderr**, nicht in Dateien. Sammeln, Weiterleiten und
+Aufbewahren ist Aufgabe der Plattform.
+
+## Loki oder Elasticsearch? \{#loki-elastic}
+
+| | Loki | Elasticsearch / OpenSearch |
+|---|---|---|
+| Index | nur **Labels** (z. B. `app`, `namespace`), Inhalt wird beim Abfragen durchsucht | **Volltextindex** über alle Felder |
+| Speicherbedarf und Kosten | gering, Objektspeicher | deutlich höher |
+| Suche nach beliebigem Text über lange Zeiträume | langsamer | schnell |
+| Abfragesprache | LogQL (ähnlich PromQL) | KQL / Lucene, Query DSL |
+| passt gut zu | Prometheus und Grafana | Security-Analysen, Volltextsuche, SIEM |
+
+Für Betrieb und Fehlersuche reicht Loki meist; für Sicherheitsanalysen über Monate ist ein Volltextindex im Vorteil
+(siehe [Erkennung und Incident Response](../07-cybersecurity/06-erkennung-incident-response.mdx)).
+
+## Labels und Kardinalität \{#kardinalitaet}
+
+Loki speichert Logs in **Streams** – einer je Kombination von Labels. Gute Labels haben **wenige** verschiedene Werte:
+
+| gutes Label | schlechtes Label |
+|---|---|
+| `app="mini-shop"` | `kunde_id="48213"` |
+| `namespace="test"` | `trace_id="7107af57…"` |
+| `level="error"` | `pfad="/bestellung/9912"` |
+
+Hochkardinale Werte wie Kunden- oder Trace-IDs gehören **in den Log-Inhalt**, nicht in die Labels – sonst entstehen
+Millionen winziger Streams, und Loki wird langsam und teuer. Dasselbe Prinzip gilt für Metrik-Labels in Prometheus.
+
+## Abfragen mit LogQL \{#logql}
+
+Eine Abfrage beginnt mit einem **Stream-Selektor** und filtert dann den Inhalt:
+
+```text
+{namespace="test", app="mini-shop"} |= "Zahlung"                      # Zeilen, die "Zahlung" enthalten
+{app="mini-shop"} | json | LogLevel="Error"                           # JSON zerlegen, nach Feld filtern
+{app="mini-shop"} | json | State_WarenkorbId="f2c00dd2-…"             # alles zu einem Warenkorb
+{app="mini-shop"} |= "7107af57eccfa6067a2fe36ef9331608"               # alles zu einem Trace
+```
+
+Aus Logs lassen sich auch **Zahlen** machen:
+
+```text
+# Fehlerzeilen pro Minute je App
+sum by (app) (count_over_time({namespace="test"} | json | LogLevel="Error" [1m]))
+```
+
+:::tip[Vom Trace zum Log und zurück]
+Steht die **Trace-ID** in jedem Log, springt man in Grafana mit einem Klick vom langsamen Trace in Jaeger zu genau den
+Logzeilen dieser Anfrage – über alle Dienste hinweg. Das ist der größte Gewinn zentraler Logs.
+:::
+
+## Log-Level, Menge und Aufbewahrung \{#menge}
+
+Logs sind oft der **größte Kostenblock** der Observability. Stellschrauben:
+
+| Stellschraube | Beispiel |
+|---|---|
+| **Log-Level je Umgebung** | Produktion `Information`, Test `Debug` – Level zur Laufzeit umschaltbar machen |
+| **Rauschen vermeiden** | keine Zeile pro Health-Check, keine kompletten Anfragen |
+| **Sampling** | erfolgreiche Anfragen nur zu 10 % loggen, Fehler immer |
+| **Aufbewahrung** je Art | Betrieb 14–30 Tage, Sicherheitsrelevantes länger (gesetzliche oder vertragliche Fristen) |
+| **Speicherklassen** | ältere Logs in günstigen Objektspeicher |
+
+## Datenschutz \{#datenschutz}
+
+Logs landen in vielen Händen und Systemen. Deshalb gilt auch hier **Datenminimierung**:
+
+- keine Passwörter, Tokens, Kartennummern, Gesundheitsdaten
+- E-Mail-Adressen, Namen, IP-Adressen nur, wenn nötig – sonst maskieren oder pseudonymisieren
+- **Maskieren in der Pipeline** als zweites Netz (z. B. Regeln im Collector), die Anwendung bleibt erste Verantwortung
+- Aufbewahrung begrenzen und dokumentieren
+
+Wie man das automatisiert prüft, zeigt [Datenschutz testen](./03-observability-und-testen.mdx#datenschutz).
+
+## Zentrale Logs im Test nutzen \{#testen}
+
+| Einsatz | Wie |
+|---|---|
+| **Fehlschlag analysieren** | Test schreibt seine Trace- oder Korrelations-ID ins Testprotokoll; Link direkt zur Log-Abfrage |
+| **Unerwartete Fehler** | Nach dem Testlauf: Gab es Logzeilen mit Level `Error`, die kein Test erwartet hat? |
+| **Datenschutz** | Testdaten mit markanten Werten (`Testkunde-Erika-Musterfrau`) einspielen, danach in Logs danach suchen – Treffer = Befund |
+| **Lasttest** | Fehlerzeilen pro Minute parallel zur Last als Grafik |
+| **Log-Format** | Pflichtfelder (Zeitstempel, Level, Trace-ID, Dienst) per Test prüfen |
+
+```python
+def test_keine_unerwarteten_fehler_im_testlauf(loki, testlauf):
+    abfrage = '{namespace="test", app="mini-shop"} | json | LogLevel="Error"'
+    zeilen = loki.query_range(abfrage, start=testlauf.start, ende=testlauf.ende)
+    erwartet = [z for z in zeilen if "Zahlung abgelehnt" in z]   # gewollter Negativtest
+    assert len(zeilen) == len(erwartet), "\n".join(zeilen)
+```
+
+Achtung: Logs kommen mit **Verzögerung** an (Sammeln, Bündeln, Indexieren). Tests müssen auf die erwarteten Zeilen
+**warten** statt sofort zu suchen ([Warten statt schlafen](./03-observability-und-testen.mdx#warten)).
+
+## Typische Fehler \{#typische-fehler}
+
+- Logs in Dateien im Container statt nach stdout.
+- Kunden- oder Trace-IDs als Labels – Kardinalitätsexplosion.
+- Alles auf `Debug` in Produktion, ohne Aufbewahrungsgrenze.
+- Personenbezogene Daten ungefiltert in zentralen Logs.
+- Tests suchen sofort nach Logzeilen und werden flaky.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Pipeline: **stdout → Agent → Verarbeitung → Speicher → Abfrage**.
+- **Loki** indiziert nur Labels und ist günstig, **Elasticsearch/OpenSearch** indiziert Volltext.
+- Labels mit **wenigen Werten**; IDs gehören in den Inhalt.
+- **LogQL** filtert Streams und macht aus Logs Zahlen; die **Trace-ID** verbindet Logs und Traces.
+- Menge und Aufbewahrung planen, **Datenschutz** prüfen, im Test auf Logs **warten**.
+
+<Quiz fragen={fragen} titel="Quiz: Zentrale Logs" />

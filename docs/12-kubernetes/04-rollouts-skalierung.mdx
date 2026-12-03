@@ -1,0 +1,225 @@
+---
+title: Rollouts, Skalierung und Scheduling
+description: Wie der Deployment-Controller Pods ersetzt (maxSurge, maxUnavailable, Recreate), Rollout-Simulation zum Ausprobieren, Canary und Blue-Green, Scheduler mit Requests, Affinität, Taints und Tolerations, Horizontal Pod Autoscaler und PodDisruptionBudget – und was man davon testet.
+tags: [kubernetes, deployment, rolling-update, skalierung, hpa]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import RolloutSimulator from '@site/src/components/Simulation/RolloutSimulator';
+import fragen from './04-rollouts-skalierung.fragen.yaml';
+
+# Rollouts, Skalierung und Scheduling
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- erklären, wie **maxSurge** und **maxUnavailable** einen Rolling Update steuern,
+- vorhersagen, wann ein Rollout **hängen bleibt** und was dann zu tun ist,
+- **Canary**- und **Blue-Green**-Deployments vom Rolling Update unterscheiden,
+- beschreiben, wie der **Scheduler** einen Knoten für einen Pod auswählt,
+- den **Horizontal Pod Autoscaler** und **PodDisruptionBudgets** einsetzen – und testen.
+:::
+
+[Lektion 2](./02-konfiguration-betrieb.mdx#rolling-update) hat gezeigt, **dass** ein Deployment Pods schrittweise
+ersetzt. Hier geht es darum, **wie** der Controller dabei entscheidet – denn genau dort entstehen Ausfälle und hängende
+Deployments.
+
+## Der Deployment-Controller \{#controller}
+
+Ein Deployment verwaltet für jede Version ein eigenes **ReplicaSet**. Beim Update skaliert der Controller das neue
+ReplicaSet hoch und das alte herunter – in Schritten, begrenzt durch zwei Werte:
+
+| Einstellung | Bedeutung | Standard |
+|---|---|---|
+| `maxSurge` | so viele Pods dürfen **zusätzlich** zur gewünschten Anzahl existieren | 25 % |
+| `maxUnavailable` | so viele Pods dürfen **unter** der gewünschten Anzahl bereit sein | 25 % |
+
+Prozentwerte werden gerundet: `maxSurge` **auf**, `maxUnavailable` **ab**. Bei 4 Replikas und den Standardwerten heißt
+das: höchstens 5 Pods, mindestens 3 bereit. Beide Werte gleichzeitig 0 lehnt Kubernetes ab – der Rollout käme nie voran.
+
+Jeden Takt wiederholt der Controller:
+
+```mermaid
+flowchart TB
+  A["Readiness der neuen Pods auswerten"] --> B["neue Pods anlegen, solange gesamt kleiner als Replikas + maxSurge"]
+  B --> C["alte Pods beenden, solange mindestens Replikas − maxUnavailable bereit bleiben"]
+  C --> D{"alle Pods neu und bereit?"}
+  D -->|nein| A
+  D -->|ja| E["Rollout fertig"]
+```
+
+Entscheidend: Ein neuer Pod zählt erst als verfügbar, wenn seine **Readiness-Probe** grün ist. Ohne Probe gilt er sofort
+als bereit – auch wenn die Anwendung noch hochfährt.
+
+## Selbst ausprobieren \{#rollout-simulator}
+
+<RolloutSimulator />
+
+Aufgaben:
+
+1. Standard: `maxSurge 1`, `maxUnavailable 0`. Wie viele Pods sind höchstens gleichzeitig da, wie viele mindestens bereit?
+2. Stelle `maxSurge 0`, `maxUnavailable 1` ein. Was ändert sich – und wann ist das sinnvoll? (Tipp: knappe Knoten)
+3. `maxSurge 4`: Wie viele Takte spart das, und was kostet es?
+4. Schalte **v2 ist defekt** ein. Was passiert mit der Verfügbarkeit? Rolle danach mit `rollout undo` zurück.
+5. Wähle **knappe Knoten** (6 Plätze) mit 6 Replikas, `maxSurge 1`, `maxUnavailable 0`. Warum hängt der Rollout?
+6. Probiere **Recreate**. Wofür kann das trotzdem die richtige Wahl sein?
+
+## Wenn der Rollout hängt \{#haengt}
+
+Ein Rollout bleibt stehen, wenn keine Regel einen nächsten Schritt erlaubt. Nach `progressDeadlineSeconds` (Standard
+600 s) setzt das Deployment die Bedingung `Progressing=False` mit Grund **ProgressDeadlineExceeded**. Kubernetes rollt
+**nicht** automatisch zurück – die alten Pods laufen einfach weiter.
+
+| Ursache | Erkennen | Abhilfe |
+|---|---|---|
+| neue Pods werden nie bereit | `0/1 READY`, Events: *Readiness probe failed* | Fehler beheben oder `kubectl rollout undo` |
+| neue Pods bleiben `Pending` | Events: *0/3 nodes are available: insufficient cpu* | Kapazität schaffen, Requests prüfen oder `maxUnavailable ≥ 1` |
+| Image nicht ladbar | `ImagePullBackOff` | Tag und Registry prüfen |
+
+```bash
+kubectl rollout status deployment/mini-shop --timeout=120s   # Exit-Code ≠ 0, wenn es nicht klappt
+kubectl get deployment mini-shop -o jsonpath='{.status.conditions[?(@.type=="Progressing")].reason}'
+kubectl rollout undo deployment/mini-shop
+```
+
+:::tip[In der Pipeline: rollout status statt sleep]
+`kubectl rollout status --timeout` wartet genau so lange wie nötig und schlägt fehl, wenn der Rollout hängt. Ein
+`sleep 60` vor den Tests ist entweder zu kurz oder Verschwendung.
+:::
+
+## Andere Strategien \{#strategien}
+
+| Strategie | Ablauf | Vorteil | Nachteil |
+|---|---|---|---|
+| **Recreate** | alle alten Pods beenden, dann neue starten | nie zwei Versionen gleichzeitig (z. B. bei inkompatiblem Schema) | **Ausfallzeit** |
+| **RollingUpdate** | schrittweise ersetzen | kein Ausfall | kurzzeitig laufen **beide Versionen** – Datenbank und API müssen kompatibel sein ([Expand-Contract](../08-datenbanken/07-migrationen-testdaten.mdx#expand-contract)) |
+| **Blue-Green** | neue Version komplett daneben starten, dann Service-Selektor umschalten | sofortiges Umschalten und Zurückschalten | doppelte Ressourcen |
+| **Canary** | kleiner Teil des Verkehrs (z. B. 5 %) auf die neue Version, Metriken beobachten, dann ausweiten | Fehler treffen nur wenige Nutzer | braucht Verkehrssteuerung und gute Metriken |
+
+Blue-Green und Canary sind keine eingebauten Strategien des Deployments. Man baut sie mit zwei Deployments und Labels
+oder nutzt Werkzeuge wie **Argo Rollouts** oder **Flagger**, die anhand von Metriken automatisch weiterschalten oder
+zurückrollen ([Observability](../13-observability/00-ueberblick.md)).
+
+## Der Scheduler \{#scheduler}
+
+Neue Pods landen zuerst ohne Knoten. Der **Scheduler** wählt in zwei Phasen einen aus:
+
+1. **Filtern:** Welche Knoten kommen infrage? Genug freie **Requests** (CPU, Speicher)? Passende Labels? Taints toleriert?
+2. **Bewerten:** Unter den passenden Knoten den besten wählen, z. B. gleichmäßige Verteilung.
+
+Findet er keinen Knoten, bleibt der Pod **Pending**, und die Events nennen den Grund.
+
+| Mittel | Wirkung | Beispiel |
+|---|---|---|
+| `nodeSelector` | nur Knoten mit diesem Label | `disktype: ssd` |
+| **Node-Affinität** | wie nodeSelector, aber mit „bevorzugt“ und Ausdrücken | lieber Zone A, notfalls B |
+| **Pod-Anti-Affinität** | nicht neben bestimmten anderen Pods | Replikas auf verschiedene Knoten |
+| `topologySpreadConstraints` | gleichmäßig über Zonen oder Knoten verteilen | max. 1 Pod Unterschied je Zone |
+| **Taint** auf dem Knoten + **Toleration** im Pod | Knoten weist Pods ab, die den Taint nicht tolerieren | GPU-Knoten nur für ML-Jobs |
+
+```yaml
+spec:
+  topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: DoNotSchedule
+      labelSelector:
+        matchLabels:
+          app: mini-shop
+```
+
+Ohne Verteilungsregel können alle Replikas auf **demselben** Knoten landen – fällt er aus, ist die Anwendung trotz
+dreier Replikas weg.
+
+## Horizontal Pod Autoscaler \{#hpa}
+
+Der **HPA** passt die Zahl der Replikas an die Last an:
+
+```yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: mini-shop
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: mini-shop
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+```
+
+Die Formel dahinter:
+
+$$
+\text{gewünschte Replikas} = \left\lceil \text{aktuelle Replikas} \cdot \frac{\text{aktueller Wert}}{\text{Zielwert}} \right\rceil
+$$
+
+Bei 3 Pods mit 140 % CPU-Auslastung (gemessen an den Requests) und Ziel 70 %: 3 · 140 ÷ 70 = 6 Replikas.
+
+Wichtig:
+
+- Die Auslastung bezieht sich auf die **Requests** – ohne Requests kann der HPA nicht rechnen.
+- Er braucht den **metrics-server** im Cluster.
+- Hochskalieren geht schnell, **Herunterskalieren** wartet standardmäßig 5 Minuten (Stabilisierungsfenster), damit die
+  Zahl nicht ständig springt.
+- Neue Pods helfen erst, wenn sie **bereit** sind. Langsamer Start + Lastspitze = Fehler trotz Autoscaler.
+
+## PodDisruptionBudget \{#pdb}
+
+Wartungsarbeiten (Knoten-Updates, Herunterskalieren des Clusters) **räumen Knoten leer**. Ein PodDisruptionBudget legt
+fest, wie viele Pods dabei gleichzeitig fehlen dürfen:
+
+```yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: mini-shop
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: mini-shop
+```
+
+`kubectl drain` wartet dann, bis ein Ersatz-Pod bereit ist, bevor er den nächsten beendet. Ein PDB schützt nur vor
+**freiwilligen** Unterbrechungen, nicht vor einem abstürzenden Knoten.
+
+## Was man testet \{#testen}
+
+| Test | Wie |
+|---|---|
+| **Rollout ohne Fehler** | Während `kubectl set image` läuft, schickt ein Lastgenerator ([k6](../02-testautomation/06-performance/02-lasttests-mit-k6.mdx)) Anfragen – erwartet: 0 Fehler |
+| **Defekte Version** | Image mit absichtlich roter Readiness ausrollen – erwartet: alte Version antwortet weiter, `rollout status` schlägt fehl |
+| **Autoscaling** | Last erzeugen, prüfen, dass der HPA hochskaliert und die Antwortzeiten im Ziel bleiben |
+| **Knotenausfall** | `kubectl drain` oder Knoten löschen (kind) – erwartet: PDB hält, Service bleibt erreichbar |
+| **Verteilung** | Prüfen, dass die Replikas auf verschiedenen Knoten liegen |
+
+Der Test aus [Lektion 3](./03-testen-mit-kubernetes.mdx#selbstheilung) zum Beenden von Pods ist ein Vorgeschmack auf diese
+Resilienztests.
+
+## Typische Fehler \{#typische-fehler}
+
+- Keine Readiness-Probe: Neue Pods gelten sofort als bereit, der Rollout erzeugt Fehler.
+- `maxUnavailable 0` auf einem voll ausgelasteten Cluster: Rollout hängt mit `Pending`.
+- HPA ohne Requests oder ohne metrics-server.
+- Alle Replikas auf einem Knoten – keine Verteilungsregel.
+- In der CI `sleep` statt `kubectl rollout status --timeout`.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Der Controller legt bis zu **Replikas + maxSurge** Pods an und beendet alte nur, solange **Replikas − maxUnavailable**
+  bereit bleiben.
+- Werden neue Pods nie bereit, hängt der Rollout (**ProgressDeadlineExceeded**); zurück geht es mit `rollout undo`.
+- **Recreate** hat Ausfallzeit, **Rolling Update** lässt kurz zwei Versionen parallel laufen, **Canary** und
+  **Blue-Green** brauchen Zusatzwerkzeuge.
+- Der **Scheduler** filtert nach Requests, Labels und Taints; ohne passenden Knoten bleibt der Pod Pending.
+- **HPA** skaliert nach Auslastung relativ zu den Requests, **PDB** schützt bei Wartung.
+
+<Quiz fragen={fragen} titel="Quiz: Rollouts, Skalierung und Scheduling" />

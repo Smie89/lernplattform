@@ -1,0 +1,213 @@
+---
+title: Alarmierung und Rufbereitschaft
+description: Von der Alarmregel zur Person – Alertmanager mit Gruppierung, Routing, Stummschaltung und Unterdrückung, Schweregrade, SLO-basierte Burn-Rate-Alarme, Runbooks, Rufbereitschaft und Eskalation, Incident-Ablauf mit Rollen, Postmortems ohne Schuldzuweisung, Alarme testen.
+tags: [observability, alerting, slo, incident, rufbereitschaft]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './05-alarmierung-rufbereitschaft.fragen.yaml';
+
+# Alarmierung und Rufbereitschaft
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- den Weg eines Alarms von der **Regel** bis zur **Person** beschreiben,
+- **Schweregrade** sinnvoll festlegen und Alarmflut vermeiden,
+- **Burn-Rate-Alarme** auf Basis von SLOs erklären und berechnen,
+- ein **Runbook** und einen **Incident-Ablauf** aufsetzen,
+- ein **Postmortem** ohne Schuldzuweisung schreiben – und Alarme **testen**.
+:::
+
+Die Grundsätze guter Alarme stehen in den [Grundlagen](./01-observability-grundlagen.mdx#alarme), das Testen von
+Alarmregeln in [Observability und Testen](./03-observability-und-testen.mdx#alarme). Hier geht es um den Teil dazwischen:
+Wer wird **wann**, **wie** und **wofür** geweckt – und was passiert danach?
+
+## Vom Messwert zur Benachrichtigung \{#weg}
+
+```mermaid
+flowchart TB
+  A["Prometheus wertet Regeln aus"] -->|"Bedingung erfüllt, for-Dauer abgelaufen"| B["Alertmanager"]
+  B --> C["gruppieren und doppelte zusammenfassen"]
+  C --> D["Stummschaltungen und Unterdrückungen anwenden"]
+  D --> E["Routing nach Labels: Team, Schweregrad"]
+  E --> F["Kanal: Pager-Dienst, Chat, Ticket"]
+```
+
+| Funktion | Zweck | Beispiel |
+|---|---|---|
+| **Gruppierung** | viele gleichartige Alarme zu einer Nachricht | 30 Pods melden Fehler → eine Meldung „mini-shop: 30 Instanzen“ |
+| **Routing** | richtige Empfänger | `team=shop` → Shop-Rufbereitschaft, `team=plattform` → Plattformteam |
+| **Stummschaltung** (Silence) | geplante Ruhe | während einer Wartung von 22 bis 23 Uhr |
+| **Unterdrückung** (Inhibition) | Folgealarme ausblenden | Rechenzentrum nicht erreichbar → einzelne Dienstalarme unterdrücken |
+| **Wiederholung** | nicht vergessen | ungelöster Alarm nach 4 Stunden erneut melden |
+
+```yaml title="alertmanager.yml (Ausschnitt)"
+route:
+  receiver: shop-chat
+  group_by: [alertname, app]
+  group_wait: 30s
+  repeat_interval: 4h
+  routes:
+    - matchers: [severity="kritisch"]
+      receiver: shop-rufbereitschaft
+inhibit_rules:
+  - source_matchers: [alertname="ClusterNichtErreichbar"]
+    target_matchers: [severity=~"warnung|kritisch"]
+    equal: [cluster]
+```
+
+## Schweregrade \{#schweregrade}
+
+| Schweregrad | Bedeutung | Kanal | Reaktion |
+|---|---|---|---|
+| **kritisch** (Page) | Nutzer sind **jetzt** betroffen oder werden es bald | Pager, Anruf – auch nachts | sofort |
+| **Warnung** | wird ein Problem, wenn nichts passiert | Ticket, Chat | im Arbeitsalltag |
+| **Info** | zur Kenntnis | Dashboard | keine |
+
+Die wichtigste Regel: **Nur kritisch weckt Menschen.** Und kritisch ist nur, was eine sofortige Handlung braucht.
+
+:::warning[Alarmmüdigkeit]
+Ein Team, das jede Nacht dreimal wegen „CPU über 80 %“ geweckt wird, ohne etwas tun zu müssen, ignoriert irgendwann
+auch den echten Alarm. Jeden Alarm regelmäßig hinterfragen: Musste jemand handeln? Wenn nein → herabstufen oder löschen.
+:::
+
+## Alarme aus SLOs: Burn Rate \{#burn-rate}
+
+Statt auf einzelne Messwerte alarmiert man auf den **Verbrauch des Fehlerbudgets** ([SLO und Fehlerbudget](./01-observability-grundlagen.mdx#slo)).
+
+Beispiel: SLO **99,9 %** erfolgreiche Anfragen in 30 Tagen. Das Fehlerbudget sind 0,1 % der Anfragen – bei
+gleichmäßiger Last etwa 43 Minuten Totalausfall im Monat.
+
+Die **Burn Rate** sagt, wie schnell das Budget gerade verbraucht wird:
+
+$$
+\text{Burn Rate} = \frac{\text{aktuelle Fehlerquote}}{1 - \text{SLO}}
+$$
+
+Burn Rate 1 heißt: Das Budget reicht genau bis zum Monatsende. Bei 1,44 % Fehlern und SLO 99,9 % ist die Burn Rate
+1,44 % ÷ 0,1 % = 14,4. Ein Monat hat 720 Stunden – in einer Stunde sind dann 14,4 ÷ 720 = 2 % des Monatsbudgets weg.
+
+Bewährt hat sich die Kombination aus **mehreren Fenstern**:
+
+| Burn Rate | langes Fenster | kurzes Fenster | Budget verbraucht | Reaktion |
+|---|---|---|---|---|
+| 14,4 | 1 Stunde | 5 Minuten | 2 % | **Page** |
+| 6 | 6 Stunden | 30 Minuten | 5 % | **Page** |
+| 1 | 3 Tage | 6 Stunden | 10 % | Ticket |
+
+Das **lange** Fenster verhindert Alarme wegen kurzer Ausreißer, das **kurze** sorgt dafür, dass der Alarm wieder
+verschwindet, sobald das Problem behoben ist.
+
+```yaml title="Burn-Rate-Regel (vereinfacht)"
+- alert: FehlerbudgetSchnellVerbraucht
+  expr: |
+    (sum(rate(http_anfragen_total{status=~"5.."}[1h])) / sum(rate(http_anfragen_total[1h]))) > (14.4 * 0.001)
+    and
+    (sum(rate(http_anfragen_total{status=~"5.."}[5m])) / sum(rate(http_anfragen_total[5m]))) > (14.4 * 0.001)
+  labels:
+    severity: kritisch
+  annotations:
+    summary: "Fehlerbudget wird 14-mal zu schnell verbraucht"
+    runbook: "https://wiki.example.org/runbooks/mini-shop-fehlerquote"
+```
+
+## Runbooks \{#runbook}
+
+Jeder kritische Alarm verlinkt ein **Runbook**: eine kurze Anleitung für die Person, die um 3 Uhr nachts geweckt wird.
+
+```text
+Runbook: mini-shop – Fehlerquote hoch
+1. Dashboard öffnen: <Link>. Seit wann? Alle Endpunkte oder nur /bestellung?
+2. Letztes Deployment prüfen: kubectl rollout history deployment/mini-shop
+   -> kurz vorher ausgerollt? kubectl rollout undo deployment/mini-shop
+3. Abhängigkeiten: Zahlungsdienst-Status <Link>, Datenbank-Dashboard <Link>
+4. Logs: {app="mini-shop"} | json | LogLevel="Error"
+5. Nicht lösbar in 30 Minuten -> Eskalation an Shop-Entwicklung (Stufe 2)
+```
+
+Gute Runbooks sind kurz, verlinken direkt auf Dashboards und Abfragen und nennen **zuerst** die Maßnahme, die den
+Schaden begrenzt (Rollback, Feature abschalten), **danach** die Ursachensuche.
+
+## Rufbereitschaft \{#rufbereitschaft}
+
+| Baustein | Inhalt |
+|---|---|
+| **Dienstplan** | wer wann erreichbar ist, mit Vertretung; Wechsel nicht am Freitagabend |
+| **Eskalationskette** | keine Bestätigung in 10 Minuten → Vertretung → Teamleitung |
+| **Werkzeug** | PagerDuty, Opsgenie, Grafana OnCall o. Ä.: Anruf, SMS, App |
+| **Übergabe** | offene Probleme und laufende Änderungen beim Schichtwechsel |
+| **Ausgleich** | Rufbereitschaft ist Arbeitszeit bzw. wird vergütet (Arbeitsrecht, Tarifvertrag) |
+
+Ein gesundes Maß: **wenige** nächtliche Alarme pro Woche. Mehr ist ein Signal, dass Alarme oder System verbessert
+werden müssen – nicht, dass die Rufbereitschaft härter arbeiten muss.
+
+## Der Incident-Ablauf \{#incident}
+
+Bei größeren Störungen helfen feste Rollen, damit nicht alle gleichzeitig dasselbe tun:
+
+| Rolle | Aufgabe |
+|---|---|
+| **Incident-Leitung** | koordiniert, entscheidet, verteilt Aufgaben – löst nicht selbst |
+| **Technik** | Diagnose und Behebung |
+| **Kommunikation** | Statusseite, Kundenservice, Management – in festen Abständen |
+| **Protokoll** | Zeitstrahl mitschreiben: wer hat wann was gesehen und getan |
+
+```mermaid
+flowchart TB
+  A["Erkennen: Alarm oder Meldung"] --> B["Einstufen: Schweregrad, Incident ausrufen"]
+  B --> C["Eindämmen: Rollback, Feature aus, umleiten"]
+  C --> D["Beheben: Ursache beseitigen"]
+  D --> E["Nachbereiten: Postmortem, Maßnahmen"]
+```
+
+Sicherheitsvorfälle folgen demselben Muster, mit zusätzlichen Pflichten (Beweissicherung, Meldefristen) – siehe
+[Erkennung und Incident Response](../07-cybersecurity/06-erkennung-incident-response.mdx).
+
+## Postmortem ohne Schuldzuweisung \{#postmortem}
+
+Nach jedem relevanten Incident entsteht ein **Postmortem**. Ziel ist Lernen, nicht Schuld: Menschen machen Fehler, das
+System muss sie auffangen. Wer Angst vor Konsequenzen hat, verschweigt Details – und dieselbe Störung kommt wieder.
+
+Inhalt:
+
+- **Zusammenfassung:** was passiert ist, Dauer, Auswirkung (Nutzer, Bestellungen, verbrauchtes Fehlerbudget)
+- **Zeitstrahl:** von der ersten Ursache bis zur Behebung, mit Zeitpunkten
+- **Ursachen:** technische und organisatorische – oft mehrere zusammen
+- **Was gut lief, was nicht:** Erkennung, Alarmierung, Runbook, Kommunikation
+- **Maßnahmen:** konkret, mit Verantwortlichen und Termin – zum Beispiel **ein neuer Test**, der genau diesen Fehler
+  findet
+
+Für Tester ist das Postmortem eine Goldgrube: Jede Störung in Produktion ist eine Lücke in der Teststrategie oder ein
+Hinweis, dass ein Test fehlt.
+
+## Alarme testen \{#testen}
+
+| Was | Wie |
+|---|---|
+| Regel-Logik | `promtool test rules` mit erfundenen Zeitreihen ([Beispiel](./03-observability-und-testen.mdx#alarme)) |
+| Alertmanager-Routing | `amtool config routes test severity=kritisch team=shop` – landet der Alarm beim richtigen Empfänger? |
+| Ende-zu-Ende | Testalarm auslösen und prüfen, dass Telefon/App wirklich klingelt – regelmäßig |
+| im Ernstfall | **Game Days**: geplant einen Fehler einspielen, Rufbereitschaft und Runbook üben |
+
+```bash
+amtool config routes test --config.file=alertmanager.yml severity=kritisch app=mini-shop
+# shop-rufbereitschaft
+```
+
+## Typische Fehler \{#typische-fehler}
+
+- Auf Ursachen statt auf Symptome alarmieren (CPU, Speicher) – mit vielen Fehlalarmen.
+- Kritische Alarme ohne Runbook.
+- Keine Gruppierung: ein Ausfall erzeugt hundert Nachrichten.
+- Postmortems mit Schuldigen statt Ursachen.
+- Alarmweg nie getestet – das Telefon klingelt im Ernstfall nicht.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Der **Alertmanager** gruppiert, unterdrückt, schaltet stumm und leitet nach Labels weiter.
+- **Nur kritische Alarme wecken** – und nur, wenn jemand handeln muss.
+- **Burn-Rate-Alarme** messen den Verbrauch des Fehlerbudgets, mit langem und kurzem Fenster.
+- **Runbooks** zuerst mit Schadensbegrenzung, **Rufbereitschaft** mit Eskalation und Ausgleich.
+- **Postmortems** ohne Schuldzuweisung führen zu Maßnahmen – oft zu neuen Tests.
+
+<Quiz fragen={fragen} titel="Quiz: Alarmierung und Rufbereitschaft" />

@@ -22,6 +22,8 @@ Empfohlene Reihenfolge:
 1. [Observability – Grundlagen](./01-observability-grundlagen.mdx) – Logs, Metriken, Traces, RED und Golden Signals, SLI und SLO
 2. [OpenTelemetry in der Praxis](./02-opentelemetry.mdx) – den Mini-Shop instrumentieren, Jaeger, Prometheus mit PromQL, Grafana
 3. [Observability und Testen](./03-observability-und-testen.mdx) – Telemetrie testen, mit Telemetrie analysieren, Testen in Produktion
+4. [Zentrale Logs](./04-zentrale-logs.mdx) – Log-Pipeline, Loki und Elasticsearch, Kardinalität, LogQL, Aufbewahrung, Logs im Test
+5. [Alarmierung und Rufbereitschaft](./05-alarmierung-rufbereitschaft.mdx) – Alertmanager, Schweregrade, Burn-Rate-Alarme, Runbooks, Incident-Ablauf, Postmortems
 
 Querverbindungen: Log-Analyse im Bereich 🔐 [Erkennung und Incident Response](../07-cybersecurity/06-erkennung-incident-response.mdx),
 Lasttests in [Performance](../02-testautomation/06-performance/01-performance-grundlagen.mdx),

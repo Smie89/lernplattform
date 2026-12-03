@@ -1,0 +1,197 @@
+---
+title: Fehlersuche systematisch
+description: Fehlersuche in Kubernetes von außen nach innen – Ingress, Service, Endpunkte, Pod, Container; Events, Logs, describe, exec, Debug-Container mit kubectl debug, DNS- und Netzwerkprobleme, Exit-Codes, Ressourcenengpässe, Fallbeispiele und eine Checkliste für Fehlerberichte.
+tags: [kubernetes, fehlersuche, debugging, kubectl]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './06-fehlersuche.fragen.yaml';
+
+# Fehlersuche systematisch
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- einen Fehler in Kubernetes **Schicht für Schicht** eingrenzen,
+- die wichtigsten Diagnosebefehle gezielt einsetzen,
+- **Exit-Codes** und Pod-Zustände deuten,
+- **DNS- und Netzwerkprobleme** im Cluster finden,
+- einen Fehlerbericht schreiben, mit dem das Entwicklungsteam sofort weiterkommt.
+:::
+
+Die Tabelle in [Lektion 2](./02-konfiguration-betrieb.mdx#fehlersuche) nennt die häufigsten Pod-Zustände. Hier geht es
+um das **Vorgehen**, wenn die Ursache nicht offensichtlich ist – etwa wenn der Test nur meldet: *„Shop antwortet mit 503“*.
+
+## Von außen nach innen \{#schichten}
+
+Eine Anfrage durchläuft mehrere Stationen. Man prüft sie der Reihe nach, bis man die erste findet, die nicht stimmt:
+
+```mermaid
+flowchart TB
+  A["Client / Test"] --> B["DNS und Ingress"]
+  B --> C["Service"]
+  C --> D["Endpunkte: bereite Pods hinter dem Service"]
+  D --> E["Pod: Zustand, Events"]
+  E --> F["Container: Logs, Konfiguration, Abhängigkeiten"]
+```
+
+| Station | Frage | Befehl |
+|---|---|---|
+| Ingress | Kommt die Anfrage an, welcher Service ist zugeordnet? | `kubectl describe ingress mini-shop` |
+| Service | Existiert er, stimmen Port und **Selektor**? | `kubectl describe service mini-shop` |
+| Endpunkte | Gibt es **bereite** Pods hinter dem Service? | `kubectl get endpointslices -l kubernetes.io/service-name=mini-shop` |
+| Pod | Läuft er, ist er bereit, wie oft neu gestartet? | `kubectl get pods -o wide`, `kubectl describe pod …` |
+| Container | Was sagt die Anwendung? | `kubectl logs …`, `kubectl logs … --previous` |
+
+Ein `503` vom Ingress-Controller heißt meist: **keine Endpunkte** – also kein bereiter Pod hinter dem Service. Die Ursache
+liegt dann weiter innen.
+
+## Die wichtigsten Werkzeuge \{#werkzeuge}
+
+### Events \{#events}
+
+```bash
+kubectl get events -n mini-shop --sort-by=.lastTimestamp
+kubectl get events -n mini-shop --field-selector type=Warning
+```
+
+Events sind die Notizen der Controller: *Scheduled*, *Pulling*, *BackOff*, *Unhealthy*, *FailedMount*. Sie werden nach
+etwa einer Stunde gelöscht – bei späteren Analysen fehlen sie, deshalb im Fehlerfall **sofort sichern**.
+
+### Logs \{#logs}
+
+```bash
+kubectl logs deploy/mini-shop                    # ein Pod des Deployments
+kubectl logs -l app=mini-shop --prefix --tail=50 # alle Pods mit Label, mit Pod-Namen davor
+kubectl logs mini-shop-7d9c8b5f4-x2k8q -c sidecar   # bestimmter Container
+kubectl logs mini-shop-7d9c8b5f4-x2k8q --previous   # vorheriger, abgestürzter Versuch
+```
+
+### In den Container schauen \{#exec}
+
+```bash
+kubectl exec -it mini-shop-7d9c8b5f4-x2k8q -- sh
+kubectl exec mini-shop-7d9c8b5f4-x2k8q -- env | sort        # Konfiguration angekommen?
+```
+
+Viele Images sind bewusst minimal (distroless) und haben **keine Shell**. Dann hilft ein **Debug-Container**, der sich
+an den laufenden Pod hängt:
+
+```bash
+kubectl debug -it mini-shop-7d9c8b5f4-x2k8q --image=busybox:1.37 --target=shop
+# oder eine Kopie des Pods mit anderem Startbefehl, um einen Absturz zu untersuchen:
+kubectl debug mini-shop-7d9c8b5f4-x2k8q -it --copy-to=shop-debug --container=shop -- sh
+```
+
+### Port-Forward \{#port-forward}
+
+```bash
+kubectl port-forward svc/mini-shop 8080:80
+curl -i http://localhost:8080/health
+```
+
+Funktioniert es über den Port-Forward, aber nicht über den Ingress, liegt der Fehler **vor** dem Service.
+
+## Exit-Codes lesen \{#exit-codes}
+
+`kubectl describe pod` zeigt unter *Last State* den Grund des letzten Endes:
+
+| Exit-Code / Grund | Bedeutung | typische Ursache |
+|---|---|---|
+| `0` / Completed | regulär beendet | Hauptprozess endet sofort (z. B. Startbefehl ohne Vordergrundprozess) |
+| `1` | Fehler der Anwendung | Konfiguration fehlt, Verbindung zur Datenbank scheitert |
+| `127` | Befehl nicht gefunden | falscher `command` oder fehlende Datei im Image |
+| `137` / **OOMKilled** | durch Signal 9 beendet | Speicherlimit überschritten |
+| `137` ohne OOMKilled | von außen beendet | Liveness-Probe schlug fehl, Kubernetes hat neu gestartet |
+| `143` | Signal 15 (SIGTERM) | reguläres Beenden, z. B. beim Rollout |
+
+Merkregel: Codes über 128 sind **128 + Signalnummer** (137 = 128 + 9, 143 = 128 + 15).
+
+## DNS und Netzwerk im Cluster \{#dns-netzwerk}
+
+Services sind im Cluster unter festen Namen erreichbar:
+
+```text
+mini-shop                                   # aus demselben Namespace
+mini-shop.mini-shop                         # Service "mini-shop" im Namespace "mini-shop"
+mini-shop.mini-shop.svc.cluster.local       # vollständiger Name
+```
+
+Prüfen aus einem Test-Pod im selben Namespace:
+
+```bash
+kubectl run netztest --rm -it --image=busybox:1.37 --restart=Never -n mini-shop -- sh
+nslookup mini-shop
+wget -qO- http://mini-shop/health
+```
+
+| Symptom | wahrscheinliche Ursache |
+|---|---|
+| Name wird nicht aufgelöst | falscher Namespace im Namen, Tippfehler, CoreDNS gestört |
+| Name löst auf, Verbindung **hängt** | **NetworkPolicy** blockiert ([Lektion 2](./02-konfiguration-betrieb.mdx#sicherheit)) |
+| Name löst auf, Verbindung **abgelehnt** | falscher `targetPort`, Anwendung lauscht nur auf `127.0.0.1` |
+| sporadische Fehler | ein Pod hinter dem Service ist defekt, aber bereit (Readiness-Probe prüft zu wenig) |
+
+:::tip[Hängen oder ablehnen?]
+Eine abgelehnte Verbindung kommt **sofort** zurück – da ist jemand, aber nicht auf diesem Port. Eine Verbindung, die bis
+zur Zeitüberschreitung hängt, deutet auf eine Firewall oder NetworkPolicy, die Pakete **verwirft**. Mehr dazu in
+[TCP, UDP und Ports](../09-netzwerke/02-tcp-udp-ports.mdx).
+:::
+
+## Ressourcen und Last \{#ressourcen}
+
+```bash
+kubectl top pods -n mini-shop          # aktueller Verbrauch (braucht metrics-server)
+kubectl top nodes
+kubectl describe node kind-worker      # Abschnitt "Allocated resources"
+```
+
+- **CPU am Limit:** Anwendung wird gebremst, Antwortzeiten steigen, aber kein Absturz – schwer zu sehen ohne Metriken.
+- **Speicher am Limit:** `OOMKilled`, Neustartzähler steigt.
+- **Knoten voll:** neue Pods `Pending`, Rollouts hängen ([Rollouts](./04-rollouts-skalierung.mdx#haengt)).
+
+## Fallbeispiele \{#faelle}
+
+**Fall 1 – 503 nach dem Deployment.** Endpunkte leer. Pods laufen, aber `0/1 READY`. `describe` zeigt
+*Readiness probe failed: HTTP probe failed with statuscode: 404*. Die neue Version hat den Health-Endpunkt von
+`/health` auf `/healthz` umbenannt, die Probe nicht. → Probe anpassen; Test ergänzen, der die Probe-Pfade gegen die
+Anwendung prüft.
+
+**Fall 2 – Service ohne Endpunkte, Pods bereit.** Der Service selektiert `app: mini-shop`, die Pods tragen
+`app: minishop`. → Labels und Selektor angleichen; ein statischer Test kann das vor dem Deployment finden.
+
+**Fall 3 – CrashLoopBackOff, Exit-Code 1.** `logs --previous`: *KeyError: 'DATABASE_URL'*. Die ConfigMap heißt in der
+Testumgebung anders. → `kubectl exec … env` hätte gezeigt, dass die Variable fehlt.
+
+**Fall 4 – sporadische 502 bei jedem Rollout.** Pods werden beendet, während noch Anfragen laufen. → `preStop`-Pause
+und sauberes Beenden bei SIGTERM ([Selbstheilung](./03-testen-mit-kubernetes.mdx#selbstheilung)).
+
+## Ein guter Fehlerbericht \{#fehlerbericht}
+
+Ein Bericht über einen Kubernetes-Fehler sollte enthalten:
+
+- **Umgebung:** Cluster, Namespace, Image-Tag bzw. Commit, Chart-Version
+- **Symptom:** was der Test sah (Statuscode, Fehlermeldung, Zeitpunkt mit Zeitzone)
+- **Zustand:** `kubectl get pods -o wide`, relevante `describe`-Ausschnitte, Events
+- **Logs:** aus dem betroffenen Zeitraum, auch `--previous`
+- **Eingrenzung:** bis zu welcher Station funktionierte es (Port-Forward ja, Ingress nein)
+- **Reproduzierbarkeit:** immer, sporadisch, nur nach Rollout
+
+In der Pipeline sammelt man das automatisch, wenn ein Test fehlschlägt – siehe
+[Diagnose bei Fehlschlag](./03-testen-mit-kubernetes.mdx#diagnose).
+
+## Typische Fehler \{#typische-fehler}
+
+- Pods löschen, „damit es wieder geht“ – und damit Logs und Events vernichten.
+- Nur auf den Pod schauen, obwohl der Service gar keine Endpunkte hat.
+- `kubectl logs` ohne `--previous` bei CrashLoopBackOff – zeigt nur den frischen, noch leeren Versuch.
+- Auf `exec` bestehen, wenn das Image keine Shell hat, statt `kubectl debug` zu nutzen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Von **außen nach innen**: Ingress → Service → Endpunkte → Pod → Container.
+- **Events** zuerst und schnell sichern, **Logs** mit `--previous`, **Debug-Container** für Images ohne Shell.
+- **Exit-Codes** über 128 sind Signale: 137 = SIGKILL (oft OOM), 143 = SIGTERM.
+- **Abgelehnt** heißt falscher Port, **hängt** heißt oft NetworkPolicy.
+- Fehlerberichte enthalten Umgebung, Symptom, Zustand, Logs und die Eingrenzung.
+
+<Quiz fragen={fragen} titel="Quiz: Fehlersuche systematisch" />

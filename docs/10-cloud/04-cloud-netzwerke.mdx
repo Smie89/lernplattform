@@ -1,0 +1,168 @@
+---
+title: Netzwerke in der Cloud
+description: Virtuelle Netze (VPC, VNet), Adressbereiche und Subnetze, öffentliche und private Subnetze, Routing, Internet- und NAT-Gateway, Sicherheitsgruppen gegen Netzwerk-ACLs, Private Endpoints, Peering und VPN, Load Balancer, Flow Logs und typische Netzwerktests.
+tags: [cloud, netzwerk, vpc, subnetz, sicherheit]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './04-cloud-netzwerke.fragen.yaml';
+
+# Netzwerke in der Cloud
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- ein **virtuelles Netz** mit öffentlichen und privaten Subnetzen lesen und entwerfen,
+- erklären, wie **Routing**, **Internet-Gateway** und **NAT** zusammenspielen,
+- **Sicherheitsgruppen** und **Netzwerk-ACLs** unterscheiden,
+- Dienste mit **Private Endpoints** ohne öffentliche Adresse anbinden,
+- Netzwerkfehler in der Cloud gezielt **testen und finden**.
+:::
+
+Voraussetzung sind IP-Adressen und Subnetze aus der Lektion
+[Schichten, IP und Subnetze](../09-netzwerke/01-schichten-ip-subnetze.mdx). Die Begriffe unterscheiden sich je Anbieter,
+das Prinzip ist überall gleich:
+
+| Begriff | AWS | Azure | Google Cloud |
+|---|---|---|---|
+| virtuelles Netz | VPC | Virtual Network (VNet) | VPC |
+| Firewall am Netzwerkadapter | Security Group | Network Security Group (NSG) | Firewall-Regel |
+| Ausgang ohne öffentliche Adresse | NAT Gateway | NAT Gateway | Cloud NAT |
+| privater Zugang zu Plattformdiensten | PrivateLink / VPC Endpoint | Private Endpoint | Private Service Connect |
+
+## Virtuelles Netz und Subnetze \{#vpc}
+
+Ein **virtuelles Netz** ist ein abgeschotteter Adressbereich, zum Beispiel `10.20.0.0/16` (65 536 Adressen). Darin legt man
+**Subnetze** an, meist je Verfügbarkeitszone und je Aufgabe:
+
+```mermaid
+flowchart TB
+  I["Internet"] --> IGW["Internet-Gateway"]
+  IGW --> LB["Load Balancer im öffentlichen Subnetz 10.20.1.0/24"]
+  LB --> APP["Anwendung im privaten Subnetz 10.20.11.0/24"]
+  APP --> DB["Datenbank im Datenbank-Subnetz 10.20.21.0/24"]
+  APP --> NAT["NAT-Gateway"]
+  NAT --> IGW
+```
+
+| Subnetz | Route ins Internet | Wer liegt dort |
+|---|---|---|
+| **öffentlich** | direkt über das Internet-Gateway | Load Balancer, Bastion, NAT-Gateway |
+| **privat** | nur ausgehend über NAT | Anwendungsserver, Container-Knoten |
+| **isoliert** | keine | Datenbanken |
+
+„Öffentlich“ ist also keine Eigenschaft des Servers, sondern der **Routingtabelle** des Subnetzes. Ein Server im privaten
+Subnetz ist von außen nicht erreichbar, selbst wenn eine Firewallregel es erlauben würde – es gibt schlicht keinen Weg.
+
+:::tip[Adressbereiche planen]
+Virtuelle Netze, die später verbunden werden sollen (Peering, VPN ins Firmennetz), dürfen sich **nicht überschneiden**.
+Wer jedes Testnetz mit `10.0.0.0/16` anlegt, kann sie nie miteinander koppeln. Außerdem reservieren Anbieter in jedem
+Subnetz einige Adressen (AWS und Azure: 5).
+:::
+
+## Routing, Internet und NAT \{#routing}
+
+Jedes Subnetz hat eine **Routingtabelle**:
+
+| Ziel | Nächster Sprung | Bedeutung |
+|---|---|---|
+| `10.20.0.0/16` | local | alles im eigenen Netz direkt |
+| `0.0.0.0/0` | Internet-Gateway | öffentliches Subnetz |
+| `0.0.0.0/0` | NAT-Gateway | privates Subnetz: nur **ausgehend** (Updates, externe APIs) |
+
+Das **NAT-Gateway** übersetzt viele private Adressen auf eine öffentliche. Antworten kommen zurück, neue Verbindungen
+von außen nicht. Es kostet pro Stunde **und** pro übertragenem GB – bei Testumgebungen mit großen Downloads (Container-Images)
+eine oft übersehene Kostenquelle ([Kosten](./06-kosten-finops.mdx)).
+
+## Sicherheitsgruppen und Netzwerk-ACLs \{#firewall}
+
+| | Sicherheitsgruppe / NSG | Netzwerk-ACL (AWS) |
+|---|---|---|
+| gilt für | einzelne Netzwerkadapter / Ressourcen | ganzes Subnetz |
+| Zustand | **zustandsbehaftet**: Antwort automatisch erlaubt | **zustandslos**: Hin- und Rückweg einzeln freigeben |
+| Regeln | meist nur Erlauben | Erlauben und Verweigern, Reihenfolge zählt |
+| Quelle | IP-Bereiche **oder andere Gruppen** | nur IP-Bereiche |
+
+Besonders nützlich: Regeln, die auf **andere Sicherheitsgruppen** verweisen statt auf IP-Adressen:
+
+```hcl
+resource "aws_security_group_rule" "db_von_app" {
+  type                     = "ingress"
+  from_port                = 5432
+  to_port                  = 5432
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.db.id
+  source_security_group_id = aws_security_group.app.id  # nur die App-Server, egal welche IP
+}
+```
+
+Neue App-Server bekommen so automatisch Zugriff, alles andere bleibt draußen. Die Grundsätze aus der Lektion
+[Cloud-Sicherheit](./02-cloud-sicherheit.mdx#netzwerk) gelten weiter: kein SSH/RDP aus `0.0.0.0/0`.
+
+## Plattformdienste privat anbinden \{#private-endpoints}
+
+Verwaltete Datenbanken, Speicher und Schlüsseltresore haben standardmäßig oft einen **öffentlichen Endpunkt** – geschützt
+nur durch Zugangsdaten. Mit einem **Private Endpoint** bekommt der Dienst eine private Adresse im eigenen Netz, und der
+öffentliche Zugang wird abgeschaltet.
+
+Der Haken liegt im **DNS**: Der Name `shopdaten.blob.core.windows.net` muss im eigenen Netz auf die private Adresse
+zeigen (private DNS-Zone), außerhalb weiter auf die öffentliche. Ein klassischer Fehler: Private Endpoint eingerichtet,
+DNS vergessen – die Anwendung verbindet sich weiter über das Internet und scheitert, sobald der öffentliche Zugang aus ist.
+
+```bash
+# Aus einer VM im eigenen Netz prüfen: muss eine private Adresse liefern
+nslookup shopdaten.blob.core.windows.net
+# -> shopdaten.privatelink.blob.core.windows.net  Address: 10.20.30.4
+```
+
+## Netze verbinden \{#verbinden}
+
+| Verfahren | Zweck | Hinweis |
+|---|---|---|
+| **Peering** | zwei virtuelle Netze direkt verbinden | nicht transitiv: A↔B und B↔C heißt nicht A↔C |
+| **Site-to-Site-VPN** | Firmennetz ↔ Cloud über verschlüsselten Tunnel | über das Internet, schwankende Leistung |
+| **Direktverbindung** (Direct Connect, ExpressRoute, Interconnect) | feste Leitung ins Rechenzentrum | teuer, planbar |
+| **Hub-and-Spoke** | zentrales Netz mit Firewall, viele Anwendungsnetze daran | übliche Architektur in Unternehmen |
+
+## Load Balancer \{#load-balancer}
+
+| Art | Schicht | kann |
+|---|---|---|
+| Netzwerk-Load-Balancer | 4 (TCP/UDP) | sehr schnell, Quell-IP bleibt erhalten |
+| Application Load Balancer / Application Gateway | 7 (HTTP) | Routing nach Pfad und Host, TLS, Web Application Firewall |
+
+Beide prüfen die Ziele mit **Health Checks** und schicken nur an gesunde Instanzen – das Gegenstück zur
+[Readiness-Probe](../12-kubernetes/02-konfiguration-betrieb.mdx#probes) in Kubernetes.
+
+## Netzwerk testen und Fehler finden \{#testen}
+
+| Test | Erwartung |
+|---|---|
+| Datenbank von außen ansprechen (`nc -vz db-host 5432` von einem fremden Rechner) | **Zeitüberschreitung** – kein Weg ins isolierte Subnetz |
+| SSH/RDP aus dem Internet | keine Verbindung |
+| Plattformdienst über öffentlichen Endpunkt | abgelehnt (`403` oder keine Verbindung) |
+| Anwendung erreicht externe API | klappt über NAT, mit der **festen NAT-Adresse** als Absender (wichtig bei Allowlists von Partnern) |
+| DNS im Netz | private Adressen für Private Endpoints |
+
+Für die Fehlersuche gibt es **Flow Logs** (VPC Flow Logs, NSG/VNet Flow Logs): Jede Verbindung mit Quelle, Ziel, Port
+und Ergebnis `ACCEPT` oder `REJECT`. Damit sieht man, **welche** Regel eine Verbindung blockiert. Werkzeuge wie AWS
+Reachability Analyzer oder Azure Network Watcher prüfen den Weg sogar ohne echten Verkehr.
+
+Netzwerkregeln lassen sich außerdem vorab im Code prüfen – siehe [IaC-Scans](./03-infrastructure-as-code.mdx#scan).
+
+## Typische Fehler \{#typische-fehler}
+
+- Datenbank im öffentlichen Subnetz „nur zum Testen“.
+- Überlappende Adressbereiche, die spätere Kopplung verhindern.
+- Private Endpoint ohne private DNS-Zone.
+- Netzwerk-ACL ohne Regel für den Rückweg (zustandslos!).
+- NAT-Kosten und Egress durch große Image-Downloads übersehen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Ein **virtuelles Netz** teilt sich in öffentliche, private und isolierte **Subnetze** – entschieden durch die Routingtabelle.
+- **NAT** erlaubt privaten Servern nur ausgehende Verbindungen.
+- **Sicherheitsgruppen** sind zustandsbehaftet und können auf andere Gruppen verweisen, **Netzwerk-ACLs** sind zustandslos.
+- **Private Endpoints** holen Plattformdienste ins eigene Netz – DNS nicht vergessen.
+- **Flow Logs** zeigen, welche Verbindung an welcher Regel scheitert.
+
+<Quiz fragen={fragen} titel="Quiz: Netzwerke in der Cloud" />

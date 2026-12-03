@@ -1,0 +1,108 @@
+# Fragen zur Lektion "Zentrale Logs"
+
+- id: ob-lo-001
+  typ: reihenfolge
+  schwierigkeit: 1
+  frage: "Bringe die Stationen einer Log-Pipeline in die richtige Reihenfolge."
+  elemente:
+    - "Anwendung schreibt strukturierte Logs auf stdout"
+    - "Agent auf dem Knoten liest die Ausgabe und ergänzt Pod und Namespace"
+    - "Verarbeitung filtert und maskiert"
+    - "Speicher wie Loki oder OpenSearch"
+    - "Abfrage in Grafana oder Kibana"
+  erklaerung: "Die Anwendung schreibt nur nach stdout; Sammeln und Speichern übernimmt die Plattform."
+  artikel: "#pipeline"
+  tags: [observability, logs]
+
+- id: ob-lo-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Was ist der wesentliche Unterschied zwischen Loki und Elasticsearch?"
+  optionen:
+    - "Loki indiziert nur Labels und durchsucht den Inhalt bei der Abfrage, Elasticsearch indiziert den Volltext"
+    - "Loki kann kein JSON"
+    - "Elasticsearch ist nur für Metriken"
+    - "Es gibt keinen Unterschied"
+  richtig: [0]
+  erklaerung: "Daher ist Loki günstiger im Speicher, Elasticsearch schneller bei freier Volltextsuche über lange Zeiträume."
+  artikel: "#loki-elastic"
+  tags: [observability, loki, elasticsearch]
+
+- id: ob-lo-003
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Werte eignen sich als Loki-Labels?"
+  optionen:
+    - "app"
+    - "namespace"
+    - "kunde_id"
+    - "trace_id"
+  richtig: [0, 1]
+  erklaerung: "Labels mit vielen verschiedenen Werten erzeugen Millionen Streams (hohe Kardinalität). IDs gehören in den Log-Inhalt."
+  artikel: "#kardinalitaet"
+  tags: [observability, loki, kardinalitaet]
+
+- id: ob-lo-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Was liefert die LogQL-Abfrage {app=\"mini-shop\"} | json | LogLevel=\"Error\"?"
+  optionen:
+    - "Alle Logzeilen des Mini-Shops"
+    - "Die Logzeilen des Mini-Shops, deren JSON-Feld LogLevel den Wert Error hat"
+    - "Die Zahl der Fehler pro Minute"
+    - "Alle Fehler aller Anwendungen"
+  richtig: [1]
+  erklaerung: "Der Stream-Selektor wählt die App, | json zerlegt die Zeile, der Filter prüft das Feld."
+  artikel: "#logql"
+  tags: [observability, logql]
+
+- id: ob-lo-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum sollte jede Logzeile die Trace-ID enthalten?"
+  optionen:
+    - "Damit die Logs kleiner werden"
+    - "Damit man von einem Trace direkt zu allen Logzeilen dieser Anfrage über alle Dienste springen kann"
+    - "Weil Loki sonst nicht startet"
+    - "Für die Verschlüsselung"
+  richtig: [1]
+  erklaerung: "Die Trace-ID verbindet die drei Signale – im Log-Inhalt, nicht als Label."
+  artikel: "#logql"
+  tags: [observability, logs, tracing]
+
+- id: ob-lo-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Test spielt Testdaten mit dem Namen 'Testkunde-Erika-Musterfrau' ein und sucht danach in den zentralen Logs. Was bedeutet ein Treffer?"
+  optionen:
+    - "Der Test war erfolgreich"
+    - "Ein Datenschutz-Befund: Personenbezogene Daten landen ungefiltert in den Logs"
+    - "Die Logs funktionieren"
+    - "Nichts Besonderes"
+  richtig: [1]
+  erklaerung: "Markante Testwerte machen sichtbar, wo personenbezogene Daten in Logs durchsickern."
+  artikel: "#testen"
+  tags: [observability, datenschutz]
+
+- id: ob-lo-007
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Ein Test kann direkt nach der Aktion nach der passenden Logzeile suchen – zentrale Logs sind sofort verfügbar."
+  richtig: [1]
+  erklaerung: "Falsch. Sammeln, Bündeln und Indexieren dauern Sekunden. Tests müssen mit Zeitgrenze auf die Zeile warten."
+  artikel: "#testen"
+  tags: [observability, logs, flaky]
+
+- id: ob-lo-008
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Womit senkt man die Kosten zentraler Logs, ohne wichtige Informationen zu verlieren?"
+  optionen:
+    - "Keine Logzeile pro Health-Check"
+    - "Erfolgreiche Anfragen sampeln, Fehler immer loggen"
+    - "Aufbewahrung je Log-Art festlegen"
+    - "Alle Logs löschen"
+  richtig: [0, 1, 2]
+  erklaerung: "Rauschen vermeiden, sampeln und begrenzte Aufbewahrung sind die wichtigsten Stellschrauben."
+  artikel: "#menge"
+  tags: [observability, logs, kosten]

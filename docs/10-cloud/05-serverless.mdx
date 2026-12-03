@@ -1,0 +1,202 @@
+---
+title: Serverless
+description: Funktionen als Dienst (AWS Lambda, Azure Functions, Google Cloud Functions), Auslöser und ereignisgesteuerte Architektur, Kaltstarts, Zeit- und Speichergrenzen, Zustandslosigkeit, Idempotenz und Wiederholungen, Dead-Letter-Queues, lokal und in der Cloud testen, Beobachtbarkeit.
+tags: [cloud, serverless, lambda, azure-functions, ereignisse]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import fragen from './05-serverless.fragen.yaml';
+
+# Serverless
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- erklären, was **Serverless** bedeutet und wofür es sich eignet,
+- typische **Auslöser** und ereignisgesteuerte Abläufe beschreiben,
+- **Kaltstarts**, Zeitgrenzen und Zustandslosigkeit in Tests berücksichtigen,
+- begründen, warum Funktionen **idempotent** sein müssen,
+- Serverless-Anwendungen **lokal und in der Cloud** testen.
+:::
+
+## Was heißt Serverless? \{#was}
+
+Natürlich laufen auch hier Server – man **sieht** und **verwaltet** sie nur nicht. Der Anbieter startet bei Bedarf
+Instanzen, skaliert sie automatisch (auch auf **null**) und rechnet nach tatsächlicher Ausführung ab.
+
+| | VM | Container (Kubernetes) | Serverless-Funktion |
+|---|---|---|---|
+| Einheit | Betriebssystem | Container-Image | einzelne Funktion |
+| Skalierung | selbst | HPA, selbst konfiguriert | automatisch, bis auf 0 |
+| Abrechnung | pro Stunde, auch im Leerlauf | Knoten pro Stunde | pro Aufruf und Laufzeit |
+| Laufzeit | unbegrenzt | unbegrenzt | **begrenzt** (z. B. 15 min bei AWS Lambda) |
+| Zustand | lokal möglich | lokal möglich (aber flüchtig) | **keiner** zwischen Aufrufen |
+
+Verbreitete Angebote: **AWS Lambda**, **Azure Functions**, **Google Cloud Run functions**. Zum Serverless-Umfeld
+gehören auch verwaltete Datenbanken, Warteschlangen und Speicher, die man ebenfalls nicht selbst betreibt.
+
+## Auslöser und Ereignisse \{#ausloeser}
+
+Eine Funktion läuft, wenn ein **Ereignis** sie auslöst:
+
+| Auslöser | Beispiel |
+|---|---|
+| HTTP | REST-Endpunkt über API Gateway |
+| Warteschlange / Nachricht | neue Bestellung in einer Queue (SQS, Service Bus, Pub/Sub) |
+| Speicher | Datei hochgeladen → Vorschaubild erzeugen |
+| Zeitplan | jede Nacht um 2 Uhr Berichte erstellen |
+| Datenbankänderung | neuer Datensatz → E-Mail versenden |
+
+```mermaid
+flowchart TB
+  A["API: Bestellung aufgeben"] --> B["Queue: neue Bestellungen"]
+  B --> C["Funktion: Bestand prüfen"]
+  C --> D["Queue: bestätigte Bestellungen"]
+  D --> E["Funktion: Rechnung erzeugen"]
+  D --> F["Funktion: Versand anstoßen"]
+  C -->|"nach 3 Fehlversuchen"| G["Dead-Letter-Queue"]
+```
+
+<Tabs groupId="sprache">
+<TabItem value="python" label="Python (AWS Lambda)" default>
+
+```python
+import json
+
+def handler(event, context):
+    for nachricht in event["Records"]:            # SQS liefert mehrere Nachrichten auf einmal
+        bestellung = json.loads(nachricht["body"])
+        bestand_pruefen(bestellung)
+    return {"batchItemFailures": []}
+```
+
+</TabItem>
+<TabItem value="csharp" label="C# (Azure Functions)">
+
+```csharp
+public class BestandPruefen(ILogger<BestandPruefen> log)
+{
+    [Function("BestandPruefen")]
+    public async Task Run([ServiceBusTrigger("neue-bestellungen")] Bestellung bestellung)
+    {
+        log.LogInformation("Prüfe Bestellung {Id}", bestellung.Id);
+        await PruefeAsync(bestellung);
+    }
+}
+```
+
+</TabItem>
+</Tabs>
+
+## Besonderheiten, die Tests betreffen \{#besonderheiten}
+
+### Kaltstart \{#kaltstart}
+
+Gibt es gerade keine warme Instanz, muss der Anbieter erst eine Umgebung starten, den Code laden und initialisieren. Das
+kostet je nach Sprache und Paketgröße **einige hundert Millisekunden bis Sekunden**. Danach bleibt die Instanz eine Weile
+warm.
+
+Für Tests heißt das:
+
+- Der **erste** Aufruf nach Pause oder Deployment ist langsamer – Antwortzeit-Tests müssen das berücksichtigen oder
+  getrennt messen.
+- Unter Lastspitzen entstehen viele Kaltstarts gleichzeitig.
+- Gegenmittel: kleinere Pakete, Initialisierung außerhalb des Handlers, **vorgewärmte Instanzen** (Provisioned
+  Concurrency, Premium-Plan) – die aber wieder dauerhaft kosten.
+
+### Zustandslos \{#zustandslos}
+
+Zwei Aufrufe landen nicht zwingend in derselben Instanz. Alles, was überdauern soll, gehört in eine Datenbank, einen
+Cache oder Speicher. Ein Zähler in einer globalen Variable funktioniert im lokalen Test – und liefert in der Cloud
+zufällige Werte.
+
+### Grenzen \{#grenzen}
+
+Maximale Laufzeit, Speicher, Größe der Anfrage und **gleichzeitige Ausführungen** sind begrenzt. Wird die Grenze für
+parallele Ausführungen erreicht, werden Aufrufe **gedrosselt** (HTTP 429 oder verzögerte Verarbeitung aus der Queue).
+Ein Lasttest sollte genau das herausfinden.
+
+## Wiederholungen und Idempotenz \{#idempotenz}
+
+Ereignisse werden **mindestens einmal** zugestellt (*at least once*). Schlägt eine Funktion fehl oder läuft in eine
+Zeitüberschreitung, wird sie mit derselben Nachricht erneut aufgerufen. Gelegentlich kommt eine Nachricht auch ohne
+Fehler doppelt an.
+
+Deshalb muss eine Funktion **idempotent** sein: Zweimal dieselbe Nachricht verarbeiten ergibt dasselbe Ergebnis wie
+einmal.
+
+```python
+def rechnung_erzeugen(bestellung):
+    # Idempotenzschlüssel: dieselbe Bestellung erzeugt nie zwei Rechnungen
+    if rechnungen.existiert(bestellung["id"]):
+        return
+    rechnungen.anlegen(bestellung["id"], betrag=bestellung["summe"])
+```
+
+Was nach mehreren Fehlversuchen immer noch scheitert, landet in einer **Dead-Letter-Queue**. Die muss jemand überwachen –
+sonst verschwinden Bestellungen still.
+
+:::warning[Der klassische Fehler]
+„Rechnung erstellen, dann E-Mail senden“ in einer Funktion: Schlägt der E-Mail-Versand fehl, wird alles wiederholt – und
+die Rechnung doppelt angelegt. Testfall: **Funktion mit derselben Nachricht zweimal aufrufen** und prüfen, dass genau
+eine Rechnung existiert.
+:::
+
+## Serverless testen \{#testen}
+
+| Ebene | Wie | Werkzeuge |
+|---|---|---|
+| **Unit** | Handler-Logik als normale Funktion aufrufen, Ereignis als JSON-Datei | pytest, xUnit |
+| **lokal integriert** | Funktion in der lokalen Laufzeitumgebung mit nachgebildeten Diensten | AWS SAM CLI, Azure Functions Core Tools, LocalStack, Azurite |
+| **in der Cloud** | eigene, kurzlebige Umgebung pro Branch, echte Dienste | Infrastructure as Code, siehe [Testumgebungen auf Abruf](./03-infrastructure-as-code.mdx#testumgebungen) |
+| **nicht funktional** | Kaltstarts, Drosselung, Kosten unter Last | k6, Metriken des Anbieters |
+
+```python
+# Unit-Test mit einem aufgezeichneten Ereignis
+def test_handler_verarbeitet_alle_nachrichten(beispiel_ereignis, monkeypatch):
+    geprueft = []
+    monkeypatch.setattr("bestand.bestand_pruefen", geprueft.append)
+    handler(beispiel_ereignis, context=None)
+    assert len(geprueft) == 3
+```
+
+Testfälle, die bei Serverless besonders wichtig sind:
+
+- dieselbe Nachricht **zweimal** (Idempotenz)
+- Nachricht, die **immer** scheitert → landet sie in der Dead-Letter-Queue?
+- **Teilfehler** im Stapel: Nachricht 2 von 10 ist kaputt – werden die anderen trotzdem verarbeitet?
+- Zeitüberschreitung kurz vor dem Limit
+- erster Aufruf nach Deployment (Kaltstart) gegen die Antwortzeit-Anforderung
+
+Da man keinen Server hat, auf dem man nachsehen kann, ist **Observability** Pflicht: strukturierte Logs mit
+Korrelations-ID und verteiltes Tracing über die Kette von Funktionen ([OpenTelemetry](../13-observability/02-opentelemetry.mdx)).
+
+## Wann Serverless passt \{#wann}
+
+| gut geeignet | weniger geeignet |
+|---|---|
+| unregelmäßige Last, lange Leerlaufzeiten | gleichmäßig hohe Dauerlast |
+| ereignisgesteuerte Verarbeitung, Klebecode zwischen Diensten | lange Berechnungen über dem Zeitlimit |
+| schnelle Prototypen, Testwerkzeuge, nächtliche Jobs | sehr niedrige, gleichmäßige Antwortzeiten |
+| | starke Bindung an einen Anbieter unerwünscht |
+
+Was das in Euro bedeutet, rechnet der [Kostenrechner](./06-kosten-finops.mdx#kostenrechner) vor.
+
+## Typische Fehler \{#typische-fehler}
+
+- Zustand in globalen Variablen.
+- Nicht-idempotente Verarbeitung bei *at least once*-Zustellung.
+- Dead-Letter-Queue ohne Überwachung.
+- Antwortzeiten nur mit warmen Instanzen gemessen.
+- Kein Limit für gleichzeitige Ausführungen – eine Endlosschleife zwischen zwei Funktionen erzeugt eine hohe Rechnung.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Serverless: kein Serverbetrieb, automatische Skalierung bis null, Abrechnung pro Ausführung.
+- Funktionen werden durch **Ereignisse** ausgelöst und sind **zustandslos** und **zeitlich begrenzt**.
+- **Kaltstarts** verlangsamen den ersten Aufruf; Lastspitzen können **gedrosselt** werden.
+- Zustellung *at least once* verlangt **idempotente** Funktionen und eine überwachte **Dead-Letter-Queue**.
+- Testen: Unit mit Ereignis-JSON, lokal mit Emulatoren, in der Cloud mit kurzlebigen Umgebungen.
+
+<Quiz fragen={fragen} titel="Quiz: Serverless" />

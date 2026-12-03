@@ -1,0 +1,118 @@
+# Fragen zur Lektion "Rollouts, Skalierung und Scheduling"
+
+- id: k8-ro-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Deployment hat 4 Replikas, maxSurge 1 und maxUnavailable 0. Wie viele Pods existieren während des Rollouts höchstens, wie viele sind mindestens bereit?"
+  optionen:
+    - "höchstens 4, mindestens 3"
+    - "höchstens 5, mindestens 4"
+    - "höchstens 8, mindestens 0"
+    - "höchstens 5, mindestens 3"
+  richtig: [1]
+  erklaerung: "Replikas + maxSurge = 5 Pods insgesamt, Replikas − maxUnavailable = 4 müssen bereit bleiben."
+  artikel: "#controller"
+  tags: [kubernetes, rolling-update]
+
+- id: k8-ro-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Die neue Version besteht ihre Readiness-Probe nie. Was passiert beim Rolling Update?"
+  optionen:
+    - "Kubernetes rollt automatisch zurück"
+    - "Der Rollout bleibt stehen, die alten Pods laufen weiter; nach der Frist meldet das Deployment ProgressDeadlineExceeded"
+    - "Alle alten Pods werden trotzdem beendet"
+    - "Das Deployment wird gelöscht"
+  richtig: [1]
+  erklaerung: "Alte Pods werden nur beendet, wenn genug neue bereit sind. Zurückrollen muss man selbst: kubectl rollout undo."
+  artikel: "#haengt"
+  tags: [kubernetes, rolling-update]
+
+- id: k8-ro-003
+  typ: single
+  schwierigkeit: 3
+  frage: "Alle Knoten sind voll belegt. Ein Rollout mit maxSurge 1 und maxUnavailable 0 hängt, der neue Pod ist Pending. Welche Änderung lässt ihn ohne zusätzliche Knoten durchlaufen?"
+  optionen:
+    - "maxSurge auf 2 erhöhen"
+    - "maxUnavailable auf 1 setzen, damit erst ein alter Pod Platz macht"
+    - "Die Readiness-Probe entfernen"
+    - "Strategie auf RollingUpdate setzen"
+  richtig: [1]
+  erklaerung: "Mehr Surge braucht noch mehr Platz. Mit maxUnavailable 1 darf zuerst ein alter Pod gehen – auf Kosten kurzzeitig geringerer Kapazität."
+  artikel: "#haengt"
+  tags: [kubernetes, rolling-update, scheduler]
+
+- id: k8-ro-004
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jeder Strategie ihr Merkmal zu."
+  paare:
+    - ["Recreate", "Ausfallzeit, aber nie zwei Versionen gleichzeitig"]
+    - ["RollingUpdate", "Schrittweiser Austausch, kurzzeitig laufen beide Versionen"]
+    - ["Blue-Green", "Neue Version komplett daneben, dann umschalten"]
+    - ["Canary", "Kleiner Teil des Verkehrs zuerst auf die neue Version"]
+  erklaerung: "Nur Recreate und RollingUpdate sind im Deployment eingebaut; Blue-Green und Canary brauchen zusätzliche Mittel."
+  artikel: "#strategien"
+  tags: [kubernetes, deployment]
+
+- id: k8-ro-005
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "maxSurge 0 und maxUnavailable 0 ist die sicherste Einstellung für ein Deployment."
+  richtig: [1]
+  erklaerung: "Falsch. Damit dürfte weder ein Pod hinzukommen noch einer fehlen – der Rollout käme nie voran. Kubernetes lehnt diese Kombination ab."
+  artikel: "#controller"
+  tags: [kubernetes, rolling-update]
+
+- id: k8-ro-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Pod bleibt Pending, die Events melden '0/3 nodes are available: 3 Insufficient memory'. Woran liegt es?"
+  optionen:
+    - "Das Memory-Limit ist zu niedrig"
+    - "Kein Knoten hat genug freien Speicher für die Requests des Pods"
+    - "Das Image ist zu groß"
+    - "Die Readiness-Probe schlägt fehl"
+  richtig: [1]
+  erklaerung: "Der Scheduler filtert nach Requests. Abhilfe: Requests prüfen, Knoten hinzufügen oder andere Pods verkleinern."
+  artikel: "#scheduler"
+  tags: [kubernetes, scheduler]
+
+- id: k8-ro-007
+  typ: lueckentext
+  schwierigkeit: 2
+  frage: "Ein HPA zielt auf 70 % CPU. Aktuell laufen 4 Pods mit durchschnittlich 105 % (bezogen auf die Requests). Wie viele Replikas will der HPA?"
+  text: "gewünschte Replikas: ___"
+  luecken:
+    - ["6"]
+  erklaerung: "⌈4 · 105 / 70⌉ = ⌈6⌉ = 6."
+  artikel: "#hpa"
+  tags: [kubernetes, hpa]
+
+- id: k8-ro-008
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was braucht ein Horizontal Pod Autoscaler auf CPU-Basis, um zu funktionieren?"
+  optionen:
+    - "CPU-Requests in den Pods"
+    - "Den metrics-server im Cluster"
+    - "Eine Readiness-Probe mit TCP"
+    - "Ein PodDisruptionBudget"
+  richtig: [0, 1]
+  erklaerung: "Die Auslastung wird relativ zu den Requests berechnet, die Messwerte liefert der metrics-server."
+  artikel: "#hpa"
+  tags: [kubernetes, hpa]
+
+- id: k8-ro-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Wovor schützt ein PodDisruptionBudget?"
+  optionen:
+    - "Vor freiwilligen Unterbrechungen wie kubectl drain bei Wartung"
+    - "Vor abstürzenden Knoten"
+    - "Vor zu hoher CPU-Last"
+    - "Vor fehlerhaften Images"
+  richtig: [0]
+  erklaerung: "Ein PDB begrenzt, wie viele Pods bei geplanten Eingriffen gleichzeitig fehlen dürfen. Gegen Hardwareausfälle hilft es nicht."
+  artikel: "#pdb"
+  tags: [kubernetes, pdb]

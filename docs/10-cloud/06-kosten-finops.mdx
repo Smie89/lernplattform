@@ -1,0 +1,162 @@
+---
+title: Cloud-Kosten und FinOps
+description: Wie Cloud-Rechnungen entstehen (Rechenzeit, Speicher, Datenverkehr, verwaltete Dienste), Preismodelle On-Demand, Reservierung und Spot, Kostenrechner VM gegen Serverless, Tags und Kostenzuordnung, Budgets und Alarme, Testumgebungen kostengünstig betreiben, Kosten als Testkriterium, FinOps-Kreislauf.
+tags: [cloud, kosten, finops, serverless]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import CloudKostenRechner from '@site/src/components/Simulation/CloudKostenRechner';
+import fragen from './06-kosten-finops.fragen.yaml';
+
+# Cloud-Kosten und FinOps
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die **Kostenbestandteile** einer Cloud-Rechnung benennen,
+- **Preismodelle** (On-Demand, Reservierung, Spot) einordnen,
+- abschätzen, wann **Serverless** und wann **VMs** günstiger sind,
+- Kosten mit **Tags, Budgets und Alarmen** im Griff behalten,
+- **Testumgebungen** kostengünstig betreiben und Kosten als **Testkriterium** nutzen.
+:::
+
+Die Cloud-Grundlagen haben die [typischen Kostenfallen](./01-cloud-grundlagen.mdx#kosten) bereits genannt. Hier geht es
+darum, Kosten **vorherzusagen**, **zuzuordnen** und **zu begrenzen** – denn in der Cloud kann jeder Entwickler und jeder
+Testlauf Geld ausgeben.
+
+## Woraus eine Rechnung besteht \{#bestandteile}
+
+| Bestandteil | abgerechnet nach | Beispiel |
+|---|---|---|
+| **Rechenleistung** | Laufzeit (Sekunde/Stunde) × Größe | VMs, Kubernetes-Knoten, Funktionen (GB-Sekunden) |
+| **Speicher** | GB pro Monat, oft plus Zugriffe | Objektspeicher, Festplatten, **Snapshots** |
+| **Datenverkehr** | GB, vor allem **ausgehend** (Egress) und zwischen Zonen/Regionen | Downloads, Replikation |
+| **verwaltete Dienste** | Stufe/Größe pro Stunde, teils Anfragen | Datenbanken, Load Balancer, NAT-Gateway |
+| **Anfragen** | pro Million | API Gateway, Funktionsaufrufe, Speicherzugriffe |
+| **Lizenzen und Support** | pro Stunde oder Monat | Windows, SQL Server, Support-Plan |
+
+Eingehender Datenverkehr ist meist kostenlos, **ausgehender** nicht. Auch Verkehr **zwischen Verfügbarkeitszonen**
+kostet – ein Grund, warum hochverfügbare Architekturen teurer sind.
+
+## Preismodelle \{#preismodelle}
+
+| Modell | Prinzip | Ersparnis gegenüber On-Demand | geeignet für |
+|---|---|---|---|
+| **On-Demand** | pro Sekunde/Stunde, jederzeit kündbar | – | Unbekanntes, Kurzlebiges |
+| **Reservierung / Savings Plan** | Zusage für 1 oder 3 Jahre | typisch 30–70 % | gleichmäßige Grundlast |
+| **Spot / Preemptible** | ungenutzte Kapazität, kann mit kurzer Vorwarnung entzogen werden | bis ca. 90 % | **CI-Runner, Lasttests**, Batch-Jobs |
+| **Serverless** | pro Aufruf und Laufzeit | – | unregelmäßige Last |
+
+Spot-Instanzen sind für Testinfrastruktur ideal: Wird ein CI-Runner entzogen, läuft der Job eben noch einmal. Die Tests
+müssen dafür allerdings **wiederholbar** sein.
+
+## Kostenrechner: VM gegen Serverless \{#kostenrechner}
+
+Wann lohnt sich [Serverless](./05-serverless.mdx)? Das hängt von der Zahl der Aufrufe, ihrer Laufzeit und dem Speicher
+ab. Spiele mit den Werten:
+
+<CloudKostenRechner />
+
+Aufgaben:
+
+1. Bei 1 Mio. Aufrufen pro Monat: Was kostet Serverless, was kosten die VMs?
+2. Ab wie vielen Aufrufen sind die VMs bei 120 ms und 512 MB günstiger?
+3. Stelle 1 000 ms und 2 048 MB ein. Wie verschiebt sich der Gleichstand – und warum?
+4. VMs nur zur Arbeitszeit: Für welche Umgebungen ist das realistisch?
+5. Erhöhe den Egress auf 2 000 GB. Welche Rolle spielt die Wahl der Rechenform jetzt noch?
+
+Die Erkenntnis: Serverless ist bei **wenig oder schwankendem** Verkehr unschlagbar günstig, bei **gleichmäßig hoher
+Last** werden dauerhaft laufende Instanzen billiger. Und manche Posten wie Datenverkehr hängen gar nicht davon ab.
+
+## Kosten zuordnen: Tags \{#tags}
+
+Eine Rechnung über 40 000 € hilft niemandem, solange unklar ist, **wer** sie verursacht. Deshalb bekommt jede Ressource
+**Tags** (Azure: Tags, AWS: Cost Allocation Tags, Google: Labels):
+
+```hcl
+locals {
+  tags = {
+    team        = "shop"
+    umgebung    = "test"
+    kostenstelle = "4711"
+    ablauf      = "2026-12-31"   # wann darf das weg?
+  }
+}
+```
+
+Tags lassen sich **erzwingen** – per Richtlinie (Azure Policy, AWS SCP/Tag Policies) oder als Prüfung im
+[IaC-Scan](./03-infrastructure-as-code.mdx#scan): Ressource ohne `team` und `umgebung` → Pipeline rot.
+
+## Budgets und Alarme \{#budgets}
+
+| Mittel | Wirkung |
+|---|---|
+| **Budget** mit Schwellen (50 %, 80 %, 100 %) | E-Mail oder Nachricht an das Team |
+| **Prognose-Alarm** | warnt, wenn das Monatsende das Budget **voraussichtlich** überschreitet |
+| **Anomalieerkennung** | meldet ungewöhnliche Sprünge (z. B. Egress verzehnfacht) |
+| **Quoten und Obergrenzen** | max. Instanzen im Autoscaling, max. gleichzeitige Funktionen |
+
+:::warning[Ein Budget stoppt nichts]
+Budgets **melden** nur. Wer Ausgaben hart begrenzen will, braucht eine Automatisierung, die bei Erreichen der Schwelle
+Ressourcen herunterfährt – oder Obergrenzen in der Konfiguration (maximale Knotenzahl, Funktions-Limits).
+:::
+
+## Testumgebungen günstig betreiben \{#testumgebungen}
+
+Test- und Entwicklungsumgebungen machen oft einen großen Teil der Cloud-Kosten aus – und stehen die meiste Zeit still.
+
+- **Auf Abruf** anlegen und automatisch **abbauen** (pro Pull Request, mit Ablaufdatum),
+  siehe [Testumgebungen auf Abruf](./03-infrastructure-as-code.mdx#testumgebungen).
+- **Nachts und am Wochenende abschalten**: 10 Stunden an 22 Tagen sind 220 von 730 Stunden – rund 70 % gespart.
+- **Kleinere Stufen** als in Produktion, wo es die Testziele nicht verfälscht (nicht beim Lasttest!).
+- **Spot-Instanzen** für CI-Runner und Lastgeneratoren.
+- **Aufräumjobs**, die Ressourcen mit abgelaufenem `ablauf`-Tag melden oder löschen.
+- Vergessene **Snapshots, Festplatten und öffentliche IPs** suchen – sie kosten auch ohne VM.
+
+## Kosten als Testkriterium \{#testkriterium}
+
+Kosten sind eine **nicht funktionale Anforderung** wie Antwortzeit:
+
+- **Kosten pro Transaktion** im Lasttest messen: Cloud-Kosten des Testzeitraums ÷ Zahl der Bestellungen.
+- **Kostenänderung im Pull Request**: Werkzeuge wie **Infracost** zeigen, wie sich eine Terraform-Änderung auf die
+  Monatskosten auswirkt – vor dem Ausrollen.
+- **Skalierungstests** mit Obergrenze: Erzeugt der Lasttest 50 statt der erwarteten 5 Instanzen, ist das ein Befund.
+- **Endlosschleifen** zwischen Funktionen und Queues gezielt testen – sie sind die teuersten Fehler.
+
+```text
+Infracost-Kommentar im Pull Request (Beispiel)
+  Monatliche Kosten: 412 € → 1 186 € (+774 €)
+  + azurerm_postgresql_flexible_server.db   sku GP_Standard_D4s_v3   +698 €
+  + azurerm_public_ip.debug                                         +  4 €
+```
+
+## FinOps \{#finops}
+
+**FinOps** bringt Technik, Finanzen und Fachbereich zusammen, damit Kostenentscheidungen bewusst getroffen werden. Der
+Kreislauf hat drei Phasen:
+
+```mermaid
+flowchart TB
+  A["Informieren: Kosten sichtbar machen und zuordnen"] --> B["Optimieren: Größen anpassen, Reservierungen, Abschalten"]
+  B --> C["Betreiben: Budgets, Richtlinien, Verantwortung im Team"]
+  C --> A
+```
+
+Der wichtigste Grundsatz: Die Teams, die Ressourcen anlegen, **sehen** auch ihre Kosten und sind dafür verantwortlich.
+
+## Typische Fehler \{#typische-fehler}
+
+- Ressourcen ohne Tags – niemand weiß, wem sie gehören.
+- Budgets anlegen und glauben, sie würden Ausgaben stoppen.
+- Lasttests ohne Obergrenze für Autoscaling.
+- Egress und Verkehr zwischen Zonen nicht einplanen.
+- Testumgebungen rund um die Uhr laufen lassen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Eine Rechnung besteht aus Rechenzeit, Speicher, **Datenverkehr**, verwalteten Diensten und Anfragen.
+- **Reservierungen** für Grundlast, **Spot** für CI und Lasttests, **Serverless** für unregelmäßige Last.
+- **Tags** ordnen Kosten zu, **Budgets** warnen, **Obergrenzen** begrenzen.
+- Testumgebungen **auf Abruf** und **zeitgesteuert** betreiben.
+- Kosten sind ein **Testkriterium**: Kosten pro Transaktion, Infracost im Pull Request, Skalierungsgrenzen.
+
+<Quiz fragen={fragen} titel="Quiz: Cloud-Kosten und FinOps" />

@@ -20,6 +20,9 @@ Empfohlene Reihenfolge:
 1. [Kubernetes-Grundlagen](./01-kubernetes-grundlagen.mdx) – Architektur, Pods, Deployments, Services, Namespaces, Labels, kubectl
 2. [Konfiguration und Betrieb](./02-konfiguration-betrieb.mdx) – ConfigMaps, Secrets, Probes, Ressourcen, Rolling Updates, Sicherheit, Fehlersuche
 3. [Testen mit Kubernetes](./03-testen-mit-kubernetes.mdx) – Manifeste prüfen, kind in der CI, Rauch- und Resilienztests, Testumgebung pro Pull Request
+4. [Rollouts, Skalierung und Scheduling](./04-rollouts-skalierung.mdx) – maxSurge und maxUnavailable mit Simulation, Canary, Blue-Green, Scheduler, HPA, PodDisruptionBudget
+5. [Helm und Ingress in der Praxis](./05-helm-ingress.mdx) – Charts, Werte je Umgebung, Chart-Tests, Ingress mit TLS, Gateway API
+6. [Fehlersuche systematisch](./06-fehlersuche.mdx) – von außen nach innen, Events, Logs, Debug-Container, Exit-Codes, DNS und Netzwerk
 
 Voraussetzung: der Bereich 🐳 [Docker](../05-docker/00-ueberblick.md). Querverbindungen: ☁️ [Cloud](../10-cloud/00-ueberblick.md)
 und 🔐 [Systemhärtung](../07-cybersecurity/05-systemhaertung.mdx).

@@ -1,0 +1,107 @@
+# Fragen zur Lektion "Fehlersuche systematisch"
+
+- id: k8-fs-001
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Der Shop antwortet über den Ingress mit 503. Bringe die Prüfschritte in die Reihenfolge von außen nach innen."
+  elemente:
+    - "Ingress: welcher Service ist zugeordnet?"
+    - "Service: Port und Selektor"
+    - "Endpunkte: gibt es bereite Pods?"
+    - "Pod: Zustand und Events"
+    - "Container: Logs und Konfiguration"
+  erklaerung: "Man prüft jede Station, bis man die erste findet, die nicht stimmt."
+  artikel: "#schichten"
+  tags: [kubernetes, fehlersuche]
+
+- id: k8-fs-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Service hat keine Endpunkte, obwohl alle Pods Running und 1/1 READY sind. Was ist die wahrscheinlichste Ursache?"
+  optionen:
+    - "Die Readiness-Probe schlägt fehl"
+    - "Selektor des Service und Labels der Pods passen nicht zusammen"
+    - "Das Image ist nicht ladbar"
+    - "Der Knoten ist voll"
+  richtig: [1]
+  erklaerung: "Bereite Pods, aber keine Endpunkte: Der Service findet die Pods nicht. Ein Buchstabe Unterschied im Label reicht."
+  artikel: "#faelle"
+  tags: [kubernetes, service]
+
+- id: k8-fs-003
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jedem Exit-Code die typische Bedeutung zu."
+  paare:
+    - ["127", "Befehl im Container nicht gefunden"]
+    - ["137 mit OOMKilled", "Speicherlimit überschritten"]
+    - ["143", "Reguläres Beenden mit SIGTERM"]
+    - ["1", "Fehler in der Anwendung, z. B. fehlende Konfiguration"]
+  erklaerung: "Codes über 128 sind 128 + Signalnummer: 137 = SIGKILL (9), 143 = SIGTERM (15)."
+  artikel: "#exit-codes"
+  tags: [kubernetes, exit-codes]
+
+- id: k8-fs-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Pod ist in CrashLoopBackOff. Welcher Befehl zeigt die Ausgabe des abgestürzten Versuchs?"
+  optionen:
+    - "kubectl logs <pod>"
+    - "kubectl logs <pod> --previous"
+    - "kubectl get pod <pod>"
+    - "kubectl top pod <pod>"
+  richtig: [1]
+  erklaerung: "Ohne --previous sieht man den gerade neu gestarteten Container, der oft noch nichts ausgegeben hat."
+  artikel: "#logs"
+  tags: [kubernetes, logs]
+
+- id: k8-fs-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Das Image ist distroless und hat keine Shell. Wie untersucht man den laufenden Pod trotzdem?"
+  optionen:
+    - "kubectl exec -it <pod> -- sh"
+    - "kubectl debug -it <pod> --image=busybox --target=<container>"
+    - "Das Image neu bauen mit Shell"
+    - "Gar nicht"
+  richtig: [1]
+  erklaerung: "Ein Debug-Container mit eigenen Werkzeugen hängt sich an den Pod und teilt sich dessen Prozesse und Netzwerk."
+  artikel: "#exec"
+  tags: [kubernetes, debug]
+
+- id: k8-fs-006
+  typ: single
+  schwierigkeit: 3
+  frage: "Aus einem Test-Pod löst der Name des Service auf, aber die Verbindung hängt bis zur Zeitüberschreitung. Was ist am wahrscheinlichsten?"
+  optionen:
+    - "Falscher targetPort"
+    - "Eine NetworkPolicy verwirft die Pakete"
+    - "CoreDNS ist ausgefallen"
+    - "Der Service existiert nicht"
+  richtig: [1]
+  erklaerung: "Ein falscher Port führt zu einer sofortigen Ablehnung. Hängen deutet auf verworfene Pakete – typisch für NetworkPolicy oder Firewall."
+  artikel: "#dns-netzwerk"
+  tags: [kubernetes, netzwerk]
+
+- id: k8-fs-007
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Bei einem Fehler im Testcluster sollte man die betroffenen Pods sofort löschen, damit die Tests weiterlaufen."
+  richtig: [1]
+  erklaerung: "Falsch. Damit verschwinden Logs und oft auch die Events. Erst Diagnose sichern, dann aufräumen."
+  artikel: "#typische-fehler"
+  tags: [kubernetes, fehlersuche]
+
+- id: k8-fs-008
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was gehört in einen guten Fehlerbericht zu einem Kubernetes-Problem?"
+  optionen:
+    - "Namespace und Image-Tag"
+    - "Ausgabe von kubectl get pods und relevante Events"
+    - "Bis zu welcher Station es funktionierte (z. B. Port-Forward ja, Ingress nein)"
+    - "Das kubeconfig mit Zugangsdaten"
+  richtig: [0, 1, 2]
+  erklaerung: "Zugangsdaten gehören nie in einen Fehlerbericht."
+  artikel: "#fehlerbericht"
+  tags: [kubernetes, fehlerbericht]

@@ -155,6 +155,9 @@ lifecycle:
 Startet die neue Version nicht (Readiness schlägt fehl), bleibt das Update stehen – die alten Pods laufen weiter. Darauf
 beruht die Sicherheit von Rolling Updates; ohne Readiness-Probe gibt es sie nicht.
 
+Wie `maxSurge` und `maxUnavailable` genau zusammenspielen und wann ein Rollout hängen bleibt, zeigt die
+[Rollout-Simulation](./04-rollouts-skalierung.mdx#rollout-simulator).
+
 ## Ingress \{#ingress}
 
 Ein **Ingress** leitet HTTP-Anfragen von außen anhand von Hostname und Pfad an Services weiter – ein Eingang für viele

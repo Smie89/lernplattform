@@ -4,6 +4,6 @@
   "link": {
     "type": "generated-index",
     "slug": "/observability",
-    "description": "Logs, Metriken und Traces mit OpenTelemetry, Prometheus, Jaeger und Grafana – und wie man Telemetrie testet und zum Testen nutzt."
+    "description": "Logs, Metriken und Traces mit OpenTelemetry, Prometheus, Jaeger und Grafana – und wie man Telemetrie testet und zum Testen nutzt; zentrale Logs, Alarmierung und Rufbereitschaft."
   }
 }

@@ -1,0 +1,104 @@
+# Fragen zur Lektion "Alarmierung und Rufbereitschaft"
+
+- id: ob-al-001
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jeder Funktion des Alertmanagers ihren Zweck zu."
+  paare:
+    - ["Gruppierung", "Viele gleichartige Alarme zu einer Nachricht zusammenfassen"]
+    - ["Routing", "Alarme nach Labels an das richtige Team leiten"]
+    - ["Stummschaltung", "Alarme während einer geplanten Wartung unterdrücken"]
+    - ["Unterdrückung (Inhibition)", "Folgealarme ausblenden, wenn ein übergeordneter Alarm aktiv ist"]
+  erklaerung: "Zusammen verhindern sie die Alarmflut, wenn ein einzelner Ausfall viele Symptome erzeugt."
+  artikel: "#weg"
+  tags: [observability, alertmanager]
+
+- id: ob-al-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Welcher Alarm rechtfertigt es, nachts jemanden zu wecken?"
+  optionen:
+    - "CPU eines Knotens kurz über 85 %"
+    - "Die Fehlerquote beim Bestellen verbraucht das Fehlerbudget 14-mal zu schnell"
+    - "Ein Zertifikat läuft in 25 Tagen ab"
+    - "Ein Pod wurde neu gestartet und läuft wieder"
+  richtig: [1]
+  erklaerung: "Nur Symptome, die Nutzer jetzt treffen und sofortiges Handeln erfordern, sind kritisch. Der Rest ist Ticket oder Info."
+  artikel: "#schweregrade"
+  tags: [observability, alerting]
+
+- id: ob-al-003
+  typ: lueckentext
+  schwierigkeit: 3
+  frage: "SLO 99,9 %. Aktuell schlagen 0,6 % der Anfragen fehl. Wie hoch ist die Burn Rate?"
+  text: "Burn Rate: ___"
+  luecken:
+    - ["6", "6,0", "6.0"]
+  erklaerung: "0,6 % ÷ (100 % − 99,9 %) = 0,6 % ÷ 0,1 % = 6. Das Monatsbudget wäre nach etwa 5 Tagen aufgebraucht."
+  artikel: "#burn-rate"
+  tags: [observability, slo, burn-rate]
+
+- id: ob-al-004
+  typ: single
+  schwierigkeit: 3
+  frage: "Warum kombiniert man bei Burn-Rate-Alarmen ein langes und ein kurzes Zeitfenster?"
+  optionen:
+    - "Um Speicher zu sparen"
+    - "Das lange Fenster verhindert Alarme wegen kurzer Ausreißer, das kurze lässt den Alarm schnell verschwinden, wenn das Problem behoben ist"
+    - "Weil Prometheus nur zwei Fenster kann"
+    - "Damit der Alarm doppelt kommt"
+  richtig: [1]
+  erklaerung: "Beide Bedingungen müssen gleichzeitig erfüllt sein – das macht den Alarm zuverlässig und reaktionsschnell."
+  artikel: "#burn-rate"
+  tags: [observability, slo, burn-rate]
+
+- id: ob-al-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Was sollte ein Runbook für einen kritischen Alarm als Erstes nennen?"
+  optionen:
+    - "Die Architektur des gesamten Systems"
+    - "Maßnahmen zur Schadensbegrenzung, z. B. Rollback oder Feature abschalten"
+    - "Die Namen der Verantwortlichen für den Fehler"
+    - "Die Historie aller Alarme"
+  richtig: [1]
+  erklaerung: "Erst den Schaden für Nutzer begrenzen, dann in Ruhe die Ursache suchen."
+  artikel: "#runbook"
+  tags: [observability, runbook]
+
+- id: ob-al-006
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die Phasen eines Incidents in die richtige Reihenfolge."
+  elemente:
+    - "Erkennen"
+    - "Einstufen und Incident ausrufen"
+    - "Eindämmen"
+    - "Beheben"
+    - "Nachbereiten mit Postmortem"
+  erklaerung: "Eindämmen kommt vor Beheben: Ein Rollback stoppt den Schaden, die eigentliche Ursache wird danach behoben."
+  artikel: "#incident"
+  tags: [observability, incident]
+
+- id: ob-al-007
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Ein gutes Postmortem benennt die Person, die den Fehler verursacht hat, damit es nicht wieder passiert."
+  richtig: [1]
+  erklaerung: "Falsch. Postmortems ohne Schuldzuweisung suchen Ursachen im System. Wer Konsequenzen fürchtet, verschweigt Details."
+  artikel: "#postmortem"
+  tags: [observability, postmortem]
+
+- id: ob-al-008
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Wie stellt man sicher, dass ein Alarm im Ernstfall wirklich ankommt?"
+  optionen:
+    - "Regeln mit promtool test rules prüfen"
+    - "Routing mit amtool config routes test prüfen"
+    - "Regelmäßig einen Testalarm bis zum Telefon auslösen"
+    - "Darauf vertrauen, dass die Konfiguration stimmt"
+  richtig: [0, 1, 2]
+  erklaerung: "Jede Station kann fehlschlagen: Regel, Routing und der Zustellweg zur Person."
+  artikel: "#testen"
+  tags: [observability, alerting, testen]

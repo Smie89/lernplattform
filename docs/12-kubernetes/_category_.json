@@ -4,6 +4,6 @@
   "link": {
     "type": "generated-index",
     "slug": "/kubernetes",
-    "description": "Container im Cluster betreiben und testen: Pods, Deployments, Services, Konfiguration, Probes, Fehlersuche und Tests gegen einen kind-Cluster in der CI."
+    "description": "Container im Cluster betreiben und testen: Pods, Deployments, Services, Konfiguration, Probes, Fehlersuche und Tests gegen einen kind-Cluster in der CI, Rollouts mit Simulation, Skalierung, Helm, Ingress und systematische Fehlersuche."
   }
 }

@@ -1,0 +1,241 @@
+---
+title: Helm und Ingress in der Praxis
+description: Helm-Charts aufbauen und verstehen (Chart.yaml, values.yaml, Templates), Werte je Umgebung, install, upgrade, rollback, helm template und helm lint, Chart-Tests mit helm test und Unit-Tests für Templates; Ingress mit TLS und cert-manager, Pfadregeln, Gateway API.
+tags: [kubernetes, helm, ingress, tls, gateway-api]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './05-helm-ingress.fragen.yaml';
+
+# Helm und Ingress in der Praxis
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- den Aufbau eines **Helm-Charts** lesen und Werte je Umgebung setzen,
+- Releases **installieren, aktualisieren und zurückrollen**,
+- Charts **prüfen und testen**, bevor sie einen Cluster erreichen,
+- einen **Ingress mit TLS** einrichten und Pfadregeln verstehen,
+- den Unterschied zwischen Ingress und **Gateway API** erklären.
+:::
+
+## Helm: Paketmanager für Kubernetes \{#helm}
+
+In [Lektion 2](./02-konfiguration-betrieb.mdx#kustomize-helm) kam Helm als Alternative zu Kustomize vor. Ein **Chart** ist
+ein Paket aus Vorlagen; mit konkreten **Werten** daraus erzeugte Objekte im Cluster heißen **Release**.
+
+```text
+mini-shop/
+  Chart.yaml            # Name, Version des Charts, Version der App
+  values.yaml           # Standardwerte
+  templates/
+    deployment.yaml
+    service.yaml
+    ingress.yaml
+    _helpers.tpl        # wiederverwendbare Bausteine
+    tests/
+      test-verbindung.yaml
+```
+
+```yaml title="Chart.yaml"
+apiVersion: v2
+name: mini-shop
+version: 1.4.0        # Version des Charts
+appVersion: "2.3.1"   # Version der Anwendung
+```
+
+```yaml title="values.yaml"
+replicaCount: 2
+image:
+  repository: ghcr.io/beispiel/mini-shop
+  tag: ""             # leer: appVersion aus Chart.yaml
+ingress:
+  enabled: false
+  host: shop.example.org
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+```
+
+```yaml title="templates/deployment.yaml (Ausschnitt)"
+spec:
+  replicas: {{ .Values.replicaCount }}
+  template:
+    spec:
+      containers:
+        - name: shop
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+```
+
+Die Vorlagensprache ist **Go-Template**: `{{ .Values.x }}` setzt Werte ein, `default` liefert Ersatzwerte, `nindent`
+rückt eingefügtes YAML ein. Gerade die Einrückung ist eine häufige Fehlerquelle.
+
+## Werte je Umgebung \{#werte}
+
+Statt die Vorlagen zu kopieren, gibt es je Umgebung eine kleine Wertedatei:
+
+```yaml title="values-test.yaml"
+replicaCount: 1
+ingress:
+  enabled: true
+  host: shop.test.example.org
+```
+
+| Befehl | Wirkung |
+|---|---|
+| `helm install shop ./mini-shop -f values-test.yaml` | Release anlegen |
+| `helm upgrade --install shop ./mini-shop -f values-test.yaml --set image.tag=2.3.2` | anlegen oder aktualisieren (ideal für Pipelines) |
+| `helm upgrade … --atomic --timeout 5m` | bei Fehlschlag automatisch zurückrollen |
+| `helm history shop` | Revisionen des Releases |
+| `helm rollback shop 3` | zu Revision 3 zurück |
+| `helm uninstall shop` | Release entfernen |
+
+Reihenfolge der Werte: `values.yaml` < `-f datei` (in der angegebenen Reihenfolge) < `--set`. Der **letzte gewinnt**.
+
+:::warning[Keine Secrets in values.yaml]
+Wertedateien landen im Git und in der Release-Historie im Cluster. Geheimnisse gehören in einen Secret-Manager
+(z. B. External Secrets, Sealed Secrets) – siehe [Cloud-Sicherheit](../10-cloud/02-cloud-sicherheit.mdx#schluessel).
+:::
+
+## Charts prüfen und testen \{#helm-testen}
+
+| Stufe | Werkzeug | findet |
+|---|---|---|
+| Syntax und Konventionen | `helm lint` | fehlende Felder, ungültiges YAML |
+| Ergebnis ansehen | `helm template . -f values-test.yaml` | was tatsächlich im Cluster landen würde |
+| Schema der Objekte | `helm template … \| kubeconform -strict` | Tippfehler in Feldnamen, falsche API-Versionen |
+| Richtlinien | Checkov, Kyverno, Polaris | fehlende Limits, Root-Container ([Manifeste statisch prüfen](./03-testen-mit-kubernetes.mdx#statisch)) |
+| Logik der Vorlagen | **helm-unittest** | Bedingungen, Standardwerte |
+| im Cluster | `helm test shop` | Rauchtest nach der Installation |
+
+Ein Unit-Test für Vorlagen mit dem Plugin helm-unittest:
+
+```yaml title="tests/ingress_test.yaml"
+suite: Ingress
+templates:
+  - ingress.yaml
+tests:
+  - it: wird ohne ingress.enabled nicht erzeugt
+    asserts:
+      - hasDocuments:
+          count: 0
+  - it: nutzt den konfigurierten Host
+    set:
+      ingress.enabled: true
+      ingress.host: shop.test.example.org
+    asserts:
+      - equal:
+          path: spec.rules[0].host
+          value: shop.test.example.org
+```
+
+`helm test` startet Pods aus `templates/tests/`, die nach der Installation laufen – zum Beispiel ein `curl` gegen den
+Service. Endet der Pod erfolgreich, ist der Test grün.
+
+```yaml title="templates/tests/test-verbindung.yaml"
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ .Release.Name }}-test-verbindung"
+  annotations:
+    "helm.sh/hook": test
+spec:
+  restartPolicy: Never
+  containers:
+    - name: curl
+      image: curlimages/curl:8.11.0
+      args: ["--fail", "--retry", "5", "http://{{ .Release.Name }}-mini-shop/health"]
+```
+
+## Ingress mit TLS \{#ingress-tls}
+
+Ein Ingress verteilt HTTP-Anfragen nach **Host** und **Pfad** auf Services. Für HTTPS braucht er ein Zertifikat als
+Secret – das besorgt üblicherweise **cert-manager** automatisch (z. B. von Let's Encrypt):
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mini-shop
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [shop.example.org]
+      secretName: shop-tls
+  rules:
+    - host: shop.example.org
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service: {name: shop-api, port: {number: 80}}
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: shop-web, port: {number: 80}}
+```
+
+| pathType | passt auf `/api` … |
+|---|---|
+| `Exact` | nur genau `/api` |
+| `Prefix` | `/api`, `/api/`, `/api/kunden` – aber **nicht** `/apixyz` (Vergleich nach Pfadsegmenten) |
+
+Bei mehreren passenden Regeln gewinnt der **längste** Pfad. `ingressClassName` legt fest, welcher Controller zuständig
+ist – fehlt sie und gibt es keine Standardklasse, passiert schlicht nichts.
+
+Was Tester am Ingress prüfen:
+
+- Leitet `http://` auf `https://` um? Ist das Zertifikat gültig und für den richtigen Host?
+- Landen die Pfade beim richtigen Service (auch `/api` ohne Schrägstrich am Ende)?
+- Sind Größenlimits und Zeitüberschreitungen passend (Upload großer Dateien, lange Anfragen)?
+- Sind interne Pfade (`/admin`, `/metrics`) von außen **nicht** erreichbar?
+
+Mehr zu TLS selbst in der Lektion [HTTP und TLS](../09-netzwerke/04-http-tls.mdx#tls).
+
+## Gateway API \{#gateway-api}
+
+Der Ingress kann nur HTTP-Routing nach Host und Pfad; alles Weitere (Umschreiben, Gewichtung, Header) steckt in
+herstellerspezifischen Annotationen. Die **Gateway API** ist der Nachfolger und trennt die Zuständigkeiten:
+
+| Objekt | Wer pflegt es | Inhalt |
+|---|---|---|
+| `GatewayClass` | Plattform-Anbieter | welcher Controller |
+| `Gateway` | Cluster-Betrieb | Ports, TLS, erlaubte Namespaces |
+| `HTTPRoute` | Anwendungsteam | Regeln: Host, Pfad, Header, **Gewichte** |
+
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: mini-shop
+spec:
+  parentRefs: [{name: oeffentlich}]
+  hostnames: [shop.example.org]
+  rules:
+    - backendRefs:
+        - {name: shop-v1, port: 80, weight: 95}
+        - {name: shop-v2, port: 80, weight: 5}
+```
+
+Die Gewichte machen ein [Canary-Deployment](./04-rollouts-skalierung.mdx#strategien) ohne Zusatzwerkzeug möglich.
+
+## Typische Fehler \{#typische-fehler}
+
+- Einrückung in Templates falsch (`indent` statt `nindent`, falsche Zahl).
+- Geheimnisse in `values.yaml`.
+- Nur `helm install` in der Pipeline – beim zweiten Lauf schlägt es fehl; besser `upgrade --install`.
+- Charts ungeprüft ausrollen, statt `helm template` und `lint` in der CI.
+- Ingress ohne `ingressClassName` oder mit `Prefix` an der falschen Stelle.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Ein **Chart** = Vorlagen + Standardwerte; mit Werten installiert wird es ein **Release** mit Revisionen.
+- Werte je Umgebung per `-f`, der letzte gewinnt; `upgrade --install --atomic` für Pipelines.
+- Prüfen mit `lint`, `template` + kubeconform, **helm-unittest**; nach der Installation `helm test`.
+- **Ingress** routet nach Host und Pfad, TLS meist über cert-manager.
+- Die **Gateway API** trennt Betrieb und Anwendung und kann Verkehr gewichten.
+
+<Quiz fragen={fragen} titel="Quiz: Helm und Ingress in der Praxis" />

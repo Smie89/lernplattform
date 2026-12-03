@@ -1,0 +1,107 @@
+# Fragen zur Lektion "Netzwerke in der Cloud"
+
+- id: cl-nw-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Was macht ein Subnetz in der Cloud zu einem öffentlichen Subnetz?"
+  optionen:
+    - "Die Server darin haben eine öffentliche Firewall-Regel"
+    - "Seine Routingtabelle führt 0.0.0.0/0 direkt zum Internet-Gateway"
+    - "Es hat einen größeren Adressbereich"
+    - "Es liegt in einer anderen Region"
+  richtig: [1]
+  erklaerung: "Öffentlich oder privat entscheidet die Route. Ohne Weg zum Internet-Gateway hilft auch keine Firewall-Regel."
+  artikel: "#vpc"
+  tags: [cloud, netzwerk, subnetz]
+
+- id: cl-nw-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Anwendungsserver im privaten Subnetz sollen Updates aus dem Internet laden, aber von außen nicht erreichbar sein. Was braucht man?"
+  optionen:
+    - "Ein NAT-Gateway mit Route 0.0.0.0/0 aus dem privaten Subnetz"
+    - "Öffentliche IP-Adressen für alle Server"
+    - "Peering mit dem Internet"
+    - "Eine Netzwerk-ACL, die alles erlaubt"
+  richtig: [0]
+  erklaerung: "NAT lässt ausgehende Verbindungen und deren Antworten zu, aber keine neuen Verbindungen von außen."
+  artikel: "#routing"
+  tags: [cloud, netzwerk, nat]
+
+- id: cl-nw-003
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die Eigenschaften zu."
+  paare:
+    - ["Sicherheitsgruppe", "Zustandsbehaftet, Antworten automatisch erlaubt"]
+    - ["Netzwerk-ACL", "Zustandslos, Hin- und Rückweg einzeln freigeben"]
+    - ["Routingtabelle", "Entscheidet, wohin Pakete überhaupt geschickt werden"]
+    - ["Flow Logs", "Zeigen je Verbindung ACCEPT oder REJECT"]
+  erklaerung: "Routing bestimmt den Weg, Sicherheitsgruppen und ACLs filtern, Flow Logs machen das Ergebnis sichtbar."
+  artikel: "#firewall"
+  tags: [cloud, netzwerk, firewall]
+
+- id: cl-nw-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum ist eine Regel 'Port 5432 erlaubt von Sicherheitsgruppe app' besser als 'von 10.20.11.0/24'?"
+  optionen:
+    - "Sie ist schneller"
+    - "Sie gilt genau für die App-Server, auch für neue mit anderen Adressen, und für nichts anderes im Subnetz"
+    - "IP-Bereiche sind in der Cloud nicht erlaubt"
+    - "Es gibt keinen Unterschied"
+  richtig: [1]
+  erklaerung: "Die Freigabe folgt der Rolle, nicht der Adresse. Andere Ressourcen im selben Subnetz bleiben ausgeschlossen."
+  artikel: "#firewall"
+  tags: [cloud, netzwerk, firewall]
+
+- id: cl-nw-005
+  typ: single
+  schwierigkeit: 3
+  frage: "Für den Speicher wurde ein Private Endpoint eingerichtet und der öffentliche Zugang abgeschaltet. Jetzt scheitert die Anwendung. Was ist die häufigste Ursache?"
+  optionen:
+    - "Der Private Endpoint ist zu langsam"
+    - "Die private DNS-Zone fehlt – der Name löst weiter auf die öffentliche Adresse auf"
+    - "Die Anwendung braucht ein NAT-Gateway"
+    - "Private Endpoints funktionieren nur mit Datenbanken"
+  richtig: [1]
+  erklaerung: "Im eigenen Netz muss der Dienstname auf die private Adresse zeigen. nslookup aus dem Netz zeigt es sofort."
+  artikel: "#private-endpoints"
+  tags: [cloud, netzwerk, dns]
+
+- id: cl-nw-006
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Sind Netz A mit B und B mit C per Peering verbunden, können A und C miteinander sprechen."
+  richtig: [1]
+  erklaerung: "Falsch. Peering ist nicht transitiv. Dafür braucht es eine direkte Verbindung oder ein Hub mit Routing."
+  artikel: "#verbinden"
+  tags: [cloud, netzwerk, peering]
+
+- id: cl-nw-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Sicherheitstest versucht von außen eine Verbindung zur Datenbank im isolierten Subnetz. Welches Ergebnis ist richtig?"
+  optionen:
+    - "Login-Maske der Datenbank erscheint"
+    - "Zeitüberschreitung – es gibt keinen Weg ins Subnetz"
+    - "HTTP 200"
+    - "Verbindung angenommen, aber Passwort falsch"
+  richtig: [1]
+  erklaerung: "Die Datenbank darf von außen gar nicht erreichbar sein. Jede Antwort der Datenbank wäre ein Befund."
+  artikel: "#testen"
+  tags: [cloud, netzwerk, security]
+
+- id: cl-nw-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum sollten virtuelle Netze verschiedener Umgebungen unterschiedliche Adressbereiche bekommen?"
+  optionen:
+    - "Aus Kostengründen"
+    - "Überlappende Bereiche lassen sich später nicht per Peering oder VPN verbinden"
+    - "Weil sonst DNS nicht funktioniert"
+    - "Weil jeder Anbieter es verlangt"
+  richtig: [1]
+  erklaerung: "Bei überlappenden Bereichen wäre nicht eindeutig, wohin ein Paket gehört."
+  artikel: "#vpc"
+  tags: [cloud, netzwerk]

@@ -1,0 +1,107 @@
+# Fragen zur Lektion "Serverless"
+
+- id: cl-sl-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Was bedeutet Serverless?"
+  optionen:
+    - "Es laufen keine Server"
+    - "Der Anbieter betreibt und skaliert die Server; man zahlt pro Ausführung und verwaltet keine Instanzen"
+    - "Die Anwendung läuft im Browser"
+    - "Man mietet einen Server ohne Betriebssystem"
+  richtig: [1]
+  erklaerung: "Server gibt es natürlich, sie sind nur unsichtbar. Skalierung bis auf null und Abrechnung pro Aufruf sind typisch."
+  artikel: "#was"
+  tags: [cloud, serverless]
+
+- id: cl-sl-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Der erste Aufruf einer Funktion nach dem Deployment dauert 2 Sekunden, alle weiteren 80 ms. Woran liegt das?"
+  optionen:
+    - "An einem Fehler im Code"
+    - "Am Kaltstart: Umgebung starten, Code laden, initialisieren"
+    - "An der Datenbank"
+    - "Am DNS"
+  richtig: [1]
+  erklaerung: "Kaltstarts treten auf, wenn keine warme Instanz bereitsteht – nach Pausen, Deployments und bei Lastspitzen."
+  artikel: "#kaltstart"
+  tags: [cloud, serverless, kaltstart]
+
+- id: cl-sl-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Eine Funktion zählt Aufrufe in einer globalen Variable. Lokal stimmt der Zähler, in der Cloud springt er. Warum?"
+  optionen:
+    - "Die Cloud rechnet falsch"
+    - "Aufrufe landen in verschiedenen, kurzlebigen Instanzen; Zustand gehört in einen externen Speicher"
+    - "Globale Variablen sind in der Cloud verboten"
+    - "Der Zähler läuft über"
+  richtig: [1]
+  erklaerung: "Funktionen sind zustandslos. Jede Instanz hat ihre eigene Kopie der Variable, und Instanzen kommen und gehen."
+  artikel: "#zustandslos"
+  tags: [cloud, serverless]
+
+- id: cl-sl-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum müssen Funktionen, die Nachrichten aus einer Queue verarbeiten, idempotent sein?"
+  optionen:
+    - "Weil Queues Nachrichten verschlüsseln"
+    - "Weil Nachrichten mindestens einmal, also gelegentlich doppelt zugestellt und nach Fehlern wiederholt werden"
+    - "Weil Funktionen sonst zu langsam sind"
+    - "Weil das Pflicht für HTTP ist"
+  richtig: [1]
+  erklaerung: "At-least-once-Zustellung: Zweimal dieselbe Nachricht darf nicht zu zwei Rechnungen führen."
+  artikel: "#idempotenz"
+  tags: [cloud, serverless, idempotenz]
+
+- id: cl-sl-005
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Testfälle sind bei einer Funktion, die Bestellungen aus einer Queue verarbeitet, besonders wichtig?"
+  optionen:
+    - "Dieselbe Nachricht zweimal verarbeiten"
+    - "Eine Nachricht, die immer scheitert, landet in der Dead-Letter-Queue"
+    - "Eine kaputte Nachricht im Stapel verhindert nicht die Verarbeitung der anderen"
+    - "Die Funktion läuft auch ohne Internet im Browser"
+  richtig: [0, 1, 2]
+  erklaerung: "Idempotenz, Fehlerpfad und Teilfehler sind die typischen Schwachstellen ereignisgesteuerter Verarbeitung."
+  artikel: "#testen"
+  tags: [cloud, serverless, testen]
+
+- id: cl-sl-006
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jeder Testebene ein passendes Werkzeug zu."
+  paare:
+    - ["Unit-Test des Handlers", "pytest mit Ereignis als JSON-Datei"]
+    - ["Lokale Laufzeit mit nachgebildeten Diensten", "LocalStack oder Azure Functions Core Tools"]
+    - ["Echte Dienste, kurzlebig", "Umgebung pro Branch mit Infrastructure as Code"]
+    - ["Kaltstarts und Drosselung unter Last", "Lasttest mit k6"]
+  erklaerung: "Je weiter rechts in der Pyramide, desto echter – und desto langsamer und teurer."
+  artikel: "#testen"
+  tags: [cloud, serverless, testen]
+
+- id: cl-sl-007
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Für eine Berechnung, die 45 Minuten dauert, ist eine Serverless-Funktion die naheliegende Wahl."
+  richtig: [1]
+  erklaerung: "Falsch. Funktionen haben eine maximale Laufzeit (AWS Lambda z. B. 15 Minuten). Lange Jobs gehören in Container oder Batch-Dienste."
+  artikel: "#grenzen"
+  tags: [cloud, serverless]
+
+- id: cl-sl-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Bei einem Lasttest antwortet die Funktion plötzlich mit HTTP 429. Was ist passiert?"
+  optionen:
+    - "Die Grenze für gleichzeitige Ausführungen ist erreicht, Aufrufe werden gedrosselt"
+    - "Der Code hat einen Syntaxfehler"
+    - "Die Funktion wurde gelöscht"
+    - "Der Kaltstart ist abgeschlossen"
+  richtig: [0]
+  erklaerung: "429 Too Many Requests: Das Limit für parallele Ausführungen oder Anfragen ist erreicht – genau das soll ein Lasttest aufdecken."
+  artikel: "#grenzen"
+  tags: [cloud, serverless, last]

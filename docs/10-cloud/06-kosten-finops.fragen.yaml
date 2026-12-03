@@ -1,0 +1,102 @@
+# Fragen zur Lektion "Cloud-Kosten und FinOps"
+
+- id: cl-ko-001
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Posten tauchen auf einer Cloud-Rechnung typischerweise auf?"
+  optionen:
+    - "Ausgehender Datenverkehr"
+    - "Snapshots und Festplatten, auch ohne laufende VM"
+    - "Verkehr zwischen Verfügbarkeitszonen"
+    - "Eingehender Datenverkehr aus dem Internet (meist hoch)"
+  richtig: [0, 1, 2]
+  erklaerung: "Eingehender Verkehr ist bei den großen Anbietern in der Regel kostenlos; ausgehender und zonenübergreifender nicht."
+  artikel: "#bestandteile"
+  tags: [cloud, kosten]
+
+- id: cl-ko-002
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne jedem Einsatzzweck das passende Preismodell zu."
+  paare:
+    - ["Gleichmäßige Grundlast über Jahre", "Reservierung oder Savings Plan"]
+    - ["CI-Runner und Lastgeneratoren", "Spot-Instanzen"]
+    - ["Unregelmäßige, seltene Aufrufe", "Serverless"]
+    - ["Kurzer Versuch mit unbekanntem Bedarf", "On-Demand"]
+  erklaerung: "Spot-Kapazität kann entzogen werden – für wiederholbare Testjobs kein Problem."
+  artikel: "#preismodelle"
+  tags: [cloud, kosten]
+
+- id: cl-ko-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Wann ist Serverless typischerweise teurer als dauerhaft laufende VMs?"
+  optionen:
+    - "Bei wenigen Aufrufen im Monat"
+    - "Bei gleichmäßig hoher Last mit vielen, längeren Aufrufen"
+    - "Bei Lastspitzen in der Nacht"
+    - "Nie"
+  richtig: [1]
+  erklaerung: "Serverless rechnet jede Ausführung ab. Bei Dauerlast sind ausgelastete Instanzen günstiger – siehe Kostenrechner."
+  artikel: "#kostenrechner"
+  tags: [cloud, kosten, serverless]
+
+- id: cl-ko-004
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Ein Budget mit 100-%-Schwelle stoppt automatisch alle Ausgaben, sobald es erreicht ist."
+  richtig: [1]
+  erklaerung: "Falsch. Budgets melden nur. Harte Grenzen brauchen Automatisierung oder Obergrenzen in der Konfiguration."
+  artikel: "#budgets"
+  tags: [cloud, kosten, budget]
+
+- id: cl-ko-005
+  typ: lueckentext
+  schwierigkeit: 2
+  frage: "Eine Testumgebung läuft nur Mo–Fr 10 Stunden am Tag (22 Arbeitstage) statt 730 Stunden im Monat. Wie viel Prozent der Laufzeit spart man ungefähr?"
+  text: "Ersparnis: ca. ___ %"
+  luecken:
+    - ["70", "69", "70%"]
+  erklaerung: "220 von 730 Stunden laufen noch, also rund 30 % – gespart werden etwa 70 %."
+  artikel: "#testumgebungen"
+  tags: [cloud, kosten, testumgebung]
+
+- id: cl-ko-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Wozu dienen Tags wie team, umgebung und ablauf an Cloud-Ressourcen?"
+  optionen:
+    - "Sie machen Ressourcen schneller"
+    - "Kosten zuordnen, Verantwortliche finden und abgelaufene Ressourcen automatisch aufräumen"
+    - "Sie verschlüsseln die Daten"
+    - "Sie sind nur zur Dekoration"
+  richtig: [1]
+  erklaerung: "Ohne Tags weiß niemand, wem eine Ressource gehört – und ob sie weg darf."
+  artikel: "#tags"
+  tags: [cloud, kosten, tags]
+
+- id: cl-ko-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Lasttest soll 5 Instanzen auslasten, erzeugt aber 50. Wie ist das einzuordnen?"
+  optionen:
+    - "Erfolg – das System skaliert gut"
+    - "Befund – Kosten- und Skalierungsverhalten weichen von der Erwartung ab; Obergrenzen und Ursache prüfen"
+    - "Normales Verhalten in der Cloud"
+    - "Ein Fehler des Lasttestwerkzeugs"
+  richtig: [1]
+  erklaerung: "Kosten sind eine nicht funktionale Anforderung. Unerwartete Skalierung deutet auf Ineffizienz oder falsche Schwellen hin."
+  artikel: "#testkriterium"
+  tags: [cloud, kosten, lasttest]
+
+- id: cl-ko-008
+  typ: reihenfolge
+  schwierigkeit: 1
+  frage: "Bringe die Phasen des FinOps-Kreislaufs in die richtige Reihenfolge."
+  elemente:
+    - "Informieren: Kosten sichtbar machen und zuordnen"
+    - "Optimieren: Größen anpassen, reservieren, abschalten"
+    - "Betreiben: Budgets, Richtlinien, Verantwortung im Team"
+  erklaerung: "Danach beginnt der Kreislauf von vorn."
+  artikel: "#finops"
+  tags: [cloud, finops]
