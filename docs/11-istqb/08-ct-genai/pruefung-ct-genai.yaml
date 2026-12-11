@@ -1,0 +1,975 @@
+# Fragenpool der Prüfungssimulation CT-GenAI v1.1
+#
+# Eigene Fragen, keine offiziellen ISTQB-Fragen. Fragen je Kapitel und K-Stufe entsprechen den
+# "Exam Structures & Rules Tables" v1.21 des ISTQB: 40 Fragen, 46 Punkte, bestanden ab 30, 60 Minuten.
+# Die Verteilung auf einzelne Lernziele innerhalb eines Kapitels ist angenähert (das ISTQB legt sie nicht fest):
+# GenAI-1.1.3, GenAI-2.1.2 und GenAI-3.2.1 bekommen je eine zweite Frage.
+
+name: "CT-GenAI v1.1"
+dauer: 60
+bestehen: 30
+fragenzahl: 40
+gesamtpunkte: 46
+punkte: {1: 1, 2: 1, 3: 2}
+
+kapitel:
+  - {nr: 1, titel: "Einführung in generative KI für den Test"}
+  - {nr: 2, titel: "Prompt Engineering für den Test"}
+  - {nr: 3, titel: "Risiken generativer KI im Test"}
+  - {nr: 4, titel: "LLM-gestützte Testinfrastruktur"}
+  - {nr: 5, titel: "Einführung von GenAI in Testorganisationen"}
+
+lernziele:
+  - {id: GenAI-1.1.1, k: 1, anzahl: 1, titel: "Arten von KI nennen: symbolisch, klassisches ML, Deep Learning, GenAI", artikel: "/lernen/istqb/ct-genai/grundlagen#spektrum"}
+  - {id: GenAI-1.1.2, k: 2, anzahl: 1, titel: "Grundlagen von GenAI und LLMs erklären", artikel: "/lernen/istqb/ct-genai/grundlagen#llm"}
+  - {id: GenAI-1.1.3, k: 2, anzahl: 2, titel: "Foundation-, instruktionsoptimierte und Reasoning-LLMs unterscheiden", artikel: "/lernen/istqb/ct-genai/grundlagen#modellarten"}
+  - {id: GenAI-1.1.4, k: 2, anzahl: 1, titel: "Multimodale LLMs und Vision-Language-Modelle", artikel: "/lernen/istqb/ct-genai/grundlagen#multimodal"}
+  - {id: GenAI-1.2.1, k: 2, anzahl: 1, titel: "Fähigkeiten von LLMs für Testaufgaben", artikel: "/lernen/istqb/ct-genai/grundlagen#faehigkeiten"}
+  - {id: GenAI-1.2.2, k: 2, anzahl: 1, titel: "KI-Chatbots und LLM-gestützte Testanwendungen vergleichen", artikel: "/lernen/istqb/ct-genai/grundlagen#interaktion"}
+  - {id: GenAI-2.1.1, k: 2, anzahl: 1, titel: "Struktur von Prompts für den Test", artikel: "/lernen/istqb/ct-genai/prompt-engineering#struktur"}
+  - {id: GenAI-2.1.2, k: 2, anzahl: 2, titel: "Prompt Chaining, Few-Shot und Meta Prompting unterscheiden", artikel: "/lernen/istqb/ct-genai/prompt-engineering#techniken"}
+  - {id: GenAI-2.1.3, k: 2, anzahl: 1, titel: "System-Prompt und User-Prompt unterscheiden", artikel: "/lernen/istqb/ct-genai/prompt-engineering#system-user"}
+  - {id: GenAI-2.2.1, k: 3, anzahl: 1, titel: "GenAI in der Testanalyse anwenden", artikel: "/lernen/istqb/ct-genai/prompt-engineering#testanalyse"}
+  - {id: GenAI-2.2.2, k: 3, anzahl: 1, titel: "GenAI in Testentwurf und -realisierung anwenden", artikel: "/lernen/istqb/ct-genai/prompt-engineering#testentwurf"}
+  - {id: GenAI-2.2.3, k: 3, anzahl: 1, titel: "GenAI für automatisierte Regressionstests anwenden", artikel: "/lernen/istqb/ct-genai/prompt-engineering#regression"}
+  - {id: GenAI-2.2.4, k: 3, anzahl: 1, titel: "GenAI für Testüberwachung und -steuerung anwenden", artikel: "/lernen/istqb/ct-genai/prompt-engineering#steuerung"}
+  - {id: GenAI-2.2.5, k: 3, anzahl: 1, titel: "Passende Prompting-Techniken auswählen", artikel: "/lernen/istqb/ct-genai/prompt-engineering#auswahl"}
+  - {id: GenAI-2.3.1, k: 2, anzahl: 1, titel: "Metriken zur Bewertung von GenAI-Ergebnissen", artikel: "/lernen/istqb/ct-genai/prompt-engineering#metriken"}
+  - {id: GenAI-2.3.2, k: 2, anzahl: 1, titel: "Prompts bewerten und iterativ verfeinern", artikel: "/lernen/istqb/ct-genai/prompt-engineering#verfeinern"}
+  - {id: GenAI-3.1.1, k: 1, anzahl: 1, titel: "Halluzinationen, Denkfehler und Bias definieren", artikel: "/lernen/istqb/ct-genai/risiken#definitionen"}
+  - {id: GenAI-3.1.2, k: 3, anzahl: 1, titel: "Halluzinationen, Denkfehler und Bias in LLM-Ausgaben erkennen", artikel: "/lernen/istqb/ct-genai/risiken#erkennen"}
+  - {id: GenAI-3.1.3, k: 2, anzahl: 1, titel: "Gegenmaßnahmen gegen Halluzinationen, Denkfehler und Bias", artikel: "/lernen/istqb/ct-genai/risiken#vorbeugen"}
+  - {id: GenAI-3.1.4, k: 1, anzahl: 1, titel: "Maßnahmen gegen Nichtdeterminismus nennen", artikel: "/lernen/istqb/ct-genai/risiken#nichtdeterminismus"}
+  - {id: GenAI-3.2.1, k: 2, anzahl: 2, titel: "Datenschutz- und Sicherheitsrisiken von GenAI im Test", artikel: "/lernen/istqb/ct-genai/risiken#datenschutz"}
+  - {id: GenAI-3.2.2, k: 2, anzahl: 1, titel: "Angriffsvektoren in GenAI-Testprozessen und -Werkzeugen", artikel: "/lernen/istqb/ct-genai/risiken#angriffe"}
+  - {id: GenAI-3.2.3, k: 2, anzahl: 1, titel: "Strategien für Datenschutz und Sicherheit", artikel: "/lernen/istqb/ct-genai/risiken#schutz"}
+  - {id: GenAI-3.3.1, k: 2, anzahl: 1, titel: "Energieverbrauch und CO₂-Emissionen von GenAI", artikel: "/lernen/istqb/ct-genai/risiken#energie"}
+  - {id: GenAI-3.4.1, k: 1, anzahl: 1, titel: "Regelwerke, Normen und Rahmenwerke nennen", artikel: "/lernen/istqb/ct-genai/risiken#regulierung"}
+  - {id: GenAI-4.1.1, k: 2, anzahl: 1, titel: "Architektur LLM-gestützter Testinfrastruktur", artikel: "/lernen/istqb/ct-genai/infrastruktur-und-einfuehrung#architektur"}
+  - {id: GenAI-4.1.2, k: 2, anzahl: 1, titel: "Retrieval-Augmented Generation erklären", artikel: "/lernen/istqb/ct-genai/infrastruktur-und-einfuehrung#rag"}
+  - {id: GenAI-4.1.3, k: 2, anzahl: 1, titel: "Rolle von LLM-Agenten in der Testautomatisierung", artikel: "/lernen/istqb/ct-genai/infrastruktur-und-einfuehrung#agenten"}
+  - {id: GenAI-4.2.1, k: 2, anzahl: 1, titel: "Feinabstimmung von Sprachmodellen für Testaufgaben", artikel: "/lernen/istqb/ct-genai/infrastruktur-und-einfuehrung#feinabstimmung"}
+  - {id: GenAI-4.2.2, k: 2, anzahl: 1, titel: "LLMOps beim Einsatz von LLMs im Test", artikel: "/lernen/istqb/ct-genai/infrastruktur-und-einfuehrung#llmops"}
+  - {id: GenAI-5.1.1, k: 1, anzahl: 1, titel: "Risiken von Schatten-KI nennen", artikel: "/lernen/istqb/ct-genai/infrastruktur-und-einfuehrung#schatten-ki"}
+  - {id: GenAI-5.1.2, k: 2, anzahl: 1, titel: "Bausteine einer GenAI-Strategie für den Test", artikel: "/lernen/istqb/ct-genai/infrastruktur-und-einfuehrung#strategie"}
+  - {id: GenAI-5.1.3, k: 2, anzahl: 1, titel: "Kriterien zur Auswahl von LLMs und SLMs", artikel: "/lernen/istqb/ct-genai/infrastruktur-und-einfuehrung#modellauswahl"}
+  - {id: GenAI-5.1.4, k: 1, anzahl: 1, titel: "Phasen der GenAI-Einführung nennen", artikel: "/lernen/istqb/ct-genai/infrastruktur-und-einfuehrung#phasen"}
+  - {id: GenAI-5.2.1, k: 2, anzahl: 1, titel: "Nötige Fähigkeiten und Kenntnisse für das Testen mit GenAI", artikel: "/lernen/istqb/ct-genai/infrastruktur-und-einfuehrung#kompetenzen"}
+  - {id: GenAI-5.2.2, k: 1, anzahl: 1, titel: "Wege zum Aufbau von KI-Kompetenzen im Testteam", artikel: "/lernen/istqb/ct-genai/infrastruktur-und-einfuehrung#kompetenzen"}
+  - {id: GenAI-5.2.3, k: 1, anzahl: 1, titel: "Wie sich Testprozesse und Rollen verändern", artikel: "/lernen/istqb/ct-genai/infrastruktur-und-einfuehrung#kompetenzen"}
+
+fragen:
+  # ---------------- Kapitel 1 ----------------
+  - id: genai-p-001
+    lz: GenAI-1.1.1
+    typ: single
+    frage: "Welche Art von KI stellt Wissen mithilfe von Symbolen und logischen Regeln dar?"
+    optionen: ["Symbolische KI", "Klassisches maschinelles Lernen", "Deep Learning", "Generative KI"]
+    richtig: [0]
+    erklaerung: "Symbolische KI ahmt menschliche Entscheidungen mit Regelsystemen nach."
+
+  - id: genai-p-002
+    lz: GenAI-1.1.1
+    typ: single
+    frage: "Was ist laut Lehrplan der Hauptvorteil generativer KI für den Test gegenüber klassischem maschinellem Lernen?"
+    optionen:
+      - "Vortrainierte Modelle lassen sich ohne zusätzliche Trainingsphase direkt für Testaufgaben nutzen."
+      - "Generative KI macht keine Fehler."
+      - "Generative KI braucht keine Rechenleistung."
+      - "Generative KI arbeitet ausschließlich regelbasiert."
+    richtig: [0]
+    erklaerung: "Klassisches ML erfordert Datenaufbereitung, Merkmalsauswahl und Training – GenAI nicht, bringt aber eigene Risiken."
+
+  - id: genai-p-003
+    lz: GenAI-1.1.2
+    typ: single
+    frage: "Ein Tester will ein 400-seitiges Testprotokoll in einem Schritt von einem LLM auswerten lassen. Welche Eigenschaft des Modells begrenzt das?"
+    optionen: ["Das Kontextfenster", "Die Temperatur", "Der Seed", "Die Zahl der Few-Shot-Beispiele"]
+    richtig: [0]
+    erklaerung: "Das Kontextfenster legt fest, wie viele Tokens das Modell auf einmal berücksichtigen kann; größere Fenster kosten mehr Rechenzeit."
+
+  - id: genai-p-004
+    lz: GenAI-1.1.2
+    typ: single
+    frage: "Warum liefert ein LLM bei gleicher Eingabe unterschiedliche Antworten?"
+    optionen:
+      - "Wegen der probabilistischen Inferenz und Einstellungen wie der Temperatur"
+      - "Weil sich das Modell bei jeder Anfrage neu trainiert"
+      - "Weil die Tokenisierung zufällig ist"
+      - "Weil Embeddings bei jeder Anfrage gelöscht werden"
+    richtig: [0]
+    erklaerung: "LLMs wählen das nächste Token nach Wahrscheinlichkeiten; dadurch sind sie nicht deterministisch."
+
+  - id: genai-p-005
+    lz: GenAI-1.1.3
+    typ: single
+    frage: "Wie entsteht ein instruktionsoptimiertes LLM?"
+    optionen:
+      - "Ein Foundation-Modell wird mit Paaren aus Prompts und erwarteten Antworten feinabgestimmt."
+      - "Es wird von Grund auf nur mit Regeln programmiert."
+      - "Ein Reasoning-Modell wird verkleinert."
+      - "Es wird ohne Trainingsdaten erzeugt."
+    richtig: [0]
+    erklaerung: "Die Feinabstimmung verbessert das Befolgen von Anweisungen und den Zusammenhang der Antworten."
+
+  - id: genai-p-006
+    lz: GenAI-1.1.3
+    typ: single
+    frage: "Für welche Testaufgabe ist ein Reasoning-LLM besonders geeignet?"
+    optionen:
+      - "Eine mehrstufige Risikoanalyse mit vielen Abhängigkeiten zwischen Testfällen"
+      - "Einen kurzen Text in eine andere Sprache übersetzen"
+      - "Eine E-Mail höflicher formulieren"
+      - "Eine Liste alphabetisch sortieren"
+    richtig: [0]
+    erklaerung: "Reasoning-Modelle sind auf logisches Schließen und mehrstufige Probleme trainiert."
+
+  - id: genai-p-007
+    lz: GenAI-1.1.3
+    typ: single
+    frage: "Welche Aussage über Foundation-LLMs ist richtig?"
+    optionen:
+      - "Sie sind auf riesigen, vielfältigen Daten vortrainiert und brauchen für konkrete Aufgaben meist weitere Anpassung."
+      - "Sie sind bereits für jede Testaufgabe optimal abgestimmt."
+      - "Sie können keine Texte erzeugen."
+      - "Sie sind immer kleiner als SLMs."
+    richtig: [0]
+    erklaerung: "Darauf bauen instruktionsoptimierte und Reasoning-Modelle auf."
+
+  - id: genai-p-008
+    lz: GenAI-1.1.3
+    typ: single
+    frage: "Wovon hängt nach dem Lehrplan die Wahl zwischen instruktionsoptimiertem und Reasoning-LLM für eine Testaufgabe ab?"
+    optionen:
+      - "Von Komplexität und Denkaufwand der Aufgabe"
+      - "Allein vom Namen des Anbieters"
+      - "Von der Farbe der Benutzeroberfläche"
+      - "Nur von der Länge des Prompts"
+    richtig: [0]
+    erklaerung: "Für einfache Aufgaben genügt oft ein instruktionsoptimiertes Modell, für komplexe lohnt ein Reasoning-Modell."
+
+  - id: genai-p-009
+    lz: GenAI-1.1.4
+    typ: single
+    frage: "Wie verarbeitet ein multimodales LLM Bilder?"
+    optionen:
+      - "Bilder werden etwa über ein Vision-Language-Modell in Embeddings umgewandelt und dann im Transformer verarbeitet."
+      - "Bilder werden in Text abgetippt."
+      - "Bilder werden ignoriert."
+      - "Bilder werden als Dateinamen übergeben."
+    richtig: [0]
+    erklaerung: "Die Tokenisierung wird für jeden Datentyp angepasst."
+
+  - id: genai-p-010
+    lz: GenAI-1.1.4
+    typ: single
+    frage: "Welche Testaufgabe nutzt die Stärke eines Vision-Language-Modells am besten?"
+    optionen:
+      - "Abweichungen zwischen einem Screenshot und dem in der User Story beschriebenen Layout finden"
+      - "Einen SQL-Befehl optimieren"
+      - "Testfälle nach Priorität sortieren"
+      - "Einen Testbericht zusammenfassen"
+    richtig: [0]
+    erklaerung: "Vision-Language-Modelle verbinden Bild- und Textinformationen."
+
+  - id: genai-p-011
+    lz: GenAI-1.2.1
+    typ: single
+    frage: "Wie kann ein LLM bei der Analyse von Anforderungen helfen?"
+    optionen:
+      - "Es findet Mehrdeutigkeiten, Widersprüche und fehlende Informationen und formuliert Klärungsfragen."
+      - "Es entscheidet verbindlich über die Freigabe."
+      - "Es ersetzt die Abstimmung mit den Stakeholdern."
+      - "Es garantiert vollständige Anforderungen."
+    richtig: [0]
+    erklaerung: "LLMs unterstützen, die Entscheidung bleibt beim Menschen."
+
+  - id: genai-p-012
+    lz: GenAI-1.2.1
+    typ: multiple
+    frage: "Welche ZWEI Fähigkeiten von LLMs für Testaufgaben nennt der Lehrplan?"
+    optionen:
+      - "Testdaten mit Grenzwerten und Kombinationen erzeugen"
+      - "Testergebnisse zusammenfassen und Anomalien nach Schwere einordnen"
+      - "Fehlerfreie Software garantieren"
+      - "Testumgebungen physisch aufbauen"
+      - "Rechtsverbindliche Abnahmen erteilen"
+    richtig: [0, 1]
+    erklaerung: "Dazu kommen Anforderungsanalyse, Testfallerstellung, Testorakel, Automatisierung und Testmittelerstellung."
+
+  - id: genai-p-013
+    lz: GenAI-1.2.2
+    typ: single
+    frage: "Wofür eignet sich ein KI-Chatbot im Test besonders?"
+    optionen:
+      - "Schnelle Rückmeldung, Klären von Testbegriffen und exploratives Arbeiten – auch für Nicht-Techniker"
+      - "Automatisierte Massenerzeugung von Testdaten in der CI-Pipeline"
+      - "Einbettung in bestehende Test-Frameworks über APIs"
+      - "Betrieb ohne jede Eingabe durch Menschen"
+    richtig: [0]
+    erklaerung: "Für Automatisierung und Einbettung über APIs eignen sich LLM-gestützte Testanwendungen."
+
+  - id: genai-p-014
+    lz: GenAI-1.2.2
+    typ: single
+    frage: "Was haben Chatbots und LLM-gestützte Testanwendungen laut Lehrplan gemeinsam?"
+    optionen:
+      - "Ihr Erfolg hängt von gutem Prompt Engineering ab."
+      - "Beide brauchen keine Prüfung der Ergebnisse."
+      - "Beide sind nur für Programmierer nutzbar."
+      - "Beide arbeiten ohne LLM."
+    richtig: [0]
+    erklaerung: "Klar strukturierte Prompts erhöhen in beiden Fällen die Chance auf genaue, passende Ergebnisse."
+
+  # ---------------- Kapitel 2 ----------------
+  - id: genai-p-015
+    lz: GenAI-2.1.1
+    typ: single
+    frage: "Welcher Baustein eines strukturierten Prompts legt fest, wie die Antwort aufgebaut sein soll, etwa als Tabelle?"
+    optionen: ["Ausgabeformat", "Rolle", "Kontext", "Einschränkungen"]
+    richtig: [0]
+    erklaerung: "Die sechs Bausteine sind Rolle, Kontext, Anweisung, Eingabedaten, Einschränkungen und Ausgabeformat."
+
+  - id: genai-p-016
+    lz: GenAI-2.1.1
+    typ: single
+    frage: "Ein Prompt enthält: „Berücksichtige nur Testfälle für den Bezahlvorgang, keine für die Registrierung.“ Welcher Baustein ist das?"
+    optionen: ["Einschränkungen", "Rolle", "Eingabedaten", "Ausgabeformat"]
+    richtig: [0]
+    erklaerung: "Einschränkungen legen fest, wie die Anweisung auf die Eingabedaten angewendet wird."
+
+  - id: genai-p-017
+    lz: GenAI-2.1.2
+    typ: single
+    frage: "Was ist Meta Prompting?"
+    optionen:
+      - "Das LLM erzeugt oder verbessert einen Prompt, den der Tester prüft und verfeinert."
+      - "Ein Prompt mit mehreren Beispielen"
+      - "Das Zerlegen einer Aufgabe in geprüfte Zwischenschritte"
+      - "Ein Prompt ganz ohne Beispiel"
+    richtig: [0]
+    erklaerung: "Meta Prompting ist eine Form von Pairing zwischen Tester und KI."
+
+  - id: genai-p-018
+    lz: GenAI-2.1.2
+    typ: single
+    frage: "Ein Prompt enthält genau ein Beispiel für einen gewünschten Testfall. Wie heißt das?"
+    optionen: ["One-Shot Prompting", "Zero-Shot Prompting", "Few-Shot Prompting", "Meta Prompting"]
+    richtig: [0]
+    erklaerung: "Zero-Shot: kein Beispiel; One-Shot: eines; Few-Shot: mehrere."
+
+  - id: genai-p-019
+    lz: GenAI-2.1.2
+    typ: single
+    frage: "Was ist der Kern von Prompt Chaining?"
+    optionen:
+      - "Eine Aufgabe in Zwischenschritte zerlegen und jedes Ergebnis prüfen, bevor der nächste Schritt folgt"
+      - "Mehrere Modelle gleichzeitig mit demselben Prompt befragen"
+      - "Beispiele im Prompt mitgeben"
+      - "Den Prompt vom Modell schreiben lassen"
+    richtig: [0]
+    erklaerung: "Jede geprüfte Antwort fließt in den nächsten Prompt ein; das erhöht die Genauigkeit."
+
+  - id: genai-p-020
+    lz: GenAI-2.1.2
+    typ: single
+    frage: "Ein Tester weiß nicht, wie er einen guten Prompt für die Auswertung von Lasttestprotokollen formulieren soll. Welche Technik hilft?"
+    optionen: ["Meta Prompting", "Zero-Shot ohne Kontext", "Temperatur senken", "Seed setzen"]
+    richtig: [0]
+    erklaerung: "Tester und LLM entwickeln den Prompt gemeinsam."
+
+  - id: genai-p-021
+    lz: GenAI-2.1.3
+    typ: single
+    frage: "Welcher Text gehört typischerweise in einen System-Prompt?"
+    optionen:
+      - "„Du bist ein Testassistent. Antworte sachlich, knapp und nach ISTQB-Begriffen.“"
+      - "„Liste die Unterschiede zwischen Black-Box- und White-Box-Test auf.“"
+      - "„Hier ist meine User Story: …“"
+      - "„Danke, das reicht.“"
+    richtig: [0]
+    erklaerung: "Der System-Prompt legt Verhalten und Regeln für die ganze Sitzung fest; konkrete Fragen gehören in den User-Prompt."
+
+  - id: genai-p-022
+    lz: GenAI-2.1.3
+    typ: single
+    frage: "Wie berücksichtigt ein LLM System- und User-Prompt?"
+    optionen:
+      - "Es berücksichtigt bei jeder Antwort den unveränderten System-Prompt zusammen mit dem aktuellen User-Prompt."
+      - "Es nutzt nur den System-Prompt."
+      - "Es nutzt nur den ersten User-Prompt."
+      - "Es wechselt zufällig zwischen beiden."
+    richtig: [0]
+    erklaerung: "Der System-Prompt bleibt konstant, der User-Prompt ändert sich mit jeder Interaktion."
+
+  - id: genai-p-023
+    lz: GenAI-2.2.1
+    typ: single
+    frage: "Ein Tester soll mit einem LLM aus einer User Story und einem GUI-Wireframe Abnahmekriterien ableiten. Welcher Prompt ist am besten geeignet?"
+    optionen:
+      - "Rolle Testanalyst, Kontext zur App, Anweisung „Leite Abnahmekriterien ab“, User Story und Wireframe als Eingabe, Einschränkung „nur aus den Eingaben, nichts erfinden“, Ausgabe als nummerierte Liste"
+      - "„Schreib mir Abnahmekriterien.“"
+      - "„Hier ist ein Bild. Was meinst du?“"
+      - "„Erzeuge 100 Testfälle für irgendeine Banking-App.“"
+    richtig: [0]
+    erklaerung: "Ein strukturierter, multimodaler Prompt mit allen sechs Bausteinen liefert die genauesten Ergebnisse."
+
+  - id: genai-p-024
+    lz: GenAI-2.2.1
+    typ: single
+    frage: "Ein LLM soll Testbedingungen nach Risiko priorisieren. Welche Information muss der Prompt dafür vor allem enthalten?"
+    optionen:
+      - "Angaben zu Eintrittswahrscheinlichkeit und Schadensausmaß je Testbedingung"
+      - "Die Lieblingsfarbe des Product Owners"
+      - "Den vollständigen Quellcode aller Bibliotheken"
+      - "Die Uhrzeit der letzten Testdurchführung"
+    richtig: [0]
+    erklaerung: "Mit diesen Angaben – und Hinweisen etwa auf Compliance oder Bezahlfunktionen – kann das LLM Prioritäten vorschlagen."
+
+  - id: genai-p-025
+    lz: GenAI-2.2.2
+    typ: single
+    frage: "Ein Team braucht realistische Testdaten für ein Kundenportal, darf aber keine echten Kundendaten verwenden. Wie hilft GenAI?"
+    optionen:
+      - "Es erzeugt synthetische Testdaten, die Produktionsdaten ähneln und Randfälle abdecken, ohne personenbezogene Daten preiszugeben."
+      - "Es kopiert die Produktionsdatenbank."
+      - "Es erfindet die Anforderungen neu."
+      - "Es ersetzt die Testdaten durch leere Felder."
+    richtig: [0]
+    erklaerung: "Synthetische Daten lassen sich für funktionale und nicht-funktionale Tests nutzen."
+
+  - id: genai-p-026
+    lz: GenAI-2.2.2
+    typ: single
+    frage: "Ein Team will Gherkin-Szenarien aus User Stories erzeugen. Wie geht es nach dem Lehrplan vor?"
+    optionen:
+      - "Einige Beispiele aus User Story, Testbedingungen und Gherkin-Szenario in den Prompt geben, auf eine neue User Story anwenden und bei Fehlern Prompt oder Beispiele verbessern"
+      - "Ohne Beispiel nur „Schreib Gherkin“ eingeben und das Ergebnis ungeprüft übernehmen"
+      - "Das LLM die User Stories selbst erfinden lassen"
+      - "Nur den Titel der User Story angeben"
+    richtig: [0]
+    erklaerung: "Few-Shot mit passenden Beispielen sorgt für einheitliche Szenarien; die Ergebnisse werden geprüft."
+
+  - id: genai-p-027
+    lz: GenAI-2.2.3
+    typ: single
+    frage: "Nach einer kleinen Änderung an der Oberfläche schlagen viele GUI-Regressionstests fehl, weil sich Locator geändert haben. Wie kann GenAI helfen?"
+    optionen:
+      - "Selbstheilende Tests passen die Skripte an die kleinen Änderungen an."
+      - "Alle Regressionstests werden gelöscht."
+      - "Die Temperatur wird erhöht."
+      - "Die Tests werden nur noch manuell ausgeführt."
+    richtig: [0]
+    erklaerung: "GenAI kann Skripte an kleine GUI- oder API-Änderungen anpassen; die Anpassungen müssen risikobasiert geprüft werden."
+
+  - id: genai-p-028
+    lz: GenAI-2.2.3
+    typ: single
+    frage: "Die Regressionssuite läuft in der CI-Pipeline zu lange. Wie kann GenAI die Auswahl verbessern?"
+    optionen:
+      - "Durch Auswirkungsanalyse der Codeänderungen, um Tests auf die betroffenen Risikobereiche zu konzentrieren"
+      - "Durch zufälliges Weglassen der Hälfte der Tests"
+      - "Durch Verzicht auf Testberichte"
+      - "Durch längere Prompts ohne Codebezug"
+    richtig: [0]
+    erklaerung: "Impact-Analyse und Testoptimierung gehören zu den Regressionsaufgaben, die GenAI unterstützt."
+
+  - id: genai-p-029
+    lz: GenAI-2.2.4
+    typ: single
+    frage: "Eine Testmanagerin will aus den Daten des Testmanagementwerkzeugs frühzeitig Risiken für den Zeitplan erkennen. Wie hilft GenAI?"
+    optionen:
+      - "Es wertet Kennzahlen und Trends aus und meldet Abweichungen vom Plan."
+      - "Es verschiebt den Release-Termin selbstständig."
+      - "Es löscht fehlgeschlagene Testfälle."
+      - "Es ersetzt das Testmanagementwerkzeug vollständig."
+    richtig: [0]
+    erklaerung: "Testüberwachung mit GenAI analysiert Trends und warnt bei Abweichungen; Entscheidungen bleiben beim Menschen."
+
+  - id: genai-p-030
+    lz: GenAI-2.2.4
+    typ: single
+    frage: "Zwei Wochen vor dem Release sind die Tests im Verzug. Welche Unterstützung durch GenAI entspricht der Teststeuerung?"
+    optionen:
+      - "Vorschläge zum Neupriorisieren der Tests, zum Anpassen des Zeitplans und zum Umverteilen von Ressourcen"
+      - "Einen Gedichtband über Qualität schreiben"
+      - "Den Quellcode neu formatieren"
+      - "Das Kontextfenster vergrößern"
+    richtig: [0]
+    erklaerung: "Teststeuerung hält den Test auf Kurs und fokussiert auf die wichtigsten Bereiche."
+
+  - id: genai-p-031
+    lz: GenAI-2.2.5
+    typ: single
+    frage: "Ein Team erstellt jede Woche einen Testbericht im immer gleichen Format. Welche Prompting-Technik passt am besten?"
+    optionen: ["Few-Shot Prompting", "Meta Prompting", "Prompt Chaining", "Zero-Shot ohne Format"]
+    richtig: [0]
+    erklaerung: "Wiederkehrende Aufgabe mit festem Ausgabemuster – Beispiele sichern ein einheitliches Format."
+
+  - id: genai-p-032
+    lz: GenAI-2.2.5
+    typ: single
+    frage: "Ein Tester soll mit einem LLM Testskripte für einen komplexen Bezahlprozess erstellen; jeder Schritt muss auf fachliche Richtigkeit geprüft werden. Welche Technik passt am besten?"
+    optionen: ["Prompt Chaining", "Few-Shot Prompting", "Meta Prompting", "Zero-Shot Prompting"]
+    richtig: [0]
+    erklaerung: "Komplexe Aufgaben mit Präzisionsbedarf und menschlicher Prüfung je Schritt sind der Einsatzbereich von Prompt Chaining."
+
+  - id: genai-p-033
+    lz: GenAI-2.2.5
+    typ: single
+    frage: "Ein Team will erstmals Anomalien in umfangreichen Testberichten mit einem LLM finden, hat aber keine Vorlage. Welche Kombination empfiehlt der Lehrplan als Einstieg?"
+    optionen:
+      - "Mit Meta Prompting einen ersten Prompt erzeugen, ihn mit Beispielen ergänzen und die Aufgabe in prüfbare Schritte zerlegen"
+      - "Nur Zero-Shot ohne Kontext"
+      - "Die Temperatur auf den Maximalwert stellen"
+      - "Auf Prompts verzichten und die Berichte manuell lesen"
+    richtig: [0]
+    erklaerung: "Die Techniken lassen sich kombinieren: Meta Prompting, Few-Shot und Prompt Chaining."
+
+  - id: genai-p-034
+    lz: GenAI-2.3.1
+    typ: single
+    frage: "Welche Metrik bewertet, ob erzeugte Testfälle unterschiedliches Nutzerverhalten und Randfälle abdecken statt sich zu wiederholen?"
+    optionen: ["Vielfalt (Diversity)", "Ausführungserfolgsquote", "Zeiteffizienz", "Präzision"]
+    richtig: [0]
+    erklaerung: "Vielfalt misst die Breite der abgedeckten Eingaben und Szenarien."
+
+  - id: genai-p-035
+    lz: GenAI-2.3.1
+    typ: single
+    frage: "Welche Metrik misst, ob erzeugte Testfälle alle gültigen und ungültigen Äquivalenzklassen einer Datenklasse abdecken?"
+    optionen: ["Sensitivität (Recall)", "Zeiteffizienz", "Ausführungserfolgsquote", "Relevanz"]
+    richtig: [0]
+    erklaerung: "Recall misst, ob alle relevanten Fälle gefunden werden."
+
+  - id: genai-p-036
+    lz: GenAI-2.3.2
+    typ: single
+    frage: "Ein Team testet drei Varianten eines Prompts und vergleicht die Ergebnisse anhand vorher festgelegter Metriken. Welche Technik ist das?"
+    optionen: ["A/B-Test von Prompts", "Meta Prompting", "Prompt Chaining", "Datenvergiftung"]
+    richtig: [0]
+    erklaerung: "So lässt sich ermitteln, welche Formulierung oder Struktur die besten Ergebnisse liefert."
+
+  - id: genai-p-037
+    lz: GenAI-2.3.2
+    typ: single
+    frage: "Tester melden, dass die erzeugten Testfälle zu grob sind. Welche Verfeinerungstechnik setzt hier an?"
+    optionen:
+      - "Rückmeldungen der Tester einbeziehen und den Prompt etwa beim gewünschten Detailgrad anpassen"
+      - "Die Rückmeldung ignorieren"
+      - "Ein anderes Ausgabeformat ohne Inhalt wählen"
+      - "Die Testbasis löschen"
+    richtig: [0]
+    erklaerung: "Rückmeldungen der Nutzer sind eine der Techniken zum Verfeinern von Prompts."
+
+  # ---------------- Kapitel 3 ----------------
+  - id: genai-p-038
+    lz: GenAI-3.1.1
+    typ: single
+    frage: "Was ist eine Halluzination eines LLM?"
+    optionen:
+      - "Eine Ausgabe, die sachlich falsch oder für die Aufgabe irrelevant ist"
+      - "Eine falsche logische Schlussfolgerung bei Bedingungen"
+      - "Eine Schieflage aus den Trainingsdaten"
+      - "Ein Angriff auf das Modell"
+    richtig: [0]
+    erklaerung: "Falsche Logik ist ein Denkfehler, eine Schieflage aus den Trainingsdaten ist Bias."
+
+  - id: genai-p-039
+    lz: GenAI-3.1.1
+    typ: single
+    frage: "Woher stammt Bias in LLM-Ausgaben?"
+    optionen: ["Aus den Trainingsdaten des Modells", "Aus der Temperatur", "Aus dem Seed", "Aus dem Ausgabeformat"]
+    richtig: [0]
+    erklaerung: "Ein vorwiegend mit englischen Texten trainiertes Modell kann etwa andere Perspektiven unterrepräsentieren."
+
+  - id: genai-p-040
+    lz: GenAI-3.1.2
+    typ: single
+    frage: "Ein LLM erzeugt zu einer User Story mit dem Kriterium „Passwort mindestens 12 Zeichen“ einen Testfall „Passwort mit 8 Zeichen wird akzeptiert“ als erwartetes Ergebnis. Was liegt vor und wie wird es gefunden?"
+    optionen:
+      - "Eine Halluzination, gefunden durch Gegenprüfung mit der User Story"
+      - "Bias, gefunden durch Abgleich mit der Teststrategie"
+      - "Ein Denkfehler, gefunden durch Temperaturerhöhung"
+      - "Kein Fehler, das Modell darf Anforderungen anpassen"
+    richtig: [0]
+    erklaerung: "Der Testfall widerspricht der Testbasis – eine Halluzination, die die Gegenprüfung mit den Anforderungen aufdeckt."
+
+  - id: genai-p-041
+    lz: GenAI-3.1.2
+    typ: single
+    frage: "Ein LLM soll den Testaufwand berechnen: 12 Testfälle zu je 30 Minuten plus 2 Stunden Vorbereitung. Es antwortet „5 Stunden“. Was liegt vor?"
+    optionen:
+      - "Ein Denkfehler – richtig wären 8 Stunden; erkannt durch logische Prüfung des Rechenwegs"
+      - "Eine Halluzination durch erfundene Anforderungen"
+      - "Bias aus den Trainingsdaten"
+      - "Kein Fehler"
+    richtig: [0]
+    erklaerung: "12 × 0,5 h + 2 h = 8 h. Fehler bei Rechnungen und Schlussfolgerungen sind Denkfehler."
+
+  - id: genai-p-042
+    lz: GenAI-3.1.2
+    typ: single
+    frage: "Die Teststrategie fordert funktionale, Performance- und Barrierefreiheitstests. Das LLM liefert 40 funktionale Testfälle und keinen anderen. Was liegt vor?"
+    optionen:
+      - "Bias – unterrepräsentierte Testarten, erkannt durch Abgleich mit Teststrategie und Überdeckungsanforderungen"
+      - "Eine Halluzination"
+      - "Ein Denkfehler bei der Rechnung"
+      - "Ein Angriff durch Datenvergiftung"
+    richtig: [0]
+    erklaerung: "Der Lehrplan nennt unterrepräsentierte nicht-funktionale Tests ausdrücklich als Beispiel für Bias."
+
+  - id: genai-p-043
+    lz: GenAI-3.1.3
+    typ: multiple
+    frage: "Welche ZWEI Maßnahmen verringern Halluzinationen und Denkfehler?"
+    optionen:
+      - "Vollständigen Kontext im Prompt geben"
+      - "Komplexe Aufgaben mit Prompt Chaining in geprüfte Schritte zerlegen"
+      - "Möglichst kurze Prompts ohne Eingabedaten"
+      - "Mehrdeutige Datenformate verwenden"
+      - "Ergebnisse nie prüfen"
+    richtig: [0, 1]
+    erklaerung: "Außerdem: klare Datenformate, passendes Modell wählen, Ergebnisse mehrerer Modelle vergleichen."
+
+  - id: genai-p-044
+    lz: GenAI-3.1.3
+    typ: single
+    frage: "Wie kann der Vergleich mehrerer Modelle helfen?"
+    optionen:
+      - "Abweichende Ausgaben weisen auf Fehler hin und helfen, das verlässlichste Ergebnis auszuwählen."
+      - "Er macht Prompts überflüssig."
+      - "Er senkt immer die Kosten."
+      - "Er verhindert Datenschutzverstöße."
+    richtig: [0]
+    erklaerung: "Der Vergleich ist eine der Maßnahmen gegen Halluzinationen, Denkfehler und Bias."
+
+  - id: genai-p-045
+    lz: GenAI-3.1.4
+    typ: single
+    frage: "Welche Einstellung verbessert die Reproduzierbarkeit von LLM-Ausgaben, sofern der Anbieter sie unterstützt?"
+    optionen: ["Einen festen Seed setzen", "Die Temperatur erhöhen", "Das Kontextfenster verkleinern", "Mehr Rollen angeben"]
+    richtig: [0]
+    erklaerung: "Ein fester Seed erzeugt dieselbe Pseudo-Zufallsfolge."
+
+  - id: genai-p-046
+    lz: GenAI-3.1.4
+    typ: single
+    frage: "Was ist ein Nachteil einer sehr niedrigen Temperatur?"
+    optionen:
+      - "Weniger Kreativität und Vielfalt der Antworten"
+      - "Mehr Halluzinationen"
+      - "Höhere Kosten pro Token"
+      - "Kürzeres Kontextfenster"
+    richtig: [0]
+    erklaerung: "Die Ausgaben werden gleichförmiger und wiederholen sich eher."
+
+  - id: genai-p-047
+    lz: GenAI-3.2.1
+    typ: single
+    frage: "Ein Tester kopiert Kundendaten aus der Produktion in einen öffentlichen KI-Chatbot. Welches Risiko besteht vor allem?"
+    optionen:
+      - "Fehlende Kontrolle über Speicherung und Verwendung der Daten und Compliance-Verstöße gegen die DSGVO"
+      - "Das Kontextfenster wird zu klein."
+      - "Die Testfälle werden zu genau."
+      - "Der Chatbot wird schneller."
+    richtig: [0]
+    erklaerung: "Dazu kommt die Gefahr unbeabsichtigter Offenlegung in späteren Ausgaben."
+
+  - id: genai-p-048
+    lz: GenAI-3.2.1
+    typ: single
+    frage: "Welches Sicherheitsrisiko nennt der Lehrplan für LLM-gestützte Testinfrastruktur?"
+    optionen:
+      - "Angreifer schleusen absichtlich schädliche Eingabedaten ein, um Genauigkeit oder Sicherheit zu beeinträchtigen."
+      - "Das LLM wird zu höflich."
+      - "Die Testfälle werden zu kurz."
+      - "Die Tokenisierung wird zu fein."
+    richtig: [0]
+    erklaerung: "Weitere Risiken: Datenlecks, unbefugter Zugriff und Manipulation des Modells."
+
+  - id: genai-p-049
+    lz: GenAI-3.2.1
+    typ: single
+    frage: "Was bedeutet unbeabsichtigte Datenoffenlegung bei GenAI?"
+    optionen:
+      - "Das Modell gibt in seinen Ausgaben versehentlich sensible Informationen preis."
+      - "Ein Tester veröffentlicht absichtlich einen Testbericht."
+      - "Das Modell verweigert jede Antwort."
+      - "Die Vektordatenbank wird gelöscht."
+    richtig: [0]
+    erklaerung: "Es ist eines der drei Datenschutzrisiken neben fehlender Kontrolle und Compliance-Risiken."
+
+  - id: genai-p-050
+    lz: GenAI-3.2.1
+    typ: single
+    frage: "Warum ist der Einsatz eines nicht geprüften GenAI-Werkzeugs mit personenbezogenen Testdaten ein Compliance-Risiko?"
+    optionen:
+      - "Verstöße gegen Datenschutzvorschriften wie die DSGVO können rechtliche Folgen haben."
+      - "Weil das ISTQB solche Werkzeuge verbietet."
+      - "Weil die Testfälle dadurch länger werden."
+      - "Weil die Temperatur dann fest ist."
+    richtig: [0]
+    erklaerung: "Die DSGVO verbietet GenAI nicht, begrenzt aber Zweck, Verarbeitung und Speicherung der Daten."
+
+  - id: genai-p-051
+    lz: GenAI-3.2.2
+    typ: single
+    frage: "Ein Angreifer bringt ein LLM dazu, in erzeugten Testcode eine Verbindung zu einer fremden IP-Adresse einzubauen. Welcher Angriffsvektor ist das?"
+    optionen: ["Erzeugung von Schadcode", "Kontextmanipulation", "Datenvergiftung", "Anfragemanipulation"]
+    richtig: [0]
+    erklaerung: "Ziel ist eine Hintertür im erzeugten Code."
+
+  - id: genai-p-052
+    lz: GenAI-3.2.2
+    typ: single
+    frage: "Bei der Bewertung KI-erzeugter Testberichte werden gezielt gefälschte Bewertungen eingegeben, die später ins Training fließen. Welcher Angriffsvektor ist das?"
+    optionen: ["Datenvergiftung", "Kontextmanipulation", "Erzeugung von Schadcode", "Anfragemanipulation"]
+    richtig: [0]
+    erklaerung: "Datenvergiftung manipuliert die Trainingsdaten."
+
+  - id: genai-p-053
+    lz: GenAI-3.2.3
+    typ: single
+    frage: "Eine Bank will GenAI im Test nutzen, darf aber keine Daten an Dritte geben. Welche Maßnahme passt am besten?"
+    optionen:
+      - "Eine sichere Betriebsumgebung wählen, etwa das LLM in der eigenen Infrastruktur betreiben"
+      - "Einen beliebigen kostenlosen Chatbot nutzen"
+      - "Die Temperatur senken"
+      - "Mehr Few-Shot-Beispiele verwenden"
+    richtig: [0]
+    erklaerung: "Je nach Vertraulichkeit: kommerzielles Angebot mit Zusagen, sichere Cloud oder eigene Infrastruktur."
+
+  - id: genai-p-054
+    lz: GenAI-3.2.3
+    typ: single
+    frage: "Was bedeutet Datenminimierung beim Testen mit GenAI?"
+    optionen:
+      - "Keine sensiblen Daten verarbeiten, sofern nicht rechtlich erlaubt, und nur die nötige Menge nicht sensibler Daten verwenden"
+      - "Möglichst kurze Prompts schreiben"
+      - "Nur kleine Modelle verwenden"
+      - "Testergebnisse nach einem Tag löschen"
+    richtig: [0]
+    erklaerung: "Dazu kommen Anonymisierung, Pseudonymisierung, sichere Speicherung und Schulung."
+
+  - id: genai-p-055
+    lz: GenAI-3.3.1
+    typ: single
+    frage: "Wovon hängt der Energieverbrauch beim Einsatz von GenAI vor allem ab?"
+    optionen:
+      - "Von der Komplexität der Aufgabe, den benötigten Rechenressourcen und der Nutzungsmenge"
+      - "Von der Farbe der Benutzeroberfläche"
+      - "Nur von der Zahl der Tester im Team"
+      - "Er ist immer gleich hoch."
+    richtig: [0]
+    erklaerung: "In Summe über Millionen Anfragen entstehen erhebliche CO₂-Emissionen."
+
+  - id: genai-p-056
+    lz: GenAI-3.3.1
+    typ: single
+    frage: "Welche Maßnahme senkt die Umweltbelastung durch GenAI im Test am direktesten?"
+    optionen:
+      - "Unnötige Modellaufrufe vermeiden und passend große Modelle wählen"
+      - "Für jede Aufgabe das größte verfügbare Modell nutzen"
+      - "Jeden Prompt zehnmal ausführen"
+      - "Bilder statt Text erzeugen"
+    richtig: [0]
+    erklaerung: "Bilderzeugung verbraucht deutlich mehr Energie als Texterzeugung."
+
+  - id: genai-p-057
+    lz: GenAI-3.4.1
+    typ: single
+    frage: "Welche Norm legt Anforderungen an ein Managementsystem für KI in einer Organisation fest?"
+    optionen: ["ISO/IEC 42001", "ISO/IEC 23053", "NIST AI RMF", "ISO/IEC 25010"]
+    richtig: [0]
+    erklaerung: "ISO/IEC 23053 ist ein Rahmenwerk für KI-Systeme mit Machine Learning."
+
+  - id: genai-p-058
+    lz: GenAI-3.4.1
+    typ: single
+    frage: "Welches Regelwerk ist eine Verordnung, die KI-Anwendungen nach Risikostufen einteilt?"
+    optionen: ["EU AI Act", "ISO/IEC 42001", "NIST AI RMF", "ISO/IEC 23053"]
+    richtig: [0]
+    erklaerung: "Der AI Act verlangt unter anderem Transparenz, Verantwortlichkeit und Bias-Vermeidung."
+
+  # ---------------- Kapitel 4 ----------------
+  - id: genai-p-059
+    lz: GenAI-4.1.1
+    typ: single
+    frage: "Wofür nutzt das Backend einer LLM-gestützten Testinfrastruktur eine Vektordatenbank?"
+    optionen:
+      - "Für die semantische Suche nach verwandten Inhalten über Embeddings"
+      - "Zur Speicherung von Passwörtern"
+      - "Zur Darstellung der Oberfläche"
+      - "Zur Ausführung von Lasttests"
+    richtig: [0]
+    erklaerung: "Strukturierte Daten wie Testfälle liegen dagegen meist in relationalen Datenbanken."
+
+  - id: genai-p-060
+    lz: GenAI-4.1.1
+    typ: single
+    frage: "Was unterscheidet eine LLM-gestützte Testinfrastruktur von einem regelbasierten Chatbot?"
+    optionen:
+      - "Sie erzeugt Testerkenntnisse dynamisch aus dem Kontext wie Anforderungen, Code oder Testergebnissen."
+      - "Sie antwortet nur mit festen Textbausteinen."
+      - "Sie hat kein Backend."
+      - "Sie benötigt keine Datenquellen."
+    richtig: [0]
+    erklaerung: "Das LLM ist eine intelligente Verarbeitungskomponente, das Backend bereitet die Antworten nach."
+
+  - id: genai-p-061
+    lz: GenAI-4.1.2
+    typ: single
+    frage: "Was geschieht im Abrufschritt (Retrieval) von RAG?"
+    optionen:
+      - "Zur kodierten Anfrage werden die semantisch ähnlichsten Chunks aus der Vektordatenbank geholt."
+      - "Das Modell wird neu trainiert."
+      - "Die Temperatur wird angepasst."
+      - "Die Antwort wird übersetzt."
+    richtig: [0]
+    erklaerung: "Danach erzeugt das LLM die Antwort mit den abgerufenen Chunks als Kontext."
+
+  - id: genai-p-062
+    lz: GenAI-4.1.2
+    typ: single
+    frage: "Welchen Nutzen bringt RAG im Test?"
+    optionen:
+      - "Testanalyse und Testentwurf greifen auf aktuelle Spezifikationen, Anforderungen und Testdaten des Unternehmens zu."
+      - "Das Modell braucht keine Prompts mehr."
+      - "Halluzinationen sind ausgeschlossen."
+      - "Die Gewichte des Modells werden angepasst."
+    richtig: [0]
+    erklaerung: "RAG macht Antworten relevanter und genauer, ohne das Modell zu verändern."
+
+  - id: genai-p-063
+    lz: GenAI-4.1.3
+    typ: single
+    frage: "Wie lässt sich das Risiko falscher Ergebnisse von LLM-Agenten bei kritischen Testaufgaben verringern?"
+    optionen:
+      - "Teilautonome Agenten mit menschlicher Aufsicht einsetzen und Ergebnisse automatisiert prüfen"
+      - "Nur vollautonome Agenten einsetzen"
+      - "Die Werkzeuge der Agenten entfernen"
+      - "Die Ergebnisse nie prüfen"
+    richtig: [0]
+    erklaerung: "Agenten können wie LLMs halluzinieren, falsch schließen und verzerrt sein."
+
+  - id: genai-p-064
+    lz: GenAI-4.1.3
+    typ: single
+    frage: "Was ist ein Multi-Agenten-System?"
+    optionen:
+      - "Mehrere spezialisierte Agenten arbeiten koordiniert zusammen (Orchestrierung)."
+      - "Ein Agent mit mehreren Benutzernamen"
+      - "Mehrere Tester teilen sich einen Chatbot."
+      - "Ein LLM mit mehreren Kontextfenstern"
+    richtig: [0]
+    erklaerung: "So lassen sich komplexe Probleme effizienter lösen als mit einem einzelnen Agenten."
+
+  - id: genai-p-065
+    lz: GenAI-4.2.1
+    typ: single
+    frage: "Welche Herausforderung der Feinabstimmung nennt der Lehrplan?"
+    optionen:
+      - "Überanpassung vermeiden, damit das Modell auch auf neuen Daten funktioniert"
+      - "Die Temperatur kann danach nicht mehr geändert werden."
+      - "Feinabgestimmte Modelle können keinen Text erzeugen."
+      - "Es werden keine Trainingsdaten benötigt."
+    richtig: [0]
+    erklaerung: "Weitere: hochwertige Trainingsdaten, Undurchsichtigkeit, hoher Rechenaufwand bei LLMs."
+
+  - id: genai-p-066
+    lz: GenAI-4.2.1
+    typ: single
+    frage: "Warum kann es sinnvoll sein, ein SLM statt eines LLM feinabzustimmen?"
+    optionen:
+      - "Für eine bestimmte Aufgabe lässt sich mit deutlich weniger Rechenaufwand eine hohe Leistung erreichen."
+      - "SLMs halluzinieren grundsätzlich nie."
+      - "SLMs brauchen keine Trainingsdaten."
+      - "SLMs haben immer größere Kontextfenster."
+    richtig: [0]
+    erklaerung: "SLMs sind kompakter und weniger ressourcenintensiv."
+
+  - id: genai-p-067
+    lz: GenAI-4.2.2
+    typ: single
+    frage: "Was umfasst LLMOps?"
+    optionen:
+      - "Praktiken, Werkzeuge und Prozesse für Entwicklung, Bereitstellung und Wartung von LLMs im Betrieb"
+      - "Nur das Schreiben von Prompts"
+      - "Nur die Abrechnung von Tokens"
+      - "Eine Programmiersprache für LLMs"
+    richtig: [0]
+    erklaerung: "Die Entscheidungen hängen davon ab, ob ein Chatbot, ein Testwerkzeug mit GenAI oder eine Eigenentwicklung genutzt wird."
+
+  - id: genai-p-068
+    lz: GenAI-4.2.2
+    typ: single
+    frage: "Welcher zusätzliche Punkt ist bei der Nutzung eines Testwerkzeugs mit GenAI-Funktionen gegenüber einem Chatbot besonders zu prüfen?"
+    optionen:
+      - "Die Zusagen des Werkzeuganbieters zu Datensicherheit und Leistung"
+      - "Die Schriftart der Oberfläche"
+      - "Die Zahl der verfügbaren Emojis"
+      - "Das Alter des Anbieters"
+    richtig: [0]
+    erklaerung: "Dazu kommen eine Kosten-Nutzen-Analyse und eine Risikobewertung."
+
+  # ---------------- Kapitel 5 ----------------
+  - id: genai-p-069
+    lz: GenAI-5.1.1
+    typ: single
+    frage: "Was versteht man unter Schatten-KI?"
+    optionen:
+      - "Die Nutzung von KI-Werkzeugen ohne Freigabe der Organisation"
+      - "Eine KI, die nachts läuft"
+      - "Eine KI ohne Benutzeroberfläche"
+      - "Eine abgeschaltete KI"
+    richtig: [0]
+    erklaerung: "Risiken: Sicherheit und Datenschutz, Compliance, unklares geistiges Eigentum."
+
+  - id: genai-p-070
+    lz: GenAI-5.1.1
+    typ: single
+    frage: "Welches Risiko von Schatten-KI entsteht durch unklare Lizenzbedingungen eines Werkzeugs?"
+    optionen: ["Unklares geistiges Eigentum", "Zu hohe Testüberdeckung", "Zu kleine Kontextfenster", "Zu viele Few-Shot-Beispiele"]
+    richtig: [0]
+    erklaerung: "Werden urheberrechtlich geschützte Daten ohne Erlaubnis verarbeitet, drohen Streitigkeiten."
+
+  - id: genai-p-071
+    lz: GenAI-5.1.2
+    typ: single
+    frage: "Womit beginnt eine GenAI-Strategie für den Test?"
+    optionen:
+      - "Mit messbaren Zielen, etwa höhere Testproduktivität, kürzere Testzyklen oder bessere Qualität"
+      - "Mit dem Kauf des größten Modells"
+      - "Mit der Abschaffung manueller Tests"
+      - "Mit dem Verbot aller KI-Werkzeuge"
+    richtig: [0]
+    erklaerung: "Auf die Ziele folgen Modellauswahl, Datenqualität, Schulung, Metriken und Prozessrichtlinien."
+
+  - id: genai-p-072
+    lz: GenAI-5.1.2
+    typ: single
+    frage: "Welche Prozessrichtlinie gehört zu einer GenAI-Strategie?"
+    optionen:
+      - "Kennzeichnen, was mit GenAI erzeugt wurde, und Quality Gates mit Review der erzeugten Testmittel"
+      - "Erzeugte Testmittel ohne Review übernehmen"
+      - "Sensible Daten frei in Prompts verwenden"
+      - "Keine Metriken erheben"
+    richtig: [0]
+    erklaerung: "Dazu kommen Regeln für sensible Daten."
+
+  - id: genai-p-073
+    lz: GenAI-5.1.3
+    typ: single
+    frage: "Warum reichen allgemeine Benchmarks zur Auswahl eines LLM für Testaufgaben oft nicht aus?"
+    optionen:
+      - "Nur wenige Benchmarks zielen auf Testaufgaben; die Leistung sollte an eigenen Testaufgaben gemessen werden."
+      - "Benchmarks sind gesetzlich verboten."
+      - "Benchmarks messen nur die Farbe der Ausgabe."
+      - "Alle Modelle schneiden gleich ab."
+    richtig: [0]
+    erklaerung: "Dafür eignen sich die Metriken aus Kapitel 2."
+
+  - id: genai-p-074
+    lz: GenAI-5.1.3
+    typ: multiple
+    frage: "Welche ZWEI Kriterien nennt der Lehrplan für die Auswahl von LLMs oder SLMs?"
+    optionen: ["Laufende Kosten", "Möglichkeit zur Feinabstimmung", "Beliebtheit in sozialen Medien", "Länge des Modellnamens", "Alter des Modells"]
+    richtig: [0, 1]
+    erklaerung: "Außerdem: Leistung bei den Zielaufgaben sowie Community und Dokumentation."
+
+  - id: genai-p-075
+    lz: GenAI-5.1.4
+    typ: single
+    frage: "Was geschieht in der Phase „Entdecken“ der GenAI-Einführung?"
+    optionen:
+      - "Schulung, Zugang zu Modellen und erste Experimente"
+      - "Volle Integration in alle Testprozesse"
+      - "Abschaffung des Testteams"
+      - "Abschluss aller Verträge mit Anbietern"
+    richtig: [0]
+    erklaerung: "Danach folgen Initiierung und Festlegung der Nutzung sowie Nutzung und Iteration."
+
+  - id: genai-p-076
+    lz: GenAI-5.1.4
+    typ: single
+    frage: "Welche Aussage über die Einführungsphasen ist richtig?"
+    optionen:
+      - "Für verschiedene Anwendungsfälle können sie parallel in unterschiedlichen Phasen laufen."
+      - "Alle Anwendungsfälle müssen gleichzeitig dieselbe Phase durchlaufen."
+      - "Die letzte Phase heißt „Abschaltung“."
+      - "Es gibt nur eine Phase."
+    richtig: [0]
+    erklaerung: "Die Analyse von Testberichten kann etwa schon weiter sein als die Testautomatisierung."
+
+  - id: genai-p-077
+    lz: GenAI-5.2.1
+    typ: single
+    frage: "Welche Fähigkeit brauchen Tester laut Lehrplan beim Teilen von Testmitteln mit einem LLM?"
+    optionen:
+      - "Datenbereinigung: sensible, personenbezogene oder vertrauliche Informationen entfernen oder maskieren"
+      - "Das Modell selbst programmieren"
+      - "Rechenzentren betreiben"
+      - "Jede Ausgabe ungeprüft übernehmen"
+    richtig: [0]
+    erklaerung: "Dazu gehören datenschutzfreundliche Prompt-Praktiken."
+
+  - id: genai-p-078
+    lz: GenAI-5.2.1
+    typ: single
+    frage: "Welche Kombination von Fähigkeiten beschreibt der Lehrplan als Grundlage für das Testen mit GenAI?"
+    optionen:
+      - "Fach- und Testwissen verbunden mit KI-Fähigkeiten wie Prompt Engineering und Bewertung KI-erzeugter Testmittel"
+      - "Nur Programmierkenntnisse"
+      - "Nur Kenntnisse in Projektmanagement"
+      - "Nur Wissen über Hardware"
+    richtig: [0]
+    erklaerung: "Auch Wissen über Risiken, Gegenmaßnahmen und Umweltaspekte gehört dazu."
+
+  - id: genai-p-079
+    lz: GenAI-5.2.2
+    typ: single
+    frage: "Was sind Communities of Practice beim Aufbau von KI-Kompetenzen?"
+    optionen:
+      - "Interne Gruppen, die regelmäßig Erfahrungen, Prompt-Bibliotheken und Lessons Learned teilen"
+      - "Externe Prüfungsausschüsse"
+      - "Abteilungen, die KI verbieten"
+      - "Chatbots für Kunden"
+    richtig: [0]
+    erklaerung: "Sie fördern kontinuierliche Verbesserung über Projekte hinweg."
+
+  - id: genai-p-080
+    lz: GenAI-5.2.2
+    typ: single
+    frage: "Welcher Ansatz zum Aufbau von GenAI-Kompetenzen im Testteam entspricht dem Lehrplan?"
+    optionen:
+      - "Praktisches Üben mit verschiedenen Modellen, strukturierte Lernpfade und Wissensaustausch"
+      - "Einmaliger Vortrag ohne Übung"
+      - "Selbststudium ohne Austausch"
+      - "Warten, bis die Werkzeuge ausgereift sind"
+    richtig: [0]
+    erklaerung: "Teams entwickeln sich von einfachen Prompts zu testspezifischen Prompt-Mustern."
+
+  - id: genai-p-081
+    lz: GenAI-5.2.3
+    typ: single
+    frage: "Wie verändert sich die Rolle von Testern durch GenAI?"
+    optionen:
+      - "Sie werden zu KI-gestützten Testspezialisten, die KI-Ergebnisse prüfen, Prompts verfeinern und Prompt-Bibliotheken pflegen."
+      - "Sie werden überflüssig."
+      - "Sie schreiben nur noch Code."
+      - "Sie bleiben unverändert."
+    richtig: [0]
+    erklaerung: "Ihr Wissen über Testverfahren bleibt die Grundlage."
+
+  - id: genai-p-082
+    lz: GenAI-5.2.3
+    typ: single
+    frage: "Welche neue Aufgabe kommt auf Testmanager zu?"
+    optionen:
+      - "Führung hybrider Teams aus Menschen und KI-Agenten sowie KI-Governance"
+      - "Ausschließlich die Pflege von Testskripten"
+      - "Der Betrieb der GPU-Hardware"
+      - "Das Training von Foundation-Modellen"
+    richtig: [0]
+    erklaerung: "Dazu KI-basierte Teststrategie, KI-Risikomanagement und Steuerung KI-gestützter Prozesse."

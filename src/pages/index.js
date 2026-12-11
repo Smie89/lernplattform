@@ -17,7 +17,7 @@ const bereiche = [
   {icon: '☸️', titel: 'Kubernetes', text: 'Pods, Deployments, Probes und Tests gegen einen Cluster', pfad: '/lernen/kubernetes'},
   {icon: '📈', titel: 'Observability', text: 'Logs, Metriken und Traces – und wie man sie testet', pfad: '/lernen/observability'},
   {icon: '⚡', titel: 'Elektrotechnik', text: 'Studium und Meisterpraxis: VDE, Prüfen, Sicherheit – mit Rechnern', pfad: '/lernen/elektrotechnik'},
-  {icon: '🎓', titel: 'ISTQB-Zertifizierung', text: 'Test Automation Engineering (CTAL-TAE) mit Prüfungssimulation', pfad: '/lernen/istqb'},
+  {icon: '🎓', titel: 'ISTQB-Zertifizierung', text: 'CTAL-TAE, CT-AI und CT-GenAI mit Prüfungssimulationen', pfad: '/lernen/istqb'},
   {icon: '📇', titel: 'Stichwortverzeichnis', text: 'Alle Themen von A bis Z – schnell nachschlagen', pfad: '/stichwortverzeichnis'},
   {icon: '💾', titel: 'Fortschritt übertragen', text: 'Lernstand zwischen Handy und PC austauschen', pfad: '/fortschritt'},
   {icon: '🔁', titel: 'Wiederholen', text: 'Fällige Fragen aus allen Lektionen – mit Wiederholungsplan', pfad: '/wiederholen'},

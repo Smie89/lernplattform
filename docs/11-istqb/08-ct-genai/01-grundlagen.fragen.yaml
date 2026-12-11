@@ -1,0 +1,77 @@
+# Fragen zur Lektion "CT-GenAI: Grundlagen generativer KI im Test"
+
+- id: genai-gl-001
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne die KI-Art ihrem Prinzip zu."
+  paare:
+    - ["Symbolische KI", "Wissen als logische Regeln"]
+    - ["Klassisches ML", "Datenaufbereitung, Merkmalsauswahl und Training"]
+    - ["Deep Learning", "Neuronale Netze lernen Merkmale selbst"]
+    - ["Generative KI", "Erzeugt neue Inhalte aus gelernten Mustern"]
+  erklaerung: "GenAI baut auf Deep Learning auf und nutzt vortrainierte Modelle ohne eigenes Training."
+  artikel: "#spektrum"
+  tags: [istqb, ct-genai]
+
+- id: genai-gl-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Was sind Embeddings?"
+  optionen:
+    - "Numerische Vektoren für Tokens, bei denen ähnliche Bedeutungen nah beieinander liegen"
+    - "Die Zerlegung von Text in Wörter"
+    - "Die maximale Länge einer Eingabe"
+    - "Eingebettete Bilder in einem Prompt"
+  richtig: [0]
+  erklaerung: "Das Zerlegen ist die Tokenisierung, die maximale Länge das Kontextfenster."
+  artikel: "#llm"
+  tags: [istqb, ct-genai, llm]
+
+- id: genai-gl-003
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Ein LLM liefert für denselben Prompt immer exakt dieselbe Antwort."
+  richtig: [1]
+  erklaerung: "LLMs sind nicht deterministisch – wegen probabilistischer Inferenz und Einstellungen wie der Temperatur."
+  artikel: "#llm"
+  tags: [istqb, ct-genai, llm]
+
+- id: genai-gl-004
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die Entwicklungsstufen von LLMs in die richtige Reihenfolge."
+  elemente:
+    - "Foundation-LLM"
+    - "Instruktionsoptimiertes LLM"
+    - "Reasoning-LLM"
+  erklaerung: "Instruktionsoptimierte Modelle entstehen aus Foundation-Modellen, Reasoning-Modelle bauen auf ihnen auf."
+  artikel: "#modellarten"
+  tags: [istqb, ct-genai, llm]
+
+- id: genai-gl-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Tester möchte einen Screenshot mit der Beschreibung in einer User Story abgleichen. Welches Modell braucht er?"
+  optionen:
+    - "Ein multimodales LLM mit Vision-Language-Komponente"
+    - "Ein reines Text-LLM"
+    - "Ein regelbasiertes Expertensystem"
+    - "Ein Clustering-Verfahren"
+  richtig: [0]
+  erklaerung: "Vision-Language-Modelle verbinden Bild- und Textinformationen."
+  artikel: "#multimodal"
+  tags: [istqb, ct-genai, multimodal]
+
+- id: genai-gl-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Wann ist eine LLM-gestützte Testanwendung einem Chatbot vorzuziehen?"
+  optionen:
+    - "Wenn wiederkehrende Testaufgaben automatisiert und in bestehende Frameworks eingebettet werden sollen"
+    - "Wenn ein neuer Tester schnell eine Frage zu einem Testverfahren klären will"
+    - "Wenn ein Fachbereich ohne technische Kenntnisse Anforderungen durchsprechen will"
+    - "Wenn nur eine einzelne Idee spontan ausprobiert werden soll"
+  richtig: [0]
+  erklaerung: "Anwendungen bringen Anpassbarkeit und Skalierbarkeit über APIs; Chatbots eignen sich für Dialog und schnelle Rückmeldung."
+  artikel: "#interaktion"
+  tags: [istqb, ct-genai]

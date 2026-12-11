@@ -15,13 +15,28 @@ import styles from './styles.module.css';
  *
  * Der Pool (YAML) enthält name, dauer (Minuten), bestehen (Punkte), kapitel, lernziele und fragen –
  * siehe docs/11-istqb/pruefung-tae.yaml. Pro Prüfung werden je Lernziel "anzahl" Fragen zufällig gezogen.
- * Punkte je Frage: K2 = 1, K3 = 2, K4 = 3.
+ * Punkte je Frage: Standard K2 = 1, K3 = 2, K4 = 3 (Advanced Level); ein Pool kann mit "punkte" eine eigene
+ * Wertung festlegen, z. B. {1: 1, 2: 1, 3: 2} für Specialist-Module.
  *
  * Eine laufende Prüfung und die letzten Ergebnisse liegen im localStorage – ein Neuladen der Seite
  * (z. B. auf dem Handy) setzt die Prüfung mit der verbleibenden Zeit fort.
  */
 
-const PUNKTE = {2: 1, 3: 2, 4: 3};
+const PUNKTE_STANDARD = {2: 1, 3: 2, 4: 3};
+
+/** Ergänzt jedes Lernziel um seinen Punktwert je Frage. */
+function mitPunkten(pool) {
+  const punkte = pool.punkte ?? PUNKTE_STANDARD;
+  return {...pool, lernziele: pool.lernziele.map((l) => ({...l, punkte: punkte[l.k]}))};
+}
+
+const einheit = (n) => (n === 1 ? 'Punkt' : 'Punkte');
+
+/** "K1 = 1, K2 = 1, K3 = 2 Punkte" für die vorkommenden K-Stufen */
+function wertung(pool) {
+  const stufen = [...new Map(pool.lernziele.map((l) => [l.k, l.punkte])).entries()].sort((a, b) => a[0] - b[0]);
+  return stufen.map(([k, p]) => `K${k} = ${p}`).join(', ') + ' Punkte';
+}
 const VERLAUF_MAX = 20;
 const MINUTE = 60 * 1000;
 
@@ -67,13 +82,17 @@ function auswerten(pool, sitzung) {
   const fragenNachId = new Map(pool.fragen.map((f) => [f.id, f]));
   const lzNachId = new Map(pool.lernziele.map((l) => [l.id, l]));
   const kapitel = new Map(pool.kapitel.map((k) => [k.nr, {...k, fragen: 0, richtig: 0, punkte: 0, max: 0}]));
-  const kStufen = new Map([2, 3, 4].map((k) => [k, {k, fragen: 0, richtig: 0, punkte: 0, max: 0}]));
+  const kStufen = new Map(
+    [...new Map(pool.lernziele.map((l) => [l.k, l.punkte])).entries()]
+      .sort((a, b) => a[0] - b[0])
+      .map(([k, wert]) => [k, {k, wert, fragen: 0, richtig: 0, punkte: 0, max: 0}]),
+  );
   let punkte = 0;
   let max = 0;
   const einzeln = sitzung.fragen.map(({id, reihenfolge}, nr) => {
     const frage = fragenNachId.get(id);
     const lz = lzNachId.get(frage.lz);
-    const wert = PUNKTE[lz.k];
+    const wert = lz.punkte;
     const antwort = sitzung.antworten[id] ?? [];
     const korrekt = gleich(antwort, frage.richtig);
     for (const gruppe of [kapitel.get(kapitelVon(lz.id)), kStufen.get(lz.k)]) {
@@ -115,7 +134,7 @@ function Start({pool, gespeichert, onStart, onFortsetzen, onVerwerfen, onUeben})
   const laufend = gespeichert.laufend;
   const verlauf = gespeichert.verlauf ?? [];
   const anzahl = pool.lernziele.reduce((s, l) => s + l.anzahl, 0);
-  const max = pool.lernziele.reduce((s, l) => s + l.anzahl * PUNKTE[l.k], 0);
+  const max = pool.lernziele.reduce((s, l) => s + l.anzahl * l.punkte, 0);
   const dauer = verlaengert ? Math.round(pool.dauer * 1.25) : pool.dauer;
 
   return (
@@ -123,10 +142,10 @@ function Start({pool, gespeichert, onStart, onFortsetzen, onVerwerfen, onUeben})
       <h3 className={styles.titel}>🎓 Prüfungssimulation {pool.name}</h3>
       <ul className={styles.regeln}>
         <li>
-          <strong>{anzahl} Fragen</strong>, zufällig gezogen nach der offiziellen Verteilung auf die Lernziele
+          <strong>{anzahl} Fragen</strong>, zufällig gezogen nach der Verteilung der echten Prüfung auf Kapitel und K-Stufen
         </li>
         <li>
-          <strong>{max} Punkte</strong> – K2 = 1, K3 = 2, K4 = 3 Punkte; bestanden ab <strong>{pool.bestehen} Punkten</strong>
+          <strong>{max} Punkte</strong> – {wertung(pool)}; bestanden ab <strong>{pool.bestehen} Punkten</strong>
         </li>
         <li>
           <strong>{dauer} Minuten</strong>; danach wird automatisch abgegeben
@@ -226,7 +245,7 @@ function Frage({frage, lz, reihenfolge, antwort, setAntwort, nurAnsicht, zeigeLo
   return (
     <>
       <p className={styles.meta}>
-        {lz.id} · K{lz.k} · {PUNKTE[lz.k]} {PUNKTE[lz.k] === 1 ? 'Punkt' : 'Punkte'}
+        {lz.id} · K{lz.k} · {lz.punkte} {einheit(lz.punkte)}
       </p>
       <p className={styles.frage}>{frage.frage}</p>
       <p className={styles.hinweis}>{mehrfach ? `Wähle ${benoetigt === 2 ? 'ZWEI' : benoetigt} Antworten.` : 'Wähle EINE Antwort.'}</p>
@@ -450,7 +469,7 @@ function Ergebnis({pool, sitzung, onNeu, onZurueck}) {
           {e.kStufen.map((k) => (
             <tr key={k.k}>
               <td>
-                K{k.k} · {PUNKTE[k.k]} {PUNKTE[k.k] === 1 ? 'Punkt' : 'Punkte'} je Frage
+                K{k.k} · {k.wert} {einheit(k.wert)} je Frage
                 <span className={styles.zusatz}>
                   {k.richtig} von {k.fragen} Fragen richtig
                 </span>
@@ -517,7 +536,8 @@ function Ergebnis({pool, sitzung, onNeu, onZurueck}) {
 
 // ---------------------------------------------------------------- Hauptkomponente
 
-export default function Pruefung({pool}) {
+export default function Pruefung({pool: rohPool}) {
+  const pool = useMemo(() => mitPunkten(rohPool), [rohPool]);
   const [gespeichert, setGespeichert] = useState({}); // erst im Browser lesbar
   const [ansicht, setAnsicht] = useState('start'); // start | pruefung | ergebnis | ueben
   const [sitzung, setSitzung] = useState(null);

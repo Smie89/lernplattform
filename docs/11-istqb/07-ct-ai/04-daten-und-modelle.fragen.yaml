@@ -1,0 +1,94 @@
+# Fragen zur Lektion "CT-AI: Eingabedaten und Modelle testen"
+
+- id: ctai-dm-001
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne das Datenrisiko dem passenden Test zu."
+  paare:
+    - ["Werte außerhalb des zulässigen Bereichs", "Dataset-Constraint-Test"]
+    - ["Eine Kundengruppe fehlt fast völlig in den Trainingsdaten", "Repräsentativitätstest"]
+    - ["Annotatoren haben Bilder uneinheitlich beschriftet", "Label-Korrektheitstest"]
+    - ["Trainingsdaten stammen aus unklarer Quelle", "Herkunftsprüfung (Data Provenance)"]
+  erklaerung: "Kapitel 5 ordnet jedem Eingabedatenrisiko eine Testmaßnahme zu."
+  artikel: "#datenrisiken"
+  tags: [istqb, ct-ai, daten]
+
+- id: ctai-dm-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Bei einer Disparate-Impact-Analyse wird in Kreditanträgen nur das Geschlecht geändert. Wie heißen solche Eingaben?"
+  optionen: ["Kontrafaktische Eingaben", "Gegnerische Eingaben", "Synthetische Labels", "Ausreißer"]
+  richtig: [0]
+  erklaerung: "Ändert sich das Ergebnis statistisch signifikant, deutet das auf Bias hin."
+  artikel: "#bias"
+  tags: [istqb, ct-ai, bias]
+
+- id: ctai-dm-003
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein Datensatz enthält ein Attribut, in dem jeder Wert genau einmal vorkommt (eine laufende ID). Welcher Constraint-Test schlägt an?"
+  optionen: ["Nützlich (Useful)", "Bereich", "Summe", "Korrelation"]
+  richtig: [0]
+  erklaerung: "Ein Attribut ohne wiederholte Werte liefert dem Modell keine lernbaren Muster."
+  artikel: "#constraints"
+  tags: [istqb, ct-ai, constraints]
+
+- id: ctai-dm-004
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein System sagt die Lebenserwartung voraus. Welche metamorphe Relation ist sinnvoll?"
+  optionen:
+    - "Erhöht man nur die Zahl täglich gerauchter Zigaretten, sinkt die Vorhersage oder bleibt gleich"
+    - "Die Vorhersage muss genau 80 Jahre betragen"
+    - "Zwei verschiedene Personen erhalten immer dieselbe Vorhersage"
+    - "Die Vorhersage steigt mit jeder Eingabeänderung"
+  richtig: [0]
+  erklaerung: "Metamorphe Relationen beschreiben Beziehungen zwischen Ausgaben (hier Monotonie), keine festen Sollwerte."
+  artikel: "#metamorph"
+  tags: [istqb, ct-ai, metamorph]
+
+- id: ctai-dm-005
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne das Beispiel dem passenden Begriff zu."
+  paare:
+    - ["Neue Phishing-Formen tauchen in den E-Mails auf", "Datendrift"]
+    - ["Neue Vorschriften machen eine Transaktionsart hochriskant", "Konzeptdrift"]
+    - ["Modell ist schon auf den Trainingsdaten schlecht", "Unteranpassung"]
+  erklaerung: "Datendrift ändert die Eingaben, Konzeptdrift die Beziehung zwischen Eingabe und richtiger Ausgabe. Unteranpassung ist kein Drift, sondern ein zu einfaches Modell."
+  artikel: "#drift"
+  tags: [istqb, ct-ai, drift]
+
+- id: ctai-dm-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Modell erreicht 99 % auf den Trainings- und Validierungsdaten, aber nur 78 % auf den Testdaten. Was liegt nahe?"
+  optionen: ["Überanpassung", "Unteranpassung", "Konzeptdrift", "Datenvergiftung"]
+  richtig: [0]
+  erklaerung: "Das Modell hat die Trainingsdaten zu genau gelernt und verallgemeinert schlecht."
+  artikel: "#fitting"
+  tags: [istqb, ct-ai, overfitting]
+
+- id: ctai-dm-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum sollten Pseudo-Orakel und Testobjekt beim Back-to-Back-Test keine gemeinsamen Komponenten haben?"
+  optionen:
+    - "Sonst können beide denselben Fehler enthalten und ihre Ausgaben trotzdem übereinstimmen"
+    - "Weil gemeinsame Komponenten die Lizenz verletzen"
+    - "Weil sonst der Test zu lange dauert"
+    - "Weil ein Pseudo-Orakel nie ML nutzen darf"
+  richtig: [0]
+  erklaerung: "Darum entwickelt oft ein unabhängiges Team das Pseudo-Orakel mit anderen Frameworks oder Algorithmen."
+  artikel: "#ab-test"
+  tags: [istqb, ct-ai, back-to-back]
+
+- id: ctai-dm-008
+  typ: single
+  schwierigkeit: 3
+  frage: "Man erhöht die Zahl der Testfälle und hält das Konfidenzniveau fest. Was passiert mit der Fehlermarge?"
+  optionen: ["Sie wird kleiner – das Ergebnis wird genauer", "Sie wird größer", "Sie bleibt gleich", "Sie wird negativ"]
+  richtig: [0]
+  erklaerung: "Bei fester Fehlermarge stiege umgekehrt das Konfidenzniveau."
+  artikel: "#funktionale-leistung"
+  tags: [istqb, ct-ai, statistik]

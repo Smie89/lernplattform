@@ -1,0 +1,228 @@
+---
+title: "CT-AI: Eingabedaten und Modelle testen"
+description: "ISTQB CT-AI v2.0 Kapitel 5 und 6 – Risiken der Eingabedaten und ihre Tests, Bias-Tests mit Disparate-Impact-Analyse, Datenpipelines testen, Repräsentativität, Dataset-Constraint-Tests, Label-Korrektheit, Modellrisiken, Modelldokumentation mit Model Cards, statistische Leistungstests mit Fehlermarge und Konfidenz, gegnerische Tests, metamorphe Tests, Drift, Über- und Unteranpassung, A/B- und Back-to-Back-Tests."
+tags: [istqb, ct-ai, daten, bias, metamorph, drift]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './04-daten-und-modelle.fragen.yaml';
+
+# CT-AI: Eingabedaten und Modelle testen
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- Risiken der **Eingabedaten** passenden Tests zuordnen,
+- **Bias**, **Repräsentativität**, **Datenpipelines** und **Labels** testen,
+- **Dataset-Constraint-Tests** anwenden (K3),
+- Risiken von **ML-Modellen** und ihre Tests benennen,
+- **metamorphe Tests** ableiten (K3),
+- Drift-, Überanpassungs-, A/B- und Back-to-Back-Tests erklären.
+:::
+
+Kapitel 5 und 6 bringen zusammen **15 der 40 Prüfungsfragen** – die beiden ML-spezifischen Teststufen aus
+[KI-Systeme testen](./03-ki-systeme-testen.mdx#teststufen).
+
+## Eingabedaten: Risiken und Tests \{#datenrisiken}
+
+| Risiko | Test |
+|---|---|
+| Fehler in Trainingsdaten führen zu **Bias** | Bias-Tests |
+| Daten aus **unzuverlässigen Quellen**, schlecht verwaltete Daten, **vergiftete Daten** | Herkunftsprüfung (*Data Provenance*), explorative Datenanalyse, Angriffe im Red Teaming, A/B-Tests |
+| **in sich widersprüchliche** Daten, Werte außerhalb des Bereichs, falsche Datentypen | Dataset-Constraint-Tests |
+| ungünstige Merkmalsauswahl | Feature-Tests |
+| **unausgewogene** oder verzerrte Daten, fehlende Daten, nur ein Teil der Anwendungsfälle abgedeckt | Repräsentativitätstests |
+| **falsche Labels** | Label-Korrektheitstests |
+| Fehler in der Datenverarbeitung | Datenpipeline-Tests |
+
+## Bias testen \{#bias}
+
+**Bias** ist eine nicht zufällige, unfaire Ungleichbehandlung nach sensiblen Merkmalen wie Geschlecht, Alter oder
+Herkunft – oft rechtswidrig. Quellen: **Datenbias** (unrepräsentative oder historisch verzerrte Daten, Vergiftung) und
+**algorithmischer Bias** (Algorithmus, Modell oder Framework erzeugen systematische Unfairness).
+
+Testansätze:
+
+- **Reviews** des ML-Workflows, besonders der Datenvorbereitung, und der **Datensatz-Dokumentation**.
+- **Statische Analyse** von Datenaufbereitung und Modellcode – z. B. falscher Umgang mit sensiblen Merkmalen.
+- **Explorative Datenanalyse** der Trainingsdaten: Ungleichgewichte über sensible Gruppen sichtbar machen.
+- **Dynamische Tests**: einen bekannten, unverzerrten und repräsentativen Datensatz durch das System schicken und
+  Ergebnisse zwischen Gruppen auf **statistisch signifikante** Unterschiede prüfen.
+- **Label-Korrektheitstests**.
+- **Disparate-Impact-Analyse**:
+  1. sensible Merkmale bestimmen,
+  2. **kontrafaktische** Eingaben erzeugen (gleicher Kreditantrag, nur Geschlecht geändert),
+  3. Modellausgaben dafür erzeugen,
+  4. über viele Tests statistisch prüfen, ob die Änderung des Merkmals das Ergebnis verändert.
+
+Auch **Kombinationen** sensibler Merkmale prüfen – manche Verzerrungen zeigen sich nur dort. Ein echter Bias-Befund
+steht in [KI-Systeme testen](../../06-ki/06-ki-systeme-testen.mdx#bias).
+
+## Datenpipelines testen \{#pipeline}
+
+Eine **Datenpipeline** erfasst, transformiert und liefert die Daten für Training und Betrieb. Getestet wird in
+Schichten:
+
+- **Reviews** des Pipeline-Entwurfs,
+- **Komponententests** für Datenerfassung, Transformationsskripte und Sensorschnittstellen: Transformationslogik,
+  Validierungsregeln, Fehlerbehandlung, Schwachstellen für eingeschleuste Schadsoftware oder vergiftete Daten,
+- **Komponentenintegrationstests**: korrekte Weitergabe und Interpretation der Daten über interne Schnittstellen,
+- **System- und Abnahmetests** der Pipeline im Ganzen, inklusive Performance und Zuverlässigkeit.
+
+## Repräsentativität testen \{#repraesentativitaet}
+
+Prüft, wie gut Trainings-, Validierungs- und Testdaten den **echten Daten im Betrieb** entsprechen – gegen schiefe
+Verteilungen, fehlende Daten, unausgewogene Klassen und nicht abgedeckte Einsatzszenarien. Typische Schritte:
+
+1. **Zielpopulation** bestimmen: Anwendungsfälle, Nutzer, Einsatzumgebung, erwartete Verteilungen und kritische
+   Randfälle – mit Fachleuten, Daten aus ähnlichen Systemen oder vertrauenswürdigen Vergleichsdatensätzen.
+2. **Verteilungen vergleichen**: Merkmale und Klassen im Datensatz gegenüber der Zielpopulation, statistisch und
+   visuell.
+3. **Lücken bewerten und schließen**: fehlende Gruppen oder Szenarien ergänzen, z. B. durch weitere Daten oder
+   gezielte Anreicherung.
+
+## Dataset-Constraint-Tests \{#constraints}
+
+Prüfen, ob die Daten **vorab festgelegte Regeln** einhalten – ähnlich wie ein Datenbankschema. Das ist ein
+**K3-Lernziel**: Du sollst Regeln selbst formulieren und anwenden können.
+
+| Art | Constraint | Beispiel |
+|---|---|---|
+| **Einzelwert** (ein Attribut einer Instanz) | **Fehlend** | Feld `alter` darf nicht leer sein |
+| | **Bereich** | `alter` liegt zwischen 18 und 120 |
+| | **Typ** | `anzahl` ist eine ganze Zahl, keine Zeichenkette |
+| **Mehrwert** (ein Attribut über viele Instanzen) | **Summe** | Summe aller Punkte eines Rennens überschreitet einen Höchstwert nicht |
+| | **Anzahl** | mindestens 10 000 nicht leere Werte |
+| | **Duplikat** | keine identischen oder fast identischen Datensätze |
+| | **Nützlich** | ein Attribut hat **wiederholte** Werte – ist jeder Wert einmalig (ID, Zeitstempel), gibt es nichts zu lernen |
+| | **Ausreißer** | statistische Ausreißer finden |
+| **Vergleich** (zwischen Attributen) | **Größer als** | Codezeilen gesamt > Codezeilen mit Fehlern |
+| | **Korrelation** | sehr gute Punktzahl hängt mit Note „1“ zusammen |
+
+Bei großen Datensätzen wird das **automatisiert als Teil der Datenpipeline** durchgeführt, mit Berichten über
+Verstöße.
+
+```python
+def pruefe(zeile: dict) -> list[str]:
+    fehler = []
+    if zeile.get("alter") is None:
+        fehler.append("alter fehlt")
+    elif not 18 <= zeile["alter"] <= 120:
+        fehler.append("alter außerhalb 18–120")
+    if zeile.get("kuendigung") and not zeile["kuendigung"] > zeile["vertragsbeginn"]:
+        fehler.append("Vergleich verletzt: Kündigung nicht nach Vertragsbeginn")
+    return fehler
+```
+
+Werkzeuge wie Great Expectations oder pandera automatisieren solche Prüfungen in der Pipeline.
+
+## Label-Korrektheit testen \{#labels}
+
+Falsche Labels beim überwachten Lernen verschlechtern das Modell direkt.
+
+- **Expertenreview**: Fachleute prüfen eine Stichprobe.
+- **Mehrfache Annotation**: mehrere Personen labeln unabhängig – Vergleich wie beim Back-to-Back-Test. Die
+  **Übereinstimmung zwischen Annotatoren** (z. B. Cohens Kappa oder einfache prozentuale Übereinstimmung) zeigt
+  Probleme: niedrige Werte deuten auf unklare Richtlinien, mehrdeutige Daten oder schlechte Annotation.
+- **Risikobasierte Auswahl**: Reviews auf kritische Klassen oder unsichere Fälle konzentrieren.
+
+## Modelle: Risiken und Tests \{#modellrisiken}
+
+| Risiko | Test |
+|---|---|
+| Testorakelproblem, schwache Anforderungen | metamorphe Tests, Back-to-Back, A/B, Review der Anforderungen, Red Teaming |
+| mangelnde Robustheit bei unerwarteten Eingaben | exploratives Testen, **gegnerische Tests**, Fuzzing |
+| schlechte Performance | Performancetests |
+| schlechte Modelldokumentation | **Review der Dokumentation** |
+| Modellupdates bringen Fehler oder verschlechtern die Leistung | Back-to-Back, A/B, Smoke-, Regressionstests |
+| Sicherheit, Datenschutz, schädliche Ausgaben | Red Teaming |
+
+## Modelldokumentation prüfen \{#dokumentation}
+
+Weil man ins Modell selbst kaum hineinsehen kann, ist die **Dokumentation** das wichtigste Werkzeug zum Verstehen und
+Bewerten – für Entwicklung, Test und Aufsicht. Bei Hochrisiko-Systemen ist eine bestandene Dokumentationsprüfung oft
+Voraussetzung für die Inbetriebnahme. Bekannte Formate: **Model Cards** (Zweck, Bewertungsergebnisse, ethische
+Aspekte) und **Datasheets for Datasets** (Motivation, Zusammensetzung, Erhebung, Nutzung eines Datensatzes).
+
+Checkliste typischer Inhalte: **Allgemeines** (Version, Entwickler, Lizenz, Hardware), **Entwurf** (Annahmen,
+Algorithmus), **Nutzung** (Zweck, Nutzer, Selbstlernen, Bias, Schwellen, Drift), **Datensätze** (Herkunft,
+Vorverarbeitung, Labels, Datenschutz), **Tests** (Testdaten, Unabhängigkeit, Ergebnisse), **funktionale** und
+**nicht-funktionale** Kennzahlen.
+
+## Statistische Leistungstests \{#funktionale-leistung}
+
+Abnahmekriterien werden **statistisch** formuliert: Metrik, **Fehlermarge** (*Margin of Error*, MoE) und
+**Konfidenzniveau** (*Confidence Level*, CL). Daraus folgt die **Mindestzahl an Tests**.
+
+Beispiel aus dem Lehrplan: „98 % Genauigkeit, Fehlermarge ±4 %, Konfidenz 95 %“ verlangt **601 Testfälle**, von denen
+mindestens **589** bestehen müssen. Mehr Tests bedeuten:
+
+- bei **festem Konfidenzniveau** eine **kleinere Fehlermarge** – das Ergebnis wird **genauer**,
+- bei **fester Fehlermarge** ein **höheres Konfidenzniveau** – das Ergebnis wird **sicherer**.
+
+Mit **sequenziellem Testen** kann man früher aufhören, wenn die Ergebnisse das Ziel schon ausreichend belegen oder
+widerlegen.
+
+## Gegnerische Tests \{#adversarial}
+
+**Gegnerische Tests** (*Adversarial Testing*) verändern legitime Eingaben minimal – oft für Menschen unsichtbar –, um
+das Modell zu falschen Vorhersagen zu bringen. Gelingt das, ist eine **gegnerische Eingabe** (*Adversarial Example*)
+gefunden. Solche Eingaben können **zufällig** im Betrieb vorkommen oder **absichtlich** als Angriff eingesetzt werden.
+Gefundene Beispiele können ins Training aufgenommen werden, um das Modell robuster zu machen.
+
+## Metamorphe Tests \{#metamorph}
+
+**Metamorphe Tests** lösen das Orakelproblem, indem sie nicht einzelne Ergebnisse prüfen, sondern **Beziehungen
+zwischen Ergebnissen** – die **metamorphen Relationen** (MR). Ausgehend von einem **Ausgangstestfall** erzeugt man
+**Folgetestfälle**, deren Ergebnisse in einer bekannten Beziehung zum Ausgangsergebnis stehen müssen.
+
+| System | Metamorphe Relation |
+|---|---|
+| Lebenserwartungs-Vorhersage | mehr gerauchte Zigaretten → Vorhersage **sinkt oder bleibt gleich** (Monotonie) |
+| Bilderkennung | Bild leicht gedreht oder aufgehellt → **gleiche** Klasse |
+| Suchmaschine | Suche mit zusätzlichem Filter → Ergebnisse sind eine **Teilmenge** |
+| Routenplaner | Start und Ziel vertauscht → Entfernung **etwa gleich** |
+
+Gewählt wird MT, wenn es keine zuverlässigen Sollergebnisse gibt, das System eine Black Box ist oder Beziehungen statt
+absoluter Werte ausreichen. MRs stammen aus Fachwissen, Anforderungen oder Naturgesetzen und sollten selbst geprüft
+werden (Review, Referenzmodelle) – falsche oder lückenhafte MRs führen zu falschen Schlüssen. Praxis dazu:
+[Metamorphe Tests](../../06-ki/06-ki-systeme-testen.mdx#metamorph).
+
+## Drift \{#drift}
+
+| Art | Was ändert sich? | Beispiel |
+|---|---|---|
+| **Datendrift** | die **statistischen Eigenschaften der Eingaben** | Spamfilter sieht neue Phishing-Formen |
+| **Konzeptdrift** | die **Beziehung** zwischen Eingabe und richtiger Ausgabe | neue Vorschriften machen eine Transaktionsart „hochriskant“ |
+
+Drift-Tests vergleichen im Betrieb laufend Verteilungen der Eingaben und die Leistung des Modells mit den Werten aus der
+Entwicklung und lösen bei Abweichungen **Neutraining** aus.
+
+## Über- und Unteranpassung \{#fitting}
+
+| | **Überanpassung** (*Overfitting*) | **Unteranpassung** (*Underfitting*) |
+|---|---|---|
+| Ursache | Modell lernt die Trainingsdaten zu genau, auch das Rauschen | Modell zu einfach oder wichtige Merkmale fehlen |
+| Erkennung | deutlich **schlechter auf Testdaten** als auf Validierungsdaten | **schlecht schon auf den Trainingsdaten** |
+
+Testdaten sollten auch **seltene Beispiele** enthalten, die im Training kaum vorkamen.
+
+## A/B- und Back-to-Back-Tests \{#ab-test}
+
+| | **A/B-Test** | **Back-to-Back-Test** |
+|---|---|---|
+| Idee | zwei Varianten mit vergleichbaren Eingaben, **statistisch** vergleichen, welche **besser** ist | dieselben Eingaben in System und **Pseudo-Orakel**, Ausgaben vergleichen |
+| Orakel | die bisherige Version als teilweises Orakel | eine alternative Umsetzung (bestehendes System oder eigens entwickelt) |
+| typisch | im Betrieb, z. B. neue Modellversion für einen Teil der Nutzer | in Entwicklung und Regression |
+| Fallstrick | erzeugt selbst keine Testfälle | Pseudo-Orakel und Testobjekt dürfen **keine gemeinsamen Komponenten** haben – sonst haben beide denselben Fehler |
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Jedes **Datenrisiko** hat einen passenden Test: Bias, Herkunft, Constraints, Repräsentativität, Labels, Pipeline.
+- **Bias**: Reviews, statische Analyse, EDA, dynamische Tests, **kontrafaktische** Disparate-Impact-Analyse.
+- **Dataset-Constraints**: Einzelwert (fehlend, Bereich, Typ), Mehrwert (Summe, Anzahl, Duplikat, nützlich, Ausreißer), Vergleich (größer als, Korrelation).
+- **Statistische Leistungstests** mit Fehlermarge und Konfidenz bestimmen die Mindestzahl an Tests.
+- **Metamorphe Relationen** prüfen Beziehungen statt Sollwerte.
+- **Datendrift** ändert Eingaben, **Konzeptdrift** ihre Bedeutung.
+- **A/B** vergleicht, welche Variante besser ist; **Back-to-Back** nutzt ein unabhängiges Pseudo-Orakel.
+
+<Quiz fragen={fragen} titel="Quiz: CT-AI Kapitel 5 und 6" />

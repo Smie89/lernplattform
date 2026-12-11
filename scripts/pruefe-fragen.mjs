@@ -137,7 +137,7 @@ for (const datei of dateien) {
 }
 
 // ---------- Prüfungspools (docs/**/pruefung-*.yaml) ----------
-//  - Lernziele mit K-Stufe 2–4 und Anzahl; jede Frage gehört zu einem bekannten Lernziel
+//  - Lernziele mit K-Stufe (Standard 2–4, mit eigener "punkte"-Wertung auch K1) und Anzahl; jede Frage gehört zu einem bekannten Lernziel
 //  - genug Fragen je Lernziel (mindestens doppelt so viele wie pro Prüfung gezogen werden)
 //  - single: genau eine richtige Antwort, multiple: mindestens zwei; mindestens 3 Optionen
 //  - Artikel-Links zeigen auf existierende Seiten und Anker
@@ -156,12 +156,13 @@ function pruefeLink(wo, link) {
 
 for (const datei of pools) {
   const pool = parse(readFileSync(datei, 'utf8'));
+  const punkteJeK = pool.punkte ?? PUNKTE_JE_K;
   const lernziele = new Map();
   for (const lz of pool.lernziele ?? []) {
     const wo = `${datei} [${lz.id}]`;
     if (lernziele.has(lz.id)) fehler.push(`${wo}: Lernziel doppelt`);
     lernziele.set(lz.id, lz);
-    if (!(lz.k in PUNKTE_JE_K)) fehler.push(`${wo}: K-Stufe ${lz.k} ungültig (2–4)`);
+    if (!(lz.k in punkteJeK)) fehler.push(`${wo}: K-Stufe ${lz.k} ohne Punktwert (${Object.keys(punkteJeK).join(', ')})`);
     if (!Number.isInteger(lz.anzahl) || lz.anzahl < 1) fehler.push(`${wo}: "anzahl" fehlt oder ungültig`);
     if (!lz.titel) fehler.push(`${wo}: "titel" fehlt`);
     pruefeLink(wo, lz.artikel);
@@ -193,8 +194,10 @@ for (const datei of pools) {
     const vorhanden = jeLz.get(lz.id) ?? 0;
     if (vorhanden < lz.anzahl * 2) fehler.push(`${datei} [${lz.id}]: nur ${vorhanden} Fragen im Pool, mindestens ${lz.anzahl * 2} nötig`);
     fragenJePruefung += lz.anzahl;
-    punkte += lz.anzahl * (PUNKTE_JE_K[lz.k] ?? 0);
+    punkte += lz.anzahl * (punkteJeK[lz.k] ?? 0);
   }
+  if (pool.gesamtpunkte !== undefined && pool.gesamtpunkte !== punkte) fehler.push(`${datei}: Lernziele ergeben ${punkte} Punkte, offiziell sind ${pool.gesamtpunkte}`);
+  if (pool.fragenzahl !== undefined && pool.fragenzahl !== fragenJePruefung) fehler.push(`${datei}: Lernziele ergeben ${fragenJePruefung} Fragen, offiziell sind ${pool.fragenzahl}`);
   if (pool.bestehen > punkte) fehler.push(`${datei}: Bestehensgrenze ${pool.bestehen} über der Höchstpunktzahl ${punkte}`);
   anzahl += pool.fragen?.length ?? 0;
   console.log(`Prüfungspool ${pool.name}: ${pool.fragen?.length ?? 0} Fragen, je Prüfung ${fragenJePruefung} Fragen / ${punkte} Punkte, bestanden ab ${pool.bestehen}.`);

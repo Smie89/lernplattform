@@ -1,0 +1,47 @@
+---
+title: "Prüfungssimulation CT-AI"
+description: "Prüfungssimulation für ISTQB Certified Tester AI Testing (CT-AI) v2.0 – 40 Fragen nach der offiziellen Verteilung je Kapitel und K-Stufe, 44 Punkte, bestanden ab 29, 60 Minuten mit Timer, Markieren und Auswertung je Kapitel. Dazu Tipps für die Prüfung und die Rechenaufgabe zur Konfusionsmatrix."
+tags: [istqb, ct-ai, pruefung]
+hide_table_of_contents: true
+---
+
+import Pruefung from '@site/src/components/Pruefung';
+import pool from './pruefung-ct-ai.yaml';
+
+# Prüfungssimulation CT-AI
+
+Die Simulation zieht bei jedem Start **40 Fragen** aus einem Pool von fast 90 – so viele je Kapitel und K-Stufe wie in
+der echten Prüfung nach Lehrplan **v2.0**. Wo ein Kapitel mehr Lernziele als Fragen hat, sind Lernziele zu Gruppen
+zusammengefasst, wie es das ISTQB auch tut. Ausgewertet wird erst nach der Abgabe, mit Punkten je Kapitel und K-Stufe
+und einer Erklärung zu jeder Frage.
+
+Lädst du die Seite neu, läuft die Prüfung mit der restlichen Zeit weiter. Ergebnisse bleiben auf deinem Gerät.
+
+<Pruefung pool={pool} />
+
+## Tipps für die Prüfung \{#tipps}
+
+- **Zeit**: 60 Minuten für 40 Fragen – anderthalb Minuten je Frage. Wer nicht in seiner Muttersprache schreibt, bekommt
+  25 % mehr Zeit.
+- **Vier K3-Fragen bringen je zwei Punkte**: Konfusionsmatrix berechnen, Red Teaming, Dataset-Constraints und
+  metamorphe Tests. Diese vier Themen gezielt üben – sie machen 8 der 44 Punkte aus.
+- **Rechnen**: Bei der Konfusionsmatrix zuerst prüfen, ob „tatsächlich“ und „vorhergesagt“ vertauscht sind, dann TP, FP,
+  FN, TN aufschreiben. Einen Taschenrechner brauchst du nicht, die Zahlen sind meist glatt.
+- **Begriffe des Lehrplans** zählen: ML-Regression ist kein Regressionstest; Datendrift ist nicht Konzeptdrift;
+  Validierungsdaten sind nicht Testdaten.
+- **„Wähle ZWEI“** gibt nur Punkte, wenn beide stimmen. Es gibt keinen Abzug – lass nichts leer.
+
+## Lernweg \{#lernweg}
+
+1. [KI und Qualität](./01-ki-und-qualitaet.mdx) – Kapitel 1 und 2, 9 Fragen
+2. [Machine Learning](./02-machine-learning.mdx) – Kapitel 3, 7 Fragen
+3. [KI-basierte Systeme testen](./03-ki-systeme-testen.mdx) – Kapitel 4 und 7, 9 Fragen
+4. [Eingabedaten und Modelle testen](./04-daten-und-modelle.mdx) – Kapitel 5 und 6, 15 Fragen
+5. Diese Simulation, bis du sicher über 29 Punkten liegst – am besten mehrfach
+
+:::note[Eigene Fragen]
+Alle Fragen sind selbst geschrieben und orientieren sich an den Lernzielen des Lehrplans CT-AI v2.0. Es sind keine
+offiziellen ISTQB-Fragen. Lehrplan und offizielle Beispielprüfung gibt es kostenlos auf
+[istqb.org](https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/) und auf Deutsch beim
+[GTB](https://www.german-testing-board.info/).
+:::

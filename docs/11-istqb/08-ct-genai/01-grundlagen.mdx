@@ -1,0 +1,136 @@
+---
+title: "CT-GenAI: Grundlagen generativer KI im Test"
+description: "ISTQB CT-GenAI v1.1 Kapitel 1 – Prüfungsaufbau, das KI-Spektrum von symbolischer KI über klassisches ML und Deep Learning bis GenAI, Tokenisierung, Embeddings, Transformer und Kontextfenster, Foundation-, instruktionsoptimierte und Reasoning-Modelle, multimodale Modelle und Vision-Language-Modelle, Fähigkeiten von LLMs im Testprozess, KI-Chatbots und LLM-gestützte Testanwendungen."
+tags: [istqb, ct-genai, llm, grundlagen]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './01-grundlagen.fragen.yaml';
+
+# CT-GenAI: Grundlagen generativer KI im Test
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- den Aufbau der Prüfung **CT-GenAI** nennen,
+- **symbolische KI, klassisches ML, Deep Learning und GenAI** unterscheiden,
+- **Tokenisierung, Embeddings, Transformer, Kontextfenster** und **Nichtdeterminismus** erklären,
+- **Foundation-, instruktionsoptimierte und Reasoning-LLMs** sowie **multimodale** Modelle einordnen,
+- die Fähigkeiten von LLMs im Test und die Unterschiede zwischen **Chatbots** und **LLM-gestützten Testanwendungen**
+  erklären.
+:::
+
+## Die Prüfung \{#pruefung}
+
+**Certified Tester Testing with Generative AI** (CT-GenAI) ist ein Specialist-Zertifikat des ISTQB, Lehrplan **v1.1**.
+Voraussetzung ist das Foundation-Level-Zertifikat (CTFL).
+
+| | |
+|---|---|
+| Fragen | 40, Multiple Choice |
+| Punkte | 46, **bestanden ab 30** (65 %) |
+| Dauer | 60 Minuten (+25 % in Fremdsprache) |
+| Punkte je Frage | K1 und K2 = 1 Punkt, **K3 = 2 Punkte** |
+
+| Kapitel | Thema | Fragen | Punkte |
+|---|---|---|---|
+| 1 | Einführung in generative KI für den Test | 7 | 7 |
+| 2 | Prompt Engineering für den Test | **11** | **16** |
+| 3 | Risiken generativer KI im Test | 10 | 11 |
+| 4 | LLM-gestützte Testinfrastruktur | 5 | 5 |
+| 5 | Einführung von GenAI in Testorganisationen | 7 | 7 |
+
+Kapitel 2 bringt mit fünf K3-Fragen über ein Drittel der Punkte – [Prompt Engineering](./02-prompt-engineering.mdx) ist
+der Schwerpunkt. Dazu kommen praktische Übungen (Hands-on-Lernziele), die in der Prüfung nicht abgefragt werden.
+
+## Das KI-Spektrum \{#spektrum}
+
+| Art | Prinzip | Beispiel im Test |
+|---|---|---|
+| **Symbolische KI** | Wissen als Symbole und logische **Regeln** | regelbasiertes Expertensystem |
+| **Klassisches ML** | aus Daten lernen; braucht **Datenaufbereitung, Merkmalsauswahl und Training** | Fehler kategorisieren, Problemstellen vorhersagen |
+| **Deep Learning** | **neuronale Netze** lernen Merkmale selbst aus großen, komplexen Daten | Bild-, Audio-, Texterkennung |
+| **Generative KI** | nutzt Deep Learning, um **neue Inhalte** zu erzeugen | Testfälle, Skripte, Testdaten erzeugen |
+
+Der Hauptvorteil von GenAI im Test: **vortrainierte Modelle** lassen sich **ohne zusätzliches Training** direkt für
+Testaufgaben einsetzen – mit eigenen Risiken ([Risiken](./03-risiken.mdx)).
+
+## Grundlagen von LLMs \{#llm}
+
+**Large Language Models** basieren auf dem **Transformer** (*Generative Pre-trained Transformer*) und sind mit riesigen
+Textmengen trainiert. **Small Language Models** (SLMs) haben weniger Parameter und sind für leichtgewichtige, fokussierte
+Lösungen gedacht.
+
+| Begriff | Bedeutung |
+|---|---|
+| **Tokenisierung** | Text in kleine Einheiten zerlegen – Zeichen, Wortteile oder Wörter |
+| **Embeddings** | jedes Token als **Vektor** in einem hochdimensionalen Raum; ähnliche Bedeutungen liegen **nah beieinander** |
+| **Transformer** | lernt, wie Tokens in langen Sequenzen zusammenhängen; sagt beim Erzeugen das **nächste Token** voraus |
+| **Kontextfenster** | wie viele Tokens das Modell auf einmal berücksichtigen kann; größer heißt mehr Zusammenhang, aber mehr Rechenaufwand |
+| **Nichtdeterminismus** | gleiche Eingabe, unterschiedliche Ausgaben – wegen probabilistischer Inferenz und Einstellungen wie der Temperatur |
+
+:::warning[Plausibel ist nicht richtig]
+Ein Transformer erzeugt **statistisch plausiblen** Text. Plausibel heißt nicht korrekt – das ist die Wurzel von
+Halluzinationen. Mehr Hintergrund: [Large Language Models](../../06-ki/02-large-language-models.mdx).
+:::
+
+## Foundation-, instruktionsoptimierte und Reasoning-LLMs \{#modellarten}
+
+| Art | Entstehung | Stärke |
+|---|---|---|
+| **Foundation-LLM** | Vortraining auf riesigen, vielfältigen Daten (Text, Code, Bilder …) | breit einsetzbar, braucht meist Anpassung für konkrete Aufgaben |
+| **Instruktionsoptimiertes LLM** (*instruction-tuned*) | Foundation-Modell **feinabgestimmt** mit Paaren aus Prompt und erwarteter Antwort | folgt Anweisungen, antwortet zusammenhängend |
+| **Reasoning-LLM** | weiter trainiert auf Aufgaben mit **Zwischenschritten** | logisches Schließen, mehrstufige Probleme, *Chain of Thought* |
+
+Im Test werden instruktionsoptimierte (auch „nicht-reasoning“) und Reasoning-Modelle eingesetzt – die Wahl hängt von
+**Komplexität und Denkaufwand** der Testaufgabe ab.
+
+## Multimodale Modelle \{#multimodal}
+
+**Multimodale LLMs** verarbeiten Text, Bilder, Ton und Video. Die Tokenisierung wird je Datentyp angepasst – Bilder
+werden etwa über **Vision-Language-Modelle** in Embeddings übersetzt. Vision-Language-Modelle verbinden Bild und Text:
+Bildbeschreibung, Fragen zu Bildern, Abgleich zwischen Text und Bild.
+
+Im Test: **Screenshots und GUI-Wireframes** zusammen mit Fehlerberichten oder User Stories analysieren, Abweichungen
+zwischen erwartetem und tatsächlichem Aussehen finden, Testfälle mit Text- und Bildanteilen erzeugen.
+
+## Was LLMs im Test können \{#faehigkeiten}
+
+| Fähigkeit | Beispiel |
+|---|---|
+| **Anforderungen analysieren** | Mehrdeutigkeiten, Widersprüche, Lücken finden; Klärungsfragen formulieren |
+| **Testfälle erstellen** | Testfälle und Testziele aus User Stories ableiten |
+| **Testorakel** | erwartete Ergebnisse vorschlagen |
+| **Testdaten** | Datensätze, Grenzwerte, Kombinationen erzeugen |
+| **Testautomatisierung** | Skripte aus Testfallbeschreibungen erzeugen, bestehende verbessern |
+| **Ergebnisse analysieren** | Zusammenfassungen, Anomalien nach Schwere und Priorität einordnen |
+| **Testmittel erstellen** | Testkonzepte, Testberichte, Fehlerberichte schreiben und aktuell halten |
+
+Wie das in der Praxis aussieht: [KI im Softwaretest](../../06-ki/04-ki-im-softwaretest.mdx).
+
+## Chatbots und LLM-gestützte Testanwendungen \{#interaktion}
+
+| | **KI-Chatbot** | **LLM-gestützte Testanwendung** |
+|---|---|---|
+| Zugang | **Gesprächsoberfläche**, direkte Eingabe von Prompts | LLM über **APIs** in Testwerkzeuge eingebunden |
+| Stärke | schnelle Rückmeldung, iteratives Verfeinern (Prompt Chaining), exploratives Arbeiten, Einarbeitung neuer Tester, auch für Nicht-Techniker | **Anpassbarkeit und Skalierbarkeit**, Automatisierung wiederkehrender Aufgaben, Einbettung in bestehende Frameworks |
+| Ausbaustufe | – | **KI-Agenten**, die bestimmte Testrollen übernehmen ([Kapitel 4](./04-infrastruktur-und-einfuehrung.mdx#agenten)) |
+
+In beiden Fällen gilt: Der Erfolg hängt an gutem **Prompt Engineering**.
+
+## Typische Fehler \{#typische-fehler}
+
+- **GenAI mit klassischem ML verwechseln**: Klassisches ML braucht eigenes Training mit aufbereiteten Daten; GenAI nutzt
+  vortrainierte Modelle direkt.
+- **Kontextfenster unterschätzen**: Lange Testprotokolle passen nicht immer hinein – und mehr Tokens kosten Zeit.
+- **Reasoning-Modell für alles**: Für einfache Aufgaben reicht ein instruktionsoptimiertes Modell, schneller und
+  günstiger.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- 40 Fragen, 46 Punkte, bestanden ab 30, 60 Minuten; Kapitel 2 ist der Schwerpunkt.
+- KI-Spektrum: symbolisch → klassisches ML → Deep Learning → **GenAI**.
+- **Tokens, Embeddings, Transformer, Kontextfenster**; LLMs sind **nicht deterministisch**.
+- **Foundation → instruktionsoptimiert → Reasoning**; multimodale Modelle mit Vision-Language-Komponente.
+- LLMs helfen im ganzen Testprozess; **Chatbots** für Dialog, **LLM-Anwendungen** für Automatisierung.
+
+<Quiz fragen={fragen} titel="Quiz: CT-GenAI Kapitel 1" />

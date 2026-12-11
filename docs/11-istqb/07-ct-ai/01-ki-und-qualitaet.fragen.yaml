@@ -1,0 +1,81 @@
+# Fragen zur Lektion "CT-AI: KI-Grundlagen und Qualitätsmerkmale"
+
+- id: ctai-kq-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Ab wie vielen Punkten ist die CT-AI-Prüfung v2.0 bestanden?"
+  optionen: ["29 von 44", "26 von 40", "43 von 66", "30 von 46"]
+  richtig: [0]
+  erklaerung: "40 Fragen, 44 Punkte, bestanden ab 29 (65 %), 60 Minuten. 30 von 46 gilt für CT-GenAI."
+  artikel: "#pruefung"
+  tags: [istqb, ct-ai, pruefung]
+
+- id: ctai-kq-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Zu welcher Art von KI gehören die leistungsfähigsten heutigen generativen Modelle (Frontier AI)?"
+  optionen: ["Schwache KI (Narrow AI)", "Starke KI (General AI)", "Super-KI", "Symbolische KI"]
+  richtig: [0]
+  erklaerung: "Alle heute eingesetzten Systeme sind schwache KI; Frontier AI ist deren leistungsfähigste Untergruppe."
+  artikel: "#schwach-stark"
+  tags: [istqb, ct-ai]
+
+- id: ctai-kq-003
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Eigenschaften von Hardware begünstigen Machine Learning?"
+  optionen:
+    - "Massiv parallele Verarbeitung"
+    - "Umgang mit großen Datenstrukturen"
+    - "Rechnen mit geringer Genauigkeit (Quantisierung)"
+    - "Wenige, sehr genaue Rechenkerne"
+  richtig: [0, 1, 2]
+  erklaerung: "CPUs mit wenigen, genauen Kernen sind für ML weniger effizient als GPUs oder KI-Chips."
+  artikel: "#hardware"
+  tags: [istqb, ct-ai, hardware]
+
+- id: ctai-kq-004
+  typ: zuordnen
+  schwierigkeit: 3
+  frage: "Ordne das Qualitätsmerkmal aus ISO/IEC 25059 seiner Oberkategorie zu."
+  paare:
+    - ["KI-Robustheit", "Zuverlässigkeit"]
+    - ["Eingreifbarkeit", "Sicherheit (Security)"]
+    - ["Funktionale Anpassungsfähigkeit", "Funktionale Eignung"]
+    - ["Nutzersteuerbarkeit", "Interaktionsfähigkeit"]
+  erklaerung: "Die neuen KI-Merkmale sind Untermerkmale bestehender Kategorien aus ISO/IEC 25010."
+  artikel: "#qualitaetsmerkmale"
+  tags: [istqb, ct-ai, iso-25059]
+
+- id: ctai-kq-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Bilderkenner soll auch bei verrauschten Bildern fast so gut erkennen wie bei sauberen. Welches Merkmal ist betroffen?"
+  optionen: ["KI-Robustheit", "Transparenz", "Funktionale Anpassungsfähigkeit", "Nutzersteuerbarkeit"]
+  richtig: [0]
+  erklaerung: "Robustheit: Korrektheit bleibt trotz gestörter oder ungültiger Eingaben erhalten."
+  artikel: "#qualitaetsmerkmale"
+  tags: [istqb, ct-ai, iso-25059]
+
+- id: ctai-kq-006
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Abnahmekriterien für KI-basierte Systeme sind oft statistisch oder schwellenbasiert statt einfach bestanden/nicht bestanden."
+  richtig: [0]
+  erklaerung: "Richtig, z. B. „Genauigkeit mindestens 95 %“."
+  artikel: "#abnahmekriterien"
+  tags: [istqb, ct-ai, abnahme]
+
+- id: ctai-kq-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum erschwert Selbstlernen den Nachweis funktionaler Sicherheit?"
+  optionen:
+    - "Das Verhalten entfernt sich nach der Bereitstellung schrittweise vom getesteten Verhalten"
+    - "Selbstlernende Systeme sind immer langsamer"
+    - "Selbstlernende Systeme dürfen nicht getestet werden"
+    - "Selbstlernen erfordert eine CPU"
+  richtig: [0]
+  erklaerung: "Was vor der Bereitstellung getestet wurde, gilt später nicht mehr sicher; Schutzmechanismen helfen."
+  artikel: "#sicherheit"
+  tags: [istqb, ct-ai, safety]

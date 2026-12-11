@@ -1,0 +1,165 @@
+---
+title: "CT-AI: Machine Learning"
+description: "ISTQB CT-AI v2.0 Kapitel 3 – Formen des maschinellen Lernens, der ML-Workflow von Zielen bis Überwachung, vortrainierte Modelle, Feinabstimmung und RAG, Datenvorbereitung mit Erfassung, Vorverarbeitung und Feature Engineering, Trainings-, Validierungs- und Testdaten, Konfusionsmatrix mit Genauigkeit, Präzision, Sensitivität und F1-Wert zum Nachrechnen, tiefe neuronale Netze, Überdeckungsmaße für neuronale Netze."
+tags: [istqb, ct-ai, machine-learning, metriken]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './02-machine-learning.fragen.yaml';
+
+# CT-AI: Machine Learning
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die **Formen** des maschinellen Lernens und den **ML-Workflow** beschreiben,
+- **Feinabstimmung** und **RAG** einordnen,
+- die Aufgaben der **Datenvorbereitung** und die Rolle von **Trainings-, Validierungs- und Testdaten** erklären,
+- **Genauigkeit, Präzision, Sensitivität und F1-Wert** aus einer Konfusionsmatrix **berechnen** (K3 – zwei Punkte!),
+- Aufbau neuronaler Netze und ihre **Überdeckungsmaße** erklären.
+:::
+
+Kapitel 3 ist das größte des Lehrplans (375 Minuten) und bringt 7 Prüfungsfragen – darunter eine **Rechenaufgabe**.
+
+## Formen des maschinellen Lernens \{#formen}
+
+| Form | Daten | Aufgaben | Beispiel |
+|---|---|---|---|
+| **Überwacht** | mit Labels | **Klassifikation** (Klassen), **ML-Regression** (Zahlenwert) | Spam ja/nein; Alter schätzen |
+| **Unüberwacht** | ohne Labels | **Clustering** (Gruppen), **Assoziation** (Zusammenhänge) | Kundensegmente; „wer A kauft, kauft B“ |
+| **Bestärkend** | Belohnung und Strafe aus der Umgebung | Verhalten lernen | Roboter, Spiele |
+
+:::warning[Achtung Begriff]
+**ML-Regression** bedeutet Vorhersage eines **Zahlenwerts** – nicht Regressionstest wie sonst bei ISTQB.
+:::
+
+## Der ML-Workflow \{#workflow}
+
+```mermaid
+flowchart TB
+  A["Ziele verstehen, Abnahmekriterien festlegen"] --> B["Framework wählen"]
+  B --> C["Algorithmus wählen und bauen"]
+  C --> D["Daten vorbereiten und testen"]
+  D --> E["Modell trainieren"]
+  E --> F["Modell bewerten (Validierungsdaten)"]
+  F --> G["Modell abstimmen (Hyperparameter)"]
+  G -->|"noch nicht gut genug"| E
+  G --> H["Modell testen (Testdaten)"]
+  H --> I["Bereitstellen"]
+  I --> J["Nutzen, überwachen, nachjustieren"]
+```
+
+- **Hyperparameter** legen die Modellstruktur fest (z. B. Schichten eines Netzes, Tiefe eines Entscheidungsbaums) oder
+  steuern das Training (z. B. Anzahl Durchläufe). Sie werden beim **Abstimmen** verändert.
+- Die Daten für Training, Bewertung und Test müssen **repräsentativ** für den späteren Betrieb sein.
+
+### Vortrainierte Modelle, Feinabstimmung und RAG \{#vortrainiert}
+
+| Ansatz | Idee | Wann |
+|---|---|---|
+| **Feinabstimmung** (*Fine-Tuning*) | ein vortrainiertes Netz mit eigenen Daten nachtrainieren – ganz, nur einzelne Schichten (meist nahe der Ausgabe) oder zusätzliche Schichten | neue, **ähnliche** Aufgabe; braucht viel weniger Daten als ein Training von Grund auf |
+| **RAG** | ein LLM bekommt zur Laufzeit passende Dokumente aus einer Wissensbasis mitgeliefert | aktuelles oder internes Wissen, ohne das Modell zu ändern |
+
+Je ähnlicher die neue Aufgabe der ursprünglichen ist, desto besser wirkt Feinabstimmung (Katzen- → Hunderassen gut,
+Katzenrassen → Röntgenbilder schlecht). Risiken vortrainierter Modelle: unbekannte Trainingsdaten, übernommener
+**Bias**, Schwachstellen.
+
+## Daten für Machine Learning \{#datenvorbereitung}
+
+| Tätigkeit | Inhalt |
+|---|---|
+| **Datenerfassung** | Datentypen bestimmen, Quellen erschließen (Datenbanken, APIs, Sensoren), **Labels** vergeben und prüfen |
+| **Vorverarbeitung** | bereinigen (Fehler, Dubletten, Ausreißer entfernen; fehlende Werte mit Mittelwert, Median oder Modus ergänzen; personenbezogene Daten anonymisieren), umwandeln, skalieren, normalisieren, **anreichern** (mehr Beispiele, gegnerische Beispiele, synthetische Daten), Stichproben ziehen |
+| **Feature Engineering** | relevante Merkmale auswählen, informative und nicht redundante Merkmale ableiten |
+| parallel: **explorative Datenanalyse** (EDA) | Trends, Muster und Auffälligkeiten finden, visualisieren |
+
+Datenvorbereitung kostet typischerweise den **größten Teil** des Aufwands in einem ML-Projekt.
+
+### Trainings-, Validierungs- und Testdaten \{#datensaetze}
+
+| Datensatz | Zweck |
+|---|---|
+| **Trainingsdaten** | Modell trainieren |
+| **Validierungsdaten** | Modell bewerten und **abstimmen** |
+| **Testdaten** (*Holdout*) | das **fertig abgestimmte** Modell unabhängig testen |
+
+Die drei Mengen sollten gleichwertig sein (z. B. zufällig aus einem repräsentativen Bestand gezogen) und sich **nicht
+überschneiden**. Bei wenig Daten kann die Dreiteilung zu wenig Trainingsdaten übrig lassen – Risiko der
+**Unteranpassung**.
+
+## ML-Metriken für Klassifikation \{#metriken}
+
+Die **Konfusionsmatrix** zählt die vier möglichen Fälle:
+
+| | tatsächlich positiv | tatsächlich negativ |
+|---|---|---|
+| **vorhergesagt positiv** | richtig positiv (TP) | falsch positiv (FP) |
+| **vorhergesagt negativ** | falsch negativ (FN) | richtig negativ (TN) |
+
+$$
+\text{Genauigkeit} = \frac{TP + TN}{TP + TN + FP + FN} \qquad
+\text{Präzision} = \frac{TP}{TP + FP} \qquad
+\text{Sensitivität} = \frac{TP}{TP + FN}
+$$
+
+$$
+F_1 = 2 \cdot \frac{\text{Präzision} \cdot \text{Sensitivität}}{\text{Präzision} + \text{Sensitivität}}
+$$
+
+| Metrik | beantwortet | wichtig, wenn … |
+|---|---|---|
+| **Genauigkeit** (*Accuracy*) | Anteil aller richtigen Entscheidungen | Klassen etwa gleich häufig |
+| **Präzision** (*Precision*) | Wie sicher ist ein „positiv“? | Fehlalarme teuer sind (Spamfilter löscht echte Mails) |
+| **Sensitivität** (*Recall*) | Wie viele echte Positive werden gefunden? | übersehene Fälle teuer sind (Krankheit, Betrug) |
+| **F1-Wert** | harmonisches Mittel aus Präzision und Sensitivität | beides zählt, Klassen ungleich verteilt |
+
+### Rechenbeispiel \{#rechenbeispiel}
+
+Ein Betrugsfilter prüft 1000 Zahlungen: TP = 40, FP = 10, FN = 20, TN = 930.
+
+- Genauigkeit = (40 + 930) / 1000 = **97 %**
+- Präzision = 40 / (40 + 10) = **80 %**
+- Sensitivität = 40 / (40 + 20) ≈ **66,7 %**
+- F1 = 2 · 0,8 · 0,667 / (0,8 + 0,667) ≈ **72,7 %**
+
+Die hohe Genauigkeit täuscht: Jeder dritte Betrug wird übersehen. Bei **unausgewogenen Klassen** ist die Genauigkeit
+allein irreführend.
+
+:::tip[Prüfungstipp]
+In der Prüfung kann die Matrix **vertauscht** dargestellt sein (tatsächlich und vorhergesagt in Zeilen statt Spalten).
+Vor dem Rechnen die Beschriftung lesen und TP, FP, FN, TN aufschreiben. Zum Üben mit echtem Code:
+[KI-Grundlagen](../../06-ki/01-ki-grundlagen.mdx).
+:::
+
+## Neuronale Netze \{#neuronale-netze}
+
+Ein **tiefes neuronales Netz** besteht aus einer **Eingabeschicht**, mehreren **verborgenen Schichten** und einer
+**Ausgabeschicht**. Jedes **Neuron** berechnet eine gewichtete Summe seiner Eingaben plus einen **Bias**-Wert und
+wendet eine **Aktivierungsfunktion** an. Beim Training werden Gewichte und Bias über **Backpropagation** so
+angepasst, dass der Fehler zwischen Vorhersage und Label sinkt. Das einfachste Netz ist das **Perzeptron** – ein
+einzelnes Neuron.
+
+### Überdeckungsmaße für neuronale Netze \{#ueberdeckung}
+
+Neuronale Netze haben keine programmierten Pfade; ihr Verhalten steckt in Gewichten und Aktivierungen. Deshalb gibt es
+eigene strukturelle Überdeckungsmaße:
+
+| Maß | misst |
+|---|---|
+| **Neuronenüberdeckung** | Anteil der Neuronen, deren Ausgabe beim Testen einen Schwellwert überschreitet |
+| **k-Multisection-Neuronenüberdeckung** (kMNC) | Wertebereich jedes Neurons in k Abschnitte geteilt – Anteil der erreichten Abschnitte |
+| **Neuronen-Grenzüberdeckung** (NBC) | Anteil der Neuronen, deren Ausgabe beim Testen über dem Maximum oder unter dem Minimum aus dem Training liegt |
+
+Solche Maße helfen, Testdaten auszuwählen, die das Netz breiter ausreizen – eine hohe Überdeckung garantiert aber keine
+Korrektheit.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Überwacht (Klassifikation, ML-Regression), unüberwacht (Clustering, Assoziation), bestärkend.
+- Workflow: Ziele → Framework → Algorithmus → Daten → Training → Bewertung → Abstimmung → Test → Bereitstellung →
+  Überwachung.
+- Feinabstimmung für ähnliche Aufgaben, RAG für aktuelles Wissen.
+- Trainings-, Validierungs- und **Testdaten** strikt trennen.
+- Metriken aus der Konfusionsmatrix **rechnen können**; bei unausgewogenen Klassen nicht auf Genauigkeit verlassen.
+- Neuronale Netze: Neuronen-, kMNC- und Grenzüberdeckung.
+
+<Quiz fragen={fragen} titel="Quiz: CT-AI Kapitel 3" />

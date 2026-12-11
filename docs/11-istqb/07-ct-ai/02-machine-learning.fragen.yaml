@@ -1,0 +1,88 @@
+# Fragen zur Lektion "CT-AI: Machine Learning"
+
+- id: ctai-ml-001
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die Aufgabe der Form des maschinellen Lernens zu."
+  paare:
+    - ["E-Mails als Spam oder kein Spam einordnen", "Überwacht – Klassifikation"]
+    - ["Wohnungspreis in Euro schätzen", "Überwacht – ML-Regression"]
+    - ["Kunden ohne Vorgaben in Gruppen einteilen", "Unüberwacht – Clustering"]
+    - ["Roboter lernt Laufen durch Belohnung", "Bestärkendes Lernen"]
+  erklaerung: "Labels → überwacht; ohne Labels → unüberwacht; Belohnung aus der Umgebung → bestärkend."
+  artikel: "#formen"
+  tags: [istqb, ct-ai, ml]
+
+- id: ctai-ml-002
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein Modell hat TP = 40, FP = 10, FN = 20, TN = 930. Wie hoch ist die Präzision?"
+  optionen: ["80 %", "66,7 %", "97 %", "72,7 %"]
+  richtig: [0]
+  erklaerung: "Präzision = TP / (TP + FP) = 40 / 50 = 80 %. 66,7 % ist die Sensitivität, 97 % die Genauigkeit, 72,7 % der F1-Wert."
+  artikel: "#rechenbeispiel"
+  tags: [istqb, ct-ai, metriken]
+
+- id: ctai-ml-003
+  typ: lueckentext
+  schwierigkeit: 3
+  frage: "Ergänze die Formeln."
+  text: "Sensitivität = TP / (TP + ___). Präzision = TP / (TP + ___)."
+  luecken:
+    - ["FN"]
+    - ["FP"]
+  erklaerung: "Sensitivität fragt nach allen tatsächlich Positiven, Präzision nach allen als positiv Vorhergesagten."
+  artikel: "#metriken"
+  tags: [istqb, ct-ai, metriken]
+
+- id: ctai-ml-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Bei einer Krebsvorsorge sollen möglichst keine Erkrankten übersehen werden. Welche Metrik ist am wichtigsten?"
+  optionen: ["Sensitivität (Recall)", "Präzision", "Genauigkeit", "Trainingsdauer"]
+  richtig: [0]
+  erklaerung: "Sensitivität misst, wie viele tatsächlich Positive gefunden werden."
+  artikel: "#metriken"
+  tags: [istqb, ct-ai, metriken]
+
+- id: ctai-ml-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Wofür werden die Validierungsdaten verwendet?"
+  optionen:
+    - "Zum Bewerten und Abstimmen des Modells während der Entwicklung"
+    - "Zum unabhängigen Test des fertig abgestimmten Modells"
+    - "Zum Training des Modells"
+    - "Zur Überwachung im Betrieb"
+  richtig: [0]
+  erklaerung: "Das fertig abgestimmte Modell wird mit den getrennten Testdaten (Holdout) geprüft."
+  artikel: "#datensaetze"
+  tags: [istqb, ct-ai, daten]
+
+- id: ctai-ml-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Was misst die Neuronen-Grenzüberdeckung (NBC)?"
+  optionen:
+    - "Den Anteil der Neuronen, deren Ausgabe beim Test über dem Maximum oder unter dem Minimum aus dem Training liegt"
+    - "Den Anteil der Neuronen mit Ausgabe über einem Schwellwert"
+    - "Die Anzahl der Schichten im Netz"
+    - "Den Anteil richtig klassifizierter Testfälle"
+  richtig: [0]
+  erklaerung: "Über einem Schwellwert ist die einfache Neuronenüberdeckung."
+  artikel: "#ueberdeckung"
+  tags: [istqb, ct-ai, neuronale-netze]
+
+- id: ctai-ml-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Wann ist Feinabstimmung eines vortrainierten Modells besonders wirksam?"
+  optionen:
+    - "Wenn die neue Aufgabe der ursprünglichen ähnlich ist"
+    - "Wenn die neue Aufgabe völlig anders ist"
+    - "Wenn gar keine eigenen Daten vorliegen"
+    - "Nur bei unüberwachtem Lernen"
+  richtig: [0]
+  erklaerung: "Kleine Unterschiede zwischen alter und neuer Aufgabe führen zu sehr wirksamer Feinabstimmung."
+  artikel: "#vortrainiert"
+  tags: [istqb, ct-ai, fine-tuning]

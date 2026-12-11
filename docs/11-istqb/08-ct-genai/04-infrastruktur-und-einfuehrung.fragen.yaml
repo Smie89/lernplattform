@@ -1,0 +1,84 @@
+# Fragen zur Lektion "CT-GenAI: Testinfrastruktur und Einführung"
+
+- id: genai-ie-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche Komponente einer LLM-gestützten Testinfrastruktur übernimmt Authentifizierung, Prompt-Aufbereitung und Nachbearbeitung der Antworten?"
+  optionen: ["Das Backend", "Das Frontend", "Die Vektordatenbank", "Das LLM selbst"]
+  richtig: [0]
+  erklaerung: "Das Frontend ist die Oberfläche; Datenquellen und LLM werden vom Backend angesprochen."
+  artikel: "#architektur"
+  tags: [istqb, ct-genai, architektur]
+
+- id: genai-ie-002
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die Schritte von RAG in die richtige Reihenfolge."
+  elemente:
+    - "Dokumente in Chunks teilen"
+    - "Chunks als Embeddings in einer Vektordatenbank speichern"
+    - "Zur Anfrage semantisch ähnliche Chunks abrufen"
+    - "LLM erzeugt Antwort mit den abgerufenen Chunks als Kontext"
+  erklaerung: "Vorverarbeitung, dann Abruf, dann Erzeugung."
+  artikel: "#rag"
+  tags: [istqb, ct-genai, rag]
+
+- id: genai-ie-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Was unterscheidet einen LLM-Agenten von einem Chatbot?"
+  optionen:
+    - "Er kann über Werkzeuge Aktionen in externen Systemen ausführen."
+    - "Er braucht kein LLM."
+    - "Er halluziniert nie."
+    - "Er kann nur Fragen beantworten."
+  richtig: [0]
+  erklaerung: "Agenten handeln, indem sie vordefinierte Funktionen aufrufen – mit denselben Schwächen wie LLMs."
+  artikel: "#agenten"
+  tags: [istqb, ct-genai, agenten]
+
+- id: genai-ie-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Eine Organisation will, dass ein Modell Testfälle im eigenen Hausformat und mit eigener Fachsprache erzeugt. Was passt am besten?"
+  optionen: ["Feinabstimmung mit eigenen User Stories und Testfällen", "Temperatur erhöhen", "Schatten-KI erlauben", "Kontextfenster verkleinern"]
+  richtig: [0]
+  erklaerung: "Feinabstimmung passt das Modell an Fachsprache und Format an; RAG eignet sich eher für aktuelles Wissen."
+  artikel: "#feinabstimmung"
+  tags: [istqb, ct-genai, fine-tuning]
+
+- id: genai-ie-005
+  typ: multiple
+  schwierigkeit: 1
+  frage: "Welche ZWEI Risiken nennt der Lehrplan für Schatten-KI?"
+  optionen: ["Unklares geistiges Eigentum", "Verstöße gegen Compliance-Vorgaben", "Zu hohe Testüberdeckung", "Zu viele Prompt-Bibliotheken", "Zu große Kontextfenster"]
+  richtig: [0, 1]
+  erklaerung: "Das dritte Risiko sind Schwächen bei Informationssicherheit und Datenschutz."
+  artikel: "#schatten-ki"
+  tags: [istqb, ct-genai, schatten-ki]
+
+- id: genai-ie-006
+  typ: reihenfolge
+  schwierigkeit: 1
+  frage: "Bringe die Phasen der GenAI-Einführung in die richtige Reihenfolge."
+  elemente:
+    - "Entdecken"
+    - "Initiierung und Festlegung der Nutzung"
+    - "Nutzung und Iteration"
+  erklaerung: "Für verschiedene Anwendungsfälle können die Phasen parallel laufen."
+  artikel: "#phasen"
+  tags: [istqb, ct-genai, einfuehrung]
+
+- id: genai-ie-007
+  typ: single
+  schwierigkeit: 1
+  frage: "Was ist ein Prompt-Muster?"
+  optionen:
+    - "Eine wiederverwendbare Vorlage für wirksame Prompts"
+    - "Ein Angriff auf ein LLM"
+    - "Eine Kennzahl für Halluzinationen"
+    - "Ein Teil der Vektordatenbank"
+  richtig: [0]
+  erklaerung: "Communities of Practice teilen Bibliotheken solcher Muster."
+  artikel: "#kompetenzen"
+  tags: [istqb, ct-genai, kompetenzen]

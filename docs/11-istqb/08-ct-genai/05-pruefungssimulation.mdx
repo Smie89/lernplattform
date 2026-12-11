@@ -1,0 +1,49 @@
+---
+title: "Prüfungssimulation CT-GenAI"
+description: "Prüfungssimulation für ISTQB Certified Tester Testing with Generative AI (CT-GenAI) v1.1 – 40 Fragen nach der offiziellen Verteilung je Kapitel und K-Stufe, 46 Punkte, bestanden ab 30, 60 Minuten mit Timer, Markieren und Auswertung je Kapitel. Dazu Tipps für die Prüfung."
+tags: [istqb, ct-genai, pruefung]
+hide_table_of_contents: true
+---
+
+import Pruefung from '@site/src/components/Pruefung';
+import pool from './pruefung-ct-genai.yaml';
+
+# Prüfungssimulation CT-GenAI
+
+Die Simulation zieht bei jedem Start **40 Fragen** aus einem Pool von gut 80 – so viele je Kapitel und K-Stufe wie in
+der echten Prüfung nach Lehrplan **v1.1**. Wie sich die Fragen innerhalb eines Kapitels auf die Lernziele verteilen,
+legt das ISTQB nicht fest; hier ist es angenähert. Ausgewertet wird erst nach der Abgabe, mit Punkten je Kapitel und
+K-Stufe und einer Erklärung zu jeder Frage.
+
+Lädst du die Seite neu, läuft die Prüfung mit der restlichen Zeit weiter. Ergebnisse bleiben auf deinem Gerät.
+
+<Pruefung pool={pool} />
+
+## Tipps für die Prüfung \{#tipps}
+
+- **Zeit**: 60 Minuten für 40 Fragen – anderthalb Minuten je Frage, in einer Fremdsprache 25 % mehr.
+- **Kapitel 2 entscheidet**: 16 von 46 Punkten, darunter fünf K3-Fragen mit je zwei Punkten. Übe vor allem, zu einem
+  Szenario die passende **Prompting-Technik** und den passenden **strukturierten Prompt** zu wählen.
+- **Fehlerarten auseinanderhalten**: Halluzination (falscher Inhalt), Denkfehler (falsche Logik), Bias (Schieflage aus
+  den Trainingsdaten) – die K3-Frage in Kapitel 3 dreht sich darum.
+- **K1-Fragen sind geschenkte Punkte**, wenn du Listen kennst: Regelwerke, Risiken der Schatten-KI, Einführungsphasen,
+  Maßnahmen gegen Nichtdeterminismus.
+- **„Wähle ZWEI“** gibt nur Punkte, wenn beide stimmen. Es gibt keinen Abzug – lass nichts leer.
+
+## Lernweg \{#lernweg}
+
+1. [Grundlagen](./01-grundlagen.mdx) – Kapitel 1, 7 Fragen
+2. [Prompt Engineering](./02-prompt-engineering.mdx) – Kapitel 2, 11 Fragen
+3. [Risiken](./03-risiken.mdx) – Kapitel 3, 10 Fragen
+4. [Testinfrastruktur und Einführung](./04-infrastruktur-und-einfuehrung.mdx) – Kapitel 4 und 5, 12 Fragen
+5. Diese Simulation, bis du sicher über 30 Punkten liegst
+
+Wer die Praxis dazu sucht: [Prompting](../../06-ki/03-prompting.mdx), [KI im Softwaretest](../../06-ki/04-ki-im-softwaretest.mdx)
+und [KI-Tester](../../06-ki/09-berufe/02-ki-tester.mdx).
+
+:::note[Eigene Fragen]
+Alle Fragen sind selbst geschrieben und orientieren sich an den Lernzielen des Lehrplans CT-GenAI v1.1. Es sind keine
+offiziellen ISTQB-Fragen. Lehrplan und offizielle Beispielprüfung gibt es kostenlos auf
+[istqb.org](https://istqb.org/certifications/gen-ai/) und beim
+[GTB](https://www.german-testing-board.info/).
+:::

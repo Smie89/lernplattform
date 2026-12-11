@@ -1,0 +1,82 @@
+# Fragen zur Lektion "CT-GenAI: Prompt Engineering für den Test"
+
+- id: genai-pe-001
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne den Prompt-Teil dem Baustein zu."
+  paare:
+    - ["Du bist Testmanagerin in einem Versicherungsprojekt.", "Rolle"]
+    - ["Erstelle Testfälle für die User Story.", "Anweisung"]
+    - ["Nur Grenzwerte, keine Performance-Tests.", "Einschränkungen"]
+    - ["Antworte als CSV mit den Spalten ID und Schritt.", "Ausgabeformat"]
+  erklaerung: "Dazu kommen Kontext und Eingabedaten – zusammen sechs Bausteine."
+  artikel: "#struktur"
+  tags: [istqb, ct-genai, prompting]
+
+- id: genai-pe-002
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein Team erzeugt für jede neue User Story Gherkin-Szenarien im immer gleichen Stil. Welche Technik passt am besten?"
+  optionen: ["Few-Shot Prompting", "Meta Prompting", "Prompt Chaining", "Zero-Shot ohne Struktur"]
+  richtig: [0]
+  erklaerung: "Wiederkehrende Aufgabe mit festem Ausgabemuster – Beispiele im Prompt sorgen für einheitliche Ergebnisse."
+  artikel: "#auswahl"
+  tags: [istqb, ct-genai, prompting]
+
+- id: genai-pe-003
+  typ: single
+  schwierigkeit: 3
+  frage: "Eine User Story soll schrittweise verbessert werden: erst Mehrdeutigkeiten, dann Testbarkeit, dann Vollständigkeit – jeweils mit Prüfung durch den Tester. Welche Technik ist das?"
+  optionen: ["Prompt Chaining", "Few-Shot Prompting", "Meta Prompting", "One-Shot Prompting"]
+  richtig: [0]
+  erklaerung: "Die Aufgabe wird in Zwischenschritte zerlegt, deren Ergebnisse vor dem nächsten Schritt geprüft werden."
+  artikel: "#techniken"
+  tags: [istqb, ct-genai, prompting]
+
+- id: genai-pe-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Was kennzeichnet einen System-Prompt?"
+  optionen:
+    - "Er wird von Entwicklern festgelegt, bleibt über die Sitzung konstant und ist für Nutzer meist nicht sichtbar."
+    - "Er ändert sich mit jeder Frage des Nutzers."
+    - "Er enthält immer die Eingabedaten."
+    - "Er wird vom Modell selbst erzeugt."
+  richtig: [0]
+  erklaerung: "Der User-Prompt ändert sich mit jeder Interaktion; das Modell berücksichtigt beide zusammen."
+  artikel: "#system-user"
+  tags: [istqb, ct-genai, prompting]
+
+- id: genai-pe-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche Metrik misst, wie viele von einer KI erzeugte Testskripte ohne Syntaxfehler in der Testumgebung laufen?"
+  optionen: ["Ausführungserfolgsquote", "Vielfalt", "Relevanz", "Zeiteffizienz"]
+  richtig: [0]
+  erklaerung: "Die Ausführungserfolgsquote misst den Anteil direkt lauffähiger Artefakte."
+  artikel: "#metriken"
+  tags: [istqb, ct-genai, metriken]
+
+- id: genai-pe-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum müssen Metriken zur Bewertung von GenAI-Ergebnissen auf mehreren Läufen beruhen?"
+  optionen:
+    - "Weil LLMs nicht deterministisch sind und ein einzelner Lauf zufällig gut oder schlecht sein kann"
+    - "Weil das ISTQB genau zehn Läufe vorschreibt"
+    - "Weil sonst das Kontextfenster überläuft"
+    - "Weil Metriken nur über Nacht berechnet werden können"
+  richtig: [0]
+  erklaerung: "Der Lehrplan verlangt statistisch relevante Daten."
+  artikel: "#metriken"
+  tags: [istqb, ct-genai, metriken]
+
+- id: genai-pe-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Zwei Varianten eines Prompts werden anhand vorher festgelegter Metriken verglichen. Wie heißt diese Technik?"
+  optionen: ["A/B-Test von Prompts", "Meta Prompting", "Selbstheilender Test", "Zero-Shot Prompting"]
+  richtig: [0]
+  erklaerung: "Weitere Techniken: iteratives Anpassen, Ausgabeanalyse, Rückmeldungen einholen, Länge variieren."
+  artikel: "#verfeinern"
+  tags: [istqb, ct-genai, prompting]

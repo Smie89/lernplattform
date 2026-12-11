@@ -1,0 +1,182 @@
+---
+title: "CT-GenAI: Testinfrastruktur und Einführung"
+description: "ISTQB CT-GenAI v1.1 Kapitel 4 und 5 – Architektur LLM-gestützter Testinfrastruktur mit Frontend, Backend, Datenquellen und LLM, Retrieval-Augmented Generation mit Chunks, Embeddings und Vektordatenbank, LLM-Agenten mit Werkzeugen, autonom und teilautonom, Feinabstimmung von LLMs und SLMs, LLMOps, Schatten-KI, GenAI-Strategie, Auswahl von Modellen, Einführungsphasen, Kompetenzen, Prompt-Muster und neue Rollen von Testern und Testmanagern."
+tags: [istqb, ct-genai, rag, agenten, llmops, einfuehrung]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './04-infrastruktur-und-einfuehrung.fragen.yaml';
+
+# CT-GenAI: Testinfrastruktur und Einführung
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die **Architektur** LLM-gestützter Testinfrastruktur beschreiben,
+- **RAG**, **LLM-Agenten**, **Feinabstimmung** und **LLMOps** erklären,
+- die Risiken von **Schatten-KI** und die Bausteine einer **GenAI-Strategie** nennen,
+- Kriterien für die **Modellauswahl** und die **Einführungsphasen** wiedergeben,
+- beschreiben, welche **Kompetenzen** und **Rollen** sich im Test verändern.
+:::
+
+Kapitel 4 bringt 5 Fragen (alle K2), Kapitel 5 bringt 7 Fragen (vier K1, drei K2).
+
+## Architektur LLM-gestützter Testinfrastruktur \{#architektur}
+
+```mermaid
+flowchart TB
+  F["Frontend: Oberfläche für Tester"] --> B["Backend: Authentifizierung, Datenabruf, Prompt-Aufbereitung, Nachbearbeitung"]
+  B --> D1["Relationale Datenbank: Testfälle, strukturierte Daten"]
+  B --> D2["Vektordatenbank: Embeddings für semantische Suche"]
+  B --> L["LLM: Dienst über API oder eigenes Modell"]
+  L --> B
+  B --> F
+```
+
+| Komponente | Aufgabe |
+|---|---|
+| **Frontend** | Oberfläche, in die Tester Anfragen und Befehle eingeben |
+| **Backend** | verarbeitet Eingaben: **Authentifizierung, Datenabruf, Prompt-Aufbereitung**, Aufruf des LLM, **Nachbearbeitung** der Antwort |
+| **Datenquellen** | relationale Datenbanken (strukturierte Testdaten) und **Vektordatenbanken** (semantische Suche) |
+| **LLM** | als Drittanbieterdienst über **API** oder als eigenes Modell; erzeugt Antworten aus strukturierten Prompts |
+
+Anders als ein einfacher Client-Server-Aufbau oder ein regelbasierter Chatbot erzeugt das System seine Antworten
+**dynamisch aus dem Kontext** – Anforderungen, Code, Testergebnisse.
+
+## Retrieval-Augmented Generation \{#rag}
+
+**RAG** ergänzt das LLM um zusätzliche Datenquellen und macht Antworten relevanter und genauer.
+
+1. **Vorverarbeitung**: Dokumente in **Chunks** teilen (z. B. 256–512 Tokens), bereinigen, als **Embedding** kodieren,
+   in einer **Vektordatenbank** speichern.
+2. **Abruf** (*Retrieval*): Die Anfrage wird ebenfalls kodiert; die **semantisch ähnlichsten** Chunks werden geholt.
+3. **Erzeugung** (*Generation*): Das LLM antwortet mit seinem Wissen **plus** den abgerufenen Chunks als Kontext.
+
+Im Test: Zugriff auf Unternehmensdaten wie aktuelle Spezifikationen, Anforderungen, Dokumentation und Testdaten – die
+Testanalyse bleibt auf dem neuesten Stand. Wie man RAG praktisch baut: [KI-Dienste in der Cloud](../../10-cloud/10-ki-dienste.mdx).
+
+## LLM-Agenten \{#agenten}
+
+**LLM-Agenten** bearbeiten Aufgaben teil- oder vollständig selbstständig. Anders als Chatbots können sie **handeln**,
+indem sie vordefinierte Funktionen aufrufen – **Werkzeuge** (*Tools*) – und damit externe Systeme bedienen.
+
+| Art | Merkmal |
+|---|---|
+| **autonom** | arbeitet weitgehend ohne Menschen, mit Regeln und Rückkopplung |
+| **teilautonom** | arbeitet mit **regelmäßiger menschlicher Aufsicht** |
+| **Multi-Agenten-System** | mehrere spezialisierte Agenten arbeiten zusammen – **Orchestrierung** |
+
+Agenten können Testanalyse, -entwurf, -realisierung, -durchführung und -berichte durchgängig unterstützen –
+**zielgesteuerte** statt skriptbasierter Automatisierung. Sie haben aber dieselben Schwächen wie LLMs
+(Halluzinationen, Denkfehler, Bias). Gegenmittel: **automatisierte Prüfung** der Ergebnisse und **teilautonome**
+Agenten für kritische Aufgaben. Praxisbeispiel: [Claude in der Testautomation](../../06-ki/08-claude/05-claude-in-der-testautomation.mdx).
+
+## Feinabstimmung \{#feinabstimmung}
+
+**Feinabstimmung** (*Fine-Tuning*) trainiert ein vortrainiertes LLM oder **SLM** mit einem gezielten Datensatz weiter,
+damit es Fachwissen, Fachbegriffe oder ein bestimmtes Ausgabeformat lernt – etwa Testfälle im Format der eigenen
+Organisation aus deren User Stories. Ein feinabgestimmtes **SLM** kann für eine bestimmte Aufgabe mit viel weniger
+Rechenaufwand gute Ergebnisse liefern.
+
+Herausforderungen:
+
+- **hochwertige, aufgabenspezifische Trainingsdaten** – sonst Bias und Fehler,
+- **Überanpassung** vermeiden – das Modell muss auf neuen Daten funktionieren,
+- **Undurchsichtigkeit** des Modells erschwert Fehlersuche und Validierung,
+- **hoher Rechenaufwand** bei LLMs.
+
+| | **RAG** | **Feinabstimmung** |
+|---|---|---|
+| ändert das Modell? | nein | ja, Gewichte werden angepasst |
+| gut für | aktuelles, häufig wechselndes Wissen | Fachsprache, festes Format, spezielles Denken |
+
+## LLMOps \{#llmops}
+
+**LLMOps** umfasst Praktiken, Werkzeuge und Prozesse für Entwicklung, Bereitstellung und Wartung von LLMs im Betrieb.
+Die Entscheidungen hängen vom Weg ab:
+
+| Weg | Schwerpunkt |
+|---|---|
+| **KI-Chatbot** nutzen | Datenschutz, Sicherheit, Kosten; LLM-as-a-Service mit Zusagen oder eigene Infrastruktur mit Open-Source-Modell |
+| **Testwerkzeug mit GenAI** nutzen | wie oben, plus Zusagen des Werkzeuganbieters zu Datensicherheit und Leistung; Kosten-Nutzen- und Risikoanalyse |
+| **eigenes Werkzeug** entwickeln | volle Kontrolle; Planung von Rechenleistung, Speicher, Schulung; Prozesse zur Validierung und Wartung; Fachwissen nötig |
+
+Die Wege schließen sich nicht aus und können mit RAG und Feinabstimmung kombiniert werden.
+
+## Schatten-KI \{#schatten-ki}
+
+**Schatten-KI** heißt: Mitarbeitende nutzen KI-Werkzeuge ohne Freigabe der Organisation. Risiken:
+
+- **Informationssicherheit und Datenschutz**: private Werkzeuge haben oft schwache Sicherheit,
+- **Compliance**: Verstöße gegen Normen und Vorschriften,
+- **unklares geistiges Eigentum**: unklare Lizenzen, urheberrechtlich geschützte Daten.
+
+Eine klare **Strategie** mit freigegebenen Werkzeugen ist das beste Mittel dagegen.
+
+## GenAI-Strategie \{#strategie}
+
+- **Messbare Ziele**: Produktivität steigern, Testzyklen verkürzen, Qualität verbessern.
+- **Passende Modelle**, verträglich mit der bestehenden Infrastruktur und skalierbar.
+- **Datenqualität** der Eingaben, geschützt durch Sicherheitsverfahren.
+- **Schulung** in technischen und ethischen Fähigkeiten.
+- **Metriken** zur Wirksamkeit.
+- **Prozessrichtlinien**: Umgang mit sensiblen Daten, **Transparenz** (was wurde mit KI erzeugt?), **Quality Gates** mit
+  Review der erzeugten Testmittel.
+
+### Modelle auswählen \{#modellauswahl}
+
+| Kriterium | Frage |
+|---|---|
+| **Leistung** | Wie gut löst das Modell die eigenen Testaufgaben – gemessen mit eigenen Benchmarks und Metriken? |
+| **Feinabstimmbarkeit** | Lässt es sich sinnvoll mit eigenen Daten feinabstimmen? |
+| **laufende Kosten** | Lizenz- und Betriebskosten im Budget? |
+| **Community und Dokumentation** | Gibt es Unterstützung bei Einführung und Fehlersuche? |
+
+Dazu Fähigkeiten (multimodal, Reasoning), technische Merkmale (Kontextfenster) und Lizenz (kommerziell oder Open
+Source). Allgemeine Benchmarks helfen nur begrenzt, da kaum welche auf Testaufgaben zielen.
+
+### Einführungsphasen \{#phasen}
+
+1. **Entdecken** (*Discovery*): Bewusstsein schaffen, Schulung, Zugang zu Modellen, erste Experimente.
+2. **Initiierung und Festlegung der Nutzung**: Anwendungsfälle finden und priorisieren, Infrastruktur bewerten,
+   Fachwissen aufbauen.
+3. **Nutzung und Iteration**: volle Integration in die Testprozesse, laufende Überwachung und Messung.
+
+Die Phasen können für verschiedene Anwendungsfälle **parallel** laufen. Ängste wie die vor Arbeitsplatzverlust früh
+ansprechen.
+
+## Kompetenzen und Rollen \{#kompetenzen}
+
+**Wichtige Fähigkeiten**: Prompt Engineering, Kontextfenster verstehen, Review-Methoden für KI-Ergebnisse, Fach- und
+Testwissen mit KI-Wissen verbinden, Risiken und Gegenmaßnahmen kennen, **Datenbereinigung** vor dem Teilen von
+Testmitteln, passend große Modelle wählen.
+
+**Kompetenzen aufbauen**: praktisch üben mit verschiedenen Modellen, strukturierte Lernpfade, **Prompt-Muster**
+(wiederverwendbare Vorlagen) und **Communities of Practice**, die Prompt-Bibliotheken und Lessons Learned teilen.
+
+**Rollen verändern sich**:
+
+| Rolle | neu dazu |
+|---|---|
+| **Tester** | wird zum **KI-gestützten Testspezialisten**: KI-Ergebnisse prüfen, Prompts verfeinern, Prompt-Bibliotheken pflegen |
+| **Testmanager** | KI-basierte Teststrategie, KI-Risikomanagement, Steuerung KI-gestützter Prozesse, **Governance**, Führung **hybrider Teams** aus Menschen und KI-Agenten |
+
+Wie das als Berufsbild aussieht: [KI-Tester](../../06-ki/09-berufe/02-ki-tester.mdx).
+
+## Typische Fehler \{#typische-fehler}
+
+- **RAG und Feinabstimmung verwechseln**: RAG ändert das Modell nicht.
+- **Vollautonome Agenten für kritische Aufgaben** ohne Prüfung.
+- **Schatten-KI verbieten statt ersetzen**: Ohne freigegebene Alternative weichen Mitarbeitende aus.
+- **Einführungsphasen falsch ordnen**: Erst Entdecken, dann Anwendungsfälle festlegen, dann Nutzung und Iteration.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Architektur: **Frontend, Backend, Datenquellen** (relational und Vektor), **LLM**.
+- **RAG**: Chunks → Embeddings → Vektordatenbank → Abruf → Erzeugung.
+- **Agenten** handeln über Werkzeuge; autonom, teilautonom, Multi-Agent.
+- **Feinabstimmung** für Fachsprache und Format; **LLMOps** je nach Weg.
+- **Schatten-KI**: Sicherheit, Compliance, geistiges Eigentum.
+- Phasen: **Entdecken → Initiierung und Nutzungsfestlegung → Nutzung und Iteration**.
+- Tester werden KI-gestützte Spezialisten, Testmanager führen hybride Teams.
+
+<Quiz fragen={fragen} titel="Quiz: CT-GenAI Kapitel 4 und 5" />

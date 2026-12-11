@@ -1,0 +1,90 @@
+# Fragen zur Lektion "CT-AI: KI-basierte Systeme testen"
+
+- id: ctai-ks-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Was kennzeichnet ein starres (locked) KI-System?"
+  optionen:
+    - "Sein Verhalten ändert sich nach der Bereitstellung nicht; Änderungen erfordern ein Neutraining"
+    - "Es lernt im Betrieb ständig weiter"
+    - "Es nutzt keine neuronalen Netze"
+    - "Es kann nicht getestet werden"
+  richtig: [0]
+  erklaerung: "Die Gewichte sind fest. Adaptive Systeme verändern sich dagegen selbst."
+  artikel: "#starr-adaptiv"
+  tags: [istqb, ct-ai]
+
+- id: ctai-ks-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum wird ein ML-Klassifikator meist statistisch und nicht mit einzelnen Testfällen bewertet?"
+  optionen:
+    - "Weil einzelne Fehlentscheidungen normal sind und nur die Quote über viele Fälle aussagekräftig ist"
+    - "Weil Einzeltests verboten sind"
+    - "Weil statistische Tests keine Daten brauchen"
+    - "Weil ML-Systeme immer deterministisch sind"
+  richtig: [0]
+  erklaerung: "Probabilistische Systeme werden über viele Tests gegen statistische Abnahmekriterien geprüft."
+  artikel: "#statistik"
+  tags: [istqb, ct-ai, statistik]
+
+- id: ctai-ks-003
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Ursachen verschärfen das Testorakelproblem bei KI?"
+  optionen:
+    - "Nicht deterministische Ausgaben"
+    - "Unvollständige Spezifikationen durch explorative Entwicklung"
+    - "Subjektiv zu bewertende Ergebnisse"
+    - "Zu viele exakt festgelegte Anforderungen"
+  richtig: [0, 1, 2]
+  erklaerung: "Dazu kommen komplexe Aufgaben, deren Ergebnisse Menschen kaum nachprüfen können."
+  artikel: "#orakel"
+  tags: [istqb, ct-ai, orakel]
+
+- id: ctai-ks-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Was ist das Ziel von Red Teaming bei generativer KI?"
+  optionen:
+    - "Gezielt schädliche oder unerwünschte Ausgaben hervorrufen, um das System danach zu stärken"
+    - "Die Antwortzeit messen"
+    - "Neue Trainingsdaten erzeugen"
+    - "Das Modell zu verkleinern"
+  richtig: [0]
+  erklaerung: "Red Teaming ist ein systematischer Angriff, meist als Black-Box-Test."
+  artikel: "#red-teaming"
+  tags: [istqb, ct-ai, red-teaming]
+
+- id: ctai-ks-005
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche ZWEI Teststufen sind spezifisch für ML-Systeme?"
+  optionen: ["Eingabedatentest", "ML-Modelltest", "Komponentenintegrationstest", "Abnahmetest"]
+  richtig: [0, 1]
+  erklaerung: "Die klassischen Stufen bleiben für die übrigen Teile nötig."
+  artikel: "#teststufen"
+  tags: [istqb, ct-ai, teststufen]
+
+- id: ctai-ks-006
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne das Risiko der ML-Entwicklung der passenden Testmaßnahme zu."
+  paare:
+    - ["Framework fehlerhaft installiert", "Smoke-Test"]
+    - ["Bibliotheks-API falsch verwendet", "API-Test"]
+    - ["Framework bewertet fehlerhaft", "Review des Bewertungscodes"]
+    - ["Framework reagiert zu langsam", "Performancetest"]
+  erklaerung: "Kapitel 7 ordnet jedem Entwicklungsrisiko eine Testmaßnahme zu."
+  artikel: "#entwicklung"
+  tags: [istqb, ct-ai, entwicklung]
+
+- id: ctai-ks-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Eine neue Modellversion verarbeitet echte Eingaben parallel zur alten, ihre Ergebnisse werden aber nur verglichen, nicht verwendet. Welche Testart ist das?"
+  optionen: ["Shadow-Test", "Canary-Test", "Rollback-Test", "Installierbarkeitstest"]
+  richtig: [0]
+  erklaerung: "Beim Canary-Test nutzen dagegen echte Nutzer die neue Version bereits."
+  artikel: "#deployment"
+  tags: [istqb, ct-ai, deployment]

@@ -1,0 +1,79 @@
+# Fragen zur Lektion "CT-GenAI: Risiken generativer KI im Test"
+
+- id: genai-ri-001
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die fehlerhafte LLM-Ausgabe der Fehlerart zu."
+  paare:
+    - ["Testfall prüft ein Abnahmekriterium, das es nicht gibt", "Halluzination"]
+    - ["Kritischer Bezahlvorgang wird mit niedrigster Priorität eingeplant", "Denkfehler"]
+    - ["Erzeugte Testdaten enthalten nur männliche Vornamen", "Bias"]
+  erklaerung: "Halluzination = falscher Inhalt, Denkfehler = falsche Logik, Bias = Schieflage aus den Trainingsdaten."
+  artikel: "#definitionen"
+  tags: [istqb, ct-genai, halluzination]
+
+- id: genai-ri-002
+  typ: single
+  schwierigkeit: 3
+  frage: "Wie findet man am direktesten heraus, ob ein KI-erzeugtes Testskript einen Denkfehler enthält?"
+  optionen:
+    - "Das Skript gegen das Testobjekt ausführen und die Ergebnisse prüfen"
+    - "Die Temperatur des Modells erhöhen"
+    - "Das Skript übersetzen lassen"
+    - "Den Prompt kürzen"
+  richtig: [0]
+  erklaerung: "Ausgabe testen und logische Prüfung im Review sind die Erkennungsansätze für Denkfehler."
+  artikel: "#erkennen"
+  tags: [istqb, ct-genai, denkfehler]
+
+- id: genai-ri-003
+  typ: single
+  schwierigkeit: 1
+  frage: "Welche Einstellung verringert die Zufälligkeit der Ausgaben eines LLM?"
+  optionen: ["Temperatur senken", "Temperatur erhöhen", "Kontextfenster vergrößern", "Mehr Beispiele weglassen"]
+  richtig: [0]
+  erklaerung: "Zusätzlich hilft ein fester Seed. Nachteil: weniger Kreativität und Vielfalt."
+  artikel: "#nichtdeterminismus"
+  tags: [istqb, ct-genai, nichtdeterminismus]
+
+- id: genai-ri-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Angreifer überlädt mit sehr langen Prompts das Kontextfenster, damit das Modell Bruchstücke seiner Trainingsdaten preisgibt. Welcher Angriffsvektor ist das?"
+  optionen: ["Kontextmanipulation", "Datenvergiftung", "Anfragemanipulation", "Erzeugung von Schadcode"]
+  richtig: [0]
+  erklaerung: "Kontextmanipulation zielt darauf, vertrauliche Trainingsdaten herauszulocken."
+  artikel: "#angriffe"
+  tags: [istqb, ct-genai, sicherheit]
+
+- id: genai-ri-005
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche ZWEI Maßnahmen schützen den Datenschutz beim Einsatz von GenAI im Test?"
+  optionen: ["Datenminimierung", "Pseudonymisierung von Testdaten", "Höhere Temperatur", "Längere Prompts", "Mehr Few-Shot-Beispiele"]
+  richtig: [0, 1]
+  erklaerung: "Dazu kommen sichere Speicherung und Übertragung sowie Schulung."
+  artikel: "#schutz"
+  tags: [istqb, ct-genai, datenschutz]
+
+- id: genai-ri-006
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne das Regelwerk seinem Inhalt zu."
+  paare:
+    - ["ISO/IEC 42001", "Managementsystem für KI in Organisationen"]
+    - ["ISO/IEC 23053", "Rahmenwerk für KI-Systeme mit Machine Learning"]
+    - ["EU AI Act", "Verordnung mit Einstufung nach Risiko"]
+    - ["NIST AI RMF", "US-Rahmenwerk für KI-Risikomanagement"]
+  erklaerung: "Normen und Rahmenwerke ändern sich laufend – Testorganisationen müssen auf dem Stand bleiben."
+  artikel: "#regulierung"
+  tags: [istqb, ct-genai, regulierung]
+
+- id: genai-ri-007
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Text zu erzeugen verbraucht in der Regel deutlich weniger Energie als ein Bild zu erzeugen."
+  richtig: [0]
+  erklaerung: "Ein Bild kann so viel Energie kosten wie eine Smartphone-Ladung, Text nur einen Bruchteil davon."
+  artikel: "#energie"
+  tags: [istqb, ct-genai, energie]

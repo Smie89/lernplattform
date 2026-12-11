@@ -39,3 +39,4 @@ Empfohlene Reihenfolge:
 
 Querverbindungen: Testentwurf und Fehlermanagement im Bereich 🧪 [Softwaretest](../01-softwaretest/00-ueberblick.md),
 Code-Qualität im Bereich 💻 [Softwareentwicklung](../03-softwareentwicklung/00-ueberblick.md).
+Zertifikate dazu: 🎓 [ISTQB CT-AI und CT-GenAI](../11-istqb/00-ueberblick.md#ct-ai) mit Prüfungssimulationen.

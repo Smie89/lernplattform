@@ -1,0 +1,177 @@
+---
+title: "CT-GenAI: Prompt Engineering für den Test"
+description: "ISTQB CT-GenAI v1.1 Kapitel 2 – die sechs Bausteine eines strukturierten Prompts, Prompt Chaining, Zero-, One- und Few-Shot, Meta Prompting, System- und User-Prompt, GenAI in Testanalyse, Testentwurf, Regressionstest und Teststeuerung, Auswahl der Technik, Metriken zur Bewertung von KI-Ergebnissen und Techniken zum Verfeinern von Prompts."
+tags: [istqb, ct-genai, prompting, testanalyse]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './02-prompt-engineering.fragen.yaml';
+
+# CT-GenAI: Prompt Engineering für den Test
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die **sechs Bausteine** eines strukturierten Prompts nennen und einsetzen,
+- **Prompt Chaining, Few-Shot** und **Meta Prompting** unterscheiden und passend **auswählen** (K3),
+- **System-** und **User-Prompt** unterscheiden,
+- GenAI für **Testanalyse, Testentwurf, Regressionstest** und **Teststeuerung** nutzen (K3),
+- KI-Ergebnisse mit **Metriken** bewerten und Prompts **verfeinern**.
+:::
+
+Kapitel 2 bringt **11 Fragen und 16 Punkte** – davon fünf K3-Fragen mit je zwei Punkten. In den K3-Fragen bekommst du
+meist ein Szenario und sollst den passenden Prompt oder die passende Technik wählen.
+
+## Die sechs Bausteine eines Prompts \{#struktur}
+
+| Baustein | Inhalt | Beispiel |
+|---|---|---|
+| **Rolle** | Perspektive, die das Modell einnimmt | „Du bist erfahrene Testanalystin für Bankanwendungen.“ |
+| **Kontext** | Hintergrund zum Testobjekt und zur Funktion | „Wir testen die Überweisungsfunktion einer Mobile-Banking-App.“ |
+| **Anweisung** | die konkrete Aufgabe, klar und im Imperativ | „Leite Testbedingungen aus der User Story ab.“ |
+| **Eingabedaten** | User Stories, Abnahmekriterien, Screenshots, Code, bestehende Testfälle | die User Story selbst |
+| **Einschränkungen** | Grenzen und Besonderheiten bei der Anwendung | „Nur funktionale Bedingungen, keine Performance.“ |
+| **Ausgabeformat** | Form und Struktur der Antwort | „Tabelle mit Spalten ID, Bedingung, Priorität.“ |
+
+```text
+Rolle:          Du bist Testanalyst für eine Mobile-Banking-App.
+Kontext:        Getestet wird die Funktion „Überweisung“ im Release 4.2.
+Anweisung:      Leite aus der User Story und den Abnahmekriterien Testbedingungen ab
+                und markiere Mehrdeutigkeiten in der User Story.
+Eingabedaten:   <User Story und Abnahmekriterien>
+Einschränkungen: Nur funktionale Testbedingungen. Erfinde keine Anforderungen.
+Ausgabeformat:  Markdown-Tabelle: ID | Testbedingung | Bezug | Priorität (hoch/mittel/niedrig)
+```
+
+Vertiefung mit vielen Vorlagen: [Prompting](../../06-ki/03-prompting.mdx#bausteine).
+
+## Drei Kerntechniken \{#techniken}
+
+| Technik | Idee | geeignet für |
+|---|---|---|
+| **Prompt Chaining** | Aufgabe in **Zwischenschritte** zerlegen; jedes Ergebnis wird manuell oder automatisch **geprüft**, bevor der nächste Schritt startet | **komplexe** Aufgaben, die **Präzision** und **menschliche Prüfung** je Schritt brauchen |
+| **Few-Shot Prompting** | **Beispiele** im Prompt mitgeben – zero-shot: keins, one-shot: eins, few-shot: mehrere | **wiederkehrende** Aufgaben mit **festem Ausgabemuster**, z. B. Gherkin-Szenarien, Keyword-Skripte, Berichte |
+| **Meta Prompting** | das LLM **erzeugt oder verbessert den Prompt** selbst, der Tester prüft und verfeinert | **flexible, neue** Aufgaben, wenn unklar ist, wie ein guter Prompt aussieht |
+
+Meta Prompting ist eine Form von **Pairing** mit der KI: Tester und Modell entwickeln den Prompt gemeinsam. Die
+Techniken lassen sich **kombinieren** – etwa Meta Prompting für den ersten Prompt, darin Beispiele (Few-Shot), und die
+Aufgabe in prüfbare Schritte zerlegen (Prompt Chaining).
+
+### System-Prompt und User-Prompt \{#system-user}
+
+| | **System-Prompt** | **User-Prompt** |
+|---|---|---|
+| Wer legt fest? | Entwickler oder Tester, der die Anwendung baut | der Nutzer des Chatbots |
+| sichtbar? | meist **nicht** sichtbar oder änderbar | direkt sichtbar |
+| Lebensdauer | **bleibt konstant** über die ganze Sitzung | **ändert sich** mit jeder Interaktion |
+| Inhalt | Verhalten, Persönlichkeit, Ton, Regeln; oft Rolle, Kontext, Einschränkungen | konkrete Frage oder Aufgabe |
+
+Das Modell berücksichtigt **beide zusammen** bei jeder Antwort.
+
+## GenAI in den Testaktivitäten \{#testanalyse}
+
+**Testanalyse** – aus Anforderungen, User Stories, Spezifikationen und Wireframes:
+
+- **Fehler in der Testbasis** finden: Mehrdeutigkeiten, Widersprüche, Lücken,
+- **Testbedingungen** ableiten, z. B. als Abnahmekriterien,
+- Testbedingungen **nach Risiko priorisieren** (mit Angaben zu Eintrittswahrscheinlichkeit und Schadenshöhe),
+- **Überdeckungsanalyse**: Anforderungen auf Testbedingungen abbilden, Lücken finden,
+- passende **Testverfahren** vorschlagen (Grenzwertanalyse, Äquivalenzklassen).
+
+Ein typisches Vorgehen ist **Prompt Chaining mit menschlicher Prüfung**: erst Mehrdeutigkeiten finden, dann
+Testbarkeit bewerten, dann Vollständigkeit – jeder Schritt baut auf einem geprüften, bereinigten Ergebnis auf.
+
+### Testentwurf und -realisierung \{#testentwurf}
+
+- **Testfälle** mit Vorbedingungen, Eingaben, erwarteten Ergebnissen erzeugen,
+- **synthetische Testdaten** erzeugen, die Produktionsdaten ähneln, ohne personenbezogene Daten preiszugeben,
+- **Testskripte** erzeugen,
+- Testfälle **priorisieren** unter Berücksichtigung von Risiken und Abhängigkeiten.
+
+Beispiel Few-Shot: Einige Paare aus User Story, Testbedingungen und **Gherkin**-Szenarien in den Prompt geben, dann
+eine neue User Story – das Modell erzeugt Szenarien im gleichen Stil. Ergebnisse immer prüfen; bei Abweichungen
+Prompt oder Beispiele verbessern.
+
+### Automatisierte Regressionstests \{#regression}
+
+| Aufgabe | Beitrag von GenAI |
+|---|---|
+| **Keyword-getriebene Skripte** | Keywords auf Testfälle abbilden, Skripte erzeugen |
+| **Auswirkungsanalyse** | Codeänderungen analysieren, Risikobereiche finden, Regressionstests gezielt auswählen |
+| **Selbstheilende Tests** | Skripte an kleine Änderungen an GUI oder API anpassen (z. B. geänderte Locator) |
+| **Berichte** | Testberichte mit Kennzahlen, Fehlschlägen und Trends erzeugen |
+| **Fehlerberichte und Ursachenanalyse** | Berichte mit Logs, Screenshots und Umgebungsdaten zusammenstellen |
+
+GenAI macht Fehler – Ergebnisse **je nach Risiko** prüfen.
+
+### Testüberwachung und -steuerung \{#steuerung}
+
+- Kennzahlen und **Trends** aus Testwerkzeugen auswerten, Abweichungen vom Plan melden,
+- **Steuerung**: Tests neu priorisieren, Zeitplan anpassen, Ressourcen umverteilen,
+- **Testabschlussberichte** mit Erfolgen und Lessons Learned,
+- **Dashboards** und Zusammenfassungen in natürlicher Sprache für alle Beteiligten.
+
+## Die passende Technik wählen \{#auswahl}
+
+Das ist ein **K3-Lernziel**. Faustregeln:
+
+| Merkmal der Aufgabe | Technik |
+|---|---|
+| komplex, braucht Präzision, Zwischenergebnisse müssen geprüft werden | **Prompt Chaining** |
+| wiederholt sich, Ausgabe hat ein festes Muster | **Few-Shot** |
+| neu, unklar formuliert, man weiß nicht, wie ein guter Prompt aussieht | **Meta Prompting** |
+
+```mermaid
+flowchart TB
+  A["Testaufgabe"] --> B{"Festes Ausgabemuster, wiederkehrend?"}
+  B -->|ja| C["Few-Shot"]
+  B -->|nein| D{"Komplex, Zwischenschritte prüfen?"}
+  D -->|ja| E["Prompt Chaining"]
+  D -->|nein| F{"Neue Aufgabe, Prompt unklar?"}
+  F -->|ja| G["Meta Prompting"]
+  F -->|nein| H["Strukturierter Prompt reicht"]
+```
+
+## KI-Ergebnisse bewerten \{#metriken}
+
+| Metrik | misst | Beispiel |
+|---|---|---|
+| **Genauigkeit** (*Accuracy*) | Korrektheit gegenüber Expertenergebnis oder Anforderungen | Wie vollständig decken die Testfälle die Anforderungen ab? |
+| **Präzision** | Korrektheit bezogen auf ein bestimmtes Ziel | Wie richtig erkennen die Testfälle Anomalien? |
+| **Sensitivität** (*Recall*) | ob alle relevanten Fälle gefunden werden | Decken die Testfälle alle gültigen und ungültigen Äquivalenzklassen ab? |
+| **Relevanz und Kontexttreue** | passt die Ausgabe zum Kontext? | stimmen die Testfälle mit Testbasis und Fachvorgaben überein? |
+| **Vielfalt** (*Diversity*) | Breite statt Wiederholung | verschiedene Nutzerverhalten, Randfälle |
+| **Ausführungserfolgsquote** | Anteil direkt lauffähiger Artefakte | wie viele Skripte laufen ohne Syntaxfehler? |
+| **Zeiteffizienz** | gesparte Zeit gegenüber manueller Arbeit | KI-Zeit gegen menschliche Zeit |
+
+Wegen des **Nichtdeterminismus** müssen die Metriken auf **statistisch relevanten** Daten beruhen – also mehrere Läufe.
+Bewertet wird durch manuelle Reviews oder automatisch gegen eine Referenz.
+
+## Prompts verfeinern \{#verfeinern}
+
+- **Iterativ anpassen**: mit einem Grundprompt starten, nach den Ergebnissen Kontext und Wortwahl ergänzen.
+- **A/B-Test von Prompts**: mehrere Varianten anhand vorher festgelegter Metriken vergleichen.
+- **Ausgabeanalyse**: Fehlerarten verstehen, um sie im Prompt zu verhindern.
+- **Rückmeldungen der Tester** einholen, z. B. zum Detailgrad.
+- **Länge und Genauigkeit** variieren – mehr Kontext hilft manchmal, kürzere Prompts verallgemeinern manchmal besser.
+
+Bewährte Prompts im Team teilen, z. B. in einer **Prompt-Bibliothek**. Wie man das systematisch mit Evaluierungen macht:
+[KI-Tester](../../06-ki/09-berufe/02-ki-tester.mdx).
+
+## Typische Fehler \{#typische-fehler}
+
+- **Few-Shot für eine einmalige, offene Aufgabe** – ohne festes Muster helfen Beispiele wenig.
+- **Prompt Chaining ohne Prüfung** der Zwischenergebnisse – dann pflanzen sich Fehler fort.
+- **Ein einziger Lauf als Beweis** für die Qualität eines Prompts – LLMs sind nicht deterministisch.
+- **Systemprompt mit User-Prompt verwechseln**: Der Systemprompt gilt für die ganze Sitzung.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Sechs Bausteine: **Rolle, Kontext, Anweisung, Eingabedaten, Einschränkungen, Ausgabeformat**.
+- **Chaining** für komplexe, prüfpflichtige Aufgaben; **Few-Shot** für feste Muster; **Meta Prompting** für neue
+  Aufgaben – auch kombiniert.
+- **System-Prompt** konstant und unsichtbar, **User-Prompt** wechselnd.
+- GenAI hilft in Analyse, Entwurf, Regression und Steuerung – Ergebnisse immer risikobasiert prüfen.
+- Bewertung mit Genauigkeit, Präzision, Recall, Relevanz, Vielfalt, Ausführungserfolg, Zeiteffizienz – über mehrere
+  Läufe.
+
+<Quiz fragen={fragen} titel="Quiz: CT-GenAI Kapitel 2" />

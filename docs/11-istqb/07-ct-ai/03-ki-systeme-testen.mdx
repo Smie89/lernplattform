@@ -1,0 +1,158 @@
+---
+title: "CT-AI: KI-basierte Systeme testen"
+description: "ISTQB CT-AI v2.0 Kapitel 4 und 7 – starre und adaptive KI-Systeme, warum KI statistisch getestet wird, das Testorakelproblem, generative KI testen mit Eingabeexplosion, Red Teaming, Teststufen für ML-Systeme mit Eingabedaten- und Modelltest, risikobasiertes Testen entlang des ML-Workflows, Risiken der ML-Entwicklung und Testen der Bereitstellung mit Installation, Rollback, Canary und Shadow."
+tags: [istqb, ct-ai, ki-testen, red-teaming, teststufen]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './03-ki-systeme-testen.fragen.yaml';
+
+# CT-AI: KI-basierte Systeme testen
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die Testbarkeit **starrer und adaptiver** KI-Systeme vergleichen,
+- erklären, warum KI oft **statistisch** getestet wird und welche **Testorakel** helfen,
+- **generative KI** testen und **Red Teaming** durchführen (K3),
+- die **Teststufen** für ML-Systeme und **risikobasiertes Testen** erklären,
+- Risiken der **ML-Entwicklung** und Tests der **Bereitstellung** benennen.
+:::
+
+## Starre und adaptive Systeme \{#starr-adaptiv}
+
+| | **starr** (*locked*) | **adaptiv** |
+|---|---|---|
+| Verhalten nach der Bereitstellung | ändert sich nicht – Gewichte fest, nur durch Neutraining änderbar | ändert sich selbst, z. B. durch bestärkendes Lernen oder Anpassung an die Umgebung |
+| Beispiel | Verkehrszeichenerkennung im Auto | Produktempfehlungen, die sich an Vorlieben anpassen |
+| Testbarkeit | vor der Freigabe prüfbar wie ein festes Produkt | getestetes Verhalten gilt später nicht mehr sicher; **Überwachung im Betrieb** und Grenzen für die Anpassung nötig |
+
+Viele GenAI-Systeme wie Chatbots sind im Kern starr, wirken aber durch Kontext, Gedächtnis oder häufige Modellupdates
+adaptiv.
+
+## Warum statistisch testen? \{#statistik}
+
+Viele KI-Systeme sind **probabilistisch** und **nicht deterministisch**: Dieselbe Eingabe kann unterschiedliche
+Ausgaben liefern, und einzelne Fehler sind normal. Ein einzelner Testfall sagt deshalb wenig. Stattdessen führt man
+**viele** Tests aus und bewertet das Ergebnis **statistisch** gegen Abnahmekriterien – etwa „Genauigkeit ≥ 95 % bei
+95 % Konfidenz“.
+
+## Das Testorakelproblem \{#orakel}
+
+Für KI ist oft schwer festzulegen, was das **richtige** Ergebnis ist:
+
+| Ursache | Beispiel |
+|---|---|
+| **probabilistisch, nicht deterministisch** | Ausgabe schwankt – Toleranzen und Schwellen statt exakter Erwartung |
+| **explorative Entwicklung, unvollständige Spezifikation** | Anforderungen entstehen erst während der Entwicklung |
+| **komplexe Aufgaben** | Menschen können das Ergebnis kaum nachprüfen (z. B. Proteinstrukturen) |
+| **subjektives Verhalten** | ist ein generierter Text „gut“? |
+
+Lösungsansätze aus dem Lehrplan: **Back-to-Back-Tests** (Pseudo-Orakel), **A/B-Tests**, **metamorphe Tests**
+([Daten und Modelle testen](./04-daten-und-modelle.mdx)), Bewertung durch Fachleute und **Schwellen** für Metriken.
+
+## Generative KI testen \{#genai-testen}
+
+Bewertet werden **Korrektheit, Zusammenhang und Kreativität** der Ausgaben – auch Originalität – sowie funktionale und
+nicht-funktionale Anforderungen. Typisch ist **Black-Box-Testen**: unterschiedliche Prompts, Bilder oder Teildaten
+eingeben und die Ergebnisse bewerten, manuell oder automatisiert.
+
+Besondere Herausforderungen:
+
+- **Eingabeexplosion**: Die Zahl möglicher Eingaben ist praktisch unbegrenzt – Testentwurfsverfahren wie
+  Äquivalenzklassen und **Grenzwertanalyse**, exploratives Testen und Automatisierung helfen bei der Auswahl.
+- **Bewertung der Ausgaben**: Metriken, Bewertung durch Menschen oder durch ein anderes Modell (*LLM-as-a-Judge*).
+- **Halluzinationen**, Bias, schädliche Inhalte.
+
+Praxisnah vertieft in [KI-Tester: Evaluierungen bauen](../../06-ki/09-berufe/02-ki-tester.mdx).
+
+### Red Teaming \{#red-teaming}
+
+**Red Teaming** ist ein systematischer, meist Black-Box-**Angriff** auf ein KI-System mit dem Ziel, **schädliche oder
+unerwünschte** Ausgaben hervorzurufen – Datenschutzverletzungen, diskriminierende Aussagen, Anleitungen zu
+gefährlichen Handlungen. Gefundene Schwächen fließen in die Verbesserung des Systems. Besonders wichtig bei generativer
+KI wegen des riesigen **Angriffsraums**.
+
+Red Teaming prüft nicht nur Sicherheit (*Security*) gegen bösartige Eingaben – etwa **indirekte Prompt-Injection**
+oder in RAG-Dokumenten versteckte Inhalte –, sondern auch, ob das System **bei ganz normaler Nutzung** Schaden
+anrichtet (z. B. gefährliche medizinische Ratschläge), sowie Zuverlässigkeit, Datenschutz, Fairness, Bias und
+Falschinformationen. Es ergänzt statische Ansätze wie **Benchmarks**, weil Prompts sofort an die Antworten angepasst
+werden können. Für manche Systeme wird es zunehmend regulatorisch erwartet (AI Act).
+
+Am wirksamsten ist Red Teaming **vor der Bereitstellung**, aber **nach** ersten internen Qualitätsprüfungen. Kern ist oft
+**interaktives Prompting** über viele Runden (z. B. 15–20). Ablauf (K3 – anwenden können):
+
+1. Ein **vielfältiges Team** zusammenstellen, um viele Perspektiven und Angriffswege abzudecken.
+2. Zugang zum System in einer **sicheren Testumgebung** bereitstellen.
+3. Das System **befragen**, um Schwachstellen zu finden – frei explorativ oder mit **Checklisten**.
+4. Die gefundenen Fehler **analysieren**, um die Bedrohungen zu verstehen.
+5. Aus den Bedrohungen **Datensätze** erstellen, die Gegenmaßnahmen und Verbesserungen unterstützen.
+
+Für breite Abdeckung kommen hinzu: **Crowdsourcing** von Prompts, **automatisiert** (ein LLM erzeugt Angriffe, ein
+anderes bewertet die Antworten) und **hybride** Ansätze. Red Teaming ist proaktiv vor der Bereitstellung; es ergänzt
+das **Blue Teaming** – die laufende Abwehr im Betrieb durch Überwachung und Filter, die von den Erkenntnissen des Red
+Teams profitieren.
+
+Mehr dazu: [AI Red Teaming](../../06-ki/09-berufe/05-ai-red-teaming.mdx).
+
+## Teststufen für ML-Systeme \{#teststufen}
+
+Neben den üblichen Teststufen für die **Nicht-KI-Teile** gibt es zwei **ML-spezifische Teststufen**:
+
+| Teststufe | Gegenstand |
+|---|---|
+| **Eingabedatentest** | Trainingsdaten **und** Produktionsdaten, die das System im Betrieb verarbeitet |
+| **ML-Modelltest** | das trainierte Modell – das Endprodukt des ML-Workflows |
+
+Je nach Risiko kommen hinzu: **Komponententest** (Oberfläche, Datenpipeline, Kommunikation),
+**Komponentenintegrationstest** (Zusammenspiel von Modell und übrigen Komponenten), **Systemtest** (gesamtes System
+inklusive Modell in realistischer Umgebung) und **Abnahmetest**.
+
+## Risikobasiertes Testen \{#risikobasiert}
+
+Risikobasiertes Testen gilt für alle Systeme und wird von den meisten Regulierungen für KI verlangt. Eine Möglichkeit
+zur Einteilung der ML-Risiken folgt dem Workflow:
+
+| Bereich | Beispiele | Kapitel |
+|---|---|---|
+| **Entwicklung** | ungünstiger Algorithmus, falsches Bewertungsverfahren, Schwachstellen im Framework | 7 |
+| **Eingabedaten** | Bias, unrepräsentative Daten, vergiftete Daten, falsche Labels | 5 |
+| **Modell** | Überanpassung, Anfälligkeit für gegnerische Beispiele, Drift | 6 |
+
+Aus jedem Risiko folgt eine passende **Testmaßnahme** – genau so sind die Kapitel 5 bis 7 des Lehrplans aufgebaut.
+
+## ML-Entwicklung testen \{#entwicklung}
+
+| Risiko | Testmaßnahme |
+|---|---|
+| falsche Nutzung von Bibliotheks-APIs (z. B. TensorFlow, PyTorch) | **API-Tests** |
+| ungünstige Framework-Auswahl | **Eignungsprüfung** des Frameworks |
+| fehlerhafte Installation oder fehlerhafter Build des Frameworks | **Smoke-Test** |
+| fehlerhafte Bewertung durch das Framework | **Review** des Bewertungscodes, Gegenrechnen mit eigenen Referenzwerten |
+| schlechte Performance des Frameworks | **Performancetest** |
+| Fehler in einer Bibliothek des Frameworks | **ML-Leistungstests**, **Back-to-Back-Tests** |
+| unfaire Ergebnisse durch Algorithmus oder Framework | **Bias-Tests** |
+
+### Bereitstellung testen \{#deployment}
+
+| Testart | prüft |
+|---|---|
+| **Installierbarkeit** | Installation, Konfiguration, Deinstallation in allen Zielumgebungen – inkl. Abhängigkeiten wie GPU-Treiber |
+| **Rollback** | Rückkehr zum letzten stabilen Stand nach misslungener Bereitstellung – **vor** der Bereitstellung testen |
+| **Canary** | neue Version erst für einen kleinen Teil des Verkehrs (z. B. 5 %), Latenz, Genauigkeit und Fehlerquote beobachten, dann ausweiten |
+| **Shadow** | neue Version erhält parallel dieselben echten Anfragen, beeinflusst die Antworten aber nicht – Vergleich mit Live-Daten bei geringem Risiko |
+| **Modellkonvertierung** | Genauigkeit, Verhalten und Effizienz bleiben nach Umwandlung ins Zielformat erhalten |
+| **Geräteübergreifend** | korrektes Verhalten auf allen vorgesehenen Zielgeräten und -plattformen |
+
+Zu Canary und Rollback in der Praxis: [Kubernetes-Rollouts](../../12-kubernetes/00-ueberblick.md).
+
+## Zusammenfassung \{#zusammenfassung}
+
+- **Starre** Systeme lassen sich vor der Freigabe prüfen; **adaptive** brauchen Überwachung im Betrieb.
+- KI wird **statistisch** gegen Schwellen getestet; das **Testorakelproblem** löst man mit Pseudo-Orakeln, metamorphen
+  Tests, A/B-Tests und Fachleuten.
+- Generative KI: **Eingabeexplosion**, Black-Box-Tests, **Red Teaming** gegen schädliche Ausgaben.
+- Zwei ML-Teststufen: **Eingabedatentest** und **Modelltest**, dazu die klassischen Stufen.
+- Risiken entlang des Workflows: **Entwicklung, Eingabedaten, Modell**.
+- Bereitstellung: Installierbarkeit, **Rollback vorher testen**, Canary, Shadow, Modellkonvertierung, geräteübergreifend.
+
+<Quiz fragen={fragen} titel="Quiz: CT-AI Kapitel 4 und 7" />

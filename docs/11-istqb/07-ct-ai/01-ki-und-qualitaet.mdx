@@ -1,0 +1,168 @@
+---
+title: "CT-AI: KI-Grundlagen und Qualitätsmerkmale"
+description: "ISTQB CT-AI v2.0 Kapitel 1 und 2 – Prüfungsaufbau, KI-basierte und konventionelle Systeme, schwache, starke und Super-KI, KI-Technologien, generative KI, Hardware, Entwicklung und Hosting von Modellen, ML-Frameworks, Regulierung und Normen, Qualitätsmerkmale nach ISO/IEC 25059, KI und funktionale Sicherheit, Abnahmekriterien."
+tags: [istqb, ct-ai, ki, qualitaet]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './01-ki-und-qualitaet.fragen.yaml';
+
+# CT-AI: KI-Grundlagen und Qualitätsmerkmale
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- den **Aufbau der CT-AI-Prüfung** beschreiben,
+- KI-basierte von konventionellen Systemen und die **Arten von KI** unterscheiden,
+- Hardware, **Hosting-Optionen** und ML-Frameworks einordnen,
+- die **KI-spezifischen Qualitätsmerkmale** nach ISO/IEC 25059 erklären,
+- **Abnahmekriterien** für KI-basierte Systeme formulieren.
+:::
+
+## Die Prüfung \{#pruefung}
+
+| | CT-AI v2.0 |
+|---|---|
+| Voraussetzung | ISTQB Foundation Level (**CTFL**) |
+| Fragen | 40 Multiple-Choice-Fragen |
+| Punkte | 44 – K1 und K2 je 1 Punkt, K3 2 Punkte |
+| Bestanden | ab **29 Punkten** (65 %) |
+| Dauer | 60 Minuten (+25 % bei Prüfung in einer Fremdsprache) |
+| Kapitel und Fragen | 1 KI-Einführung (6) · 2 Qualitätsmerkmale (3) · 3 Machine Learning (7) · 4 KI-Systeme testen (7) · 5 Eingabedaten testen (6) · 6 Modelle testen (9) · 7 ML-Entwicklung testen (2) |
+
+Der Lehrplan v2.0 ersetzt v1.0, das auf Englisch bis April 2027 und in anderen Sprachen bis Oktober 2027 geprüft
+werden kann. Zum Lehrplan gehören **praktische Übungen** (Modell erstellen, Daten vorbereiten, metamorphe Tests) – sie
+werden nicht direkt abgefragt, helfen aber enorm beim Verständnis. Die Grundlagen dazu stehen in
+[KI-Grundlagen](../../06-ki/01-ki-grundlagen.mdx) mit einem echten Klassifikator zum Ausprobieren.
+
+:::note[Eigene Texte, kein Lehrplan-Ersatz]
+Die Lektionen fassen den Lehrplan in eigenen Worten zusammen. Für die Prüfung gilt der
+[offizielle Lehrplan](https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/) (kostenlos, auf Englisch;
+deutsche Fassung beim GTB).
+:::
+
+## KI-basierte und konventionelle Systeme \{#ki-vs-konventionell}
+
+In einem **konventionellen System** programmiert ein Mensch die Logik: Regeln, Abläufe, Berechnungen. In einem
+**KI-basierten System** – meist mit Machine Learning – wird die Logik aus **Daten gelernt**. Folgen für das Testen:
+Das Verhalten ist schwer aus Anforderungen ableitbar, oft **probabilistisch** und manchmal **nicht deterministisch**.
+
+### Schwache, starke und Super-KI \{#schwach-stark}
+
+| Art | Bedeutung | Stand |
+|---|---|---|
+| **Schwache KI** (*Narrow AI*) | löst eng umrissene Aufgaben (Bilderkennung, Übersetzung), kann nicht ohne Neutraining verallgemeinern | **alle heute eingesetzten Systeme**; auch **Frontier AI** – die leistungsfähigsten GenAI-Modelle – gehört dazu |
+| **Starke KI** (*General AI*) | kann fast alle geistigen Aufgaben eines Menschen, überträgt Wissen zwischen Gebieten | existiert noch nicht |
+| **Super-KI** | übertrifft den Menschen in allen Bereichen | hypothetisch |
+
+### KI-Technologien \{#technologien}
+
+- **Machine Learning**: überwacht (gelabelte Daten, z. B. Klassifikation, Regression), unüberwacht (Muster ohne
+  Labels, z. B. Clustering), bestärkendes Lernen (Agent lernt durch Belohnung). Verfahren: neuronale Netze,
+  Bayes-Modelle, Support Vector Machines, Random Forests.
+- **Deep Learning**: ML mit tiefen neuronalen Netzen – Grundlage für Bild-, Sprach- und Textverarbeitung.
+- **Symbolische KI**: Regeln und Wissensbasen, z. B. Expertensysteme.
+
+### Generative KI \{#generative-ki}
+
+**Generative KI** erzeugt neue Inhalte – Text, Bilder, Audio, Video, Code –, statt nur zu klassifizieren. Große
+Sprachmodelle (**LLMs**) basieren auf der **Transformer**-Architektur und sagen auf Basis von Wahrscheinlichkeiten das
+nächste Token voraus. Für das Testen wichtig: Ausgaben sind vielfältig, schwer vorhersagbar und können **halluziniert**
+sein ([LLMs](../../06-ki/02-large-language-models.mdx)).
+
+## Hardware, Hosting und Frameworks \{#hardware}
+
+ML profitiert von Hardware, die **große Datenstrukturen** verarbeitet, **massiv parallel** rechnet (Matrixmultiplikation)
+und **geringe Rechengenauigkeit** nutzt (*Quantisierung*, z. B. 4 statt 32 Bit: schneller, sparsamer, günstiger).
+
+| Hardware | Eignung |
+|---|---|
+| **CPU** | hohe Genauigkeit, wenige Kerne – für ML wenig effizient |
+| **GPU** | tausende einfache Kerne, parallel – Standard für Training |
+| **spezialisierte KI-Chips** (z. B. TPU, NPU) | auf ML-Operationen optimiert, oft für Inferenz auf Geräten |
+
+Training und **Inferenz** (Anwendung des Modells) laufen oft auf verschiedener Hardware – trainiert in der Cloud,
+genutzt auf dem Handy.
+
+### Entwicklung und Hosting \{#hosting}
+
+| Option | Vorteil | Nachteil |
+|---|---|---|
+| **Drittanbieter**: vortrainierte Modelle, *AI as a Service* (AIaaS) | schnell einsatzbereit | weniger Kontrolle, Daten verlassen das Haus, Abhängigkeit |
+| **eigene Entwicklung**, lokal oder in eigener Cloud-Umgebung | passgenau, Kontrolle, Datenschutz | braucht Fachleute und Rechenleistung |
+| **lokal entwickeln** | Kontrolle und Privatsphäre; kleine Modelle laufen auf dem PC | große Modelle brauchen Servercluster |
+
+### ML-Frameworks \{#frameworks}
+
+Frameworks wie TensorFlow, PyTorch oder scikit-learn bieten: **Datenverarbeitung** (laden, bereinigen, umwandeln),
+**Modellbau** (Algorithmen, Architektur), **Training und Optimierung** (Parameter anpassen, auch verteilt, Feinabstimmung),
+**Bewertung** (Metriken) und **Bereitstellung** (Export, Ausführung).
+
+## Regulierung und Normen \{#regulierung}
+
+- **Weiche Regeln** international: **OECD-KI-Grundsätze**, UN-Bericht „Governing AI for Humanity“.
+- **EU AI Act**: risikobasiert von minimal bis unannehmbar ([Recht und Ethik](../../06-ki/07-recht-und-ethik.mdx#ai-act)).
+- **Normen**, z. B. **ISO/IEC 42001** (KI-Managementsystem), **ISO/IEC 25059** (Qualitätsmodell für KI),
+  **ISO/IEC 23053** (Rahmen für ML-Systeme).
+
+Für das Testen heißt das: Viele Pflichten – Risikomanagement, Datenqualität, Dokumentation, Robustheit – sind im Kern
+**Test- und Nachweispflichten**.
+
+## Qualitätsmerkmale nach ISO/IEC 25059 \{#qualitaetsmerkmale}
+
+**ISO/IEC 25059** erweitert das Qualitätsmodell aus ISO/IEC 25010 um KI-spezifische Merkmale – für **Produktqualität**
+und **Nutzungsqualität**:
+
+| Merkmal | Einordnung | Bedeutung |
+|---|---|---|
+| **KI-funktionale Korrektheit** | Produktqualität | Fehler sind zu erwarten; bewertet wird mit **Schwellen** für falsche Ergebnisse |
+| **Funktionale Anpassungsfähigkeit** | neu unter funktionaler Eignung | passt sich nach der Bereitstellung selbst an Änderungen der Umgebung an |
+| **Nutzersteuerbarkeit** | neu unter Interaktionsfähigkeit | Mensch oder externer Agent kann rechtzeitig eingreifen |
+| **Transparenz** | Produkt- und Nutzungsqualität | passende Informationen über das System werden den Beteiligten vermittelt |
+| **KI-Robustheit** | neu unter Zuverlässigkeit | Korrektheit bleibt erhalten trotz verzerrter, manipulierter oder ungültiger Eingaben, Störungen, Fehlbedienung |
+| **Eingreifbarkeit** (*Intervenability*) | neu unter Sicherheit (*Security*) | ein Bediener kann rechtzeitig eingreifen, um Schaden zu verhindern |
+| **Minderung gesellschaftlicher und ethischer Risiken** | Nutzungsqualität, unter Risikofreiheit | Fairness, Verantwortlichkeit, Privatsphäre, menschliche Kontrolle u. a. |
+
+:::tip[Prüfungstipp]
+„Interaktionsfähigkeit“ ersetzt in ISO/IEC 25010:2023 den alten Begriff „Gebrauchstauglichkeit“. Bei Fragen zur
+Einordnung auf die **Oberkategorie** achten: Robustheit → Zuverlässigkeit, Eingreifbarkeit → Sicherheit.
+:::
+
+### KI und funktionale Sicherheit \{#sicherheit}
+
+Bei **sicherheitsrelevanten** Systemen (Schaden für Menschen, Sachen, Umwelt) kommen mit KI zusätzliche Probleme hinzu:
+
+- **Spezifikation**: Anforderungen sind vage und stecken implizit in den Trainingsdaten – die Rückverfolgbarkeit
+  von Anforderung zu Umsetzung fehlt.
+- **Nichtdeterminismus**: genaues Verhalten lässt sich schwer garantieren.
+- **Selbstlernen**: Ein lernendes System entfernt sich nach und nach vom getesteten Verhalten. Abhilfe: Lernen und
+  Daten kontrollieren oder **Schutzmechanismen** einbauen (z. B. Filter für Eingaben).
+- **Erklärbarkeit und Transparenz**: Entscheidungen sind schwer nachvollziehbar; Verfahren der erklärbaren KI wie
+  **LIME** helfen, sind aber nicht überall verfügbar und können die Leistung mindern.
+- **Regulierung im Wandel**: Etablierte Normen zur funktionalen Sicherheit decken KI kaum ab oder schließen sie aus;
+  der AI Act stuft KI als Sicherheitskomponente (Luftfahrt, Medizin, Fahrzeuge) als **Hochrisiko** ein.
+
+## Abnahmekriterien \{#abnahmekriterien}
+
+Abnahmekriterien für KI-Systeme sind meist **statistisch, wahrscheinlichkeits- oder schwellenbasiert** statt
+einfach bestanden/nicht bestanden:
+
+| Merkmal | Beispiel |
+|---|---|
+| KI-funktionale Korrektheit | Genauigkeit ≥ 95 % für die Bilderkennung; Sensitivität ≥ 90 % für eine Fehlervorhersage |
+| Funktionale Anpassungsfähigkeit | Motorsteuerung passt sich innerhalb von 20 Sekunden an eine neue Höhenlage an |
+| Nutzersteuerbarkeit | Fahrer kann den Spurhalteassistenten jederzeit übersteuern |
+| Transparenz | jede Kreditentscheidung nennt die drei wichtigsten Einflussfaktoren |
+| KI-Robustheit | Genauigkeit sinkt bei verrauschten Bildern um höchstens 3 Prozentpunkte |
+| Eingreifbarkeit | Notabschaltung stoppt den Roboter innerhalb von 200 ms |
+| gesellschaftliche Risiken | Zusagequote unterscheidet sich zwischen Geschlechtern um höchstens 2 Prozentpunkte |
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Prüfung: **40 Fragen, 44 Punkte, bestanden ab 29, 60 Minuten**, CTFL als Voraussetzung.
+- Alle heutigen Systeme sind **schwache KI**, auch die leistungsfähigsten generativen Modelle.
+- ML-Hardware: parallel, große Datenstrukturen, Quantisierung; Training und Inferenz oft getrennt.
+- **ISO/IEC 25059**: KI-funktionale Korrektheit, Anpassungsfähigkeit, Nutzersteuerbarkeit, Transparenz, Robustheit,
+  Eingreifbarkeit, ethische Risiken.
+- Abnahmekriterien sind **messbare Schwellen**.
+
+<Quiz fragen={fragen} titel="Quiz: CT-AI Kapitel 1 und 2" />

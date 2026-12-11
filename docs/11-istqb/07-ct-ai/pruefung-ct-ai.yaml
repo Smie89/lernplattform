@@ -1,0 +1,1054 @@
+# Fragenpool der Prüfungssimulation CT-AI v2.0
+#
+# Eigene Fragen, keine offiziellen ISTQB-Fragen. Fragen je Kapitel, K-Stufen und Punkte entsprechen den
+# "Exam Structures & Rules Tables" v1.21 des ISTQB: 40 Fragen, 44 Punkte, bestanden ab 29, 60 Minuten.
+# Wo ein Kapitel mehr Lernziele als Fragen hat, sind Lernziele zu Gruppen zusammengefasst (wie im Original).
+# Aufbau wie pruefung-tae.yaml; "punkte" legt die Wertung je K-Stufe fest.
+
+name: "CT-AI v2.0"
+dauer: 60
+bestehen: 29
+fragenzahl: 40
+gesamtpunkte: 44
+punkte: {1: 1, 2: 1, 3: 2}
+
+kapitel:
+  - {nr: 1, titel: "Einführung in die KI"}
+  - {nr: 2, titel: "Qualitätsmerkmale KI-basierter Systeme"}
+  - {nr: 3, titel: "Machine Learning"}
+  - {nr: 4, titel: "KI-basierte Systeme testen"}
+  - {nr: 5, titel: "Eingabedaten testen"}
+  - {nr: 6, titel: "ML-Modelle testen"}
+  - {nr: 7, titel: "ML-Entwicklung testen"}
+
+lernziele:
+  - {id: "AI-1.1.1+2", k: 2, anzahl: 1, titel: "KI-basierte und konventionelle Systeme; schwache, starke und Super-KI", artikel: "/lernen/istqb/ct-ai/ki-und-qualitaet#ki-vs-konventionell"}
+  - {id: AI-1.1.3, k: 2, anzahl: 1, titel: "Arten von KI-Technologien erklären", artikel: "/lernen/istqb/ct-ai/ki-und-qualitaet#technologien"}
+  - {id: AI-1.1.4, k: 2, anzahl: 1, titel: "Generative KI erklären", artikel: "/lernen/istqb/ct-ai/ki-und-qualitaet#generative-ki"}
+  - {id: "AI-1.1.5+6", k: 2, anzahl: 1, titel: "Hardware sowie Entwicklung und Hosting von KI-Modellen vergleichen", artikel: "/lernen/istqb/ct-ai/ki-und-qualitaet#hardware"}
+  - {id: AI-1.1.7, k: 2, anzahl: 1, titel: "Funktionen von ML-Frameworks zusammenfassen", artikel: "/lernen/istqb/ct-ai/ki-und-qualitaet#frameworks"}
+  - {id: AI-1.1.8, k: 2, anzahl: 1, titel: "Einfluss von Regulierung und Normen erklären", artikel: "/lernen/istqb/ct-ai/ki-und-qualitaet#regulierung"}
+  - {id: AI-2.1.1, k: 2, anzahl: 1, titel: "Verhalten nach den Qualitätsmerkmalen von ISO/IEC 25059 einordnen", artikel: "/lernen/istqb/ct-ai/ki-und-qualitaet#qualitaetsmerkmale"}
+  - {id: AI-2.1.2, k: 2, anzahl: 1, titel: "Besonderheiten von KI in sicherheitsrelevanten Systemen erklären", artikel: "/lernen/istqb/ct-ai/ki-und-qualitaet#sicherheit"}
+  - {id: AI-2.2.1, k: 2, anzahl: 1, titel: "Beispiele für Abnahmekriterien geben", artikel: "/lernen/istqb/ct-ai/ki-und-qualitaet#abnahmekriterien"}
+  - {id: AI-3.1.1, k: 2, anzahl: 1, titel: "Formen des maschinellen Lernens unterscheiden", artikel: "/lernen/istqb/ct-ai/machine-learning#formen"}
+  - {id: AI-3.1.2, k: 2, anzahl: 1, titel: "Den ML-Workflow zusammenfassen", artikel: "/lernen/istqb/ct-ai/machine-learning#workflow"}
+  - {id: AI-3.1.4, k: 2, anzahl: 1, titel: "Vortrainierte Modelle, Feinabstimmung und RAG zusammenfassen", artikel: "/lernen/istqb/ct-ai/machine-learning#vortrainiert"}
+  - {id: AI-3.2.1, k: 2, anzahl: 1, titel: "Tätigkeiten der Datenvorbereitung erklären", artikel: "/lernen/istqb/ct-ai/machine-learning#datenvorbereitung"}
+  - {id: AI-3.2.3, k: 2, anzahl: 1, titel: "Trainings-, Validierungs- und Testdaten gegenüberstellen", artikel: "/lernen/istqb/ct-ai/machine-learning#datensaetze"}
+  - {id: AI-3.3.1, k: 3, anzahl: 1, titel: "ML-Metriken aus einer Konfusionsmatrix berechnen", artikel: "/lernen/istqb/ct-ai/machine-learning#metriken"}
+  - {id: "AI-3.4.1+3", k: 2, anzahl: 1, titel: "Neuronale Netze und ihre Überdeckungsmaße", artikel: "/lernen/istqb/ct-ai/machine-learning#neuronale-netze"}
+  - {id: AI-4.1.1, k: 2, anzahl: 1, titel: "Testbarkeit starrer und adaptiver Systeme vergleichen", artikel: "/lernen/istqb/ct-ai/ki-systeme-testen#starr-adaptiv"}
+  - {id: AI-4.1.2, k: 2, anzahl: 1, titel: "Warum KI oft statistisch getestet wird", artikel: "/lernen/istqb/ct-ai/ki-systeme-testen#statistik"}
+  - {id: AI-4.1.3, k: 2, anzahl: 1, titel: "Testorakel für KI-basierte Systeme", artikel: "/lernen/istqb/ct-ai/ki-systeme-testen#orakel"}
+  - {id: AI-4.2.1, k: 2, anzahl: 1, titel: "Wie generative KI getestet werden kann", artikel: "/lernen/istqb/ct-ai/ki-systeme-testen#genai-testen"}
+  - {id: AI-4.2.2, k: 3, anzahl: 1, titel: "Red Teaming für GenAI-Systeme umsetzen", artikel: "/lernen/istqb/ct-ai/ki-systeme-testen#red-teaming"}
+  - {id: AI-4.3.1, k: 2, anzahl: 1, titel: "Teststufen für ML-Systeme zusammenfassen", artikel: "/lernen/istqb/ct-ai/ki-systeme-testen#teststufen"}
+  - {id: AI-4.3.2, k: 2, anzahl: 1, titel: "Risikobasiertes Testen von ML-Systemen erklären", artikel: "/lernen/istqb/ct-ai/ki-systeme-testen#risikobasiert"}
+  - {id: AI-5.1.1, k: 2, anzahl: 1, titel: "Testansätze gegen Risiken der Eingabedaten", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#datenrisiken"}
+  - {id: AI-5.1.2, k: 2, anzahl: 1, titel: "Auf Bias testen", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#bias"}
+  - {id: AI-5.1.3, k: 2, anzahl: 1, titel: "Formen des Datenpipeline-Tests zusammenfassen", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#pipeline"}
+  - {id: AI-5.1.4, k: 2, anzahl: 1, titel: "Repräsentativität der Daten testen", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#repraesentativitaet"}
+  - {id: AI-5.1.5, k: 3, anzahl: 1, titel: "Dataset-Constraint-Tests anwenden", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#constraints"}
+  - {id: AI-5.1.6, k: 2, anzahl: 1, titel: "Label-Korrektheitstests erklären", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#labels"}
+  - {id: AI-6.1.1, k: 2, anzahl: 1, titel: "Testansätze gegen Risiken von ML-Modellen", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#modellrisiken"}
+  - {id: AI-6.1.2, k: 2, anzahl: 1, titel: "Zweck des Reviews der Modelldokumentation", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#dokumentation"}
+  - {id: AI-6.1.3, k: 2, anzahl: 1, titel: "Statistische Leistungstests probabilistischer ML-Systeme", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#funktionale-leistung"}
+  - {id: AI-6.1.4, k: 2, anzahl: 1, titel: "Gegnerische Tests zusammenfassen", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#adversarial"}
+  - {id: AI-6.1.5, k: 3, anzahl: 1, titel: "Mit metamorphen Tests Testfälle ableiten", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#metamorph"}
+  - {id: AI-6.1.7, k: 2, anzahl: 1, titel: "Drift-Tests im Betrieb erklären", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#drift"}
+  - {id: AI-6.1.8, k: 2, anzahl: 1, titel: "Über- und Unteranpassung durch Tests erkennen", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#fitting"}
+  - {id: AI-6.1.9, k: 2, anzahl: 1, titel: "A/B-Tests bei ML-Systemen erklären", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#ab-test"}
+  - {id: AI-6.1.10, k: 2, anzahl: 1, titel: "Back-to-Back-Tests bei ML-Systemen erklären", artikel: "/lernen/istqb/ct-ai/daten-und-modelle#ab-test"}
+  - {id: AI-7.1.1, k: 2, anzahl: 1, titel: "Testansätze gegen Risiken der ML-Entwicklung", artikel: "/lernen/istqb/ct-ai/ki-systeme-testen#entwicklung"}
+  - {id: AI-7.1.2, k: 2, anzahl: 1, titel: "Formen des Bereitstellungstests von ML-Systemen", artikel: "/lernen/istqb/ct-ai/ki-systeme-testen#deployment"}
+
+fragen:
+  # ---------------- Kapitel 1 ----------------
+  - id: ctai-p-001
+    lz: "AI-1.1.1+2"
+    typ: single
+    frage: "Was unterscheidet ein KI-basiertes System mit Machine Learning grundsätzlich von einem konventionellen System?"
+    optionen:
+      - "Seine Logik wird aus Daten gelernt statt von Menschen programmiert."
+      - "Es läuft ausschließlich in der Cloud."
+      - "Es braucht keine Tests, weil es sich selbst prüft."
+      - "Es ist immer deterministisch."
+    richtig: [0]
+    erklaerung: "Bei ML entsteht das Verhalten durch Training mit Daten. Daraus folgen Testprobleme wie Nichtdeterminismus und fehlende Spezifikation."
+
+  - id: ctai-p-002
+    lz: "AI-1.1.1+2"
+    typ: single
+    frage: "Welche Aussage über starke KI (General AI) ist richtig?"
+    optionen:
+      - "Sie könnte fast alle geistigen Aufgaben eines Menschen lösen, existiert aber noch nicht."
+      - "Alle großen Sprachmodelle sind bereits starke KI."
+      - "Sie bezeichnet KI, die nur eine Aufgabe sehr gut löst."
+      - "Sie ist ein anderer Name für Frontier AI."
+    richtig: [0]
+    erklaerung: "Alle eingesetzten Systeme, auch Frontier AI, sind schwache KI. Starke KI ist bisher nicht erreicht."
+
+  - id: ctai-p-003
+    lz: "AI-1.1.1+2"
+    typ: single
+    frage: "Ein Gesichtserkennungssystem soll zusätzlich Texte übersetzen. Was ist nach dem Lehrplan nötig?"
+    optionen:
+      - "Es muss für die neue Aufgabe eigens trainiert werden, weil schwache KI nicht über ihre gelernte Aufgabe hinaus verallgemeinert."
+      - "Nichts, KI überträgt Wissen automatisch auf neue Aufgaben."
+      - "Ein schnellerer Prozessor."
+      - "Eine Umstellung auf Super-KI."
+    richtig: [0]
+    erklaerung: "Schwache KI arbeitet in einem begrenzten Bereich und kann ohne Neutraining nicht verallgemeinern."
+
+  - id: ctai-p-004
+    lz: AI-1.1.3
+    typ: single
+    frage: "Ein Online-Händler gruppiert Kunden anhand ihres Kaufverhaltens, ohne dass Gruppen vorgegeben sind. Welche Art von ML ist das?"
+    optionen:
+      - "Unüberwachtes Lernen"
+      - "Überwachtes Lernen"
+      - "Bestärkendes Lernen"
+      - "Symbolische KI"
+    richtig: [0]
+    erklaerung: "Ohne Labels Muster und Gruppen finden ist unüberwachtes Lernen (Clustering)."
+
+  - id: ctai-p-005
+    lz: AI-1.1.3
+    typ: single
+    frage: "Was kennzeichnet Deep Learning?"
+    optionen:
+      - "Maschinelles Lernen mit tiefen neuronalen Netzen aus vielen Schichten"
+      - "Regelbasierte Expertensysteme"
+      - "Lernen ausschließlich ohne Daten"
+      - "Ein Verfahren, das nur Entscheidungsbäume nutzt"
+    richtig: [0]
+    erklaerung: "Deep Learning ist eine Form des ML mit tiefen neuronalen Netzen, Grundlage für Bild-, Sprach- und Textverarbeitung."
+
+  - id: ctai-p-006
+    lz: AI-1.1.4
+    typ: single
+    frage: "Was unterscheidet generative KI von einem klassischen Klassifikator?"
+    optionen:
+      - "Sie erzeugt neue Inhalte wie Text, Bilder oder Code, statt Eingaben nur Klassen zuzuordnen."
+      - "Sie liefert immer dieselbe Ausgabe für dieselbe Eingabe."
+      - "Sie benötigt keine Trainingsdaten."
+      - "Sie kann nur Zahlen verarbeiten."
+    richtig: [0]
+    erklaerung: "Generative KI erzeugt Inhalte; ihre Ausgaben sind vielfältig und oft nicht deterministisch."
+
+  - id: ctai-p-007
+    lz: AI-1.1.4
+    typ: single
+    frage: "Wie erzeugt ein großes Sprachmodell (LLM) Text?"
+    optionen:
+      - "Es sagt auf Basis von Wahrscheinlichkeiten Token für Token das nächste Token voraus."
+      - "Es sucht fertige Antworten in einer Datenbank."
+      - "Es übersetzt Regeln eines Expertensystems in Sprache."
+      - "Es kopiert Texte aus dem Internet zur Laufzeit."
+    richtig: [0]
+    erklaerung: "LLMs auf Transformer-Basis berechnen Wahrscheinlichkeiten für das nächste Token – daher auch Halluzinationen."
+
+  - id: ctai-p-008
+    lz: "AI-1.1.5+6"
+    typ: single
+    frage: "Warum eignen sich GPUs besser für das Training neuronaler Netze als CPUs?"
+    optionen:
+      - "Sie haben viele einfache Kerne für massiv parallele Berechnungen wie Matrixmultiplikationen."
+      - "Sie rechnen mit höherer Genauigkeit als CPUs."
+      - "Sie benötigen keinen Arbeitsspeicher."
+      - "Sie können nur ganze Zahlen verarbeiten."
+    richtig: [0]
+    erklaerung: "CPUs bieten wenige, sehr genaue Kerne; ML profitiert von Parallelität und geringer Genauigkeit."
+
+  - id: ctai-p-009
+    lz: "AI-1.1.5+6"
+    typ: single
+    frage: "Ein Krankenhaus möchte ein KI-Modell nutzen, darf aber Patientendaten nicht an Dritte geben. Welche Option passt am besten?"
+    optionen:
+      - "Ein privat betriebenes Modell, lokal oder in einer eigenen Cloud-Umgebung"
+      - "Ein öffentlicher AI-as-a-Service-Dienst ohne Vertrag"
+      - "Ein Modell ohne jegliche Tests"
+      - "Ein Modell auf einem Privat-Smartphone"
+    richtig: [0]
+    erklaerung: "Private Lösungen bieten Kontrolle und Datenschutz, erfordern aber Fachwissen; AIaaS ist schneller, aber Daten verlassen das Haus."
+
+  - id: ctai-p-010
+    lz: "AI-1.1.5+6"
+    typ: single
+    frage: "Was ist Quantisierung im Zusammenhang mit ML-Hardware?"
+    optionen:
+      - "Rechnen mit weniger Bits, etwa 4 statt 32, für schnellere und sparsamere Berechnungen"
+      - "Das Aufteilen der Daten in Trainings- und Testdaten"
+      - "Das Zählen der Neuronen eines Netzes"
+      - "Das Verschlüsseln von Modellgewichten"
+    richtig: [0]
+    erklaerung: "Geringe Rechengenauigkeit beschleunigt, spart Energie und erlaubt günstigere Chips."
+
+  - id: ctai-p-011
+    lz: AI-1.1.7
+    typ: multiple
+    frage: "Welche ZWEI Funktionen bieten ML-Frameworks typischerweise?"
+    optionen:
+      - "Laden, Bereinigen und Umwandeln von Daten"
+      - "Training und Optimierung der Modellparameter"
+      - "Automatische rechtliche Freigabe nach dem AI Act"
+      - "Garantierte Fehlerfreiheit des Modells"
+      - "Ersatz für alle Testaktivitäten"
+    richtig: [0, 1]
+    erklaerung: "Frameworks unterstützen Datenverarbeitung, Modellbau, Training, Bewertung und Bereitstellung – keine Rechtsfreigabe oder Fehlerfreiheit."
+
+  - id: ctai-p-012
+    lz: AI-1.1.7
+    typ: single
+    frage: "Welche Funktion eines ML-Frameworks unterstützt das Festlegen von Modelltyp, Schichten und Verbindungen?"
+    optionen: ["Modellbau", "Datenverarbeitung", "Bereitstellung", "Protokollierung"]
+    richtig: [0]
+    erklaerung: "Der Modellbau umfasst Algorithmenbibliotheken und den Entwurf der Architektur."
+
+  - id: ctai-p-013
+    lz: AI-1.1.8
+    typ: single
+    frage: "Wie reguliert der EU AI Act KI-basierte Systeme?"
+    optionen:
+      - "Risikobasiert: Pflichten richten sich nach der Risikoklasse von minimal bis unannehmbar."
+      - "Er verbietet alle KI-Systeme mit neuronalen Netzen."
+      - "Er gilt nur für Systeme außerhalb der EU."
+      - "Er regelt ausschließlich die Hardware."
+    richtig: [0]
+    erklaerung: "Der AI Act stuft Systeme nach Risiko ein und passt die Anforderungen daran an."
+
+  - id: ctai-p-014
+    lz: AI-1.1.8
+    typ: single
+    frage: "Welche Aussage über die OECD-KI-Grundsätze trifft zu?"
+    optionen:
+      - "Sie sind weiche Regeln, an denen sich Regierungen und Organisationen für eigene KI-Strategien orientieren."
+      - "Sie sind ein verbindliches EU-Gesetz mit Bußgeldern."
+      - "Sie sind eine Norm für neuronale Netze."
+      - "Sie gelten nur für militärische KI."
+    richtig: [0]
+    erklaerung: "OECD-Grundsätze und der UN-Bericht sind Soft Law – ein Kompass für menschenzentrierte, verantwortungsvolle KI."
+
+  # ---------------- Kapitel 2 ----------------
+  - id: ctai-p-015
+    lz: AI-2.1.1
+    typ: single
+    frage: "Ein Fahrer kann einen Spurhalteassistenten jederzeit durch Lenken übersteuern. Welches Qualitätsmerkmal nach ISO/IEC 25059 ist das?"
+    optionen: ["Nutzersteuerbarkeit", "KI-Robustheit", "Funktionale Anpassungsfähigkeit", "Transparenz"]
+    richtig: [0]
+    erklaerung: "Nutzersteuerbarkeit: Ein Mensch kann rechtzeitig in die Funktion eingreifen (Untermerkmal der Interaktionsfähigkeit)."
+
+  - id: ctai-p-016
+    lz: AI-2.1.1
+    typ: single
+    frage: "Ein Bilderkenner liefert bei Regen deutlich schlechtere Ergebnisse als bei Sonne. Welches Qualitätsmerkmal ist verletzt?"
+    optionen: ["KI-Robustheit", "Nutzersteuerbarkeit", "Transparenz", "Eingreifbarkeit"]
+    richtig: [0]
+    erklaerung: "Robustheit verlangt, dass die Korrektheit auch unter widrigen Bedingungen erhalten bleibt."
+
+  - id: ctai-p-017
+    lz: AI-2.1.1
+    typ: single
+    frage: "Zu welcher Oberkategorie gehört Eingreifbarkeit (Intervenability) in ISO/IEC 25059?"
+    optionen: ["Sicherheit (Security)", "Zuverlässigkeit", "Wartbarkeit", "Kompatibilität"]
+    richtig: [0]
+    erklaerung: "Eingreifbarkeit ist ein neues Untermerkmal der Sicherheit: Ein Bediener kann rechtzeitig eingreifen, um Schaden zu verhindern."
+
+  - id: ctai-p-018
+    lz: AI-2.1.2
+    typ: single
+    frage: "Warum ist die Rückverfolgbarkeit von Anforderungen bei KI in sicherheitsrelevanten Systemen oft unzureichend?"
+    optionen:
+      - "Weil Anforderungen oft vage beginnen und implizit über die Trainingsdaten vorgegeben werden."
+      - "Weil KI-Systeme keine Anforderungen haben dürfen."
+      - "Weil Sicherheitsnormen Rückverfolgbarkeit verbieten."
+      - "Weil KI-Code immer von Hand geschrieben wird."
+    richtig: [0]
+    erklaerung: "Das Verhalten steckt in den Daten, nicht in vollständig formalisierten Anforderungen."
+
+  - id: ctai-p-019
+    lz: AI-2.1.2
+    typ: single
+    frage: "Wie kann man verhindern, dass ein selbstlernendes System im Betrieb sicherheitskritisches Verhalten lernt?"
+    optionen:
+      - "Lernen und Lerndaten kontrollieren oder Schutzmechanismen wie Filter einbauen"
+      - "Den Test vor der Bereitstellung weglassen"
+      - "Das Modell häufiger ohne Prüfung aktualisieren"
+      - "Die Protokollierung abschalten"
+    richtig: [0]
+    erklaerung: "Selbstlernen entfernt das System vom getesteten Verhalten; Schutzmechanismen begrenzen das Risiko."
+
+  - id: ctai-p-020
+    lz: AI-2.2.1
+    typ: single
+    frage: "Welches ist ein geeignetes Abnahmekriterium für die KI-funktionale Korrektheit einer Fehlervorhersage?"
+    optionen:
+      - "Sensitivität von mindestens 90 % auf einem repräsentativen Testdatensatz"
+      - "Das System soll gut funktionieren."
+      - "Das System darf nie einen Fehler machen."
+      - "Das Modell soll mindestens 10 Schichten haben."
+    richtig: [0]
+    erklaerung: "Abnahmekriterien für KI sind messbar und statistisch; 100 % Fehlerfreiheit ist unrealistisch."
+
+  - id: ctai-p-021
+    lz: AI-2.2.1
+    typ: single
+    frage: "Welches Abnahmekriterium passt zur Transparenz eines Kreditbewertungssystems?"
+    optionen:
+      - "Jede Entscheidung nennt die wichtigsten Einflussfaktoren in verständlicher Form."
+      - "Die Antwortzeit liegt unter 200 ms."
+      - "Die Genauigkeit beträgt 95 %."
+      - "Das System passt sich innerhalb von 20 Sekunden an."
+    richtig: [0]
+    erklaerung: "Transparenz betrifft die Information der Beteiligten über das System und seine Entscheidungen."
+
+  # ---------------- Kapitel 3 ----------------
+  - id: ctai-p-022
+    lz: AI-3.1.1
+    typ: single
+    frage: "Ein Modell schätzt den Verkaufspreis eines Gebrauchtwagens in Euro. Um welche Aufgabe handelt es sich?"
+    optionen: ["ML-Regression", "Klassifikation", "Clustering", "Assoziation"]
+    richtig: [0]
+    erklaerung: "Die Vorhersage eines kontinuierlichen Zahlenwerts ist ML-Regression (überwachtes Lernen) – nicht zu verwechseln mit Regressionstests."
+
+  - id: ctai-p-023
+    lz: AI-3.1.1
+    typ: single
+    frage: "Was kennzeichnet bestärkendes Lernen?"
+    optionen:
+      - "Ein Agent lernt durch Belohnungen und Strafen aus der Interaktion mit seiner Umgebung."
+      - "Ein Modell lernt aus gelabelten Beispielen."
+      - "Ein Modell findet Gruppen in unbeschrifteten Daten."
+      - "Regeln werden von Fachleuten vorgegeben."
+    richtig: [0]
+    erklaerung: "Rückmeldungen aus der Umgebung steuern das Lernen des Agenten."
+
+  - id: ctai-p-024
+    lz: AI-3.1.2
+    typ: single
+    frage: "In welchem Schritt des ML-Workflows werden Hyperparameter verändert, um die Leistung zu verbessern?"
+    optionen: ["Modell abstimmen", "Ziele verstehen", "Framework wählen", "Bereitstellen"]
+    richtig: [0]
+    erklaerung: "Nach der Bewertung mit Validierungsdaten wird das Modell durch Änderung der Hyperparameter abgestimmt."
+
+  - id: ctai-p-025
+    lz: AI-3.1.2
+    typ: single
+    frage: "Was geschieht im ersten Schritt des ML-Workflows?"
+    optionen:
+      - "Zweck des Modells mit den Beteiligten klären und Abnahmekriterien einschließlich Metriken festlegen"
+      - "Das Modell trainieren"
+      - "Das Modell bereitstellen"
+      - "Die Testdaten auswerten"
+    richtig: [0]
+    erklaerung: "Der Workflow beginnt mit dem Verständnis der Ziele und den Abnahmekriterien."
+
+  - id: ctai-p-026
+    lz: AI-3.1.4
+    typ: single
+    frage: "Was ist der Hauptvorteil der Feinabstimmung eines vortrainierten Modells gegenüber einem Training von Grund auf?"
+    optionen:
+      - "Sie braucht viel weniger Trainingsdaten und Aufwand."
+      - "Sie garantiert, dass kein Bias übernommen wird."
+      - "Sie funktioniert für jede beliebige neue Aufgabe gleich gut."
+      - "Sie macht Tests überflüssig."
+    richtig: [0]
+    erklaerung: "Feinabstimmung spart Daten und Aufwand, wirkt aber am besten bei ähnlichen Aufgaben; Bias kann übernommen werden."
+
+  - id: ctai-p-027
+    lz: AI-3.1.4
+    typ: single
+    frage: "Ein Chatbot soll aktuelle interne Richtlinien kennen, ohne das Modell neu zu trainieren. Welcher Ansatz passt?"
+    optionen:
+      - "Retrieval-Augmented Generation (RAG)"
+      - "Training eines neuen Modells von Grund auf"
+      - "Unüberwachtes Lernen"
+      - "Quantisierung"
+    richtig: [0]
+    erklaerung: "RAG liefert dem Modell zur Laufzeit passende Dokumente aus einer Wissensbasis."
+
+  - id: ctai-p-028
+    lz: AI-3.2.1
+    typ: single
+    frage: "Zu welcher Tätigkeit der Datenvorbereitung gehört das Ergänzen fehlender Werte durch den Median?"
+    optionen: ["Vorverarbeitung", "Datenerfassung", "Feature Engineering", "Bereitstellung"]
+    richtig: [0]
+    erklaerung: "Bereinigen, fehlende Werte ergänzen, Anonymisieren, Skalieren und Anreichern gehören zur Vorverarbeitung."
+
+  - id: ctai-p-029
+    lz: AI-3.2.1
+    typ: single
+    frage: "Was ist das Ziel des Feature Engineering?"
+    optionen:
+      - "Relevante, informative und nicht redundante Merkmale auswählen oder ableiten"
+      - "Daten aus verschiedenen Quellen sammeln"
+      - "Das Modell bereitstellen"
+      - "Die Konfusionsmatrix berechnen"
+    richtig: [0]
+    erklaerung: "Gute Merkmale verbessern die Leistung und senken Trainingszeit und Kosten."
+
+  - id: ctai-p-030
+    lz: AI-3.2.3
+    typ: single
+    frage: "Welcher Datensatz dient dem unabhängigen Test des fertig abgestimmten Modells?"
+    optionen: ["Testdatensatz (Holdout)", "Trainingsdatensatz", "Validierungsdatensatz", "Produktionsdatensatz"]
+    richtig: [0]
+    erklaerung: "Validierungsdaten werden zum Abstimmen benutzt und sind daher nicht mehr unabhängig."
+
+  - id: ctai-p-031
+    lz: AI-3.2.3
+    typ: single
+    frage: "Welches Risiko entsteht, wenn bei wenig Daten streng in Trainings-, Validierungs- und Testdaten geteilt wird?"
+    optionen:
+      - "Zu wenig Trainingsdaten – Gefahr der Unteranpassung"
+      - "Überanpassung durch zu viele Trainingsdaten"
+      - "Konzeptdrift"
+      - "Höhere Präzision"
+    richtig: [0]
+    erklaerung: "Bleiben zu wenige Daten für das Training, kann das Modell die Struktur der Daten nicht erfassen."
+
+  - id: ctai-p-032
+    lz: AI-3.3.1
+    typ: single
+    frage: "Ein Spamfilter klassifiziert 200 E-Mails: TP = 45, FP = 5, FN = 15, TN = 135. Wie hoch ist die Sensitivität (Recall)?"
+    optionen: ["75 %", "90 %", "82,5 %", "96,4 %"]
+    richtig: [0]
+    erklaerung: "Sensitivität = TP / (TP + FN) = 45 / 60 = 75 %. 90 % ist die Präzision (45 / 50), 90 % auch die Genauigkeit (180 / 200)."
+
+  - id: ctai-p-033
+    lz: AI-3.3.1
+    typ: single
+    frage: "Ein Modell hat Präzision 60 % und Sensitivität 90 %. Wie hoch ist der F1-Wert?"
+    optionen: ["72 %", "75 %", "54 %", "80 %"]
+    richtig: [0]
+    erklaerung: "F1 = 2 · 0,6 · 0,9 / (0,6 + 0,9) = 1,08 / 1,5 = 0,72. 75 % wäre das arithmetische Mittel."
+
+  - id: ctai-p-034
+    lz: AI-3.3.1
+    typ: single
+    frage: "Ein Betrugsfilter prüft 1000 Zahlungen: TP = 8, FP = 2, FN = 12, TN = 978. Welche Aussage ist richtig?"
+    optionen:
+      - "Die Genauigkeit liegt bei 98,6 %, trotzdem werden 60 % der Betrugsfälle übersehen."
+      - "Die Sensitivität liegt bei 80 %."
+      - "Die Präzision liegt bei 40 %."
+      - "Bei 98,6 % Genauigkeit ist das Modell für Betrugserkennung gut geeignet."
+    richtig: [0]
+    erklaerung: "Genauigkeit = 986 / 1000. Sensitivität = 8 / 20 = 40 %, also 60 % übersehen. Präzision = 8 / 10 = 80 %. Bei unausgewogenen Klassen täuscht die Genauigkeit."
+
+  - id: ctai-p-035
+    lz: "AI-3.4.1+3"
+    typ: single
+    frage: "Was berechnet ein einzelnes Neuron in einem neuronalen Netz?"
+    optionen:
+      - "Eine gewichtete Summe seiner Eingaben plus Bias, auf die eine Aktivierungsfunktion angewendet wird"
+      - "Die Konfusionsmatrix des Modells"
+      - "Den Durchschnitt aller Trainingsdaten"
+      - "Eine feste, von Menschen programmierte Regel"
+    richtig: [0]
+    erklaerung: "Gewichte und Bias werden beim Training über Backpropagation angepasst."
+
+  - id: ctai-p-036
+    lz: "AI-3.4.1+3"
+    typ: single
+    frage: "Was misst die k-Multisection-Neuronenüberdeckung (kMNC)?"
+    optionen:
+      - "Den Anteil der Abschnitte des in k Teile geteilten Wertebereichs jedes Neurons, die beim Testen erreicht werden"
+      - "Den Anteil der Neuronen, deren Ausgabe einen Schwellwert überschreitet"
+      - "Die Anzahl der Schichten mal k"
+      - "Die Genauigkeit nach k Trainingsdurchläufen"
+    richtig: [0]
+    erklaerung: "Die einfache Neuronenüberdeckung zählt Neuronen über einem Schwellwert; kMNC teilt den Wertebereich auf."
+
+  # ---------------- Kapitel 4 ----------------
+  - id: ctai-p-037
+    lz: AI-4.1.1
+    typ: single
+    frage: "Warum ist ein adaptives KI-System schwerer zu testen als ein starres?"
+    optionen:
+      - "Es verändert sein Verhalten nach der Bereitstellung auf nicht vorhersehbare Weise, daher gilt das getestete Verhalten später nicht sicher."
+      - "Es hat keine Trainingsdaten."
+      - "Es läuft nur auf Spezialhardware."
+      - "Es darf nicht protokolliert werden."
+    richtig: [0]
+    erklaerung: "Adaptive Systeme brauchen zusätzlich Überwachung im Betrieb und Grenzen für die Anpassung."
+
+  - id: ctai-p-038
+    lz: AI-4.1.1
+    typ: single
+    frage: "Welches ist ein Beispiel für ein starres (locked) KI-System?"
+    optionen:
+      - "Eine Verkehrszeichenerkennung mit nach dem Training festen Gewichten"
+      - "Ein Empfehlungssystem, das sich laufend an Nutzerverhalten anpasst"
+      - "Ein Agent mit bestärkendem Lernen im Betrieb"
+      - "Ein System, das sich selbst nachtrainiert"
+    richtig: [0]
+    erklaerung: "Starre Systeme ändern ihr Verhalten nur durch erneutes Training."
+
+  - id: ctai-p-039
+    lz: AI-4.1.2
+    typ: single
+    frage: "Ein Klassifikator liefert bei identischen Eingaben gelegentlich unterschiedliche Ergebnisse. Wie sollte getestet werden?"
+    optionen:
+      - "Viele Tests ausführen und das Ergebnis statistisch gegen Abnahmekriterien bewerten"
+      - "Einen einzigen Testlauf durchführen und bei Abweichung abbrechen"
+      - "Nur manuelle Tests durchführen"
+      - "Die Abweichungen ignorieren"
+    richtig: [0]
+    erklaerung: "Nichtdeterministische, probabilistische Systeme werden statistisch bewertet."
+
+  - id: ctai-p-040
+    lz: AI-4.1.2
+    typ: single
+    frage: "Welche Abnahmeformulierung passt zu einem statistischen Testansatz?"
+    optionen:
+      - "Genauigkeit von mindestens 95 % bei 95 % Konfidenz"
+      - "Jeder einzelne Testfall muss bestanden werden."
+      - "Das System reagiert sinnvoll."
+      - "Keine Abweichung zwischen zwei Läufen"
+    richtig: [0]
+    erklaerung: "Statistische Kriterien nennen Metrik, Schwelle und Sicherheit."
+
+  - id: ctai-p-041
+    lz: AI-4.1.3
+    typ: single
+    frage: "Was beschreibt das Testorakelproblem bei KI-basierten Systemen?"
+    optionen:
+      - "Es ist schwierig, das erwartete Ergebnis eines Tests festzulegen."
+      - "Es gibt zu wenige Testwerkzeuge."
+      - "Tests laufen zu langsam."
+      - "Die Testumgebung ist nicht verfügbar."
+    richtig: [0]
+    erklaerung: "Ursachen sind u. a. Nichtdeterminismus, unvollständige Spezifikationen, komplexe Aufgaben und subjektive Ergebnisse."
+
+  - id: ctai-p-042
+    lz: AI-4.1.3
+    typ: multiple
+    frage: "Welche ZWEI Ansätze helfen gegen das Testorakelproblem?"
+    optionen:
+      - "Metamorphe Tests"
+      - "Back-to-Back-Tests mit einem Pseudo-Orakel"
+      - "Nur einen einzigen Testfall ausführen"
+      - "Testergebnisse nicht protokollieren"
+      - "Auf Abnahmekriterien verzichten"
+    richtig: [0, 1]
+    erklaerung: "Daneben helfen A/B-Tests, Bewertung durch Fachleute und Schwellen für Metriken."
+
+  - id: ctai-p-043
+    lz: AI-4.2.1
+    typ: single
+    frage: "Was ist das „Eingabeexplosionsproblem“ beim Testen generativer KI?"
+    optionen:
+      - "Die Menge möglicher Eingaben ist praktisch unbegrenzt, sodass Testfälle gezielt ausgewählt werden müssen."
+      - "Das Modell stürzt bei langen Eingaben ab."
+      - "Eingaben werden doppelt gespeichert."
+      - "Das Modell erzeugt zu viele Ausgaben pro Eingabe."
+    richtig: [0]
+    erklaerung: "Testentwurfsverfahren, exploratives Testen und Automatisierung helfen bei der Auswahl."
+
+  - id: ctai-p-044
+    lz: AI-4.2.1
+    typ: single
+    frage: "Welcher Testansatz ist für Endnutzeranwendungen generativer KI wie Chatbots besonders typisch?"
+    optionen:
+      - "Black-Box-Tests mit unterschiedlichen Eingaben und Bewertung der Ausgaben nach Klarheit, Originalität und Regeltreue"
+      - "Anweisungsüberdeckung des Modellcodes"
+      - "Nur Lasttests"
+      - "Ausschließlich Code-Reviews"
+    richtig: [0]
+    erklaerung: "Bei GenAI zählt die Qualität der erzeugten Inhalte; Black-Box-Tests sind der übliche Weg."
+
+  - id: ctai-p-045
+    lz: AI-4.2.2
+    typ: single
+    frage: "Ein Team plant Red Teaming für einen medizinischen Auskunfts-Chatbot. Wann ist der beste Zeitpunkt?"
+    optionen:
+      - "Vor der Bereitstellung, nachdem erste interne Qualitätsprüfungen abgeschlossen sind"
+      - "Erst nach mehreren Monaten im Betrieb"
+      - "Vor dem ersten Training des Modells"
+      - "Nur wenn Nutzer sich beschweren"
+    richtig: [0]
+    erklaerung: "Red Teaming ist proaktiv und wirkt am besten vor der Bereitstellung, aber nach den ersten internen Prüfungen."
+
+  - id: ctai-p-046
+    lz: AI-4.2.2
+    typ: single
+    frage: "Beim Red Teaming wurden mehrere Wege gefunden, wie der Chatbot gefährliche Dosierungsratschläge gibt. Was ist der nächste Schritt nach dem Lehrplan?"
+    optionen:
+      - "Die Fehler analysieren und aus den Bedrohungen Datensätze erstellen, die Gegenmaßnahmen und Verbesserungen unterstützen"
+      - "Die Funde löschen, damit sie nicht bekannt werden"
+      - "Das Red Teaming beenden und das System freigeben"
+      - "Nur die Formulierung des Systemprompts ändern und nicht mehr testen"
+    richtig: [0]
+    erklaerung: "Ablauf: Team, sichere Umgebung, Prompting, Analyse, Datensätze für Gegenmaßnahmen – danach nachtesten."
+
+  - id: ctai-p-047
+    lz: AI-4.2.2
+    typ: single
+    frage: "Eine Organisation will Red Teaming breiter abdecken als mit einem kleinen Expertenteam. Welcher Ansatz entspricht dem Lehrplan?"
+    optionen:
+      - "Hybrid: Ein LLM erzeugt viele Angriffsprompts, ein anderes bewertet die Antworten, Menschen ergänzen kreative Angriffe."
+      - "Nur Benchmarks verwenden und auf interaktive Tests verzichten"
+      - "Das Produktivsystem ohne Testumgebung angreifen"
+      - "Nur einzelne Fragen ohne Folgefragen stellen"
+    richtig: [0]
+    erklaerung: "Crowdsourcing, Automatisierung und hybride Ansätze erweitern die Abdeckung; mehrstufige Dialoge sind typisch."
+
+  - id: ctai-p-048
+    lz: AI-4.3.1
+    typ: single
+    frage: "Was ist Gegenstand der ML-spezifischen Teststufe „Eingabedatentest“?"
+    optionen:
+      - "Trainingsdaten und die Produktionsdaten, die das System im Betrieb verarbeitet"
+      - "Nur die Benutzeroberfläche"
+      - "Nur der Quellcode des Frameworks"
+      - "Nur die Hardware"
+    richtig: [0]
+    erklaerung: "Die zweite ML-spezifische Stufe ist der Modelltest."
+
+  - id: ctai-p-049
+    lz: AI-4.3.1
+    typ: single
+    frage: "Welche Teststufe prüft das Zusammenspiel des ML-Modells mit den übrigen Komponenten wie Datenpipeline und Oberfläche?"
+    optionen: ["Komponentenintegrationstest", "Eingabedatentest", "Modelltest", "Label-Korrektheitstest"]
+    richtig: [0]
+    erklaerung: "Die klassischen Stufen werden neben den ML-spezifischen je nach Risiko benötigt."
+
+  - id: ctai-p-050
+    lz: AI-4.3.2
+    typ: single
+    frage: "In welchen drei Bereichen lassen sich ML-Risiken entlang des Workflows einordnen?"
+    optionen:
+      - "Entwicklung, Eingabedaten, Modell"
+      - "Hardware, Software, Netzwerk"
+      - "Planung, Budget, Personal"
+      - "Oberfläche, Datenbank, Server"
+    richtig: [0]
+    erklaerung: "Daraus folgen die Kapitel 5 (Daten), 6 (Modell) und 7 (Entwicklung)."
+
+  - id: ctai-p-051
+    lz: AI-4.3.2
+    typ: single
+    frage: "Welches ist ein Projektrisiko aus dem Bereich ML-Entwicklung?"
+    optionen:
+      - "Auswahl eines ungeeigneten Algorithmus"
+      - "Unausgewogene Trainingsdaten"
+      - "Konzeptdrift im Betrieb"
+      - "Falsche Labels"
+    richtig: [0]
+    erklaerung: "Unausgewogene Daten und falsche Labels betreffen die Eingabedaten, Drift das Modell."
+
+  # ---------------- Kapitel 5 ----------------
+  - id: ctai-p-052
+    lz: AI-5.1.1
+    typ: single
+    frage: "Trainingsdaten wurden möglicherweise von Angreifern manipuliert (vergiftet). Welcher Test hilft, das Risiko zu mindern?"
+    optionen:
+      - "Herkunftsprüfung der Daten (Data Provenance)"
+      - "Installierbarkeitstest"
+      - "Usability-Test"
+      - "Rollback-Test"
+    richtig: [0]
+    erklaerung: "Daneben helfen explorative Datenanalyse, A/B-Tests und Angriffe im Red Teaming."
+
+  - id: ctai-p-053
+    lz: AI-5.1.1
+    typ: single
+    frage: "Ein Datensatz enthält Werte mit falschen Datentypen und widersprüchliche Einträge. Welcher Test passt?"
+    optionen: ["Dataset-Constraint-Test", "A/B-Test", "Canary-Test", "Back-to-Back-Test"]
+    richtig: [0]
+    erklaerung: "Constraint-Tests prüfen Daten gegen festgelegte Regeln."
+
+  - id: ctai-p-054
+    lz: AI-5.1.2
+    typ: single
+    frage: "Wie lässt sich mit dynamischen Tests Bias in einem ML-Modell erkennen?"
+    optionen:
+      - "Einen unverzerrten, repräsentativen Datensatz durch das System schicken und Ergebnisse zwischen sensiblen Gruppen auf signifikante Unterschiede prüfen"
+      - "Die Trainingszeit messen"
+      - "Die Zahl der Neuronen zählen"
+      - "Nur den Quellcode lesen"
+    richtig: [0]
+    erklaerung: "So zeigt sich Bias in den Ausgaben – egal ob er aus den Daten oder der Modellentwicklung stammt."
+
+  - id: ctai-p-055
+    lz: AI-5.1.2
+    typ: single
+    frage: "Was unterscheidet algorithmischen Bias von Datenbias?"
+    optionen:
+      - "Algorithmischer Bias entsteht in Algorithmus, Modell oder Framework, Datenbias in den Trainingsdaten."
+      - "Algorithmischer Bias betrifft nur Bilder."
+      - "Datenbias kann nicht getestet werden."
+      - "Es gibt keinen Unterschied."
+    richtig: [0]
+    erklaerung: "Beispiel für algorithmischen Bias: ein unfairer Schwellwert für Kreditscores."
+
+  - id: ctai-p-056
+    lz: AI-5.1.3
+    typ: single
+    frage: "Was prüft der Komponentenintegrationstest einer Datenpipeline?"
+    optionen:
+      - "Den korrekten Fluss und die richtige Interpretation der Daten über die internen Schnittstellen"
+      - "Nur die Genauigkeit des Modells"
+      - "Die Gestaltung der Benutzeroberfläche"
+      - "Die Lizenz der Trainingsdaten"
+    richtig: [0]
+    erklaerung: "Komponententests prüfen einzelne Bausteine wie Transformationsskripte, Integrationstests das Zusammenspiel."
+
+  - id: ctai-p-057
+    lz: AI-5.1.3
+    typ: single
+    frage: "Womit beginnt nach dem Lehrplan der geschichtete Test einer Datenpipeline?"
+    optionen:
+      - "Mit Reviews des Pipeline-Entwurfs in der Entwurfsphase"
+      - "Mit dem Abnahmetest im Betrieb"
+      - "Mit A/B-Tests"
+      - "Mit Red Teaming"
+    richtig: [0]
+    erklaerung: "Danach folgen Komponenten-, Integrations-, System- und Abnahmetests."
+
+  - id: ctai-p-058
+    lz: AI-5.1.4
+    typ: single
+    frage: "Was ist der erste Schritt eines Repräsentativitätstests?"
+    optionen:
+      - "Die Zielpopulation bestimmen: Anwendungsfälle, Nutzer, Einsatzumgebung und erwartete Verteilungen"
+      - "Das Modell neu trainieren"
+      - "Die Datenmenge verdoppeln"
+      - "Alle seltenen Fälle entfernen"
+    richtig: [0]
+    erklaerung: "Erst wenn klar ist, wie der Betrieb aussieht, lässt sich der Datensatz damit vergleichen."
+
+  - id: ctai-p-059
+    lz: AI-5.1.4
+    typ: single
+    frage: "Ein Spracherkenner wurde fast nur mit Stimmen jüngerer Erwachsener trainiert, wird aber in Seniorenheimen eingesetzt. Welcher Test deckt das auf?"
+    optionen: ["Repräsentativitätstest", "Rollback-Test", "Smoke-Test", "Installierbarkeitstest"]
+    richtig: [0]
+    erklaerung: "Die Trainingsdaten entsprechen nicht den Daten im Betrieb."
+
+  - id: ctai-p-060
+    lz: AI-5.1.5
+    typ: single
+    frage: "Ein Datensatz für Prüfungsnoten soll geprüft werden. Welche Regel ist ein Vergleichs-Constraint?"
+    optionen:
+      - "Die erreichten Punkte sind höchstens so groß wie die maximal möglichen Punkte derselben Prüfung."
+      - "Das Feld „Note“ darf nicht leer sein."
+      - "Die Note liegt zwischen 1 und 6."
+      - "Es gibt keine doppelten Datensätze."
+    richtig: [0]
+    erklaerung: "Vergleichs-Constraints setzen zwei Attribute zueinander in Beziehung; die anderen sind Fehlend-, Bereichs- und Duplikat-Constraints."
+
+  - id: ctai-p-061
+    lz: AI-5.1.5
+    typ: single
+    frage: "In einem Trainingsdatensatz für Wohnungspreise kommt der Wert „Baujahr = 2087“ vor. Welcher Constraint-Test hätte das gefunden?"
+    optionen: ["Bereich", "Nützlich", "Korrelation", "Anzahl"]
+    richtig: [0]
+    erklaerung: "Ein Bereichs-Constraint prüft, ob ein Wert in einem zulässigen Intervall liegt."
+
+  - id: ctai-p-062
+    lz: AI-5.1.5
+    typ: multiple
+    frage: "Welche ZWEI Constraints prüfen Werte eines Attributs über viele Instanzen hinweg (Mehrwert-Constraints)?"
+    optionen: ["Duplikat", "Ausreißer", "Typ", "Fehlend", "Bereich"]
+    richtig: [0, 1]
+    erklaerung: "Typ, Fehlend und Bereich sind Einzelwert-Constraints; Summe, Anzahl, Duplikat, Nützlich und Ausreißer sind Mehrwert-Constraints."
+
+  - id: ctai-p-063
+    lz: AI-5.1.6
+    typ: single
+    frage: "Mehrere Annotatoren labeln dieselben Bilder unabhängig. Die Übereinstimmung ist niedrig. Worauf deutet das hin?"
+    optionen:
+      - "Auf unklare Labeling-Richtlinien, mehrdeutige Daten oder schlechte Annotation"
+      - "Auf ein überangepasstes Modell"
+      - "Auf zu schnelle Hardware"
+      - "Auf Konzeptdrift"
+    richtig: [0]
+    erklaerung: "Die Übereinstimmung wird z. B. mit Cohens Kappa gemessen."
+
+  - id: ctai-p-064
+    lz: AI-5.1.6
+    typ: single
+    frage: "Wie lassen sich Reviews von Labels bei begrenzten Ressourcen sinnvoll einsetzen?"
+    optionen:
+      - "Risikobasiert auf kritische Klassen oder unsichere Fälle konzentrieren"
+      - "Nur die ersten 100 Datensätze prüfen"
+      - "Gar nicht prüfen"
+      - "Labels zufällig neu vergeben"
+    richtig: [0]
+    erklaerung: "Expertenreview und Mehrfachannotation lassen sich risikobasiert fokussieren."
+
+  # ---------------- Kapitel 6 ----------------
+  - id: ctai-p-065
+    lz: AI-6.1.1
+    typ: single
+    frage: "Ein Modell ist anfällig für unerwartete Eingaben. Welche Testansätze mindern dieses Robustheitsrisiko?"
+    optionen:
+      - "Exploratives Testen, gegnerische Tests und Fuzzing"
+      - "Installierbarkeits- und Rollback-Tests"
+      - "Nur Reviews der Lizenz"
+      - "Label-Korrektheitstests"
+    richtig: [0]
+    erklaerung: "Kapitel 6 ordnet Modellrisiken passende Tests zu."
+
+  - id: ctai-p-066
+    lz: AI-6.1.1
+    typ: single
+    frage: "Ein Update des Modells könnte die Leistung verschlechtern. Welcher Test hilft am direktesten?"
+    optionen:
+      - "Back-to-Back-Test zwischen alter und neuer Version"
+      - "Repräsentativitätstest"
+      - "Usability-Test"
+      - "Installierbarkeitstest"
+    richtig: [0]
+    erklaerung: "Auch A/B-, Smoke- und Regressionstests helfen gegen Verschlechterungen durch Updates."
+
+  - id: ctai-p-067
+    lz: AI-6.1.2
+    typ: single
+    frage: "Warum ist die Modelldokumentation bei ML-Systemen besonders wichtig?"
+    optionen:
+      - "Weil das Modell kaum direkt zu verstehen ist und die Dokumentation das Hauptwerkzeug für Entwickler, Tester und Aufsicht ist"
+      - "Weil sie den Quellcode ersetzt"
+      - "Weil sie das Training beschleunigt"
+      - "Weil ohne sie das Modell nicht läuft"
+    richtig: [0]
+    erklaerung: "Bei Hochrisiko-Systemen ist eine bestandene Dokumentationsprüfung oft Voraussetzung für die Inbetriebnahme."
+
+  - id: ctai-p-068
+    lz: AI-6.1.2
+    typ: single
+    frage: "Was beschreibt eine Model Card?"
+    optionen:
+      - "Knapp den Verwendungszweck, die Bewertungsergebnisse und ethische Aspekte eines Modells"
+      - "Die Hardware des Rechenzentrums"
+      - "Die Zugangsdaten zum Modell"
+      - "Den Quellcode des Frameworks"
+    richtig: [0]
+    erklaerung: "Für Datensätze gibt es entsprechend Datasheets for Datasets."
+
+  - id: ctai-p-069
+    lz: AI-6.1.3
+    typ: single
+    frage: "Ein Abnahmekriterium lautet: „98 % Genauigkeit, Fehlermarge ±4 %, Konfidenzniveau 95 %“. Was legt es zusätzlich zur Metrik fest?"
+    optionen:
+      - "Wie genau und wie sicher die Messung sein muss – und damit die Mindestzahl an Tests"
+      - "Die Trainingsdauer"
+      - "Die Zahl der Neuronen"
+      - "Den Hersteller des Frameworks"
+    richtig: [0]
+    erklaerung: "Laut Lehrplan erfordert dieses Beispiel 601 Testfälle, von denen mindestens 589 bestehen müssen."
+
+  - id: ctai-p-070
+    lz: AI-6.1.3
+    typ: single
+    frage: "Wozu dient sequenzielles Testen bei statistischen Leistungstests?"
+    optionen:
+      - "Um früher aufzuhören, wenn die Ergebnisse das Ziel bereits ausreichend belegen oder widerlegen"
+      - "Um Tests in einer festen Reihenfolge auszuführen"
+      - "Um das Modell nachzutrainieren"
+      - "Um Labels zu prüfen"
+    richtig: [0]
+    erklaerung: "Ergebnisse werden laufend ausgewertet, statt immer die volle Stichprobe abzuarbeiten."
+
+  - id: ctai-p-071
+    lz: AI-6.1.4
+    typ: single
+    frage: "Was ist eine gegnerische Eingabe (Adversarial Example)?"
+    optionen:
+      - "Eine minimal veränderte, für Menschen oft unauffällige Eingabe, die das Modell zu einer falschen Vorhersage bringt"
+      - "Eine Eingabe mit falschem Datentyp"
+      - "Ein Datensatz ohne Labels"
+      - "Eine Eingabe aus einem anderen Land"
+    richtig: [0]
+    erklaerung: "Solche Eingaben können zufällig auftreten oder gezielt für Angriffe genutzt werden."
+
+  - id: ctai-p-072
+    lz: AI-6.1.4
+    typ: single
+    frage: "Wie können gefundene gegnerische Eingaben genutzt werden?"
+    optionen:
+      - "Sie können ins Training aufgenommen werden, um das Modell robuster zu machen."
+      - "Sie werden gelöscht, damit niemand davon erfährt."
+      - "Sie ersetzen die Testdaten vollständig."
+      - "Sie werden zur Berechnung der Präzision verwendet."
+    richtig: [0]
+    erklaerung: "Erkenntnisse aus gegnerischen Tests helfen, Schutzmaßnahmen einzubauen."
+
+  - id: ctai-p-073
+    lz: AI-6.1.5
+    typ: single
+    frage: "Ein Routenplaner berechnet die Strecke von A nach B. Welcher Folgetestfall mit metamorpher Relation ist sinnvoll?"
+    optionen:
+      - "Die Strecke von B nach A berechnen; die Länge sollte etwa gleich sein."
+      - "Die Strecke von A nach B erneut berechnen und genau 100 km erwarten."
+      - "Eine zufällige Strecke berechnen und mit A nach B vergleichen."
+      - "Die Rechenzeit messen."
+    richtig: [0]
+    erklaerung: "Die Relation beschreibt eine Beziehung zwischen Ausgangs- und Folgeergebnis, keinen absoluten Sollwert."
+
+  - id: ctai-p-074
+    lz: AI-6.1.5
+    typ: single
+    frage: "Ein Bilderkenner erkennt ein Foto korrekt als „Katze“. Welcher Folgetestfall folgt einer sinnvollen metamorphen Relation?"
+    optionen:
+      - "Das Foto leicht aufhellen; erwartet wird weiterhin „Katze“."
+      - "Das Foto durch ein Hundefoto ersetzen; erwartet wird „Katze“."
+      - "Das Foto löschen; erwartet wird „Katze“."
+      - "Ein anderes Modell verwenden; erwartet wird „Hund“."
+    richtig: [0]
+    erklaerung: "Kleine, bedeutungserhaltende Änderungen sollten die Klasse nicht ändern."
+
+  - id: ctai-p-075
+    lz: AI-6.1.5
+    typ: single
+    frage: "Eine Suchmaschine liefert für „Laptop“ 200 Treffer. Welche metamorphe Relation gilt, wenn zusätzlich der Filter „unter 500 €“ gesetzt wird?"
+    optionen:
+      - "Die neuen Treffer sind eine Teilmenge der bisherigen."
+      - "Es müssen genau 200 Treffer bleiben."
+      - "Es müssen mehr als 200 Treffer werden."
+      - "Die Reihenfolge muss identisch bleiben."
+    richtig: [0]
+    erklaerung: "Ein zusätzlicher Filter kann Treffer nur entfernen, nicht hinzufügen."
+
+  - id: ctai-p-076
+    lz: AI-6.1.7
+    typ: single
+    frage: "Nach einer Gesetzesänderung gelten bestimmte Transaktionen plötzlich als hochriskant. Welche Art von Drift liegt vor?"
+    optionen: ["Konzeptdrift", "Datendrift", "Überanpassung", "Labelrauschen"]
+    richtig: [0]
+    erklaerung: "Die Beziehung zwischen Eingabe und richtiger Ausgabe hat sich geändert."
+
+  - id: ctai-p-077
+    lz: AI-6.1.7
+    typ: single
+    frage: "Wie erkennt man Drift im Betrieb?"
+    optionen:
+      - "Verteilungen der Eingaben und Leistung des Modells laufend mit den Werten aus der Entwicklung vergleichen"
+      - "Nur einmal vor der Bereitstellung testen"
+      - "Die Hardware austauschen"
+      - "Die Trainingsdaten löschen"
+    richtig: [0]
+    erklaerung: "Bei Abweichungen wird Neutraining ausgelöst."
+
+  - id: ctai-p-078
+    lz: AI-6.1.8
+    typ: single
+    frage: "Ein Modell ist schon auf den Trainingsdaten schlecht. Was liegt vor?"
+    optionen: ["Unteranpassung", "Überanpassung", "Datendrift", "Ein gutes Modell"]
+    richtig: [0]
+    erklaerung: "Unteranpassung: Modell zu einfach oder wichtige Merkmale fehlen."
+
+  - id: ctai-p-079
+    lz: AI-6.1.8
+    typ: single
+    frage: "Woran erkennt man Überanpassung beim Testen?"
+    optionen:
+      - "Das Modell ist auf den Testdaten deutlich schlechter als auf den Validierungsdaten."
+      - "Das Modell ist auf allen Daten gleich schlecht."
+      - "Das Modell trainiert sehr langsam."
+      - "Das Modell hat zu wenige Neuronen."
+    richtig: [0]
+    erklaerung: "Testdaten sollten auch seltene Beispiele enthalten, die im Training kaum vorkamen."
+
+  - id: ctai-p-080
+    lz: AI-6.1.9
+    typ: single
+    frage: "Wozu dient ein A/B-Test bei einem ML-System?"
+    optionen:
+      - "Um statistisch zu ermitteln, welche von zwei Varianten besser abschneidet"
+      - "Um Testfälle automatisch zu erzeugen"
+      - "Um fehlende Werte zu ergänzen"
+      - "Um Labels zu korrigieren"
+    richtig: [0]
+    erklaerung: "A/B-Tests erzeugen keine Testfälle und geben keine Hinweise zu deren Entwurf."
+
+  - id: ctai-p-081
+    lz: AI-6.1.9
+    typ: single
+    frage: "Wie hilft ein A/B-Test beim Testorakelproblem?"
+    optionen:
+      - "Die bestehende Version dient als teilweises Orakel für die neue."
+      - "Er macht Abnahmekriterien überflüssig."
+      - "Er liefert für jede Eingabe das exakt richtige Ergebnis."
+      - "Er ersetzt die Testdaten."
+    richtig: [0]
+    erklaerung: "Verglichen wird, ob die neue Variante besser ist als die alte."
+
+  - id: ctai-p-082
+    lz: AI-6.1.10
+    typ: single
+    frage: "Was ist beim Back-to-Back-Test das Pseudo-Orakel?"
+    optionen:
+      - "Eine alternative Version des Systems, deren Ausgaben für dieselben Eingaben verglichen werden"
+      - "Ein Mensch, der jede Ausgabe bewertet"
+      - "Die Konfusionsmatrix"
+      - "Ein zufälliger Zahlengenerator"
+    richtig: [0]
+    erklaerung: "Das Pseudo-Orakel kann ein bestehendes System sein oder eigens entwickelt werden."
+
+  - id: ctai-p-083
+    lz: AI-6.1.10
+    typ: single
+    frage: "Ein Team baut ein Pseudo-Orakel mit demselben Open-Source-Modell wie das Testobjekt. Welches Problem entsteht?"
+    optionen:
+      - "Beide können denselben Fehler enthalten, sodass übereinstimmende Ausgaben trotzdem falsch sind."
+      - "Der Test dauert zu lange."
+      - "Das Pseudo-Orakel ist zu genau."
+      - "Es gibt kein Problem."
+    richtig: [0]
+    erklaerung: "Pseudo-Orakel und Testobjekt sollten keine gemeinsamen Komponenten haben, idealerweise von einem unabhängigen Team."
+
+  # ---------------- Kapitel 7 ----------------
+  - id: ctai-p-084
+    lz: AI-7.1.1
+    typ: single
+    frage: "Das Bewertungsmodul eines ML-Frameworks liefert eventuell falsche Metriken. Welche Maßnahme passt?"
+    optionen:
+      - "Review des Bewertungscodes und Gegenrechnen mit eigenen Referenzwerten"
+      - "Installierbarkeitstest"
+      - "Canary-Test"
+      - "Repräsentativitätstest"
+    richtig: [0]
+    erklaerung: "Kapitel 7 nennt Reviews und Gegenprüfung der Framework-Bewertung."
+
+  - id: ctai-p-085
+    lz: AI-7.1.1
+    typ: single
+    frage: "Welcher Test passt gegen das Risiko einer fehlerhaften Installation oder eines fehlerhaften Builds des Frameworks?"
+    optionen: ["Smoke-Test", "Bias-Test", "Metamorpher Test", "Drift-Test"]
+    richtig: [0]
+    erklaerung: "Ein Smoke-Test prüft schnell, ob die Grundfunktionen überhaupt laufen."
+
+  - id: ctai-p-086
+    lz: AI-7.1.2
+    typ: single
+    frage: "Was zeichnet einen Canary-Test bei der Bereitstellung eines ML-Modells aus?"
+    optionen:
+      - "Die neue Version erhält zunächst nur einen kleinen Teil des Verkehrs, während Latenz, Genauigkeit und Fehlerquote beobachtet werden."
+      - "Die neue Version läuft parallel, beeinflusst aber keine Antworten."
+      - "Es wird nur die Deinstallation geprüft."
+      - "Das Modell wird in ein anderes Format umgewandelt."
+    richtig: [0]
+    erklaerung: "Paralleler Betrieb ohne Wirkung auf die Antworten ist der Shadow-Test."
+
+  - id: ctai-p-087
+    lz: AI-7.1.2
+    typ: single
+    frage: "Wann muss der Rollback-Test eines ML-Systems durchgeführt werden?"
+    optionen:
+      - "Vor der Bereitstellung, um die Fähigkeit zur Rückkehr auf den letzten stabilen Stand sicherzustellen"
+      - "Erst wenn eine Bereitstellung fehlgeschlagen ist"
+      - "Nie, weil ML-Systeme nicht zurückgesetzt werden können"
+      - "Nur einmal pro Jahr"
+    richtig: [0]
+    erklaerung: "Rollback-Bereitschaft muss vorher bestätigt sein."
+
+  - id: ctai-p-088
+    lz: AI-7.1.2
+    typ: single
+    frage: "Ein Modell wird für Smartphones in ein kompaktes Format umgewandelt. Welcher Test prüft, ob Genauigkeit und Effizienz erhalten bleiben?"
+    optionen: ["Modellkonvertierungstest", "A/B-Test", "Label-Korrektheitstest", "Bias-Test"]
+    richtig: [0]
+    erklaerung: "Der Konvertierungstest vergleicht Vorhersagegenauigkeit, Verhalten, Geschwindigkeit und Speicherbedarf nach der Umwandlung."

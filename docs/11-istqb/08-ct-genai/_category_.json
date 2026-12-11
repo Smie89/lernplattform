@@ -1,0 +1,9 @@
+{
+  "label": "CT-GenAI: Testen mit generativer KI",
+  "position": 8,
+  "link": {
+    "type": "generated-index",
+    "slug": "/istqb/ct-genai",
+    "description": "Vorbereitung auf ISTQB Certified Tester Testing with Generative AI (CT-GenAI v1.1): Grundlagen, Prompt Engineering für Testaufgaben, Risiken, LLM-gestützte Testinfrastruktur und Einführung im Unternehmen – mit Prüfungssimulation (40 Fragen, 46 Punkte, 60 Minuten)."
+  }
+}

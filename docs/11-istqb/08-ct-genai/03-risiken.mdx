@@ -1,0 +1,148 @@
+---
+title: "CT-GenAI: Risiken generativer KI im Test"
+description: "ISTQB CT-GenAI v1.1 Kapitel 3 – Halluzinationen, Denkfehler und Bias erkennen und vermeiden, Nichtdeterminismus mit Temperatur und Seed verringern, Datenschutz- und Sicherheitsrisiken, Angriffsvektoren wie Kontextmanipulation, Anfragemanipulation, Datenvergiftung und Erzeugung von Schadcode, Gegenmaßnahmen, Energieverbrauch und CO₂, Regulierung mit ISO/IEC 42001, ISO/IEC 23053, EU AI Act und NIST AI RMF."
+tags: [istqb, ct-genai, halluzination, sicherheit, datenschutz]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './03-risiken.fragen.yaml';
+
+# CT-GenAI: Risiken generativer KI im Test
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- **Halluzinationen, Denkfehler und Bias** definieren, in LLM-Ausgaben **erkennen** (K3) und ihnen vorbeugen,
+- **Nichtdeterminismus** verringern,
+- **Datenschutz- und Sicherheitsrisiken** und typische **Angriffsvektoren** erklären und Gegenmaßnahmen nennen,
+- den **Energieverbrauch** von GenAI einschätzen,
+- wichtige **Regelwerke** zuordnen.
+:::
+
+Kapitel 3 bringt **10 Fragen** – drei davon K1 (Begriffe kennen), eine K3 (Fehler in einer Ausgabe erkennen).
+
+## Halluzinationen, Denkfehler, Bias \{#definitionen}
+
+| Fehlerart | Was passiert | Beispiel im Test |
+|---|---|---|
+| **Halluzination** | Ausgabe ist **sachlich falsch oder irrelevant** | Testfälle für nicht existierende Abnahmekriterien, nicht lauffähige Skripte, erfundene Funktionen |
+| **Denkfehler** (*Reasoning Error*) | **Logik** wird falsch verstanden – Ursache und Wirkung, Bedingungen, Schrittfolgen | falsche Priorisierung, falsch berechneter Testaufwand |
+| **Bias** | Ausgabe bevorzugt bestimmte Informationen oder Annahmen – stammt aus den **Trainingsdaten** | Testdaten nur mit deutschen Namen, nicht-funktionale Tests fehlen |
+
+Ursache sind die Trainingsdaten und die Grenzen des Transformers: LLMs **erkennen Muster**, statt wirklich logisch zu
+schließen. Wegen des **Nichtdeterminismus** kann ein Fehler in einem Gespräch behoben scheinen und im nächsten wieder
+auftauchen.
+
+## Fehler erkennen \{#erkennen}
+
+Das ist ein **K3-Lernziel**: In der Prüfung bekommst du eine Ausgabe und sollst sagen, welche Fehlerart vorliegt und
+wie man sie findet.
+
+| Fehlerart | Erkennungsansatz |
+|---|---|
+| Halluzination | **Gegenprüfung** mit Dokumentation, Anforderungen und bekanntem Systemverhalten; **Fachleute** einbeziehen; **Konsistenzprüfung** der Ausgaben untereinander |
+| Denkfehler | **logische Prüfung** des Gedankengangs im Review; **Ausgabe testen** – erzeugte Testfälle oder Skripte gegen das Testobjekt ausführen |
+| Bias | prüfen, ob Testmittel die **Teststrategie und Überdeckungsanforderungen** fair abbilden; **unterrepräsentierte Testarten** suchen |
+
+### Beispiel \{#beispiel}
+
+Eingabe: User Story „Als Kunde möchte ich mein Passwort zurücksetzen. Abnahmekriterien: Link per E-Mail, gültig 30
+Minuten.“
+
+Ausgabe des LLM:
+
+1. „Link wird per E-Mail versendet“ – passt.
+2. „Link ist **24 Stunden** gültig“ – **Halluzination**: widerspricht den Abnahmekriterien.
+3. „Zurücksetzen per **SMS-Code**“ – **Halluzination**: erfundene Funktion.
+4. „Priorität: Link-Gültigkeit niedrig, weil sie selten genutzt wird“ – **Denkfehler**: Sicherheitsrelevantes wird
+   falsch gewichtet.
+5. Alle Testdaten nutzen Adressen `@gmail.com`, keine Tests für Barrierefreiheit – Hinweis auf **Bias**.
+
+Gefunden wird 2 und 3 durch **Gegenprüfung mit der User Story**, 4 durch **logische Prüfung**, 5 durch den **Abgleich
+mit der Teststrategie**.
+
+## Vorbeugen \{#vorbeugen}
+
+- **Vollständigen Kontext** geben – alle Bausteine eines [strukturierten Prompts](./02-prompt-engineering.mdx#struktur).
+- **In Schritte zerlegen** (Prompt Chaining) und jede Zwischenausgabe prüfen – findet Denkfehler früh.
+- **Klare, eindeutige Datenformate** verwenden.
+- **Passendes Modell** für die Aufgabe wählen.
+- **Ergebnisse mehrerer Modelle vergleichen**.
+- Dazu: **RAG** und **Feinabstimmung** ([Kapitel 4](./04-infrastruktur-und-einfuehrung.mdx#rag)).
+
+### Nichtdeterminismus verringern \{#nichtdeterminismus}
+
+| Maßnahme | Wirkung | Nachteil |
+|---|---|---|
+| **Temperatur senken** | engere Wahrscheinlichkeitsverteilung, gleichförmigere Ausgaben | weniger Kreativität und Vielfalt |
+| **Seed setzen** | gleiche Pseudo-Zufallsfolge, bessere Reproduzierbarkeit | nicht bei allen Anbietern möglich |
+
+Vollständige Reproduzierbarkeit ist **nicht garantiert**, besonders bei langen Ausgaben. Zusätzlich hilft eine
+**automatisierte Prüfung** der Ausgaben.
+
+## Datenschutz und Sicherheit \{#datenschutz}
+
+Risiken für den **Datenschutz**:
+
+- **unbeabsichtigte Offenlegung** sensibler Daten in Ausgaben,
+- **fehlende Kontrolle** darüber, wie das Werkzeug Daten speichert und verarbeitet,
+- **Compliance-Risiken**, z. B. Verstöße gegen die DSGVO.
+
+**Sicherheitsrisiken**: Angriffe auf die LLM-gestützte Testinfrastruktur, Manipulation des Modells zum Abgreifen von
+Daten, absichtlich schädliche Eingabedaten.
+
+### Angriffsvektoren \{#angriffe}
+
+| Angriffsvektor | Beschreibung | Beispiel |
+|---|---|---|
+| **Kontextmanipulation** | Anfragen, die vertrauliche Trainingsdaten herauslocken sollen | sehr lange Prompts überladen das Kontextfenster, das Modell gibt Bruchstücke seiner Trainingsdaten preis |
+| **Anfragemanipulation** | Daten einschleusen, die die Ausgabe stören | ein Bild lockt das Modell in einen falschen Kontext und provoziert Halluzinationen bei Abnahmekriterien |
+| **Datenvergiftung** | Trainingsdaten manipulieren | gefälschte Bewertungen beim Rating KI-erzeugter Testberichte |
+| **Erzeugung von Schadcode** | das Modell dazu bringen, Hintertüren zu erzeugen | erzeugter Testcode öffnet eine Verbindung zu einer fremden IP-Adresse |
+
+Mehr zu Angriffen auf KI: [AI Red Teaming](../../06-ki/09-berufe/05-ai-red-teaming.mdx).
+
+### Gegenmaßnahmen \{#schutz}
+
+| Bereich | Maßnahmen |
+|---|---|
+| **Datenschutz** | **Datenminimierung**, **Anonymisierung und Pseudonymisierung**, sichere Speicherung und Übertragung (Verschlüsselung, Zugriffskontrolle), **Schulung** und Richtlinien |
+| **weitere** | systematisches **Review** der Ausgaben, **Vergleich mit einem anderen LLM**, **sichere Betriebsumgebung** (kommerzielles Angebot mit Schutzzusagen, sichere Cloud oder eigene Infrastruktur), regelmäßige **Sicherheitsaudits**, aktuelle Sicherheitspraktiken |
+
+Die DSGVO verbietet GenAI nicht, begrenzt aber Zweck, Verarbeitung und Speicherung. Bei der Einführung
+Sicherheitsfachleute, Rechtsabteilung, CTO oder CISO einbeziehen. Zum Recht: [Recht und Ethik](../../06-ki/07-recht-und-ethik.mdx).
+
+## Energie und Umwelt \{#energie}
+
+Training und Nutzung von LLMs brauchen viel Rechenleistung. Der Verbrauch steigt mit **Komplexität der Aufgabe** und
+**Nutzungsmenge**: Ein Bild zu erzeugen kann so viel Energie kosten wie ein Smartphone vollständig zu laden, Text nur
+einen kleinen Bruchteil davon. Einzeln wirkt das vernachlässigbar, in Summe über Millionen Nutzer entstehen erhebliche
+**CO₂-Emissionen**. Gegenmittel: **unnötige Modellaufrufe vermeiden**, passend große Modelle wählen.
+
+## Regulierung und Normen \{#regulierung}
+
+| Regelwerk | Art | Inhalt | Bedeutung für den Test |
+|---|---|---|---|
+| **ISO/IEC 42001:2023** | Norm | **Managementsystem** für KI in einer Organisation | einheitliche, verlässliche Praktiken beim Einsatz von GenAI |
+| **ISO/IEC 23053:2022** | Norm | **Rahmenwerk** für KI-Systeme mit ML, Lebenszyklus, Sicherheit und Transparenz | Rahmen für Datenqualität, Transparenz und Sicherheit |
+| **EU AI Act** | Verordnung | rechtlicher Rahmen, **Einstufung nach Risiko** | Transparenz, Verantwortlichkeit, Bias-Vermeidung |
+| **NIST AI RMF** (USA) | Rahmenwerk | Leitlinien zum KI-Risikomanagement: Fairness, Transparenz, Sicherheit | Fairness, keine verzerrten Testergebnisse |
+
+## Typische Fehler \{#typische-fehler}
+
+- **Halluzination und Denkfehler verwechseln**: Halluzination = falscher oder erfundener Inhalt, Denkfehler = falsche
+  Logik.
+- **Temperatur 0 für alles**: macht Ausgaben gleichförmig, nimmt aber Vielfalt – schlecht für explorative Testideen.
+- **Echte Kundendaten** in einen öffentlichen Chatbot kopieren.
+- **42001 und 23053 verwechseln**: 42001 = Managementsystem, 23053 = Rahmenwerk für ML-Systeme.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- **Halluzination** (falscher Inhalt), **Denkfehler** (falsche Logik), **Bias** (Schieflage aus Trainingsdaten).
+- Erkennen durch **Gegenprüfung, Fachleute, Konsistenz, logische Prüfung, Ausführen** und Abgleich mit der Teststrategie.
+- Vorbeugen durch vollständigen Kontext, Chaining, klare Formate, passendes Modell, Modellvergleich.
+- **Temperatur senken** und **Seed setzen** gegen Nichtdeterminismus.
+- Angriffe: **Kontext- und Anfragemanipulation, Datenvergiftung, Schadcode**; Schutz durch Datenminimierung,
+  Anonymisierung, sichere Umgebung, Reviews, Audits.
+- Regelwerke: **ISO/IEC 42001, ISO/IEC 23053, EU AI Act, NIST AI RMF**.
+
+<Quiz fragen={fragen} titel="Quiz: CT-GenAI Kapitel 3" />
