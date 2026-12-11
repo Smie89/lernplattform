@@ -1,0 +1,133 @@
+---
+title: Claude im Überblick
+description: Claude von Anthropic praktisch – die Apps im Browser, auf dem Desktop und dem Handy, die Modellfamilien Haiku, Sonnet, Opus und Fable und wofür welches Modell, Projekte, Artefakte, Websuche, Konnektoren und Skills, Tarife und Nutzungsgrenzen, Datenschutzeinstellungen, gute Prompts für Claude.
+tags: [ki, claude, anthropic, llm, werkzeuge]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './01-claude-ueberblick.fragen.yaml';
+
+# Claude im Überblick
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die **Zugangswege** zu Claude unterscheiden – App, Claude Code, API,
+- für eine Aufgabe das passende **Modell** wählen,
+- **Projekte**, **Artefakte**, **Konnektoren** und **Skills** gezielt einsetzen,
+- die wichtigsten **Datenschutzeinstellungen** einordnen,
+- Aufgaben so formulieren, dass Claude gute Ergebnisse liefert.
+:::
+
+:::note[Stand und Wandel]
+Claude entwickelt sich schnell: Modelle, Funktionen und Tarife ändern sich mehrmals im Jahr. Die Lektion beschreibt den
+Stand Ende 2026 und konzentriert sich auf Konzepte, die bleiben. Aktuelle Details stehen auf den Seiten von Anthropic.
+:::
+
+Claude ist die KI-Modellfamilie des Unternehmens **Anthropic**. Wie Sprachmodelle grundsätzlich funktionieren, steht
+in [Large Language Models](../02-large-language-models.mdx). Diese Lernplattform selbst ist übrigens mit **Claude
+Code** entstanden – viele Beispiele in diesem Modul stammen aus dieser Arbeit.
+
+## Drei Wege zu Claude \{#zugang}
+
+| Weg | Für wen | Typische Nutzung |
+|---|---|---|
+| **Claude-Apps** (claude.ai im Browser, Desktop-App für Windows und macOS, Handy-App) | alle | Fragen, Texte, Analysen, Dokumente erstellen, Recherche |
+| **Claude Code** (Terminal, Desktop-App, IDE-Erweiterungen, Web) | Entwickler, Tester | Code lesen, ändern, Befehle und Tests ausführen, Repositories einrichten |
+| **Claude-API** (Claude Platform, auch über AWS Bedrock, Google Vertex AI, Microsoft Foundry) | Entwickler von Anwendungen | Claude in eigene Software einbauen – Chatbots, Auswertungen, Agenten |
+
+Claude Code ist ein eigenes Thema: [Claude Code: der Einstieg](./02-claude-code-einstieg.mdx). Die API kommt in
+[Claude in der Testautomation](./05-claude-in-der-testautomation.mdx#api) vor, der Betrieb über die Cloud in
+[KI-Dienste in der Cloud](../../10-cloud/10-ki-dienste.mdx).
+
+## Die Modelle \{#modelle}
+
+Claude gibt es in mehreren Größen. Größere Modelle sind gründlicher, aber langsamer und teurer.
+
+| Familie | Charakter | gut für |
+|---|---|---|
+| **Haiku** | klein, sehr schnell, sehr günstig | Klassifizieren, Extrahieren, einfache Fragen, große Mengen |
+| **Sonnet** | ausgewogen | Alltag: Texte, Code, Agenten mit vielen Werkzeugaufrufen |
+| **Opus** | sehr leistungsfähig | schwierige Programmier- und Analyseaufgaben, lange Agentenläufe |
+| **Fable** | das leistungsfähigste allgemein verfügbare Modell | die schwersten Aufgaben, sehr lange selbstständige Arbeit |
+
+Aktuell sind das z. B. **Claude Haiku 5.5**, **Claude Sonnet 5.5**, **Claude Opus 5.5** und **Claude Fable 5.2**. Über
+die API kosten sie (Stand Dezember 2026, je eine Million Token Eingabe / Ausgabe): Haiku 5.5 etwa 0,10 / 0,50 US-Dollar,
+Sonnet 5.5 etwa 2 / 10, Opus 5.5 etwa 4 / 20, Fable 5.2 etwa 8 / 40.
+
+:::tip[Faustregel]
+Mit dem Standardmodell der App anfangen. Ein größeres Modell lohnt sich, wenn Ergebnisse oberflächlich bleiben oder
+lange Aufgaben abbrechen; ein kleineres, wenn es um viele einfache, gleichartige Aufgaben geht.
+:::
+
+Die neueren Modelle **denken nach**, bevor sie antworten (*Reasoning*). Wie gründlich, steuert in Claude Code und der
+API der **Aufwand** (*Effort*): niedrig für Routine, hoch für schwierige Aufgaben.
+
+## Funktionen der Apps \{#funktionen}
+
+| Funktion | Wozu | Beispiel aus dem Testalltag |
+|---|---|---|
+| **Projekte** | eigene Anweisungen und Wissensdateien für eine Reihe von Chats | Projekt „Testkonzept Shop“ mit Anforderungen, Glossar und Teststrategie als Dateien |
+| **Artefakte** | Claude erstellt eigenständige Ergebnisse neben dem Chat: Dokumente, Code, kleine interaktive Seiten | eine Testfall-Matrix als interaktive Tabelle |
+| **Websuche und Recherche** | aktuelle Informationen mit Quellenangaben | „Was ist neu in der aktuellen Playwright-Version?“ |
+| **Dateien** | PDFs, Tabellen, Bilder, Screenshots auswerten | Fehlerbericht mit Screenshot analysieren |
+| **Konnektoren** | Zugriff auf andere Dienste über das **Model Context Protocol (MCP)**, z. B. Google Drive, GitHub, Jira | Anforderungen aus Confluence lesen und Testideen ableiten |
+| **Skills** | Fähigkeiten für bestimmte Aufgaben, z. B. Word-, Excel-, PowerPoint- und PDF-Dateien erstellen, oder eigene | Testbericht direkt als Word-Datei |
+| **Gedächtnis** | Claude merkt sich auf Wunsch Vorlieben und Zusammenhänge über Chats hinweg | „Antworten bitte auf Deutsch, Beispiele in C#“ |
+
+Welche Funktionen verfügbar sind, hängt vom **Tarif** ab (Free, Pro, Max, Team, Enterprise). Bezahlte Tarife haben
+höhere **Nutzungsgrenzen**, die sich über Zeitfenster erneuern; sehr lange Chats mit vielen Dateien verbrauchen mehr
+davon. Tipp: für ein neues Thema einen **neuen Chat** beginnen – das spart Kontingent und hält Antworten genauer.
+
+## Datenschutz \{#datenschutz}
+
+- Bei **privaten Konten** legst du in den Einstellungen fest, ob deine Chats zur Verbesserung der Modelle verwendet
+  werden dürfen.
+- **Geschäftliche Angebote** (Team, Enterprise, API) verwenden Inhalte laut Bedingungen standardmäßig **nicht** zum
+  Training.
+- Unabhängig davon: **Firmencode und Kundendaten** nur in Werkzeuge, die dein Arbeitgeber freigegeben hat
+  ([Recht und Ethik](../07-recht-und-ethik.mdx#vertraulichkeit)).
+- Keine **Passwörter, Schlüssel oder Token** in Chats einfügen – auch nicht „nur kurz zum Testen“.
+
+## Gute Aufträge an Claude \{#prompts}
+
+Die Grundlagen stehen in [Prompting](../03-prompting.mdx). Was bei Claude besonders gut wirkt:
+
+| Tipp | statt | besser |
+|---|---|---|
+| **Ziel und Zweck nennen** | „Schreib Testfälle.“ | „Schreib Testfälle für die Rabattberechnung; sie dienen als Abnahmetests für den Fachbereich.“ |
+| **Kontext mitgeben** | „Warum schlägt der Test fehl?“ | Fehlermeldung, Testcode und den geprüften Code anhängen |
+| **Struktur mit Tags** | alles in einem Absatz | `<anforderung>…</anforderung>` und `<code>…</code>` trennen |
+| **Beispiele zeigen** | „im üblichen Format“ | ein fertiges Beispiel für das gewünschte Format |
+| **Erst planen lassen** | „Bau das Feature.“ | „Mach erst einen Plan und frag nach, wo etwas unklar ist.“ |
+| **Ehrlichkeit einfordern** | – | „Wenn du dir unsicher bist oder etwas nicht prüfen kannst, sag das.“ |
+
+```text
+<aufgabe>
+Erstelle Grenzwerttests für die Funktion rabatt(betrag).
+</aufgabe>
+<regeln>
+- ab 100,00 € 5 % Rabatt, ab 500,00 € 10 %
+- Beträge mit zwei Nachkommastellen, negative Beträge sind ungültig
+</regeln>
+<format>
+Tabelle mit Spalten: Eingabe | erwartetes Ergebnis | Begründung
+</format>
+Wenn eine Regel mehrdeutig ist, nenne die Mehrdeutigkeit statt zu raten.
+```
+
+## Typische Fehler \{#typische-fehler}
+
+- Antworten ungeprüft übernehmen – auch gute Modelle **halluzinieren** gelegentlich.
+- Riesige, gemischte Chats statt eines neuen Chats je Thema.
+- Für jede Kleinigkeit das größte Modell nutzen – oder für schwierige Aufgaben das kleinste.
+- Vertrauliche Daten in nicht freigegebene Konten kopieren.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Drei Wege: **Apps** für Wissensarbeit, **Claude Code** für Software, **API** für eigene Anwendungen.
+- **Haiku** schnell und günstig, **Sonnet** ausgewogen, **Opus** und **Fable** für schwierige und lange Aufgaben.
+- **Projekte**, **Artefakte**, **Konnektoren** und **Skills** machen die App zum Arbeitswerkzeug.
+- Datenschutz: Einstellung bei privaten Konten prüfen, Firmendaten nur in freigegebene Werkzeuge.
+- Gute Aufträge: Ziel, Kontext, Struktur, Beispiel – und Unsicherheit ausdrücklich erlauben.
+
+<Quiz fragen={fragen} titel="Quiz: Claude im Überblick" />

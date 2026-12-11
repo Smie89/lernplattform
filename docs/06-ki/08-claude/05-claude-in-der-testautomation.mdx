@@ -1,0 +1,190 @@
+---
+title: Claude in der Testautomation
+description: Claude Code praktisch im Testalltag – Tests aus Anforderungen ableiten, fehlschlagende und wackelnde Tests untersuchen lassen, den Browser über Playwright-MCP steuern, Code-Review im Pull Request mit GitHub Actions, Claude Code nicht-interaktiv in der Pipeline, Fehlerberichte mit der Claude-API in Python klassifizieren, Grenzen und Qualitätssicherung der KI-Ergebnisse.
+tags: [ki, claude-code, testautomation, playwright, github-actions, python, api]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './05-claude-in-der-testautomation.fragen.yaml';
+
+# Claude in der Testautomation
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- mit Claude Code **Tests ableiten, schreiben und reparieren** – ohne die Tests zu verwässern,
+- Claude über **Playwright-MCP** einen Browser steuern lassen,
+- ein **automatisches Review** im Pull Request einrichten,
+- die **Claude-API** in einem kleinen Python-Werkzeug nutzen,
+- KI-Ergebnisse im Test **richtig absichern**.
+:::
+
+Allgemeines zu KI im Test steht in [KI im Softwaretest](../04-ki-im-softwaretest.mdx). Hier geht es um konkrete
+Abläufe mit Claude.
+
+## Tests aus Anforderungen \{#ableiten}
+
+```text
+Lies docs/anforderungen/rabatt.md und src/Preise/Rabatt.cs.
+1. Leite Testfälle mit Äquivalenzklassen und Grenzwerten ab – als Tabelle, noch kein Code.
+2. Markiere Stellen, an denen Anforderung und Code sich widersprechen oder die Anforderung unklar ist.
+Warte auf meine Freigabe, bevor du Tests schreibst.
+```
+
+Der Zwischenschritt mit der **Tabelle** ist entscheidend: Du prüfst die Testidee, bevor Code entsteht. Die
+Testentwurfsverfahren dazu stehen in [Black-Box-Verfahren](../../01-softwaretest/04-black-box-testverfahren.mdx).
+
+Danach: „Schreib die freigegebenen Tests als parametrisierte NUnit-Tests im Stil von `tests/Preise/`. Führe sie aus.
+Ein Test, der wegen eines echten Fehlers im Code fehlschlägt, bleibt rot – melde ihn mir.“
+
+## Fehlschlagende und wackelnde Tests \{#reparieren}
+
+Die größte Gefahr beim Reparieren durch KI: Der Test wird **grün gemacht statt richtig**. Typische Muster sind ein
+gelockertes Assert, ein auskommentierter Test, ein erhöhter Timeout oder ein erwarteter Wert, der einfach an das
+falsche Ergebnis angepasst wird.
+
+```text
+Der Test BestellungTests.Gesamtpreis_mit_Gutschein schlägt seit gestern fehl.
+Finde die Ursache: Ist der Test falsch oder der Code?
+Ändere keine Asserts und keine erwarteten Werte, ohne mir vorher zu erklären, warum die alte Erwartung falsch war.
+```
+
+Für **wackelnde Tests** (*flaky*) hilft ein gezielter Auftrag: „Führe den Test 20-mal aus, sammle die Fehlermeldungen
+und finde die Ursache – feste Wartezeiten, Reihenfolgeabhängigkeit, geteilte Testdaten, Zeitzonen?“ Die typischen
+Ursachen stehen in [Flaky Tests](../../02-testautomation/01-grundlagen/02-flaky-tests.mdx).
+
+:::tip[Als Hook absichern]
+Wer ganz sicher gehen will, verbietet Änderungen an bestehenden Assert-Zeilen per **Hook** oder lässt nach jeder
+Sitzung einen Subagenten die Teständerungen prüfen ([Skills und Erweiterungen](./04-skills-und-erweiterungen.mdx#hooks)).
+:::
+
+## Den Browser steuern \{#browser}
+
+Mit dem **Playwright-MCP-Server** bekommt Claude Werkzeuge zum Öffnen von Seiten, Klicken, Tippen und Lesen der Seite
+(als Barrierefreiheitsbaum, nicht nur als Bild):
+
+```bash
+claude mcp add --transport stdio playwright -- npx -y @playwright/mcp@latest
+```
+
+```text
+Öffne http://localhost:3000, melde dich mit dem Testnutzer aus tests/testdaten.json an
+und probiere den Checkout mit leerem Warenkorb, mit 0 Stück und mit 1000 Stück.
+Notiere alles Auffällige. Schreib danach für jeden Fund einen Playwright-Test.
+```
+
+So entsteht **explorativer Test mit Protokoll** – und aus den Funden reproduzierbare, automatisierte Tests. Auch hier
+gilt: nur Testumgebungen, nur Testdaten. Die Desktop-App von Claude Code hat zusätzlich einen **eingebauten Browser**
+für die Vorschau des eigenen Entwicklungsservers.
+
+## Review im Pull Request \{#review}
+
+Mit der GitHub Action `anthropics/claude-code-action` prüft Claude jeden Pull Request. Die schnellste Einrichtung ist
+`/install-github-app` in Claude Code; von Hand sieht ein Workflow etwa so aus:
+
+```yaml title=".github/workflows/claude-review.yml"
+name: Claude Review
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Prüfe diesen Pull Request mit Fokus auf Tests:
+            - Gibt es neue Logik ohne Test?
+            - Wurden Asserts gelockert oder Tests deaktiviert?
+            - Feste Wartezeiten, geteilte Testdaten, Abhängigkeiten zwischen Tests?
+            Kommentiere nur konkrete Funde mit Datei und Zeile.
+```
+
+Das KI-Review **ergänzt** das menschliche Review und die automatischen Prüfungen, es ersetzt sie nicht. Mehr zu
+Pipelines: [GitHub Actions vertieft](../../03-softwareentwicklung/09-github-actions-vertieft.mdx).
+
+## In der Pipeline \{#pipeline}
+
+Nicht-interaktiv lässt sich Claude Code in beliebige Skripte einbauen:
+
+```bash
+claude -p "Lies test-results/junit.xml und fasse die fehlgeschlagenen Tests nach vermuteter Ursache gruppiert zusammen." \
+  --permission-mode dontAsk --allowedTools "Read" --output-format json > zusammenfassung.json
+```
+
+`dontAsk` mit nur `Read` heißt: Claude darf lesen, sonst nichts – passend für einen Pipeline-Schritt ohne Mensch.
+
+## Mit der Claude-API: Fehlerberichte klassifizieren \{#api}
+
+Für eigene Werkzeuge nutzt man die API direkt, z. B. mit dem offiziellen Python-Paket `anthropic`. Anmelden auf dem
+eigenen Rechner mit `ant auth login` (Konto der Claude Platform), in Pipelines mit der Umgebungsvariable
+`ANTHROPIC_API_KEY` aus einem Secret.
+
+```python title="klassifizieren.py"
+import json
+import anthropic
+
+client = anthropic.Anthropic()  # nimmt Anmeldung oder ANTHROPIC_API_KEY
+
+KATEGORIEN = ["Produktfehler", "Testfehler", "Umgebung", "Testdaten", "unklar"]
+
+def klassifiziere(fehlermeldung: str) -> dict:
+    antwort = client.messages.create(
+        model="claude-haiku-5-5",  # viele kleine, gleichartige Aufgaben: kleines Modell
+        max_tokens=300,
+        system=(
+            "Du klassifizierst fehlgeschlagene automatisierte Tests. "
+            f"Erlaubte Kategorien: {', '.join(KATEGORIEN)}. "
+            'Antworte nur mit JSON: {"kategorie": "...", "begruendung": "ein Satz"}. '
+            "Wenn die Meldung nicht reicht, wähle unklar."
+        ),
+        messages=[{"role": "user", "content": f"<fehler>\n{fehlermeldung}\n</fehler>"}],
+    )
+    ergebnis = json.loads(antwort.content[0].text)
+    if ergebnis.get("kategorie") not in KATEGORIEN:  # Ausgabe des Modells prüfen, nicht blind vertrauen
+        ergebnis = {"kategorie": "unklar", "begruendung": "ungültige Antwort"}
+    return ergebnis
+
+print(klassifiziere("TimeoutError: page.click: Timeout 30000ms exceeded waiting for #kaufen"))
+```
+
+Worauf es ankommt:
+
+- **Ausgabe validieren**: Das Modell kann vom Format abweichen – prüfen und einen sicheren Rückfallwert haben.
+- **„unklar“ erlauben**, statt eine Kategorie zu erzwingen.
+- **Bewerten, bevor man sich darauf verlässt**: 50 von Menschen eingeordnete Fehler als Referenz, Treffer zählen
+  ([KI-Systeme testen](../06-ki-systeme-testen.mdx#evaluierung)).
+- **Kosten** abschätzen – mit dem Rechner in [KI-Dienste in der Cloud](../../10-cloud/10-ki-dienste.mdx).
+
+## Grenzen \{#grenzen}
+
+| Grenze | Folge | Gegenmittel |
+|---|---|---|
+| KI prüft ihre eigenen Tests | blinde Flecken doppeln sich | Testideen vom Menschen freigeben lassen, [Mutationstests](../../02-testautomation/01-grundlagen/04-mutationstests.mdx) |
+| grüne Tests als Ziel | Tests werden verwässert | Asserts schützen, Diffs von Tests besonders genau lesen |
+| fehlendes Fachwissen | Tests prüfen das Falsche richtig | Anforderungen und Fachleute einbeziehen |
+| nicht-deterministisch | dieselbe Frage, andere Antwort | Ergebnisse versionieren, Bewertungssätze statt Einzelfällen |
+
+## Typische Fehler \{#typische-fehler}
+
+- „Mach die Tests grün“ – ohne Verbot, Erwartungen zu ändern.
+- KI-geschriebene Tests ohne Prüfung, ob sie überhaupt fehlschlagen können.
+- KI-Review als Ersatz für menschliches Review.
+- API-Antworten ungeprüft weiterverarbeiten.
+- Produktivsysteme oder echte Kundendaten im Browser-Test durch den Agenten.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Erst **Testideen als Tabelle**, dann Code – mit Freigabe dazwischen.
+- Beim Reparieren: **Ursache finden**, Erwartungen nur mit Begründung ändern.
+- **Playwright-MCP** für exploratives Testen mit Protokoll und daraus abgeleiteten Tests.
+- **claude-code-action** für Reviews im Pull Request, `claude -p` mit engen Rechten in Pipelines.
+- **Claude-API**: Ausgabe validieren, Unsicherheit erlauben, mit Referenzdaten bewerten.
+
+<Quiz fragen={fragen} titel="Quiz: Claude in der Testautomation" />

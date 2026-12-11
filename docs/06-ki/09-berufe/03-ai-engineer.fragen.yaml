@@ -1,0 +1,107 @@
+# Fragen zur Lektion "AI Engineer: Anwendungen mit Sprachmodellen bauen"
+
+- id: ki-ae-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Eingehende E-Mails sollen immer in derselben Folge eingeordnet, beantwortet und geprüft werden. Welche Bauform passt?"
+  optionen: ["Workflow mit fester Folge von Aufrufen", "Autonomer Agent", "Eigenes Modell trainieren", "Gar keine KI"]
+  richtig: [0]
+  erklaerung: "Ist der Ablauf bekannt, steuert ihn der Code. Agenten lohnen sich, wenn die Schritte nicht vorher feststehen."
+  artikel: "#bauformen"
+  tags: [ki, agenten, architektur]
+
+- id: ki-ae-002
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die Vorbereitung eines RAG-Systems in die richtige Reihenfolge."
+  elemente:
+    - "Dokumente sammeln"
+    - "In Abschnitte teilen"
+    - "Embeddings berechnen"
+    - "In der Vektordatenbank speichern"
+  erklaerung: "Bei der Anfrage wird dann die Frage ebenfalls eingebettet und mit den gespeicherten Vektoren verglichen."
+  artikel: "#rag"
+  tags: [ki, rag]
+
+- id: ki-ae-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Kunden suchen oft nach Artikelnummern wie „AB-4711“, die Vektorsuche findet sie schlecht. Was hilft?"
+  optionen:
+    - "Hybride Suche: Vektorsuche mit klassischer Stichwortsuche kombinieren"
+    - "Ein größeres Sprachmodell"
+    - "Längere Abschnitte"
+    - "Höhere Temperatur"
+  richtig: [0]
+  erklaerung: "Exakte Kennungen findet die Stichwortsuche zuverlässiger als semantische Ähnlichkeit."
+  artikel: "#rag"
+  tags: [ki, rag]
+
+- id: ki-ae-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Woran erkennt dein Code in der Agentenschleife, dass das Modell ein Werkzeug ausführen lassen will?"
+  optionen:
+    - "stop_reason ist tool_use, und die Antwort enthält tool_use-Blöcke"
+    - "Die Antwort enthält das Wort „Werkzeug“"
+    - "Die Antwort ist leer"
+    - "Gar nicht, das Modell führt Werkzeuge selbst aus"
+  richtig: [0]
+  erklaerung: "Das Modell fordert an, dein Code führt aus und liefert ein tool_result zurück."
+  artikel: "#agent"
+  tags: [ki, agenten, api]
+
+- id: ki-ae-005
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was gehört zu einem produktionsreifen Agenten?"
+  optionen:
+    - "Obergrenze für Schritte, Zeit und Kosten"
+    - "Bestätigung durch einen Menschen bei Werkzeugen mit Außenwirkung"
+    - "Prüfung der Werkzeugargumente, die vom Modell kommen"
+    - "Unbegrenzte Rechte, damit er nie scheitert"
+  richtig: [0, 1, 2]
+  erklaerung: "Agenten brauchen Leitplanken – Argumente des Modells sind nicht vertrauenswürdig."
+  artikel: "#agent"
+  tags: [ki, agenten, sicherheit]
+
+- id: ki-ae-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Werkzeug findet die Bestellung nicht. Wie reagiert der Code am besten?"
+  optionen:
+    - "Den Fehler als Werkzeugergebnis zurückgeben, damit das Modell reagieren kann"
+    - "Das Programm beenden"
+    - "Eine erfundene Bestellung zurückgeben"
+    - "Den Fehler verschweigen"
+  richtig: [0]
+  erklaerung: "Das Modell kann dann nachfragen oder eine andere Lösung vorschlagen."
+  artikel: "#agent"
+  tags: [ki, agenten]
+
+- id: ki-ae-007
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne das Betriebsproblem der Maßnahme zu."
+  paare:
+    - ["Hohe Kosten durch immer gleichen langen Systemprompt", "Prompt-Caching"]
+    - ["Nutzer warten lange auf die erste Ausgabe", "Streaming"]
+    - ["Beschwerde lässt sich nicht nachvollziehen", "Tracing"]
+    - ["Überlastung beim Anbieter", "Wiederholung mit Wartezeit"]
+  erklaerung: "LLM-Anwendungen brauchen dieselben Betriebstechniken wie andere Dienste – plus Caching für Prompts."
+  artikel: "#betrieb"
+  tags: [ki, betrieb, kosten]
+
+- id: ki-ae-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Was bedeutet Context Engineering?"
+  optionen:
+    - "Gezielt entscheiden, welche Informationen ins Kontextfenster gehören und wie sie strukturiert sind"
+    - "Das Kontextfenster eines Modells vergrößern"
+    - "Ein Modell neu trainieren"
+    - "Möglichst viele Dokumente mitschicken"
+  richtig: [0]
+  erklaerung: "Mehr Kontext ist nicht besser – relevanter, gut strukturierter Kontext ist besser."
+  artikel: "#kontext"
+  tags: [ki, kontext]

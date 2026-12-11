@@ -20,5 +20,22 @@ Empfohlene Reihenfolge:
 6. [KI-Systeme testen](./06-ki-systeme-testen.mdx) – Evaluierung, metamorphe Tests, ein echter Bias-Befund, LLM-Tests, Prompt-Injection
 7. [Recht, Ethik und verantwortungsvoller Einsatz](./07-recht-und-ethik.mdx) – AI Act, DSGVO, Vertraulichkeit, Checkliste
 
+**Mit Claude arbeiten** – KI praktisch als Werkzeug:
+
+8. [Claude im Überblick](./08-claude/01-claude-ueberblick.mdx) – Apps, Modelle, Projekte, Konnektoren, Datenschutz, gute Aufträge
+9. [Claude Code: der Einstieg](./08-claude/02-claude-code-einstieg.mdx) – Installation, Berechtigungen, CLAUDE.md, Befehle, Arbeitsweise
+10. [Repositories mit KI holen und einrichten](./08-claude/03-repositories-mit-ki.mdx) – klonen, einrichten, testen, Sicherheit bei fremdem Code
+11. [Skills, Plugins, MCP, Hooks und Subagents](./08-claude/04-skills-und-erweiterungen.mdx) – Claude Code erweitern, mit Entscheidungshelfer
+12. [Claude in der Testautomation](./08-claude/05-claude-in-der-testautomation.mdx) – Tests ableiten und reparieren, Browser, Review im PR, API
+
+**KI-Berufe** – Orientierung, falls du in einer KI-Rolle arbeiten willst oder musst:
+
+13. [KI-Berufe im Überblick](./09-berufe/01-berufslandschaft.mdx) – neun Rollen, mit Rollen-Kompass
+14. [KI-Tester: Evaluierungen praktisch bauen](./09-berufe/02-ki-tester.mdx) – Datensatz, KI-Richter, Unsicherheit, Pipeline
+15. [AI Engineer](./09-berufe/03-ai-engineer.mdx) – RAG, Agentenschleife, Context Engineering, Betrieb
+16. [KI-Beauftragter](./09-berufe/04-ki-beauftragter.mdx) – Inventar, KI-Kompetenz, Richtlinie, ISO/IEC 42001
+17. [AI Red Teaming](./09-berufe/05-ai-red-teaming.mdx) – Bedrohungsmodell, OWASP Top 10 für LLMs, Gegenmaßnahmen
+18. [Lernpfade](./09-berufe/06-lernpfade.mdx) – Fahrpläne je Rolle, 90-Tage-Plan, Portfolio, Vorstellungsgespräch
+
 Querverbindungen: Testentwurf und Fehlermanagement im Bereich 🧪 [Softwaretest](../01-softwaretest/00-ueberblick.md),
 Code-Qualität im Bereich 💻 [Softwareentwicklung](../03-softwareentwicklung/00-ueberblick.md).

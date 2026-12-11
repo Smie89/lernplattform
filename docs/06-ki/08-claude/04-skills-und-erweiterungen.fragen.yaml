@@ -1,0 +1,109 @@
+# Fragen zur Lektion "Skills, Plugins, MCP, Hooks und Subagents"
+
+- id: ki-sk-001
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne den Bedarf dem passenden Mechanismus zu."
+  paare:
+    - ["Nach jeder Änderung muss garantiert formatiert werden", "Hook"]
+    - ["Wiederkehrender Prüfablauf mit Skript", "Skill"]
+    - ["Tickets in Jira lesen und kommentieren", "MCP-Server"]
+    - ["Gründliches Review in eigenem Kontext", "Subagent"]
+  erklaerung: "Garantie → Hook, Ablauf → Skill, externes System → MCP, abgegrenzte Teilaufgabe → Subagent."
+  artikel: "#wegweiser"
+  tags: [ki, claude-code, skills, hooks, mcp]
+
+- id: ki-sk-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum kann man viele Skills installieren, ohne den Kontext zu füllen?"
+  optionen:
+    - "Claude kennt zunächst nur Name und Beschreibung und lädt den vollständigen Text erst bei Bedarf"
+    - "Skills werden komprimiert"
+    - "Skills laufen auf einem anderen Server"
+    - "Es wird immer nur der erste Skill geladen"
+  richtig: [0]
+  erklaerung: "Bedarfsweises Laden (Progressive Disclosure): Beschreibung immer, Inhalt nur bei passender Aufgabe."
+  artikel: "#skills"
+  tags: [ki, skills]
+
+- id: ki-sk-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein eigener Skill wird nie automatisch verwendet. Was ist die wahrscheinlichste Ursache?"
+  optionen:
+    - "Die description ist zu vage und nennt nicht, wann der Skill gebraucht wird"
+    - "Der Skill ist zu kurz"
+    - "Der Ordner heißt nicht skills2"
+    - "Skills müssen immer manuell gestartet werden"
+  richtig: [0]
+  erklaerung: "Die Beschreibung entscheidet: was der Skill tut und wann – mit den Wörtern, die Nutzer verwenden."
+  artikel: "#eigener-skill"
+  tags: [ki, skills]
+
+- id: ki-sk-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Welcher Exit-Code eines PreToolUse-Hooks blockiert die Aktion und gibt die Fehlerausgabe an Claude zurück?"
+  optionen: ["2", "0", "1", "127"]
+  richtig: [0]
+  erklaerung: "Exit-Code 2 blockiert. 0 bedeutet keine Einwände; andere Codes lassen die Aktion in der Regel weiterlaufen."
+  artikel: "#hooks"
+  tags: [ki, hooks]
+
+- id: ki-sk-005
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Eine Regel in der CLAUDE.md wird genauso zuverlässig eingehalten wie ein Hook."
+  richtig: [1]
+  erklaerung: "Falsch. CLAUDE.md und Skills sind Anweisungen an das Modell; Hooks führt Claude Code selbst aus – garantiert."
+  artikel: "#hooks"
+  tags: [ki, hooks, claude-md]
+
+- id: ki-sk-006
+  typ: single
+  schwierigkeit: 2
+  frage: "In welcher Datei werden MCP-Server mit dem Geltungsbereich project gespeichert, damit das Team sie nutzen kann?"
+  optionen: [".mcp.json im Projekt", "CLAUDE.md", "package.json", ".gitignore"]
+  richtig: [0]
+  erklaerung: "Die .mcp.json wird eingecheckt; jeder muss die Server beim ersten Mal freigeben."
+  artikel: "#mcp"
+  tags: [ki, mcp]
+
+- id: ki-sk-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Was bewirkt die Zeile tools: Read, Grep, Glob im Kopf eines Subagents?"
+  optionen:
+    - "Der Subagent darf nur lesen und suchen – eine echte Rechtebegrenzung"
+    - "Der Subagent soll bevorzugt diese Werkzeuge nutzen, darf aber alles"
+    - "Diese Werkzeuge werden installiert"
+    - "Nichts, die Zeile ist Dokumentation"
+  richtig: [0]
+  erklaerung: "Die Werkzeugliste begrenzt, was der Subagent technisch tun kann."
+  artikel: "#subagents"
+  tags: [ki, subagents]
+
+- id: ki-sk-008
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was kann ein Plugin enthalten?"
+  optionen: ["Skills", "Subagents", "Hooks", "MCP-Server"]
+  richtig: [0, 1, 2, 3]
+  erklaerung: "Ein Plugin bündelt alle Erweiterungsarten zu einem Paket, verteilt über Marktplätze."
+  artikel: "#plugins"
+  tags: [ki, plugins]
+
+- id: ki-sk-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Was ist der Hauptvorteil eines Subagents gegenüber einer Aufgabe im Hauptgespräch?"
+  optionen:
+    - "Er arbeitet in eigenem Kontext und liefert nur das Ergebnis zurück – das Hauptgespräch bleibt schlank"
+    - "Er ist immer schneller"
+    - "Er braucht keine Token"
+    - "Er kann ohne Modell arbeiten"
+  richtig: [0]
+  erklaerung: "Zwischenschritte wie viele gelesene Dateien bleiben im Kontext des Subagents."
+  artikel: "#subagents"
+  tags: [ki, subagents]

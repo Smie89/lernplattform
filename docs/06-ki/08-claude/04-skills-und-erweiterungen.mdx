@@ -1,0 +1,223 @@
+---
+title: Skills, Plugins, MCP, Hooks und Subagents
+description: Claude Code erweitern – Skills mit SKILL.md und wie Claude sie bei Bedarf lädt, eigene Skills bauen am Beispiel eines Quizfragen-Prüfers, Plugins und Marktplätze, MCP-Server für externe Systeme mit Geltungsbereichen, Hooks für garantierte Abläufe mit Exit-Code 2, Subagents mit eigenem Kontext und eigenen Rechten, interaktiver Entscheidungshelfer, Sicherheit bei fremden Erweiterungen.
+tags: [ki, claude-code, skills, mcp, hooks, plugins, agenten]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import {MechanismusWegweiser} from '@site/src/components/Simulation/KiWegweiser';
+import fragen from './04-skills-und-erweiterungen.fragen.yaml';
+
+# Skills, Plugins, MCP, Hooks und Subagents
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die fünf Erweiterungen von Claude Code **unterscheiden** und die passende wählen,
+- einen eigenen **Skill** schreiben,
+- **MCP-Server** und **Plugins** einbinden,
+- mit **Hooks** Regeln erzwingen, statt sie nur zu erbitten,
+- **Subagents** für abgegrenzte Aufgaben anlegen.
+:::
+
+Die [CLAUDE.md](./02-claude-code-einstieg.mdx#claude-md) erklärt Claude dein Projekt. Für alles darüber hinaus gibt es
+fünf Mechanismen, die man leicht verwechselt:
+
+| Mechanismus | Kurz gesagt | geladen | verbindlich? |
+|---|---|---|---|
+| **Skill** | Anleitung (+ Skripte) für eine wiederkehrende Aufgabe | nur bei Bedarf | Bitte an das Modell |
+| **MCP-Server** | Werkzeuge für ein anderes System | Werkzeugliste immer | – |
+| **Hook** | Befehl bei einem Ereignis | wird von Claude Code ausgeführt, nicht vom Modell | **ja** |
+| **Subagent** | Helfer mit eigenem Kontext und eigenen Rechten | wenn Claude ihn beauftragt | Rechte ja, Verhalten Bitte |
+| **Plugin** | Paket aus allem davor zum Teilen | – | – |
+
+## Skills \{#skills}
+
+Ein **Skill** ist ein Ordner mit einer Datei `SKILL.md` und optional weiteren Dateien wie Skripten, Vorlagen oder
+Referenztexten:
+
+| Ort | gilt für |
+|---|---|
+| `.claude/skills/<name>/SKILL.md` | dieses Projekt, eingecheckt für alle |
+| `~/.claude/skills/<name>/SKILL.md` | alle deine Projekte |
+
+Der Trick ist das **bedarfsweise Laden** (*Progressive Disclosure*): Von jedem Skill kennt Claude anfangs nur Name und
+Beschreibung aus dem Kopfbereich. Passt eine Aufgabe dazu, lädt Claude den vollständigen Text – und erst wenn der darauf
+verweist, die weiteren Dateien. So kann man viele Skills haben, ohne den Kontext zu füllen. Aufrufen kann man einen
+Skill auch selbst: `/name`, gefolgt von Argumenten.
+
+:::note[Skills gibt es überall]
+Dasselbe Format nutzen auch die Claude-Apps (z. B. die Skills für Word-, Excel-, PowerPoint- und PDF-Dateien) und die
+Claude-API. Ein guter Skill funktioniert also an mehreren Stellen. Frühere eigene Befehle aus `.claude/commands/`
+funktionieren weiter, sind aber in den Skills aufgegangen.
+:::
+
+### Einen eigenen Skill bauen \{#eigener-skill}
+
+Beispiel aus dieser Plattform: Neue Quizfragen sollen immer nach denselben Regeln geprüft werden.
+
+```markdown title=".claude/skills/quizfragen-pruefen/SKILL.md"
+---
+name: quizfragen-pruefen
+description: Prüft neue oder geänderte *.fragen.yaml-Dateien auf Schema, eindeutige IDs,
+  passende Anker und fachliche Eindeutigkeit. Verwenden, wenn Quizfragen erstellt oder
+  geändert wurden oder der Nutzer nach einer Prüfung der Fragen fragt.
+---
+
+# Quizfragen prüfen
+
+1. Führe `npm run pruefen` aus und behebe alle gemeldeten Schemafehler.
+2. Prüfe für jede Frage, ob der Anker in `artikel` in der zugehörigen .mdx-Datei existiert
+   (Überschrift mit `\{#anker}`).
+3. Lies jede Frage wie ein Prüfling:
+   - Ist genau die markierte Antwort richtig – und keine andere vertretbar?
+   - Verrät die Formulierung die Antwort (längste Option, Wiederholung aus der Frage)?
+   - Steht die Antwort wirklich in der Lektion?
+4. Bei `fehler-finden`: Zeilen in `richtig` sind 0-basiert, in der Erklärung 1-basiert.
+5. Melde Funde als Tabelle: Datei | ID | Problem | Vorschlag. Ändere nichts ohne Rückfrage.
+
+Typische Fehler und Beispiele: siehe [beispiele.md](beispiele.md)
+```
+
+Worauf es ankommt:
+
+- Die **Beschreibung** entscheidet, ob Claude den Skill findet: **was** er tut und **wann** er gebraucht wird, mit den
+  Wörtern, die Nutzer verwenden.
+- Der Text ist eine **Arbeitsanweisung**, keine Erklärung: konkrete Schritte, Befehle, Prüfkriterien.
+- **Kurz halten**, Details in Nebendateien auslagern, auf die der Text verweist.
+- Deterministische Teile (Schema prüfen, Dateien zählen) als **Skript** beilegen – das ist zuverlässiger, als sie
+  Claude jedes Mal neu schreiben zu lassen.
+- **Testen**: in einer neuen Sitzung eine passende Aufgabe stellen und prüfen, ob der Skill geladen wird.
+
+## MCP-Server \{#mcp}
+
+Das **Model Context Protocol** ist ein offener Standard, über den ein Programm Claude **Werkzeuge** bereitstellt –
+etwa „Ticket suchen“, „SQL-Abfrage ausführen“ oder „Browser steuern“.
+
+```bash
+# entfernter Server über HTTP
+claude mcp add --transport http notion https://mcp.notion.com/mcp
+
+# lokaler Server als Prozess (stdio)
+claude mcp add --transport stdio playwright -- npx -y @playwright/mcp@latest
+
+claude mcp list        # eingerichtete Server
+```
+
+| Geltungsbereich | gespeichert in | für |
+|---|---|---|
+| `local` (Standard) | deine Benutzerkonfiguration, nur dieses Projekt | dich |
+| `project` | `.mcp.json` im Projekt, eingecheckt | das Team – jeder muss die Server einmal freigeben |
+| `user` | deine Benutzerkonfiguration | dich, in allen Projekten |
+
+`/mcp` zeigt den Zustand und meldet bei Bedarf an (OAuth). In den Claude-Apps heißen dieselben Verbindungen
+**Konnektoren**.
+
+## Hooks \{#hooks}
+
+Ein **Hook** ist ein Befehl, den **Claude Code selbst** bei einem Ereignis ausführt – unabhängig davon, was das Modell
+„denkt“. Damit sind Hooks das einzige Mittel für Regeln, die **garantiert** gelten müssen.
+
+Wichtige Ereignisse: `PreToolUse` (vor einem Werkzeugaufruf, kann blockieren), `PostToolUse` (danach, z. B.
+formatieren), `UserPromptSubmit`, `SessionStart`, `Stop` (Claude will fertig sein), `Notification`.
+
+Konfiguriert werden sie in den `settings.json`-Dateien. Beispiel: nach jeder Dateiänderung Prettier ausführen.
+
+```json title=".claude/settings.json"
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "jq -r '.tool_input.file_path' | xargs npx prettier --write --log-level warn" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Der Hook bekommt die Details als JSON auf der Standardeingabe. **Exit-Code 2** blockiert die Aktion, und die
+Fehlerausgabe geht als Begründung an Claude zurück – so verbietet man z. B. Änderungen an Migrationsdateien:
+
+```bash title=".claude/hooks/schutz.sh"
+#!/usr/bin/env bash
+datei=$(jq -r '.tool_input.file_path // empty')
+if [[ "$datei" == *"/migrations/"* ]]; then
+  echo "Migrationen sind freigegeben und dürfen nicht geändert werden. Lege eine neue an." >&2
+  exit 2
+fi
+exit 0
+```
+
+:::warning[Hooks laufen mit deinen Rechten]
+Hooks führen beliebige Befehle aus. Hooks aus fremden Repositories oder Plugins vorher **lesen**
+([Repositories mit KI](./03-repositories-mit-ki.mdx#sicherheit)).
+:::
+
+## Subagents \{#subagents}
+
+Ein **Subagent** ist ein spezialisierter Helfer: eigener Systemprompt, eigenes **Kontextfenster**, eigene
+Werkzeugrechte, auf Wunsch ein anderes Modell. Claude beauftragt ihn mit einer Teilaufgabe und bekommt nur das
+**Ergebnis** zurück – das Hauptgespräch bleibt schlank.
+
+```markdown title=".claude/agents/test-reviewer.md"
+---
+name: test-reviewer
+description: Prüft neue oder geänderte Tests auf Aussagekraft. Proaktiv nach Änderungen an Tests verwenden.
+tools: Read, Grep, Glob
+model: sonnet
+---
+
+Du bist ein erfahrener Testautomatisierer. Prüfe die geänderten Tests:
+- Prüft jeder Test eine klare Erwartung (Assert), nicht nur „läuft ohne Fehler“?
+- Sind Grenzwerte und Fehlerfälle abgedeckt?
+- Gibt es feste Wartezeiten, Abhängigkeiten zwischen Tests oder geteilte Testdaten?
+Antworte mit einer Liste: Datei:Zeile – Problem – Vorschlag. Ändere nichts.
+```
+
+`tools: Read, Grep, Glob` macht den Reviewer **nur lesend** – das ist echte Rechtebegrenzung, keine Bitte. Verwalten
+mit `/agents`; Projekt-Agents liegen in `.claude/agents/`, persönliche in `~/.claude/agents/`.
+
+## Plugins \{#plugins}
+
+Ein **Plugin** bündelt Skills, Subagents, Hooks und MCP-Server zu einem installierbaren Paket mit der Beschreibung
+`.claude-plugin/plugin.json`. Verteilt wird über **Marktplätze** – im Grunde Git-Repositories mit einem Katalog:
+
+```text
+/plugin                                              # Verwaltung öffnen, Plugins entdecken
+/plugin marketplace add anthropics/claude-plugins-official
+/plugin install <plugin>@claude-plugins-official
+```
+
+Skills aus Plugins ruft man als `/plugin-name:skill-name` auf. Für Teams ist ein eigener Marktplatz praktisch: Alle
+bekommen dieselben Prüf-Skills, Reviewer und Hooks.
+
+:::warning[Fremde Erweiterungen sind fremder Code]
+Plugins, MCP-Server und Skills können Befehle ausführen und Daten weitergeben. Nur aus vertrauenswürdigen Quellen
+installieren, vorher ansehen, was sie enthalten – und im Unternehmen nur freigegebene.
+:::
+
+## Welche Erweiterung passt? \{#wegweiser}
+
+<MechanismusWegweiser />
+
+## Typische Fehler \{#typische-fehler}
+
+- Eine Pflichtregel nur in die CLAUDE.md schreiben – und sich wundern, dass sie manchmal ignoriert wird. Dafür sind
+  **Hooks** da.
+- Skill mit vager Beschreibung („Hilfsfunktionen“) – Claude erkennt nicht, wann er passt.
+- Riesige Skills, die alles enthalten, statt kurzer Anleitung mit Nebendateien.
+- Subagent mit allen Rechten für eine reine Leseaufgabe.
+- Ungeprüfte MCP-Server und Plugins aus dem Internet installieren.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- **Skill**: wiederkehrender Ablauf, nur bei Bedarf geladen; die **Beschreibung** entscheidet.
+- **MCP**: Werkzeuge für andere Systeme, Bereiche `local`, `project` (`.mcp.json`), `user`.
+- **Hook**: garantiert ausgeführt; **Exit-Code 2** blockiert.
+- **Subagent**: eigener Kontext, eigene Rechte, liefert nur das Ergebnis zurück.
+- **Plugin**: Paket zum Teilen, über Marktplätze.
+- Alle Erweiterungen sind Code – vorher lesen, nur vertrauenswürdige Quellen.
+
+<Quiz fragen={fragen} titel="Quiz: Skills und Erweiterungen" />

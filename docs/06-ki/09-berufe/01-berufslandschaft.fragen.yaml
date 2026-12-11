@@ -1,0 +1,81 @@
+# Fragen zur Lektion "KI-Berufe im Überblick"
+
+- id: ki-bl-001
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die Kernaufgabe der Rolle zu."
+  paare:
+    - ["Evaluierungen und Qualitätsschwellen für KI-Systeme bauen", "KI-Tester"]
+    - ["Anwendungen mit RAG und Agenten über APIs bauen", "AI Engineer"]
+    - ["KI-Systeme betreiben, überwachen, Kosten steuern", "MLOps / LLMOps"]
+    - ["AI-Act-Pflichten, Richtlinien und Schulungen bündeln", "KI-Beauftragter"]
+  erklaerung: "Die Titel schwanken, die Aufgaben sind das verlässliche Unterscheidungsmerkmal."
+  artikel: "#rollen"
+  tags: [ki, karriere]
+
+- id: ki-bl-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche Rolle trainiert typischerweise eigene Modelle?"
+  optionen: ["Data Scientist / ML Engineer", "AI Engineer", "KI-Beauftragter", "AI Product Owner"]
+  richtig: [0]
+  erklaerung: "AI Engineers nutzen fertige Modelle über APIs; eigenes Training ist Sache von Data Scientists und ML Engineers."
+  artikel: "#data-scientist"
+  tags: [ki, karriere]
+
+- id: ki-bl-003
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Der AI Act schreibt jedem Unternehmen vor, einen KI-Beauftragten zu benennen."
+  richtig: [1]
+  erklaerung: "Falsch. Anders als beim Datenschutzbeauftragten gibt es keine solche Pflicht; viele Unternehmen schaffen die Rolle freiwillig, um ihre Pflichten zu bündeln."
+  artikel: "#governance"
+  tags: [ki, karriere, ai-act]
+
+- id: ki-bl-004
+  typ: single
+  schwierigkeit: 1
+  frage: "Welches Zertifikat richtet sich speziell an das Testen von KI-Systemen?"
+  optionen: ["ISTQB Certified Tester AI Testing (CT-AI)", "ITIL Foundation", "PRINCE2", "CCNA"]
+  richtig: [0]
+  erklaerung: "CT-AI und CT-GenAI sind die ISTQB-Module rund um KI."
+  artikel: "#ki-tester"
+  tags: [ki, karriere, istqb]
+
+- id: ki-bl-005
+  typ: single
+  schwierigkeit: 2
+  frage: "In einer Anzeige stehen „Jailbreaks“, „Adversarial Testing“ und „OWASP LLM“. Welche Rolle ist gemeint?"
+  optionen: ["AI Red Teamer", "Data Annotator", "AI Product Owner", "MLOps Engineer"]
+  richtig: [0]
+  erklaerung: "Das sind die Begriffe des gezielten Angreifens von KI-Systemen."
+  artikel: "#anzeigen"
+  tags: [ki, karriere, sicherheit]
+
+- id: ki-bl-006
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was brauchen praktisch alle KI-Rollen?"
+  optionen:
+    - "Grundverständnis von Sprachmodellen und ihren Schwächen"
+    - "Die Fähigkeit, Qualität von KI-Ergebnissen zu messen"
+    - "Grundlagen von AI Act und Datenschutz"
+    - "Ein abgeschlossenes Mathematikstudium"
+  richtig: [0, 1, 2]
+  erklaerung: "Ein Mathematikstudium ist für die meisten neuen Rollen nicht nötig."
+  artikel: "#gemeinsam"
+  tags: [ki, karriere]
+
+- id: ki-bl-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum ist „Prompt Engineer“ als eigene Stelle seltener geworden?"
+  optionen:
+    - "Gutes Prompting ist zur Grundfähigkeit aller Rollen geworden und beim AI Engineer im Context Engineering aufgegangen"
+    - "Prompts sind verboten worden"
+    - "Modelle brauchen keine Anweisungen mehr"
+    - "Die Rolle wurde in den AI Act aufgenommen"
+  richtig: [0]
+  erklaerung: "Die Fähigkeit bleibt wichtig – nur selten als alleinige Stelle."
+  artikel: "#rollen"
+  tags: [ki, karriere, prompting]

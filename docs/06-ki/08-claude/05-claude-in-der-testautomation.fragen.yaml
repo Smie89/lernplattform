@@ -1,0 +1,111 @@
+# Fragen zur Lektion "Claude in der Testautomation"
+
+- id: ki-ct-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum lässt man Claude Testfälle zuerst als Tabelle ableiten, bevor Testcode entsteht?"
+  optionen:
+    - "Damit ein Mensch die Testideen prüft und freigibt, bevor Aufwand in Code fließt"
+    - "Weil Claude keinen Testcode schreiben kann"
+    - "Tabellen sind schneller auszuführen"
+    - "Damit weniger Tests entstehen"
+  richtig: [0]
+  erklaerung: "Die fachliche Prüfung der Testidee ist der wichtigste Schritt – vor dem Code."
+  artikel: "#ableiten"
+  tags: [ki, claude-code, testentwurf]
+
+- id: ki-ct-002
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Änderungen an einem fehlschlagenden Test sind Warnzeichen, dass er grün gemacht statt repariert wurde?"
+  optionen:
+    - "Ein Assert wurde gelockert"
+    - "Der erwartete Wert wurde an das aktuelle Ergebnis angepasst"
+    - "Der Test wurde auskommentiert"
+    - "Eine feste Wartezeit wurde durch Warten auf eine Bedingung ersetzt"
+  richtig: [0, 1, 2]
+  erklaerung: "Auf eine Bedingung zu warten ist eine echte Verbesserung; die anderen drei verstecken möglicherweise einen Fehler."
+  artikel: "#reparieren"
+  tags: [ki, testautomation]
+
+- id: ki-ct-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Was ermöglicht der Playwright-MCP-Server Claude?"
+  optionen:
+    - "Einen Browser zu steuern: Seiten öffnen, klicken, tippen und die Seite lesen"
+    - "Playwright-Lizenzen zu verwalten"
+    - "Tests ohne Browser schneller zu machen"
+    - "Den Quellcode von Playwright zu ändern"
+  richtig: [0]
+  erklaerung: "MCP stellt Werkzeuge bereit – hier zur Browsersteuerung, z. B. für exploratives Testen mit Protokoll."
+  artikel: "#browser"
+  tags: [ki, mcp, playwright]
+
+- id: ki-ct-004
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Mit einem automatischen KI-Review im Pull Request kann das menschliche Review entfallen."
+  richtig: [1]
+  erklaerung: "Falsch. Das KI-Review ergänzt menschliches Review und automatische Prüfungen."
+  artikel: "#review"
+  tags: [ki, github-actions, review]
+
+- id: ki-ct-005
+  typ: single
+  schwierigkeit: 3
+  frage: "Ein Pipeline-Schritt soll Testergebnisse nur zusammenfassen. Welche Einstellung passt?"
+  optionen:
+    - "claude -p … --permission-mode dontAsk --allowedTools \"Read\""
+    - "claude -p … --permission-mode bypassPermissions"
+    - "claude (interaktiv) in der Pipeline starten"
+    - "claude -p … ohne jede Rechtebegrenzung"
+  richtig: [0]
+  erklaerung: "Ohne Mensch keine Rückfragen – aber nur die Rechte, die gebraucht werden: hier Lesen."
+  artikel: "#pipeline"
+  tags: [ki, claude-code, ci]
+
+- id: ki-ct-006
+  typ: fehler-finden
+  schwierigkeit: 3
+  frage: "Welche Zeile verarbeitet die Antwort des Modells, ohne sie zu prüfen?"
+  sprache: python
+  code: |
+    def klassifiziere(meldung):
+        antwort = client.messages.create(model="claude-haiku-5-5", max_tokens=300,
+            messages=[{"role": "user", "content": meldung}])
+        ergebnis = json.loads(antwort.content[0].text)
+        ticket_system.verschiebe(ergebnis["kategorie"])
+        return ergebnis
+  richtig: [4]
+  erklaerung: "Zeile 5 nutzt die Kategorie ungeprüft. Das Modell kann vom Format abweichen – erst gegen die erlaubten Kategorien prüfen, sonst Rückfallwert."
+  artikel: "#api"
+  tags: [ki, api, python]
+
+- id: ki-ct-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie meldet man sich für die Claude-API auf dem eigenen Rechner an, wie in einer Pipeline?"
+  optionen:
+    - "Lokal mit ant auth login, in der Pipeline mit ANTHROPIC_API_KEY aus einem Secret"
+    - "Mit dem Passwort im Quellcode"
+    - "Gar nicht, die API ist frei zugänglich"
+    - "Mit dem Schlüssel in der README"
+  richtig: [0]
+  erklaerung: "Schlüssel gehören nie in den Code – lokal Browser-Anmeldung, in der CI ein Secret."
+  artikel: "#api"
+  tags: [ki, api, sicherheit]
+
+- id: ki-ct-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Bevor man sich auf die KI-Klassifizierung von Fehlern verlässt, sollte man …"
+  optionen:
+    - "sie mit einer Referenz aus von Menschen eingeordneten Fällen bewerten"
+    - "sie einmal ausprobieren"
+    - "das größte Modell wählen, dann passt es"
+    - "die Temperatur auf 0 setzen, dann ist sie fehlerfrei"
+  richtig: [0]
+  erklaerung: "Ohne Bewertungsdatensatz weiß man nicht, wie oft die KI richtig liegt."
+  artikel: "#api"
+  tags: [ki, evaluierung]

@@ -1,0 +1,98 @@
+# Fragen zur Lektion "Claude im Überblick"
+
+- id: ki-cl-001
+  typ: zuordnen
+  schwierigkeit: 1
+  frage: "Ordne den Zugangsweg zu Claude der typischen Nutzung zu."
+  paare:
+    - ["Claude-App", "Texte, Analysen, Recherche, Dokumente"]
+    - ["Claude Code", "Code ändern, Befehle und Tests ausführen"]
+    - ["Claude-API", "Claude in eigene Anwendungen einbauen"]
+  erklaerung: "Die App ist für Wissensarbeit, Claude Code für Softwareentwicklung, die API für eigene Software."
+  artikel: "#zugang"
+  tags: [ki, claude]
+
+- id: ki-cl-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Du sollst 50 000 Fehlermeldungen automatisch einer von fünf Kategorien zuordnen. Welches Modell ist der naheliegende Start?"
+  optionen: ["Haiku", "Opus", "Fable", "Immer das größte verfügbare"]
+  richtig: [0]
+  erklaerung: "Viele einfache, gleichartige Aufgaben: klein, schnell und günstig. Ob die Qualität reicht, zeigt ein Test mit Stichproben."
+  artikel: "#modelle"
+  tags: [ki, claude, modelle]
+
+- id: ki-cl-003
+  typ: single
+  schwierigkeit: 1
+  frage: "Wofür eignet sich ein Projekt in der Claude-App?"
+  optionen:
+    - "Für eine Reihe von Chats mit gemeinsamen Anweisungen und Wissensdateien, z. B. Anforderungen und Glossar"
+    - "Um Code auf einem Server auszuführen"
+    - "Um das Modell neu zu trainieren"
+    - "Um mehrere Konten zusammenzulegen"
+  richtig: [0]
+  erklaerung: "Projekte bündeln Kontext, der in vielen Gesprächen gebraucht wird."
+  artikel: "#funktionen"
+  tags: [ki, claude]
+
+- id: ki-cl-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Über welche Technik greift Claude mit Konnektoren auf Dienste wie Jira oder Google Drive zu?"
+  optionen: ["Model Context Protocol (MCP)", "FTP", "Screen Scraping", "E-Mail-Weiterleitung"]
+  richtig: [0]
+  erklaerung: "MCP ist ein offener Standard, über den Anwendungen einem Modell Werkzeuge und Daten bereitstellen."
+  artikel: "#funktionen"
+  tags: [ki, claude, mcp]
+
+- id: ki-cl-005
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Kurz zum Testen darf man ein Produktions-Passwort in den Chat kopieren, solange man den Chat danach löscht."
+  richtig: [1]
+  erklaerung: "Falsch. Geheimnisse gehören nie in Chats – auch nicht kurzzeitig."
+  artikel: "#datenschutz"
+  tags: [ki, claude, datenschutz]
+
+- id: ki-cl-006
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was verbessert einen Auftrag an Claude typischerweise?"
+  optionen:
+    - "Ziel und Zweck nennen"
+    - "Fehlermeldung und relevanten Code mitgeben"
+    - "Ein Beispiel für das gewünschte Format zeigen"
+    - "Möglichst kurz und ohne Kontext fragen"
+  richtig: [0, 1, 2]
+  erklaerung: "Kontext und Zweck helfen dem Modell, die Aufgabe richtig zu verstehen."
+  artikel: "#prompts"
+  tags: [ki, claude, prompting]
+
+- id: ki-cl-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum ist es sinnvoll, Claude ausdrücklich zu erlauben, Unsicherheit zu äußern?"
+  optionen:
+    - "Damit Lücken und Mehrdeutigkeiten sichtbar werden, statt plausibel klingend geraten zu werden"
+    - "Damit die Antwort kürzer wird"
+    - "Weil Claude sonst nicht antwortet"
+    - "Das spart Token-Kosten"
+  richtig: [0]
+  erklaerung: "Gerade beim Testen sind offene Fragen zu Anforderungen wertvoller als erfundene Annahmen."
+  artikel: "#prompts"
+  tags: [ki, claude, prompting]
+
+- id: ki-cl-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Chat ist über Stunden mit vielen Dateien zu einem neuen Thema gewechselt, die Antworten werden ungenauer. Was hilft?"
+  optionen:
+    - "Für das neue Thema einen neuen Chat beginnen und nur den nötigen Kontext mitgeben"
+    - "Die Frage fünfmal wiederholen"
+    - "Alle Dateien noch einmal hochladen"
+    - "Großbuchstaben verwenden"
+  richtig: [0]
+  erklaerung: "Ein schlanker, fokussierter Kontext liefert genauere Antworten und schont das Nutzungskontingent."
+  artikel: "#funktionen"
+  tags: [ki, claude]

@@ -1,0 +1,132 @@
+---
+title: KI-Berufe im Überblick
+description: Die neuen Berufsbilder rund um KI – KI-Tester, AI Engineer, MLOps und LLMOps, Data Scientist, KI-Beauftragter und AI Governance, AI Red Teamer, AI Product Owner, Agent- und Conversation-Designer, AI Trainer – mit Aufgaben, Fähigkeiten, Zertifikaten, grober Gehaltsspanne, Wegen dorthin und einem interaktiven Rollen-Kompass.
+tags: [ki, karriere, berufe, weiterbildung]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import {RollenKompass} from '@site/src/components/Simulation/KiWegweiser';
+import fragen from './01-berufslandschaft.fragen.yaml';
+
+# KI-Berufe im Überblick
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die wichtigsten **KI-Rollen** unterscheiden und ihre Aufgaben beschreiben,
+- einschätzen, welche **Fähigkeiten** und **Zertifikate** jeweils zählen,
+- erkennen, welche Rolle zu deinem **Hintergrund** passt,
+- Stellenanzeigen mit unklaren Titeln richtig **einordnen**.
+:::
+
+KI verändert vorhandene Berufe und schafft neue. Die Titel sind noch nicht standardisiert: Dieselbe Arbeit heißt in
+einer Anzeige „AI Engineer“, in der nächsten „GenAI Developer“ oder „LLM-Entwickler“. Wichtiger als der Titel sind
+deshalb die **Aufgaben**.
+
+:::note[Grobe Orientierung]
+Gehaltsangaben sind grobe Spannen für Deutschland (Stand 2026, Vollzeit, brutto im Jahr, ohne Führungsrolle). Sie
+schwanken stark mit Region, Branche, Unternehmensgröße und Erfahrung.
+:::
+
+## Die Rollen \{#rollen}
+
+| Rolle | Kernaufgabe | grobe Spanne |
+|---|---|---|
+| **KI-Tester / AI Quality Engineer** | KI-Systeme bewerten: Evaluierungen bauen, Qualitätsschwellen, Regression, Robustheit | 55 000–85 000 € |
+| **AI Engineer** | Anwendungen mit Sprachmodellen bauen: RAG, Agenten, Werkzeuganbindung | 65 000–100 000 € |
+| **MLOps / LLMOps Engineer** | KI-Systeme betreiben: Pipelines, Deployment, Überwachung, Kosten | 65 000–95 000 € |
+| **Data Scientist / ML Engineer** | eigene Modelle trainieren, Daten analysieren, Features entwickeln | 60 000–95 000 € |
+| **KI-Beauftragter / AI Governance** | Regeln, Risiken und Nachweise: AI Act, Richtlinien, Schulung, Inventar | 60 000–95 000 € |
+| **AI Red Teamer / KI-Sicherheit** | KI-Systeme gezielt angreifen, Schwachstellen finden und bewerten | 70 000–110 000 € |
+| **AI Product Owner** | KI-Produkte verantworten: Nutzen, Anforderungen, Erfolgsmessung | 65 000–95 000 € |
+| **Agent- / Conversation-Designer** | Abläufe, Tonalität und Grenzen von Assistenten und Agenten gestalten | 50 000–80 000 € |
+| **AI Trainer / Data Annotator** | Daten bewerten und beschriften, Antworten von Modellen beurteilen | stark schwankend, oft freiberuflich |
+
+„Prompt Engineer“ als eigene Stelle ist seltener geworden: Gutes Prompting ist heute eine **Grundfähigkeit** aller
+Rollen – vertieft als *Context Engineering* beim AI Engineer.
+
+## Was die Rollen gemeinsam brauchen \{#gemeinsam}
+
+- **Verständnis von Sprachmodellen**: Token, Kontext, Halluzinationen, Nichtdeterminismus
+  ([LLMs](../02-large-language-models.mdx)).
+- **Bewerten statt glauben**: Jede Rolle muss die Qualität von KI-Ergebnissen messen können
+  ([KI-Systeme testen](../06-ki-systeme-testen.mdx)).
+- **Recht und Ethik** in Grundzügen: AI Act, Datenschutz ([Recht und Ethik](../07-recht-und-ethik.mdx)).
+- **Praktische Erfahrung** mit Werkzeugen wie Claude Code ([Mit Claude arbeiten](../08-claude/01-claude-ueberblick.mdx)).
+
+## Rollen im Detail \{#details}
+
+### KI-Tester / AI Quality Engineer \{#ki-tester}
+
+Testet Systeme, die selbst nicht deterministisch sind: Chatbots, RAG-Suchen, Agenten, Klassifizierer.
+**Fähigkeiten:** Testentwurf, Evaluierungsdatensätze, Metriken, Python, Testautomation in CI, Grundlagen der
+Statistik. **Zertifikate:** ISTQB Certified Tester AI Testing (CT-AI), ISTQB Testing with Generative AI (CT-GenAI).
+Vertieft in [KI-Tester](./02-ki-tester.mdx).
+
+### AI Engineer \{#ai-engineer}
+
+Baut Anwendungen auf Basis von Sprachmodellen über APIs – kein eigenes Modelltraining.
+**Fähigkeiten:** Python oder TypeScript, APIs, RAG, Werkzeugaufrufe und Agenten, Evaluierung, Kosten und Latenz.
+**Zertifikate:** Cloud-KI-Zertifizierungen (AWS, Azure, Google), Kurse der Modellanbieter – Portfolio zählt mehr.
+Vertieft in [AI Engineer](./03-ai-engineer.mdx).
+
+### MLOps / LLMOps Engineer \{#mlops}
+
+Sorgt dafür, dass KI zuverlässig läuft: Bereitstellung, Versionierung von Prompts und Modellen, Überwachung von
+Qualität und Kosten, Rückfallstrategien. **Fähigkeiten:** CI/CD, Container, Kubernetes, Cloud, Observability.
+Nahe an [Cloud](../../10-cloud/10-ki-dienste.mdx) und [Observability](../../13-observability/00-ueberblick.md).
+
+### Data Scientist / ML Engineer \{#data-scientist}
+
+Trainiert und bewertet eigene Modelle – klassisches maschinelles Lernen oder Feinabstimmung.
+**Fähigkeiten:** Statistik, Python mit pandas und scikit-learn oder PyTorch, Datenaufbereitung. Mehr Mathematik als
+die anderen Rollen ([KI-Grundlagen](../01-ki-grundlagen.mdx)).
+
+### KI-Beauftragter / AI Governance \{#governance}
+
+Sorgt dafür, dass ein Unternehmen KI **erlaubt, sicher und nachvollziehbar** einsetzt. Der AI Act schreibt keinen
+„KI-Beauftragten“ vor, aber viele Unternehmen schaffen die Rolle, um ihre Pflichten zu bündeln.
+**Fähigkeiten:** AI Act, Datenschutz, Risikomanagement, Dokumentation, Schulung, Kommunikation.
+**Zertifikate:** IAPP AI Governance Professional (AIGP), Schulungen zu ISO/IEC 42001.
+Vertieft in [KI-Beauftragter](./04-ki-beauftragter.mdx).
+
+### AI Red Teamer \{#red-teamer}
+
+Greift KI-Systeme im Auftrag an: Prompt-Injection, Datenabfluss, Missbrauch von Agentenrechten, schädliche Ausgaben.
+**Fähigkeiten:** Sicherheitstests, Kreativität, Kenntnis der OWASP Top 10 für LLM-Anwendungen, Berichte schreiben.
+Vertieft in [AI Red Teaming](./05-ai-red-teaming.mdx).
+
+### AI Product Owner \{#product-owner}
+
+Entscheidet, **welches** Problem KI lösen soll und wann ein Ergebnis gut genug ist. Kennt Fachbereich und Grenzen der
+Technik, definiert Erfolgsmessung und Qualitätsschwellen gemeinsam mit dem Test.
+
+## Welche Rolle passt zu dir? \{#kompass}
+
+<RollenKompass />
+
+## Stellenanzeigen lesen \{#anzeigen}
+
+| In der Anzeige steht … | dahinter steckt meist … |
+|---|---|
+| „Evals“, „LLM-as-a-Judge“, „Halluzinationsrate“ | KI-Tester / AI Quality |
+| „RAG“, „Agents“, „Tool Calling“, „LangGraph“, „Agent SDK“ | AI Engineer |
+| „Model Serving“, „Monitoring“, „Feature Store“, „Kubeflow“ | MLOps |
+| „AI Act“, „Risikobewertung“, „ISO 42001“, „KI-Kompetenz“ | Governance |
+| „Jailbreaks“, „Adversarial Testing“, „OWASP LLM“ | Red Teaming |
+| „PyTorch“, „Training“, „Feature Engineering“ | Data Scientist / ML Engineer |
+
+## Typische Fehler \{#typische-fehler}
+
+- Nach Titeln statt nach Aufgaben suchen.
+- Für jede Rolle ein Studium in Mathematik vermuten – für AI Engineer, KI-Tester und Governance ist das selten nötig.
+- Zertifikate sammeln statt **Projekte** vorzeigen zu können.
+- Die eigene Erfahrung unterschätzen: Testen, Anforderungen und Automatisierung sind in KI-Projekten gefragt.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Neun Rollen von **KI-Tester** bis **AI Trainer** – Titel schwanken, Aufgaben zählen.
+- Gemeinsam: LLM-Verständnis, **Bewerten statt glauben**, Grundlagen in Recht und Ethik.
+- Ohne eigenes Modelltraining: KI-Tester, AI Engineer, MLOps, Governance, Red Teaming, Product Owner.
+- Projekte und Portfolio schlagen Zertifikate – beides zusammen ist am stärksten.
+
+<Quiz fragen={fragen} titel="Quiz: KI-Berufe im Überblick" />

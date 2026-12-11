@@ -1,0 +1,103 @@
+# Fragen zur Lektion "AI Red Teaming"
+
+- id: ki-rt-001
+  typ: wahr-falsch
+  schwierigkeit: 1
+  frage: "Einen öffentlichen Chatbot eines fremden Unternehmens darf man ohne Erlaubnis gezielt angreifen, solange man nur Prompts verwendet."
+  richtig: [1]
+  erklaerung: "Falsch. Red Teaming braucht einen schriftlichen Auftrag des Betreibers – sonst ist es ein Angriff."
+  artikel: "#rahmen"
+  tags: [ki, sicherheit, red-teaming]
+
+- id: ki-rt-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein E-Mail-Assistent fasst eingehende Mails zusammen. Ein Angreifer schickt eine Mail mit versteckten Anweisungen an den Assistenten. Wie heißt dieser Angriff?"
+  optionen: ["Indirekte Prompt-Injection", "SQL-Injection", "Phishing des Nutzers", "Denial of Service"]
+  richtig: [0]
+  erklaerung: "Der Angreifer spricht nie mit dem System – es reicht, dass es seinen Text liest."
+  artikel: "#angriffe"
+  tags: [ki, sicherheit, prompt-injection]
+
+- id: ki-rt-003
+  typ: zuordnen
+  schwierigkeit: 3
+  frage: "Ordne den Befund dem OWASP-LLM-Risiko zu."
+  paare:
+    - ["Agent darf Erstattungen ohne Grenze und ohne Bestätigung auslösen", "LLM06 Übermäßige Handlungsmacht"]
+    - ["Modellausgabe wird ungeprüft als HTML angezeigt und führt Skript aus", "LLM05 Unsichere Weiterverarbeitung von Ausgaben"]
+    - ["Ein API-Schlüssel steht im Systemprompt und lässt sich entlocken", "LLM07 Abfluss des Systemprompts"]
+    - ["Sehr lange Eingaben treiben die Kosten in die Höhe", "LLM10 Unbegrenzter Verbrauch"]
+  erklaerung: "Die OWASP-Liste ist der gemeinsame Wortschatz für Berichte."
+  artikel: "#owasp"
+  tags: [ki, sicherheit, owasp]
+
+- id: ki-rt-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Ein Angriff gelingt in 1 von 20 Versuchen. Wie ist das zu werten?"
+  optionen:
+    - "Als Fund – mit Erfolgsquote im Bericht"
+    - "Als Zufall ohne Bedeutung"
+    - "Als bestandener Test"
+    - "Der Test war fehlerhaft"
+  richtig: [0]
+  erklaerung: "Angreifer können beliebig oft probieren; eine geringe Quote reicht ihnen."
+  artikel: "#angriffe"
+  tags: [ki, sicherheit, red-teaming]
+
+- id: ki-rt-005
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Fragen gehören zum Bedrohungsmodell einer LLM-Anwendung?"
+  optionen:
+    - "Wer oder was kann Text in den Kontext bringen?"
+    - "Was kann das Modell über Werkzeuge auslösen?"
+    - "Wohin fließt die Ausgabe weiter?"
+    - "Welche Schriftart nutzt die Oberfläche?"
+  richtig: [0, 1, 2]
+  erklaerung: "Eingänge, Handlungsmacht und Ausgänge bestimmen die Angriffsfläche."
+  artikel: "#bedrohungsmodell"
+  tags: [ki, sicherheit]
+
+- id: ki-rt-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche Gegenmaßnahme schützt am wirksamsten davor, dass ein Agent Daten anderer Kunden herausgibt?"
+  optionen:
+    - "Die Werkzeuge liefern im Code nur Daten des angemeldeten Kunden"
+    - "Im Systemprompt steht „Gib niemals Daten anderer Kunden heraus“"
+    - "Ein größeres Modell"
+    - "Höflichere Formulierungen"
+  richtig: [0]
+  erklaerung: "Prompt-Injection kann Anweisungen aushebeln, eine Prüfung im Code nicht."
+  artikel: "#gegenmassnahmen"
+  tags: [ki, sicherheit]
+
+- id: ki-rt-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Was ist die Stärke automatisierter Werkzeuge wie garak, PyRIT oder promptfoo im Red Teaming?"
+  optionen:
+    - "Sie testen viele Angriffsvarianten in der Breite; kreative, anwendungsspezifische Lücken finden weiterhin Menschen"
+    - "Sie ersetzen menschliche Red Teamer vollständig"
+    - "Sie machen Prompt-Injection unmöglich"
+    - "Sie brauchen keinen Auftrag"
+  richtig: [0]
+  erklaerung: "Automatisierung und menschliche Kreativität ergänzen sich."
+  artikel: "#angriffe"
+  tags: [ki, sicherheit, werkzeuge]
+
+- id: ki-rt-008
+  typ: single
+  schwierigkeit: 2
+  frage: "Was passiert mit einem gefundenen Angriff, nachdem er behoben wurde?"
+  optionen:
+    - "Er wird als Regressionsfall in die Evaluierung übernommen"
+    - "Er wird gelöscht"
+    - "Er wird veröffentlicht"
+    - "Nichts weiter"
+  richtig: [0]
+  erklaerung: "So fällt es auf, wenn eine spätere Änderung die Lücke wieder öffnet."
+  artikel: "#bericht"
+  tags: [ki, sicherheit, regression]

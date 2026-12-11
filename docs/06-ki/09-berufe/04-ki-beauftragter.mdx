@@ -1,0 +1,170 @@
+---
+title: "KI-Beauftragter: Governance und Compliance"
+description: Die Rolle KI-Beauftragter oder AI Governance Manager – Aufgaben im Unternehmen, Rollen nach AI Act als Anbieter und Betreiber, KI-Inventar und Risikoeinstufung, Pflicht zur KI-Kompetenz mit Schulungskonzept, KI-Richtlinie und Schatten-KI, Zusammenspiel mit Datenschutz und Betriebsrat, Managementsystem nach ISO/IEC 42001, Freigabeprozess für neue KI-Werkzeuge, Zertifikate und Einstieg.
+tags: [ki, karriere, ai-act, governance, compliance, datenschutz]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './04-ki-beauftragter.fragen.yaml';
+
+# KI-Beauftragter: Governance und Compliance
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die Aufgaben eines **KI-Beauftragten** beschreiben,
+- die Rollen **Anbieter** und **Betreiber** nach AI Act unterscheiden,
+- ein **KI-Inventar** mit Risikoeinstufung aufbauen,
+- die Pflicht zur **KI-Kompetenz** praktisch umsetzen,
+- einen **Freigabeprozess** für neue KI-Werkzeuge entwerfen.
+:::
+
+:::note[Keine Rechtsberatung]
+Die Lektion erklärt Zusammenhänge für die Praxis. Für verbindliche Einschätzungen im Einzelfall braucht es
+Rechtsberatung – und immer den aktuellen Stand der Regeln.
+:::
+
+Die Grundlagen des AI Act – Zeitplan, Risikoklassen, Pflichten für Hochrisiko-Systeme – stehen in
+[Recht und Ethik](../07-recht-und-ethik.mdx#ai-act). Hier geht es darum, wie ein Unternehmen das **organisiert**.
+
+## Die Rolle \{#rolle}
+
+Der AI Act verlangt keinen „KI-Beauftragten“. Aber er verlangt Dinge, die jemand **koordinieren** muss: KI-Kompetenz der
+Beschäftigten, Einstufung von Systemen, Transparenz, bei Hochrisiko-Systemen umfangreiche Nachweise. Viele Unternehmen
+bündeln das in einer Rolle – manchmal als Teil von Datenschutz, Informationssicherheit oder Qualitätsmanagement,
+manchmal als eigene Stelle oder als **KI-Gremium** aus mehreren Bereichen.
+
+| Aufgabe | Ergebnis |
+|---|---|
+| Überblick schaffen | **KI-Inventar** aller eingesetzten und entwickelten KI-Systeme |
+| Risiken einstufen | Risikoklasse und Rolle je System, Maßnahmen |
+| Regeln festlegen | **KI-Richtlinie**: was erlaubt ist, was nicht, wer freigibt |
+| Befähigen | **Schulungskonzept** für die Pflicht zur KI-Kompetenz |
+| Freigeben | Prozess für neue Werkzeuge und Anwendungsfälle |
+| Nachweisen | Dokumentation für Prüfungen, Kunden und Behörden |
+| Beraten | Ansprechpartner für Fachbereiche, Einkauf, Entwicklung |
+
+## Anbieter oder Betreiber? \{#rollen-ai-act}
+
+Welche Pflichten gelten, hängt von der **Rolle** des Unternehmens für das jeweilige System ab:
+
+| Rolle | Wer | Beispiel |
+|---|---|---|
+| **Anbieter** (*Provider*) | entwickelt ein KI-System und bringt es unter eigenem Namen auf den Markt oder in Betrieb | Softwarehaus verkauft ein Bewerber-Ranking |
+| **Betreiber** (*Deployer*) | setzt ein KI-System in eigener Verantwortung beruflich ein | Personalabteilung nutzt das gekaufte Bewerber-Ranking |
+
+Die schwersten Pflichten bei Hochrisiko-Systemen tragen die **Anbieter**. **Betreiber** müssen u. a. das System gemäß
+Gebrauchsanweisung nutzen, menschliche Aufsicht sicherstellen, Protokolle aufbewahren und Betroffene informieren.
+Wichtig: Wer ein System **wesentlich verändert** oder unter **eigenem Namen** anbietet, kann selbst zum Anbieter werden.
+
+## Das KI-Inventar \{#inventar}
+
+Ohne Überblick keine Steuerung. Ein Inventar beantwortet je System:
+
+| Feld | Beispiel |
+|---|---|
+| Name, Zweck | „Ticket-Klassifizierung im Kundenservice“ |
+| Hersteller, Modell | eigener Dienst auf Basis eines Sprachmodells über Cloud-API |
+| Rolle | Anbieter (intern entwickelt) und Betreiber |
+| Risikoklasse | minimal / begrenzt (Transparenz) / hoch / verboten |
+| betroffene Personen und Daten | Kunden; Name, E-Mail, Anliegen |
+| menschliche Aufsicht | Mitarbeiter prüfen jede Zuordnung mit Konfidenz unter 80 % |
+| Verantwortliche Person | Teamleitung Kundenservice |
+| Nachweise | Evaluierungsbericht, Datenschutz-Folgenabschätzung, Freigabe |
+
+Die Einstufung ist der wichtigste Schritt: **Dasselbe Verfahren** kann minimal riskant sein (E-Mails sortieren) oder
+hochriskant (Bewerbungen sortieren). Es kommt auf den **Einsatzzweck** an.
+
+## KI-Kompetenz \{#kompetenz}
+
+Seit **Februar 2025** müssen Anbieter und Betreiber dafür sorgen, dass Beschäftigte, die mit KI-Systemen umgehen,
+über **ausreichende KI-Kompetenz** verfügen – angemessen für ihre Aufgaben und den Einsatzkontext. Eine bestimmte
+Schulungsform schreibt der AI Act nicht vor; dokumentieren sollte man es trotzdem.
+
+| Zielgruppe | Inhalte |
+|---|---|
+| **alle**, die KI-Werkzeuge nutzen | Funktionsweise und Grenzen (Halluzinationen), Datenschutz, freigegebene Werkzeuge, Prüfpflicht für Ergebnisse |
+| **Fachbereiche** mit KI-Entscheidungen | Bias, menschliche Aufsicht, Eskalation, Transparenz gegenüber Betroffenen |
+| **Entwicklung und Test** | sichere Entwicklung, Evaluierung, Prompt-Injection, Dokumentationspflichten |
+| **Führungskräfte** | Verantwortung, Risiken, Freigaben |
+
+Diese Lernplattform kann für Teile davon genutzt werden – etwa [LLMs](../02-large-language-models.mdx),
+[Prompting](../03-prompting.mdx) und [Recht und Ethik](../07-recht-und-ethik.mdx).
+
+## KI-Richtlinie und Schatten-KI \{#richtlinie}
+
+**Schatten-KI** sind KI-Werkzeuge, die Beschäftigte ohne Freigabe nutzen – oft mit privaten Konten und Firmendaten.
+Verbote allein helfen selten; besser ist ein **freigegebenes Angebot** plus klare Regeln:
+
+- **Welche Werkzeuge** sind freigegeben, mit welchen Konten (geschäftliche Tarife ohne Training mit Eingaben)?
+- **Welche Daten** dürfen hinein? Ampel: öffentlich ✅, intern ⚠️ nur in freigegebene Werkzeuge, vertraulich und
+  personenbezogen ⛔ nur nach Prüfung.
+- **Prüfpflicht**: KI-Ergebnisse werden vor Verwendung geprüft; Verantwortung bleibt beim Menschen.
+- **Kennzeichnung**: wann KI-Inhalte als solche markiert werden.
+- **Agenten und Automatisierung**: was KI selbstständig tun darf (z. B. keine E-Mails nach außen ohne Freigabe).
+- **Meldeweg** für Probleme und Ideen.
+
+## Datenschutz und Betriebsrat \{#zusammenspiel}
+
+Der AI Act ergänzt die DSGVO, er ersetzt sie nicht. Werden **personenbezogene Daten** verarbeitet, gelten weiter
+Rechtsgrundlage, Zweckbindung, Auftragsverarbeitung mit dem Anbieter, Drittlandübermittlung und bei hohem Risiko eine
+**Datenschutz-Folgenabschätzung**. Der KI-Beauftragte arbeitet deshalb eng mit dem **Datenschutzbeauftragten**
+zusammen.
+
+In Deutschland hat der **Betriebsrat** bei technischen Einrichtungen, die geeignet sind, Verhalten oder Leistung von
+Beschäftigten zu überwachen, ein **Mitbestimmungsrecht** (§ 87 Abs. 1 Nr. 6 BetrVG) – das trifft auf viele KI-Werkzeuge
+zu. Üblich ist eine **Betriebsvereinbarung** zu KI. Früh einbinden spart Monate.
+
+## ISO/IEC 42001 \{#iso-42001}
+
+**ISO/IEC 42001** beschreibt ein **Managementsystem für KI** (AIMS) – aufgebaut wie ISO 9001 oder ISO 27001:
+Kontext und Ziele, Verantwortlichkeiten, Risikobewertung, Maßnahmen, Überwachung, interne Audits, Verbesserung. Die
+Norm ist freiwillig, aber zertifizierbar und hilft, die Pflichten des AI Act **systematisch** nachzuweisen. Wer
+ISO 27001 kennt, findet sich schnell zurecht.
+
+## Freigabeprozess für neue KI \{#freigabe}
+
+```mermaid
+flowchart TB
+  A["Antrag: Zweck, Werkzeug, Daten, Nutzer"] --> B["Einstufung: Rolle und Risikoklasse"]
+  B -->|"verboten"| X["Ablehnung"]
+  B --> C["Prüfung: Datenschutz, Sicherheit, Vertrag mit Anbieter"]
+  C --> D["Qualität: Evaluierung mit Schwellen"]
+  D --> E["Betriebsrat einbinden, falls Beschäftigte betroffen"]
+  E --> F["Freigabe mit Auflagen, Eintrag ins Inventar"]
+  F --> G["Schulung der Nutzer"]
+  G --> H["Überwachung und regelmäßige Überprüfung"]
+```
+
+Der Schritt **Qualität** ist die Brücke zum Test: Ohne Evaluierung weiß niemand, ob das System gut genug ist
+([KI-Tester](./02-ki-tester.mdx)).
+
+## Einstieg in die Rolle \{#einstieg}
+
+- **Hintergrund**: Datenschutz, Informationssicherheit, Qualitätsmanagement, Recht, Testmanagement – oder Fachbereich
+  mit Technikverständnis.
+- **Fähigkeiten**: Regeln lesen und übersetzen, Risiken bewerten, Prozesse gestalten, schulen, vermitteln zwischen
+  Technik, Recht und Fachbereich.
+- **Zertifikate**: IAPP **AI Governance Professional (AIGP)**, Schulungen zum KI-Beauftragten bei Kammern und
+  Weiterbildungsträgern, Lead Implementer oder Auditor für **ISO/IEC 42001**.
+
+Ein **Testmanager** bringt viel mit: Risikobewertung, Dokumentation, Qualitätsschwellen, Abnahmen
+([Testmanagement](../../01-softwaretest/06-testmanagement.mdx)).
+
+## Typische Fehler \{#typische-fehler}
+
+- Erst Regeln schreiben, ohne zu wissen, welche KI im Unternehmen schon genutzt wird.
+- Einstufung nach Technik statt nach **Einsatzzweck**.
+- Nur verbieten – und damit Schatten-KI fördern.
+- Schulung als einmalige Pflichtveranstaltung ohne Bezug zur Arbeit.
+- Betriebsrat und Datenschutz zu spät einbinden.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Keine Pflichtrolle, aber viele Pflichten, die jemand koordinieren muss.
+- **Anbieter** und **Betreiber** haben unterschiedliche Pflichten; wer verändert oder umbenennt, kann Anbieter werden.
+- **KI-Inventar** mit Einstufung nach **Einsatzzweck** ist die Grundlage.
+- **KI-Kompetenz** seit Februar 2025 – zielgruppengerecht schulen und dokumentieren.
+- Richtlinie mit **freigegebenem Angebot** gegen Schatten-KI; Datenschutz und Betriebsrat früh einbinden.
+- **ISO/IEC 42001** als Managementsystem für systematische Nachweise.
+
+<Quiz fragen={fragen} titel="Quiz: KI-Beauftragter" />

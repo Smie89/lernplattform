@@ -1,0 +1,96 @@
+# Fragen zur Lektion "KI-Beauftragter: Governance und Compliance"
+
+- id: ki-kb-001
+  typ: single
+  schwierigkeit: 2
+  frage: "Eine Personalabteilung nutzt ein gekauftes KI-System zum Vorsortieren von Bewerbungen. Welche Rolle hat das Unternehmen nach AI Act?"
+  optionen: ["Betreiber", "Anbieter", "Händler", "Keine, weil gekauft"]
+  richtig: [0]
+  erklaerung: "Wer ein KI-System in eigener Verantwortung beruflich einsetzt, ist Betreiber. Das Softwarehaus ist Anbieter."
+  artikel: "#rollen-ai-act"
+  tags: [ki, ai-act, governance]
+
+- id: ki-kb-002
+  typ: wahr-falsch
+  schwierigkeit: 3
+  frage: "Ein Betreiber, der ein gekauftes Hochrisiko-System wesentlich verändert und unter eigenem Namen anbietet, kann selbst zum Anbieter werden."
+  richtig: [0]
+  erklaerung: "Richtig. Dann treffen ihn die strengeren Anbieterpflichten."
+  artikel: "#rollen-ai-act"
+  tags: [ki, ai-act]
+
+- id: ki-kb-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Dasselbe Klassifizierungsverfahren sortiert einmal Support-E-Mails, einmal Bewerbungen. Wovon hängt die Risikoklasse ab?"
+  optionen: ["Vom Einsatzzweck", "Von der Programmiersprache", "Von der Modellgröße", "Vom Preis"]
+  richtig: [0]
+  erklaerung: "E-Mails sortieren ist minimal riskant, Bewerbungen sortieren ist Hochrisiko."
+  artikel: "#inventar"
+  tags: [ki, ai-act, risiko]
+
+- id: ki-kb-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Seit wann gilt die Pflicht zur KI-Kompetenz der Beschäftigten?"
+  optionen: ["Februar 2025", "August 2024", "Januar 2028", "Sie gilt nur für Hochrisiko-Systeme"]
+  richtig: [0]
+  erklaerung: "Sie gilt seit Februar 2025 für Anbieter und Betreiber – unabhängig von der Risikoklasse."
+  artikel: "#kompetenz"
+  tags: [ki, ai-act, schulung]
+
+- id: ki-kb-005
+  typ: single
+  schwierigkeit: 2
+  frage: "Viele Beschäftigte nutzen private KI-Konten mit Firmendaten. Was hilft am nachhaltigsten?"
+  optionen:
+    - "Ein freigegebenes Angebot mit klaren Regeln, welche Daten hinein dürfen"
+    - "Ein striktes Verbot ohne Alternative"
+    - "Nichts tun"
+    - "Allen den Internetzugang sperren"
+  richtig: [0]
+  erklaerung: "Verbote ohne Alternative treiben Schatten-KI in den Untergrund."
+  artikel: "#richtlinie"
+  tags: [ki, governance, schatten-ki]
+
+- id: ki-kb-006
+  typ: single
+  schwierigkeit: 3
+  frage: "Warum ist der Betriebsrat bei vielen KI-Werkzeugen einzubinden?"
+  optionen:
+    - "Er hat ein Mitbestimmungsrecht bei technischen Einrichtungen, die Verhalten oder Leistung überwachen können"
+    - "Weil der AI Act es für alle Systeme vorschreibt"
+    - "Weil er die Lizenzen bezahlt"
+    - "Er muss nie eingebunden werden"
+  richtig: [0]
+  erklaerung: "§ 87 Abs. 1 Nr. 6 BetrVG – das trifft auf viele KI-Werkzeuge zu; üblich ist eine Betriebsvereinbarung."
+  artikel: "#zusammenspiel"
+  tags: [ki, governance, arbeitsrecht]
+
+- id: ki-kb-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Was beschreibt ISO/IEC 42001?"
+  optionen:
+    - "Ein Managementsystem für KI, aufgebaut wie ISO 9001 oder ISO 27001"
+    - "Ein Prüfverfahren für Elektrogeräte"
+    - "Eine Programmiersprache für KI"
+    - "Die Risikoklassen des AI Act"
+  richtig: [0]
+  erklaerung: "Freiwillig und zertifizierbar – hilfreich für systematische Nachweise."
+  artikel: "#iso-42001"
+  tags: [ki, governance, normen]
+
+- id: ki-kb-008
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe den Freigabeprozess für ein neues KI-Werkzeug in eine sinnvolle Reihenfolge."
+  elemente:
+    - "Antrag mit Zweck, Werkzeug und Daten"
+    - "Einstufung nach Rolle und Risikoklasse"
+    - "Prüfung von Datenschutz, Sicherheit und Vertrag"
+    - "Evaluierung der Qualität"
+    - "Freigabe mit Auflagen und Eintrag ins Inventar"
+  erklaerung: "Danach folgen Schulung und regelmäßige Überprüfung."
+  artikel: "#freigabe"
+  tags: [ki, governance]

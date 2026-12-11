@@ -1,0 +1,111 @@
+# Fragen zur Lektion "Claude Code: der Einstieg"
+
+- id: ki-cc-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Was unterscheidet Claude Code von einem Chat-Assistenten?"
+  optionen:
+    - "Claude Code arbeitet als Agent: liest und ändert Dateien, führt Befehle und Tests aus und reagiert auf die Ergebnisse"
+    - "Claude Code kann nur Code erklären"
+    - "Claude Code läuft ohne Modell"
+    - "Claude Code ist eine Programmiersprache"
+  richtig: [0]
+  erklaerung: "Der Agent arbeitet mehrschrittig, bis die Aufgabe erledigt ist."
+  artikel: "#oberflaechen"
+  tags: [ki, claude-code]
+
+- id: ki-cc-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Du willst vor einer größeren Umstellung erst sehen, was Claude vorhat, ohne dass Dateien geändert werden. Welcher Modus passt?"
+  optionen: ["plan", "acceptEdits", "bypassPermissions", "dontAsk"]
+  richtig: [0]
+  erklaerung: "Im Plan-Modus liest und plant Claude nur. Den Plan prüfst und korrigierst du, bevor umgesetzt wird."
+  artikel: "#berechtigungen"
+  tags: [ki, claude-code, berechtigungen]
+
+- id: ki-cc-003
+  typ: wahr-falsch
+  schwierigkeit: 2
+  frage: "Eine deny-Regel wie Bash(git push *) gilt auch im Modus bypassPermissions."
+  richtig: [0]
+  erklaerung: "Verbote gelten in jedem Modus – sie sind das Sicherheitsnetz."
+  artikel: "#berechtigungen"
+  tags: [ki, claude-code, berechtigungen]
+
+- id: ki-cc-004
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne die Datei ihrem Geltungsbereich zu."
+  paare:
+    - ["./CLAUDE.md", "Projekt, für alle im Team eingecheckt"]
+    - ["./CLAUDE.local.md", "nur ich in diesem Projekt"]
+    - ["~/.claude/CLAUDE.md", "alle meine Projekte"]
+  erklaerung: "Persönliche Vorlieben gehören nicht in die Projektdatei des Teams."
+  artikel: "#claude-md"
+  tags: [ki, claude-code, claude-md]
+
+- id: ki-cc-005
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was gehört in eine gute CLAUDE.md?"
+  optionen:
+    - "Befehle für Build und Tests"
+    - "Stolperfallen, die schon einmal Fehler verursacht haben"
+    - "Projektregeln, die man nicht aus dem Code ablesen kann"
+    - "Eine vollständige Kopie des Quellcodes"
+  richtig: [0, 1, 2]
+  erklaerung: "Kurz halten – sie wird in jede Sitzung geladen."
+  artikel: "#claude-md"
+  tags: [ki, claude-code, claude-md]
+
+- id: ki-cc-006
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne den Befehl seiner Wirkung zu."
+  paare:
+    - ["/clear", "Gespräch leeren für eine neue Aufgabe"]
+    - ["/compact", "Gespräch zusammenfassen, wenn der Kontext voll wird"]
+    - ["/rewind", "zu einem früheren Stand zurückspulen"]
+    - ["/init", "CLAUDE.md erzeugen"]
+  erklaerung: "Diese vier Befehle braucht man fast täglich."
+  artikel: "#befehle"
+  tags: [ki, claude-code]
+
+- id: ki-cc-007
+  typ: single
+  schwierigkeit: 2
+  frage: "Welcher Auftrag führt am ehesten zu einem zuverlässigen Ergebnis?"
+  optionen:
+    - "„Mach den Login schöner.“"
+    - "„Füge eine Fehlermeldung bei falschem Passwort hinzu. Fertig ist es, wenn die neuen und alten Tests grün sind und die Seite ohne Konsolenfehler lädt.“"
+    - "„Verbessere alles.“"
+    - "„Mach mal.“"
+  richtig: [1]
+  erklaerung: "Ein klares Ziel mit Prüfkriterium erlaubt dem Agenten, sein Ergebnis selbst zu kontrollieren."
+  artikel: "#arbeitsweise"
+  tags: [ki, claude-code, arbeitsweise]
+
+- id: ki-cc-008
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die bewährte Arbeitsweise in die richtige Reihenfolge."
+  elemente:
+    - "Relevante Dateien erkunden lassen"
+    - "Plan erstellen und prüfen"
+    - "In kleinen Schritten umsetzen"
+    - "Mit Build und Tests prüfen"
+    - "Diff lesen und committen"
+  erklaerung: "Erkunden, planen, umsetzen, prüfen, einchecken – und Erkenntnisse in der CLAUDE.md festhalten."
+  artikel: "#arbeitsweise"
+  tags: [ki, claude-code, arbeitsweise]
+
+- id: ki-cc-009
+  typ: single
+  schwierigkeit: 2
+  frage: "Mit welchem Aufruf läuft Claude Code ohne Dialog, z. B. in einem Skript?"
+  optionen: ["claude -p \"…\"", "claude --interactive", "claude /init", "claude doctor"]
+  richtig: [0]
+  erklaerung: "-p (print) führt den Auftrag aus und gibt das Ergebnis aus; mit --output-format json maschinenlesbar."
+  artikel: "#befehle"
+  tags: [ki, claude-code]

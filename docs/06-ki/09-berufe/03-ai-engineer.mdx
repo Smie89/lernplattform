@@ -1,0 +1,168 @@
+---
+title: "AI Engineer: Anwendungen mit Sprachmodellen bauen"
+description: Die Rolle AI Engineer praktisch – vom einzelnen API-Aufruf über Workflows bis zum Agenten, Retrieval Augmented Generation mit Aufteilen, Embeddings, Vektorsuche und Quellenangaben, Werkzeugaufrufe und eine Agentenschleife in Python mit der Claude-API, Context Engineering, strukturierte Ausgaben, Kosten mit Prompt-Caching, Betrieb mit Tracing und Leitplanken, Claude Agent SDK und Managed Agents, Arbeitsalltag.
+tags: [ki, karriere, rag, agenten, api, python, llm]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './03-ai-engineer.fragen.yaml';
+
+# AI Engineer: Anwendungen mit Sprachmodellen bauen
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- die drei **Bauformen** einzelner Aufruf, Workflow und Agent unterscheiden und die einfachste passende wählen,
+- den Aufbau eines **RAG-Systems** erklären,
+- eine **Agentenschleife** mit Werkzeugaufrufen verstehen und schreiben,
+- **Kontext**, **Kosten** und **Betrieb** einer LLM-Anwendung planen.
+:::
+
+Ein **AI Engineer** baut Software, in der ein Sprachmodell eine Rolle spielt – über die API eines Anbieters, ohne
+eigenes Training. Die Arbeit ist zu großen Teilen **normale Softwareentwicklung**: Schnittstellen, Fehlerbehandlung,
+Tests, Betrieb. Neu ist, dass eine Komponente nicht deterministisch ist.
+
+## Einfach anfangen \{#bauformen}
+
+| Bauform | Wer steuert den Ablauf? | Beispiel |
+|---|---|---|
+| **einzelner Aufruf** | dein Code | Fehlermeldung klassifizieren, Text zusammenfassen |
+| **Workflow** | dein Code, mehrere Aufrufe in fester Folge | Anfrage einordnen → passende Wissensquelle → Antwort → Prüfung |
+| **Agent** | das **Modell** entscheidet selbst über die nächsten Schritte und Werkzeuge | „Finde heraus, warum die Bestellung 4711 nicht ankam, und schlag eine Lösung vor“ |
+
+**Regel:** die einfachste Bauform, die das Problem löst. Agenten sind mächtig, aber schwerer zu testen, teurer und
+weniger vorhersagbar. Ein fester Workflow genügt öfter, als man denkt.
+
+## RAG: Antworten aus eigenem Wissen \{#rag}
+
+Ein Modell kennt deine internen Dokumente nicht. **Retrieval Augmented Generation** sucht passende Textstellen und gibt
+sie dem Modell mit:
+
+```mermaid
+flowchart TB
+  D["Vorbereitung: Dokumente"] --> C["in Abschnitte teilen"] --> E["Embeddings berechnen"] --> V[("Vektordatenbank")]
+  F["Frage"] --> Q["Embedding der Frage"] --> S["ähnlichste Abschnitte suchen"]
+  V --> S
+  S --> R["optional: neu sortieren"] --> P["Prompt: Frage + Abschnitte + Regeln"] --> M["Modell"] --> A["Antwort mit Quellen"]
+```
+
+| Baustein | Entscheidungen |
+|---|---|
+| **Aufteilen** (*Chunking*) | Größe, Überlappung, an Überschriften statt mitten im Satz trennen |
+| **Embeddings** | Modell für die Vektoren; Sprache beachten (Deutsch!) |
+| **Suche** | Vektorsuche, oft kombiniert mit klassischer Stichwortsuche (*hybrid*) – Artikelnummern findet die Stichwortsuche besser |
+| **Neu sortieren** (*Reranking*) | ein zweites Modell ordnet die Treffer genauer |
+| **Prompt** | „Antworte nur auf Basis der Abschnitte. Wenn sie die Antwort nicht enthalten, sag das.“ – mit **Quellenangabe** |
+
+Bewertet wird RAG in zwei Stufen, Suche und Antwort ([KI-Tester](./02-ki-tester.mdx#rag-agenten)). Die
+Vektordatenbank kann z. B. PostgreSQL mit der Erweiterung **pgvector** sein ([Datenbanken](../../08-datenbanken/00-ueberblick.md)).
+
+## Werkzeuge und Agentenschleife \{#agent}
+
+Mit **Werkzeugaufrufen** (*Tool Use*) kann ein Modell Funktionen deiner Anwendung anfordern. Dein Code führt sie aus
+und gibt das Ergebnis zurück. Wiederholt man das, bis das Modell fertig ist, entsteht ein **Agent**:
+
+```python title="agent.py"
+import json
+import anthropic
+
+client = anthropic.Anthropic()
+
+WERKZEUGE = [{
+    "name": "bestellung_abfragen",
+    "description": "Liefert Status, Versanddienst und Sendungsnummer zu einer Bestellnummer.",
+    "input_schema": {
+        "type": "object",
+        "properties": {"bestellnummer": {"type": "string"}},
+        "required": ["bestellnummer"],
+    },
+}]
+
+def bestellung_abfragen(bestellnummer: str) -> dict:
+    # in echt: Datenbank oder Shop-API
+    return {"status": "zugestellt", "dienst": "DHL", "sendung": "00340434", "zugestellt_an": "Packstation 112"}
+
+nachrichten = [{"role": "user", "content": "Wo ist meine Bestellung 4711? Ich habe nichts bekommen."}]
+
+for _ in range(10):                                   # Obergrenze: Agenten brauchen ein Ende
+    antwort = client.messages.create(
+        model="claude-opus-5-5",
+        max_tokens=2000,
+        thinking={"type": "adaptive"},
+        system="Du bist der Kundenservice eines Versandhändlers. Nutze die Werkzeuge, erfinde keine Daten.",
+        tools=WERKZEUGE,
+        messages=nachrichten,
+    )
+    nachrichten.append({"role": "assistant", "content": antwort.content})
+    if antwort.stop_reason != "tool_use":
+        break
+    ergebnisse = []
+    for block in antwort.content:
+        if block.type == "tool_use" and block.name == "bestellung_abfragen":
+            daten = bestellung_abfragen(**block.input)
+            ergebnisse.append({"type": "tool_result", "tool_use_id": block.id, "content": json.dumps(daten)})
+    nachrichten.append({"role": "user", "content": ergebnisse})
+
+print(next(b.text for b in antwort.content if b.type == "text"))
+```
+
+Was einen produktionsreifen Agenten ausmacht:
+
+- **Gute Werkzeugbeschreibungen** – das Modell wählt Werkzeuge anhand der Beschreibung.
+- **Grenzen**: maximale Schritte, Zeit und Kosten; Werkzeuge mit Außenwirkung (Erstattung, E-Mail) nur mit
+  **Bestätigung** durch einen Menschen.
+- **Fehler als Ergebnis zurückgeben** („Bestellung nicht gefunden“) statt abzustürzen – das Modell kann reagieren.
+- **Eingaben prüfen**: Die Argumente kommen vom Modell und sind nicht vertrauenswürdig.
+
+Statt die Schleife selbst zu schreiben, gibt es fertige Bausteine: den **Tool Runner** der SDKs, das **Claude Agent
+SDK** (die Technik von Claude Code als Bibliothek, mit Dateien, Shell und Websuche) und **Managed Agents**, bei denen
+Anthropic Schleife und abgeschottete Ausführungsumgebung betreibt.
+
+## Context Engineering \{#kontext}
+
+Was im Kontextfenster steht, bestimmt das Ergebnis. **Context Engineering** heißt: gezielt entscheiden, was hinein
+gehört – und was nicht.
+
+- **Systemprompt**: Rolle, Regeln, Ton, Grenzen – klar und ohne Widersprüche.
+- **Nur relevante Informationen**: die besten fünf Abschnitte statt fünfzig.
+- **Struktur**: Dokumente in Tags, Anweisungen vor oder nach langen Texten konsistent.
+- **Lange Gespräche**: ältere Teile zusammenfassen, Werkzeugergebnisse kürzen.
+- **Strukturierte Ausgaben**: ein festes JSON-Schema, wenn Code die Antwort weiterverarbeitet.
+
+## Kosten, Latenz und Betrieb \{#betrieb}
+
+| Thema | Maßnahme |
+|---|---|
+| **Kosten** | kleineres Modell für einfache Schritte, **Prompt-Caching** für gleichbleibende Teile (Systemprompt, Dokumente), Batch-Verarbeitung für alles, was nicht eilt – Rechner in [KI-Dienste in der Cloud](../../10-cloud/10-ki-dienste.mdx) |
+| **Latenz** | Antworten **streamen**, parallele Aufrufe, kürzere Ausgaben |
+| **Ausfälle** | Wiederholungen mit Wartezeit bei Überlastung, Zeitlimits, Rückfallantwort |
+| **Nachvollziehbarkeit** | **Tracing**: jede Anfrage mit Prompt, Werkzeugaufrufen, Token, Dauer und Ergebnis protokollieren ([Observability](../../13-observability/00-ueberblick.md)) |
+| **Qualität** | Evaluierung in der Pipeline, Stichproben aus dem Betrieb |
+| **Sicherheit** | Prompt-Injection einplanen, Rechte der Werkzeuge minimal halten ([AI Red Teaming](./05-ai-red-teaming.mdx)) |
+
+## Arbeitsalltag \{#alltag}
+
+Ein typischer Tag: die Suche eines RAG-Systems verbessern, weil die Evaluierung bei Artikelnummern schwächelt; ein neues
+Werkzeug für den Agenten bauen und mit Fehlerfällen testen; Kosten der letzten Woche analysieren und für eine Stufe auf
+ein kleineres Modell wechseln; mit dem KI-Tester die Schwellen für das nächste Release abstimmen.
+
+**Fähigkeiten**: solide Programmierung (Python oder TypeScript), APIs und Datenbanken, Cloud-Grundlagen, Evaluierung,
+Sicherheitsbewusstsein. **Weg dorthin**: siehe [Lernpfade](./06-lernpfade.mdx#ai-engineer).
+
+## Typische Fehler \{#typische-fehler}
+
+- Ein Agent, wo ein Workflow reicht.
+- RAG ohne getrennte Bewertung von Suche und Antwort.
+- Werkzeuge mit Außenwirkung ohne Bestätigung.
+- Agentenschleife ohne Obergrenze.
+- Modellausgaben ungeprüft an Datenbanken oder Shell weitergeben.
+- Kein Tracing – bei Beschwerden lässt sich nichts nachvollziehen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- **Einzelner Aufruf → Workflow → Agent**: die einfachste passende Bauform.
+- **RAG**: aufteilen, Embeddings, Suche (oft hybrid), neu sortieren, Antwort mit Quellen.
+- **Agent** = Schleife aus Modellaufruf und Werkzeugausführung – mit Grenzen, Bestätigungen und Eingabeprüfung.
+- **Context Engineering**: nur Relevantes, gut strukturiert.
+- Betrieb: **Caching, Streaming, Tracing, Evaluierung, Sicherheit**.
+
+<Quiz fragen={fragen} titel="Quiz: AI Engineer" />

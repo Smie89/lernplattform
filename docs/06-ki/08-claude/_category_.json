@@ -1,0 +1,9 @@
+{
+  "label": "Mit Claude arbeiten",
+  "position": 8,
+  "link": {
+    "type": "generated-index",
+    "slug": "/ki/claude",
+    "description": "Claude praktisch nutzen: Apps und Modelle, Claude Code im Terminal und in der Desktop-App, Repositories per KI holen und einrichten, Skills, Plugins, MCP, Hooks und Subagents, Claude in der Testautomation."
+  }
+}

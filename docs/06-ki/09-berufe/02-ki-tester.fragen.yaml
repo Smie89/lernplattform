@@ -1,0 +1,110 @@
+# Fragen zur Lektion "KI-Tester: Evaluierungen praktisch bauen"
+
+- id: ki-kt-001
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Welche Quellen eignen sich für Fälle eines Evaluierungsdatensatzes?"
+  optionen:
+    - "Anonymisierte echte Anfragen aus dem Betrieb"
+    - "Schwierige Fälle von Fachleuten"
+    - "Jeder gemeldete Fehler"
+    - "Nur die zehn Lieblingsbeispiele des Entwicklers"
+  richtig: [0, 1, 2]
+  erklaerung: "Ein guter Datensatz ist realistisch, systematisch und wächst mit jedem Fehler."
+  artikel: "#datensatz"
+  tags: [ki, evaluierung]
+
+- id: ki-kt-002
+  typ: single
+  schwierigkeit: 2
+  frage: "Eine Antwort muss die Rückgabefrist „30 Tage“ nennen. Welcher Bewerter ist angemessen?"
+  optionen:
+    - "Eine Regel „enthält 30 Tage“"
+    - "LLM-as-a-Judge mit Skala von 1 bis 10"
+    - "Semantische Ähnlichkeit zu einer Musterantwort"
+    - "Gar keiner"
+  richtig: [0]
+  erklaerung: "Was eine einfache Regel prüfen kann, prüft keine KI – billiger und eindeutig."
+  artikel: "#bewerter"
+  tags: [ki, evaluierung]
+
+- id: ki-kt-003
+  typ: single
+  schwierigkeit: 2
+  frage: "Welche Rubrik für einen KI-Richter ist am besten?"
+  optionen:
+    - "„Verspricht keine Barauszahlung und verweist auf Umtausch mit Bestellnummer.“ – bestanden ja/nein"
+    - "„Bewerte die Qualität von 1 bis 10.“"
+    - "„Ist die Antwort gut?“"
+    - "„Bewerte nach Gefühl.“"
+  richtig: [0]
+  erklaerung: "Binäre, konkrete Kriterien machen das Urteil beständig und nachprüfbar."
+  artikel: "#richter"
+  tags: [ki, evaluierung, llm-as-a-judge]
+
+- id: ki-kt-004
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe die Kalibrierung eines KI-Richters in die richtige Reihenfolge."
+  elemente:
+    - "Antworten von Fachleuten bewerten lassen"
+    - "Dieselben Antworten vom Richter bewerten lassen"
+    - "Übereinstimmung messen, vor allem durchgelassene schlechte Antworten"
+    - "Rubrik schärfen und erneut messen"
+  erklaerung: "Der Richter ist ein Messgerät – er wird gegen eine menschliche Referenz geprüft."
+  artikel: "#kalibrieren"
+  tags: [ki, evaluierung]
+
+- id: ki-kt-005
+  typ: single
+  schwierigkeit: 3
+  frage: "Bei 50 Fällen sinkt die Bestehensquote von 90 % auf 88 %. Was folgt daraus?"
+  optionen:
+    - "Allein daraus noch kein Beleg für eine Verschlechterung – die Unsicherheit liegt bei etwa ±8 Prozentpunkten"
+    - "Die neue Version ist sicher schlechter"
+    - "Die neue Version ist sicher besser"
+    - "Der Datensatz ist fehlerhaft"
+  richtig: [0]
+  erklaerung: "Feine Unterschiede brauchen mehr Fälle oder einen Vergleich, welche Fälle konkret gekippt sind."
+  artikel: "#unsicherheit"
+  tags: [ki, evaluierung, statistik]
+
+- id: ki-kt-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Warum legt man Qualitätsschwellen je Kategorie fest statt einer Gesamtquote?"
+  optionen:
+    - "Weil Fehler unterschiedlich schwer wiegen – ein Abfluss des Systemprompts ist schlimmer als ein holpriger Smalltalk"
+    - "Weil eine Gesamtquote nicht berechnet werden kann"
+    - "Damit mehr Tests bestehen"
+    - "Weil das Werkzeug es verlangt"
+  richtig: [0]
+  erklaerung: "Eine gute Gesamtquote kann eine schlechte, kritische Kategorie verstecken."
+  artikel: "#pipeline"
+  tags: [ki, evaluierung]
+
+- id: ki-kt-007
+  typ: zuordnen
+  schwierigkeit: 3
+  frage: "Ordne den RAG-Befund der Ursache zu."
+  paare:
+    - ["Richtige Dokumente fehlen in den Treffern", "Schwäche der Suche (Retrieval)"]
+    - ["Quellen stimmen, Antwort enthält erfundene Details", "geringe Treue der Antwort (Faithfulness)"]
+    - ["Antwort korrekt, aber an der Frage vorbei", "geringe Relevanz der Antwort"]
+  erklaerung: "Suche und Antwort getrennt messen – sonst repariert man an der falschen Stelle."
+  artikel: "#rag-agenten"
+  tags: [ki, evaluierung, rag]
+
+- id: ki-kt-008
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was bewertet man bei Agenten zusätzlich zum Endergebnis?"
+  optionen:
+    - "Ob die richtigen Werkzeuge mit sinnvollen Argumenten aufgerufen wurden"
+    - "Ob unerlaubte Aktionen unterblieben sind"
+    - "Schritte, Token und Laufzeit"
+    - "Die Schriftart der Antwort"
+  richtig: [0, 1, 2]
+  erklaerung: "Bei Agenten zählt auch der Weg zum Ergebnis."
+  artikel: "#rag-agenten"
+  tags: [ki, evaluierung, agenten]

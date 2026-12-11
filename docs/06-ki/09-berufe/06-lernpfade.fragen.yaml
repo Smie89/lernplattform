@@ -1,0 +1,84 @@
+# Fragen zur Lektion "Lernpfade in KI-Berufe"
+
+- id: ki-lp-001
+  typ: single
+  schwierigkeit: 1
+  frage: "Was überzeugt Arbeitgeber in KI-Rollen meist mehr als ein weiteres Zertifikat?"
+  optionen:
+    - "Ein kleines, vollständiges Projekt, das man zeigen und erklären kann"
+    - "Eine lange Liste angesehener Kurse"
+    - "Ein großes, unfertiges Projekt"
+    - "Möglichst viele Fachbegriffe im Lebenslauf"
+  richtig: [0]
+  erklaerung: "Ein Portfolio belegt, dass man die Arbeit wirklich kann."
+  artikel: "#portfolio"
+  tags: [ki, karriere]
+
+- id: ki-lp-002
+  typ: multiple
+  schwierigkeit: 2
+  frage: "Was gehört in das README eines Portfolio-Projekts?"
+  optionen:
+    - "Problem und Vorgehen"
+    - "Ergebnisse mit Zahlen"
+    - "Ehrlich dokumentierte Grenzen"
+    - "Nur positive Ergebnisse, Grenzen weglassen"
+  richtig: [0, 1, 2]
+  erklaerung: "Offen benannte Grenzen wirken professioneller als geschönte Ergebnisse."
+  artikel: "#portfolio"
+  tags: [ki, karriere]
+
+- id: ki-lp-003
+  typ: reihenfolge
+  schwierigkeit: 2
+  frage: "Bringe den 90-Tage-Plan zum KI-Tester in die richtige Reihenfolge."
+  elemente:
+    - "LLMs, Prompting und Python-Grundlagen"
+    - "Evaluierungsdatensatz aufbauen"
+    - "Bewerter und KI-Richter kalibrieren"
+    - "Evaluierung in die Pipeline bringen"
+    - "Projekt dokumentieren und Zertifikat ablegen"
+  erklaerung: "Erst Grundlagen, dann Evaluierung, dann Automatisierung und Portfolio."
+  artikel: "#90-tage"
+  tags: [ki, karriere, lernpfad]
+
+- id: ki-lp-004
+  typ: single
+  schwierigkeit: 2
+  frage: "Im Gespräch: „Wann RAG, wann Feinabstimmung?“ Welche Antwort trifft es am besten?"
+  optionen:
+    - "RAG für aktuelles, wechselndes Wissen mit Quellen; Feinabstimmung eher für Stil und Format"
+    - "Immer Feinabstimmung, RAG ist veraltet"
+    - "Immer RAG, Feinabstimmung ist verboten"
+    - "Beides ist dasselbe"
+  richtig: [0]
+  erklaerung: "Fakten, die sich ändern, gehören in eine durchsuchbare Wissensbasis, nicht in Modellgewichte."
+  artikel: "#interview"
+  tags: [ki, karriere, rag]
+
+- id: ki-lp-005
+  typ: zuordnen
+  schwierigkeit: 2
+  frage: "Ordne das Portfolio-Projekt der Zielrolle zu."
+  paare:
+    - ["Evaluierung mit kalibriertem Richter und CI", "KI-Tester"]
+    - ["RAG über öffentliche Dokumentation mit Quellen", "AI Engineer"]
+    - ["Muster-KI-Richtlinie und Inventar-Vorlage", "KI-Beauftragter"]
+    - ["Verwundbarer Test-Agent mit dokumentierten Angriffen", "AI Red Teamer"]
+  erklaerung: "Das Projekt sollte die Kernaufgabe der Zielrolle zeigen."
+  artikel: "#portfolio"
+  tags: [ki, karriere]
+
+- id: ki-lp-006
+  typ: single
+  schwierigkeit: 2
+  frage: "Wie stellt man im Lebenslauf eine Testautomations-Erfahrung für eine KI-Rolle am besten dar?"
+  optionen:
+    - "Mit KI verbinden, z. B. „Testautomation + Evaluierung von LLM-Anwendungen“"
+    - "Verstecken, weil sie nicht zu KI passt"
+    - "Weglassen und nur Kurse nennen"
+    - "Durch die Bezeichnung „Prompt Engineer“ ersetzen"
+  richtig: [0]
+  erklaerung: "Testentwurf, Automatisierung und CI sind in KI-Projekten gefragt."
+  artikel: "#typische-fehler"
+  tags: [ki, karriere, bewerbung]

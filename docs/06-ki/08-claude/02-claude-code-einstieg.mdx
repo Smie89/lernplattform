@@ -1,0 +1,214 @@
+---
+title: "Claude Code: der Einstieg"
+description: Claude Code installieren und starten – Terminal, Desktop-App, IDE und Web, Anmeldung, Berechtigungsmodi und Regeln in settings.json, CLAUDE.md als Projektgedächtnis mit /init und Importen, wichtige Befehle, Sitzungen fortsetzen und zurückspulen, nicht-interaktiver Modus, eine bewährte Arbeitsweise mit Plan, kleinen Schritten und Tests, Beispiele aus dem Bau dieser Plattform.
+tags: [ki, claude, claude-code, agent, werkzeuge]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import fragen from './02-claude-code-einstieg.fragen.yaml';
+
+# Claude Code: der Einstieg
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- Claude Code **installieren**, anmelden und in einem Projekt starten,
+- die **Berechtigungsmodi** bewusst wählen und Regeln für erlaubte und verbotene Befehle setzen,
+- eine **CLAUDE.md** anlegen, die Claude dein Projekt erklärt,
+- die wichtigsten **Befehle** nutzen und Änderungen zurückdrehen,
+- mit einer **Arbeitsweise** arbeiten, die zuverlässige Ergebnisse liefert.
+:::
+
+**Claude Code** ist ein **KI-Agent** für Softwareentwicklung: Er liest Dateien, ändert Code, führt Befehle und Tests
+aus und reagiert auf das Ergebnis – in mehreren Schritten, bis die Aufgabe erledigt ist. Was das für Chancen und
+Risiken bringt, steht allgemein in [KI-Assistenten in der Entwicklung](../05-ki-assistenten-entwicklung.mdx).
+
+## Wo Claude Code läuft \{#oberflaechen}
+
+| Oberfläche | Besonderheit |
+|---|---|
+| **Terminal** (Befehl `claude`) | die ursprüngliche Form; läuft überall, auch auf Servern und in Pipelines |
+| **Desktop-App** (Bereich „Code“) | grafisch, mit Vorschau im eingebauten Browser, Diff-Ansicht, mehreren Sitzungen |
+| **IDE-Erweiterungen** | VS Code und JetBrains: Änderungen direkt im Editor sehen |
+| **Web** | Sitzungen in der Cloud, z. B. für Repositories auf GitHub, auch vom Handy aus |
+
+Für alle gilt dieselbe Technik und dieselbe Konfiguration – was du hier lernst, funktioniert überall.
+
+## Installation \{#installation}
+
+<Tabs groupId="betriebssystem">
+<TabItem value="windows" label="Windows">
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+Empfohlen ist zusätzlich **Git for Windows**, damit Claude Code eine Bash-Shell nutzen kann. Alternativ:
+`winget install Anthropic.ClaudeCode`.
+
+</TabItem>
+<TabItem value="unix" label="macOS / Linux / WSL">
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+Unter macOS geht auch `brew install --cask claude-code`.
+
+</TabItem>
+</Tabs>
+
+Danach prüfen und starten:
+
+```bash
+claude --version      # installierte Version
+claude doctor         # Diagnose bei Problemen
+cd mein-projekt
+claude                # startet eine Sitzung im aktuellen Ordner
+```
+
+Beim ersten Start meldest du dich an – mit einem **Claude-Abo** (Pro, Max, Team, Enterprise) oder einem Konto der
+**Claude Platform** mit Abrechnung nach Verbrauch. Die Installation über npm funktioniert weiterhin
+(`npm install -g @anthropic-ai/claude-code`, braucht Node.js 22 oder neuer), der eigene Installer ist aber der
+empfohlene Weg und aktualisiert sich selbst.
+
+:::warning[Installationsbefehle prüfen]
+`… | iex` und `… | bash` führen ein heruntergeladenes Skript sofort aus. Das ist hier in Ordnung, weil die Adresse
+die offizielle von Anthropic ist – bei unbekannten Quellen nie ungelesen ausführen
+([Repositories mit KI](./03-repositories-mit-ki.mdx#sicherheit)).
+:::
+
+## Berechtigungen \{#berechtigungen}
+
+Claude Code fragt standardmäßig nach, bevor es Dateien ändert oder Befehle ausführt. Wie viel es selbst darf,
+bestimmt der **Berechtigungsmodus** – in der Sitzung mit **Umschalt+Tab** wechseln oder beim Start mit
+`claude --permission-mode <modus>` setzen:
+
+| Modus | Verhalten | Wann |
+|---|---|---|
+| `default` | fragt bei Änderungen und Befehlen nach | Einstieg, fremde Projekte |
+| `acceptEdits` | Dateiänderungen ohne Rückfrage, Befehle weiter mit Rückfrage | du verfolgst die Änderungen in der Diff-Ansicht |
+| `plan` | liest und plant nur, ändert nichts | vor größeren Änderungen: erst den Plan prüfen |
+| `auto` | eine automatische Sicherheitsprüfung entscheidet, was ohne Rückfrage laufen darf; riskante Aktionen werden angehalten | längere Aufgaben in vertrauten Projekten |
+| `dontAsk` | führt nur aus, was ausdrücklich erlaubt ist, fragt sonst nicht | automatisierte Läufe |
+| `bypassPermissions` | keine Rückfragen | nur in abgeschotteten Umgebungen (Container, Wegwerf-VM) |
+
+Zusätzlich lassen sich **Regeln** festlegen – in `.claude/settings.json` im Projekt (für alle im Team),
+`.claude/settings.local.json` (nur für dich) oder `~/.claude/settings.json` (für alle deine Projekte):
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run pruefen)",
+      "Bash(npx -y node@24 --test *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Read(./.env)"
+    ]
+  }
+}
+```
+
+**Verbote** (`deny`) gelten in jedem Modus – auch ohne Rückfragen. Sie sind das Sicherheitsnetz für Dinge, die nie
+automatisch passieren sollen.
+
+## CLAUDE.md: das Projektgedächtnis \{#claude-md}
+
+Jede Sitzung beginnt ohne Erinnerung an die vorherige. Was Claude über das Projekt wissen muss, steht deshalb in einer
+**CLAUDE.md**, die automatisch geladen wird:
+
+| Ort | gilt für |
+|---|---|
+| `./CLAUDE.md` oder `./.claude/CLAUDE.md` | das Projekt, eingecheckt für alle im Team |
+| `./CLAUDE.local.md` | nur dich in diesem Projekt (nicht einchecken) |
+| `~/.claude/CLAUDE.md` | alle deine Projekte |
+
+`/init` erzeugt einen ersten Entwurf aus dem Code. Gut ist eine CLAUDE.md, die **kurz** ist und enthält, was man nicht
+aus dem Code ablesen kann. So etwa für diese Plattform:
+
+```markdown
+# Lernplattform (Docusaurus)
+
+## Befehle
+- Entwicklung: `npm start` – nie gleichzeitig `npm run build`, das überschreibt .docusaurus
+- Fragen prüfen: `npm run pruefen`
+- Tests: `npx -y node@24 --test "scripts/*.test.mjs"` (Pipeline nutzt Node 24)
+
+## Regeln
+- Alle Texte auf Deutsch, Anker als `\{#anker}`
+- Quiz-IDs müssen plattformweit eindeutig sein
+- Mermaid-Diagramme nur `flowchart TB` (LR ist am Handy unlesbar)
+
+## Details
+@docs/README-autoren.md
+```
+
+Mit `@pfad` werden weitere Dateien eingebunden. `/memory` zeigt, welche Gedächtnisdateien geladen sind.
+
+:::tip[Woher die Einträge kommen]
+Die besten Einträge entstehen aus **Fehlern**: Jedes Mal, wenn Claude etwas falsch macht, was eine Zeile in der
+CLAUDE.md verhindert hätte, kommt diese Zeile hinein. Die Stolperfallen oben sind genau so entstanden.
+:::
+
+## Wichtige Befehle \{#befehle}
+
+| Befehl | Wirkung |
+|---|---|
+| `/init` | CLAUDE.md erzeugen oder verbessern |
+| `/clear` | Gespräch leeren – für eine neue, unabhängige Aufgabe |
+| `/compact` | Gespräch zusammenfassen, wenn der Kontext voll wird |
+| `/model` | Modell wechseln |
+| `/permissions` | erlaubte und verbotene Aktionen ansehen |
+| `/mcp`, `/hooks`, `/agents`, `/plugin` | Erweiterungen verwalten ([Skills und Erweiterungen](./04-skills-und-erweiterungen.mdx)) |
+| `/rewind` oder zweimal **Esc** | zu einem früheren Stand zurückspulen – Gespräch und Dateiänderungen |
+| `claude --continue` / `claude --resume` | letzte Sitzung fortsetzen / eine ältere auswählen |
+| `!befehl` | einen Shell-Befehl selbst ausführen, die Ausgabe landet im Gespräch |
+
+**Nicht-interaktiv** für Skripte und Pipelines:
+
+```bash
+claude -p "Fasse die Änderungen seit dem letzten Tag in drei Sätzen zusammen" --output-format json
+```
+
+## Eine Arbeitsweise, die funktioniert \{#arbeitsweise}
+
+```mermaid
+flowchart TB
+  A["Erkunden: relevante Dateien lesen lassen"] --> B["Planen: Plan-Modus, Plan prüfen und korrigieren"]
+  B --> C["Umsetzen in kleinen Schritten"]
+  C --> D["Prüfen: Build, Tests, im Browser ansehen"]
+  D -->|"Fehler"| C
+  D --> E["Diff durchsehen, committen"]
+  E --> F["Neue Erkenntnis? In CLAUDE.md festhalten"]
+```
+
+1. **Ein klares Ziel mit Prüfkriterium** geben: „Fertig ist es, wenn `npm test` grün ist und die Seite ohne
+   Konsolenfehler lädt.“ Ein Agent, der sein Ergebnis selbst prüfen kann, arbeitet deutlich zuverlässiger.
+2. **Erst planen** bei allem, was mehr als ein paar Zeilen betrifft.
+3. **Kleine Schritte und häufige Commits** – dann ist jeder Fehler leicht zurückzunehmen.
+4. **Diff lesen**, bevor etwas eingecheckt wird. Du bleibst verantwortlich für den Code.
+5. **Kontext sauber halten**: `/clear` zwischen unabhängigen Aufgaben.
+
+Was dabei schiefgehen kann – mit echten Beispielen aus dem Bau dieser Plattform – steht in
+[Echte Fehler beim Bau dieser Plattform](../05-ki-assistenten-entwicklung.mdx#echte-fehler).
+
+## Typische Fehler \{#typische-fehler}
+
+- `bypassPermissions` auf dem eigenen Rechner mit Zugang zu allem – ein Fehlgriff löscht echte Daten.
+- Riesige CLAUDE.md, die niemand pflegt und die Wichtiges in Unwichtigem versteckt.
+- „Mach mal“ ohne Prüfkriterium – der Agent hört auf, wenn es **aussieht** wie fertig.
+- Eine Sitzung über Stunden für völlig verschiedene Aufgaben.
+- Änderungen ungelesen einchecken.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Installation mit dem offiziellen Installer, Start mit `claude` im Projektordner.
+- **Berechtigungsmodi** von `default` bis `plan`; **deny-Regeln** gelten immer.
+- Die **CLAUDE.md** erklärt das Projekt: kurz, mit Befehlen und Stolperfallen.
+- `/clear`, `/compact`, `/rewind`, `--continue` und `-p` sind die wichtigsten Werkzeuge.
+- Erkunden → Planen → kleine Schritte → **selbst prüfen lassen** → Diff lesen.
+
+<Quiz fragen={fragen} titel="Quiz: Claude Code – der Einstieg" />

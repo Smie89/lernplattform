@@ -1,0 +1,144 @@
+---
+title: Lernpfade in KI-Berufe
+description: Konkrete Fahrpläne in die KI-Rollen – KI-Tester, AI Engineer, KI-Beauftragter, AI Red Teamer und MLOps – mit den passenden Lektionen dieser Plattform, einem 90-Tage-Plan von der Testautomation zum KI-Tester, Portfolio-Projekten, die man vorzeigen kann, Zertifikaten und typischen Fragen im Vorstellungsgespräch.
+tags: [ki, karriere, lernpfad, weiterbildung, bewerbung]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './06-lernpfade.fragen.yaml';
+
+# Lernpfade in KI-Berufe
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- für deine Zielrolle einen **Lernpfad** durch diese Plattform zusammenstellen,
+- einen realistischen **90-Tage-Plan** aufstellen,
+- **Portfolio-Projekte** wählen, die Arbeitgeber überzeugen,
+- dich auf typische **Fragen im Vorstellungsgespräch** vorbereiten.
+:::
+
+Jeder Pfad beginnt mit denselben **Grundlagen**:
+[KI-Grundlagen](../01-ki-grundlagen.mdx) → [LLMs](../02-large-language-models.mdx) →
+[Prompting](../03-prompting.mdx) → [Recht und Ethik](../07-recht-und-ethik.mdx) →
+[Claude im Überblick](../08-claude/01-claude-ueberblick.mdx). Danach trennen sich die Wege.
+
+## KI-Tester \{#ki-tester}
+
+| Schritt | Lektionen |
+|---|---|
+| Testgrundlagen | [Black-Box-Verfahren](../../01-softwaretest/04-black-box-testverfahren.mdx), [Testmanagement](../../01-softwaretest/06-testmanagement.mdx) |
+| Python | [Python für Tester](../../02-testautomation/09-python/01-python-fuer-tester.mdx) |
+| KI testen | [KI im Softwaretest](../04-ki-im-softwaretest.mdx), [KI-Systeme testen](../06-ki-systeme-testen.mdx), [KI-Tester](./02-ki-tester.mdx) |
+| Werkzeuge | [Claude Code](../08-claude/02-claude-code-einstieg.mdx), [Claude in der Testautomation](../08-claude/05-claude-in-der-testautomation.mdx) |
+| Pipeline | [GitHub Actions vertieft](../../03-softwareentwicklung/09-github-actions-vertieft.mdx) |
+| Sicherheit | [AI Red Teaming](./05-ai-red-teaming.mdx) |
+
+**Zertifikate:** ISTQB CT-AI, ISTQB CT-GenAI.
+
+## AI Engineer \{#ai-engineer}
+
+| Schritt | Lektionen |
+|---|---|
+| Softwareentwicklung | [Clean Code](../../03-softwareentwicklung/03-clean-code.mdx), [Git](../../03-softwareentwicklung/07-git-grundlagen.mdx) |
+| Daten | [Datenbanken](../../08-datenbanken/00-ueberblick.md) |
+| Betrieb | [Docker](../../05-docker/01-docker-grundlagen.mdx), [KI-Dienste in der Cloud](../../10-cloud/10-ki-dienste.mdx) |
+| Kern | [AI Engineer](./03-ai-engineer.mdx), [Skills und Erweiterungen](../08-claude/04-skills-und-erweiterungen.mdx) |
+| Qualität | [KI-Tester](./02-ki-tester.mdx) |
+
+**Zertifikate:** Cloud-KI-Zertifizierungen der großen Anbieter, Kurse der Modellanbieter – wichtiger ist ein
+vorzeigbares Projekt.
+
+## KI-Beauftragter \{#governance}
+
+| Schritt | Lektionen |
+|---|---|
+| Recht | [Recht und Ethik](../07-recht-und-ethik.mdx), [KI-Beauftragter](./04-ki-beauftragter.mdx) |
+| Risiko und Qualität | [Testmanagement](../../01-softwaretest/06-testmanagement.mdx), [KI-Systeme testen](../06-ki-systeme-testen.mdx) |
+| Sicherheit | [Cloud-Sicherheit](../../10-cloud/02-cloud-sicherheit.mdx), [AI Red Teaming](./05-ai-red-teaming.mdx) |
+| Praxis | [Claude im Überblick](../08-claude/01-claude-ueberblick.mdx) – selbst erleben, was Beschäftigte nutzen |
+
+**Zertifikate:** IAPP AIGP, Schulungen zu ISO/IEC 42001.
+
+## AI Red Teamer \{#red-teamer}
+
+| Schritt | Lektionen |
+|---|---|
+| Sicherheit | [Cybersecurity](../../07-cybersecurity/00-ueberblick.md) mit Web-Schwachstellen und Pentesting |
+| KI-Angriffe | [KI-Systeme testen](../06-ki-systeme-testen.mdx#prompt-injection), [AI Red Teaming](./05-ai-red-teaming.mdx) |
+| Agenten verstehen | [AI Engineer](./03-ai-engineer.mdx#agent), [Repositories mit KI](../08-claude/03-repositories-mit-ki.mdx#sicherheit) |
+| Automatisierung | [Python für Tester](../../02-testautomation/09-python/01-python-fuer-tester.mdx) |
+
+## MLOps / LLMOps \{#mlops}
+
+| Schritt | Lektionen |
+|---|---|
+| Pipelines | [CI/CD in die Cloud](../../10-cloud/08-ci-cd-cloud.mdx), [Platform Engineering und GitOps](../../10-cloud/09-platform-engineering-gitops.mdx) |
+| Container | [Docker](../../05-docker/00-ueberblick.md), [Kubernetes](../../12-kubernetes/00-ueberblick.md) |
+| Überwachung | [Observability](../../13-observability/00-ueberblick.md) |
+| KI-Betrieb | [KI-Dienste in der Cloud](../../10-cloud/10-ki-dienste.mdx), [AI Engineer](./03-ai-engineer.mdx#betrieb) |
+
+## 90 Tage: von der Testautomation zum KI-Tester \{#90-tage}
+
+```mermaid
+flowchart TB
+  A["Tage 1–30: Grundlagen<br/>LLMs, Prompting, Python, Claude Code im Alltag"] --> B["Tage 31–60: Evaluierung<br/>Datensatz, Bewerter, Richter kalibrieren, promptfoo"]
+  B --> C["Tage 61–90: Portfolio und Prüfung<br/>Projekt veröffentlichen, CT-AI oder CT-GenAI"]
+```
+
+| Woche | Schwerpunkt | Ergebnis |
+|---|---|---|
+| 1–2 | LLMs und Prompting, Claude-App täglich nutzen | eigene Prompt-Sammlung für Testaufgaben |
+| 3–4 | Python-Grundlagen, Claude Code in einem eigenen Projekt | kleines Skript, das die Claude-API aufruft |
+| 5–6 | Evaluierungsdatensatz für einen kleinen Assistenten | 50 kategorisierte Fälle |
+| 7–8 | Bewerter: Regeln und KI-Richter, Kalibrierung | Übereinstimmung mit eigenen Urteilen gemessen |
+| 9–10 | Pipeline: Evaluierung bei jedem Pull Request | GitHub-Actions-Workflow mit Schwellen |
+| 11–12 | Red-Teaming-Fälle ergänzen, Projekt dokumentieren | öffentliches Repository mit README |
+| 13 | Prüfung vorbereiten und ablegen | Zertifikat |
+
+Realistisch sind **5–8 Stunden pro Woche** neben dem Beruf. Wer mehr Zeit hat, ist schneller – wer weniger hat, plant
+120 statt 90 Tage.
+
+## Portfolio-Projekte \{#portfolio}
+
+Ein Projekt, das man **zeigen und erklären** kann, wiegt schwerer als ein weiteres Zertifikat. Gute Projekte sind klein,
+vollständig und gut dokumentiert:
+
+| Rolle | Projektidee |
+|---|---|
+| KI-Tester | Evaluierung für einen FAQ-Assistenten: Datensatz, Regeln, kalibrierter Richter, Schwellen je Kategorie, CI |
+| AI Engineer | RAG über öffentliche Dokumente (z. B. eine Open-Source-Dokumentation) mit Quellenangaben und Evaluierung |
+| Governance | Muster-KI-Richtlinie, KI-Inventar-Vorlage und Schulungskonzept für ein fiktives Unternehmen |
+| Red Teamer | absichtlich verwundbarer Test-Agent mit dokumentierten Angriffen, Funden und Gegenmaßnahmen |
+| MLOps | LLM-Dienst im Container mit Tracing, Kostenmetriken, Rückfallmodell und Deployment-Pipeline |
+
+Im README gehören dazu: **Problem**, **Vorgehen**, **Ergebnisse mit Zahlen**, **Grenzen** und was man als Nächstes tun
+würde. Ehrlich dokumentierte Grenzen wirken professioneller als geschönte Ergebnisse.
+
+## Fragen im Vorstellungsgespräch \{#interview}
+
+| Frage | Worauf es ankommt |
+|---|---|
+| „Wie testen Sie ein System, das nicht deterministisch ist?“ | Datensatz, Schwellen, Mehrfachausführung, Unsicherheit, Vergleich auf denselben Fällen |
+| „Wann vertrauen Sie einem LLM-as-a-Judge?“ | Kalibrierung gegen Menschen, binäre Rubriken, regelmäßige Nachkontrolle |
+| „Ein Agent soll E-Mails verschicken können. Was beachten Sie?“ | minimale Rechte, Bestätigung, Prompt-Injection, Protokollierung, Limits |
+| „Wann RAG, wann Feinabstimmung?“ | RAG für aktuelles, wechselndes Wissen mit Quellen; Feinabstimmung für Stil und Format, selten für Fakten |
+| „Was bedeutet der AI Act für unser Produkt?“ | Rolle (Anbieter/Betreiber), Einstufung nach Einsatzzweck, KI-Kompetenz, Transparenz |
+| „Erzählen Sie von einem Fehler, den eine KI gemacht hat.“ | konkretes Beispiel, wie er gefunden wurde, was man daraus geändert hat |
+
+Für die letzte Frage hat diese Plattform selbst Beispiele: [Echte Fehler beim Bau dieser Plattform](../05-ki-assistenten-entwicklung.mdx#echte-fehler).
+
+## Typische Fehler \{#typische-fehler}
+
+- Alles gleichzeitig lernen wollen, statt eine Zielrolle zu wählen.
+- Nur Kurse ansehen, nichts selbst bauen.
+- Ein großes, nie fertiges Projekt statt eines kleinen, vollständigen.
+- Die eigene Berufserfahrung im Lebenslauf verstecken, statt sie mit KI zu verbinden („Testautomation + Evaluierung“).
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Gemeinsame Grundlagen, dann ein **rollenspezifischer Pfad** durch die Plattform.
+- **90 Tage** mit 5–8 Stunden pro Woche reichen für einen soliden Einstieg als KI-Tester.
+- **Kleine, vollständige Portfolio-Projekte** mit Zahlen und ehrlichen Grenzen.
+- Im Gespräch zählen **Vorgehen und Begründung** – Nichtdeterminismus, Kalibrierung, Rechte, Rollen nach AI Act.
+
+<Quiz fragen={fragen} titel="Quiz: Lernpfade" />

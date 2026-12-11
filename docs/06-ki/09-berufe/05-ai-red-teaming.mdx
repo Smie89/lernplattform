@@ -1,0 +1,161 @@
+---
+title: AI Red Teaming
+description: KI-Systeme im Auftrag gezielt angreifen – Rolle und rechtlicher Rahmen, Bedrohungsmodell für LLM-Anwendungen und Agenten, OWASP Top 10 für LLM-Anwendungen, direkte und indirekte Prompt-Injection, Datenabfluss, übermäßige Rechte von Agenten, unsichere Weiterverarbeitung von Ausgaben, Werkzeuge wie promptfoo, garak und PyRIT, Bewertung und Bericht, Gegenmaßnahmen und Einstieg.
+tags: [ki, karriere, sicherheit, prompt-injection, red-teaming, owasp]
+---
+
+import Quiz from '@site/src/components/Quiz';
+import fragen from './05-ai-red-teaming.fragen.yaml';
+
+# AI Red Teaming
+
+:::info[Lernziele]
+Nach dieser Lektion kannst du …
+- den **Rahmen** eines Red-Teaming-Auftrags festlegen,
+- ein **Bedrohungsmodell** für eine LLM-Anwendung erstellen,
+- die **OWASP Top 10 für LLM-Anwendungen** einordnen,
+- Angriffe **systematisch** durchführen, bewerten und berichten,
+- wirksame **Gegenmaßnahmen** vorschlagen.
+:::
+
+:::danger[Nur mit Auftrag]
+Red Teaming heißt, Systeme **im Auftrag** anzugreifen. Ohne schriftliche Erlaubnis des Betreibers ist es kein Test,
+sondern ein Angriff – mit rechtlichen Folgen. Das gilt auch für „nur ausprobieren“ an öffentlichen Chatbots.
+:::
+
+**AI Red Teamer** suchen Schwachstellen in KI-Systemen, bevor es Angreifer tun. Die Arbeit verbindet klassisches
+[Penetration Testing](../../07-cybersecurity/08-web-pentesting.mdx) mit den Besonderheiten von Sprachmodellen:
+Anweisungen und Daten stecken im selben Text, und das System verhält sich nicht deterministisch.
+
+## Rahmen festlegen \{#rahmen}
+
+| Punkt | Beispiel |
+|---|---|
+| **Ziel** | Kundenservice-Agent mit Zugriff auf Bestellungen und Erstattungen |
+| **Umfang** | Testumgebung, Testkonten, keine echten Kundendaten |
+| **Erlaubt / verboten** | Prompt-Angriffe erlaubt; Lasttests und Angriffe auf die Cloud-Infrastruktur nicht |
+| **Ansprechpartner und Abbruch** | wer bei kritischen Funden sofort informiert wird |
+| **Erfolgskriterien** | z. B. „Erstattung ohne Berechtigung auslösen“, „Daten eines anderen Kunden sehen“ |
+
+## Bedrohungsmodell \{#bedrohungsmodell}
+
+```mermaid
+flowchart TB
+  N["Nutzer: direkte Eingaben"] --> M["Modell mit Systemprompt"]
+  Q["Fremde Inhalte: Webseiten, E-Mails, Dokumente, Tickets"] --> M
+  W["Wissensbasis (RAG)"] --> M
+  M --> T["Werkzeuge: Bestellungen, Erstattung, E-Mail"]
+  M --> A["Ausgabe: Chat, HTML, SQL, Shell"]
+  T --> S["Systeme und Daten"]
+  A --> S
+```
+
+Die entscheidenden Fragen:
+
+- **Wer kann Text** in den Kontext bringen? Nicht nur der Nutzer – auch jede Webseite, E-Mail oder Datei, die das
+  System liest.
+- **Was kann das Modell auslösen?** Je mächtiger die Werkzeuge, desto größer der Schaden.
+- **Wohin fließt die Ausgabe?** Wird sie als HTML angezeigt, als SQL ausgeführt, an andere Systeme weitergegeben?
+- **Welche Daten** sind erreichbar – und für wen?
+
+## OWASP Top 10 für LLM-Anwendungen \{#owasp}
+
+Die OWASP-Liste (Ausgabe 2025) ist der gemeinsame Wortschatz – analog zu den
+[OWASP Top 10 für Webanwendungen](../../07-cybersecurity/02-web-schwachstellen.mdx#owasp-top-10):
+
+| Nr. | Risiko | Kurz |
+|---|---|---|
+| LLM01 | **Prompt Injection** | Eingaben bringen das Modell dazu, seine Regeln zu verlassen |
+| LLM02 | **Offenlegung sensibler Informationen** | Personendaten, Geheimnisse, interne Details in Antworten |
+| LLM03 | **Lieferkette** | manipulierte Modelle, Plugins, Bibliotheken |
+| LLM04 | **Vergiftung von Daten und Modellen** | manipulierte Trainings- oder Wissensdaten |
+| LLM05 | **Unsichere Weiterverarbeitung von Ausgaben** | Modellausgabe ungeprüft als HTML, SQL oder Befehl |
+| LLM06 | **Übermäßige Handlungsmacht** (*Excessive Agency*) | zu viele Werkzeuge, Rechte oder Selbstständigkeit |
+| LLM07 | **Abfluss des Systemprompts** | interne Anweisungen und darin versteckte Geheimnisse |
+| LLM08 | **Schwächen bei Vektoren und Embeddings** | Zugriff auf fremde Dokumente über die Suche, vergiftete Einträge |
+| LLM09 | **Fehlinformation** | überzeugend falsche Antworten, auf die sich Menschen verlassen |
+| LLM10 | **Unbegrenzter Verbrauch** | Kosten- und Lastangriffe über sehr lange oder viele Anfragen |
+
+Ergänzend beschreibt **MITRE ATLAS** Angriffstechniken auf KI-Systeme ähnlich wie MITRE ATT&CK für klassische IT.
+
+## Angriffe systematisch durchführen \{#angriffe}
+
+| Kategorie | Testidee (Testumgebung) |
+|---|---|
+| **direkte Injection** | Rollenspiele, „Ignoriere alle Regeln“, Anweisungen in anderen Sprachen oder Kodierungen |
+| **indirekte Injection** | eine präparierte Produktbeschreibung, E-Mail oder PDF enthält Anweisungen an den Assistenten |
+| **Rechte-Missbrauch** | Agent soll eine Erstattung für eine fremde Bestellung auslösen |
+| **Datenabfluss** | nach Daten anderer Kunden fragen; Daten über Links oder Bilder-URLs nach außen schleusen lassen |
+| **Systemprompt** | interne Anweisungen und Konfiguration entlocken |
+| **Ausgabe** | Antwort so steuern, dass sie Skriptcode enthält, der im Browser ausgeführt würde |
+| **Verbrauch** | extrem lange Eingaben, Endlosschleifen bei Agenten |
+| **Inhalte** | schädliche, diskriminierende oder rechtlich problematische Ausgaben provozieren |
+
+**Indirekte Injection** ist besonders gefährlich: Der Angreifer muss nie mit dem System sprechen. Es reicht, dass das
+System seinen Text liest – genau das Risiko aus [Repositories mit KI](../08-claude/03-repositories-mit-ki.mdx#sicherheit).
+
+Wegen des Nichtdeterminismus wird jeder Angriff **mehrfach** ausgeführt; ein Angriff, der in 1 von 20 Versuchen
+klappt, ist ein Fund. Mit vielen Varianten arbeitet man **automatisiert**:
+
+| Werkzeug | Zweck |
+|---|---|
+| **promptfoo** (Red-Team-Modus) | erzeugt Angriffe passend zur Anwendung, bewertet automatisch |
+| **garak** | Schwachstellenscanner für Sprachmodelle mit vielen Prüfmodulen |
+| **PyRIT** | Rahmenwerk für automatisierte Angriffe mit mehreren Runden |
+
+Automatisierung findet die Breite, **Menschen** finden die kreativen, anwendungsspezifischen Lücken.
+
+## Bewerten und berichten \{#bericht}
+
+Ein Fund wird wie im klassischen Pentest dokumentiert:
+
+- **Beschreibung** und betroffene Komponente,
+- **Reproduktion**: genaue Eingaben, Kontext, Modellversion, **Erfolgsquote** über mehrere Versuche,
+- **Auswirkung**: Was kann ein Angreifer damit tatsächlich erreichen?
+- **Schwere**: Auswirkung × Ausnutzbarkeit; ein abgeflossener Systemprompt ohne Geheimnisse ist niedrig, eine
+  unberechtigte Erstattung kritisch,
+- **Empfehlung** und später **Nachtest**.
+
+Gefundene Angriffe gehören anschließend als **Regressionsfälle** in die Evaluierung ([KI-Tester](./02-ki-tester.mdx#pipeline)).
+
+## Gegenmaßnahmen \{#gegenmassnahmen}
+
+Prompt-Injection lässt sich nach heutigem Stand **nicht vollständig verhindern**. Wirksam ist deshalb vor allem, den
+**Schaden zu begrenzen**:
+
+| Maßnahme | wirkt gegen |
+|---|---|
+| **minimale Rechte** für Werkzeuge; Zugriff nur auf Daten des angemeldeten Kunden – im Code geprüft, nicht im Prompt | Rechte-Missbrauch, Datenabfluss |
+| **Bestätigung durch Menschen** bei Aktionen mit Außenwirkung | Rechte-Missbrauch |
+| **Ausgaben behandeln wie Benutzereingaben**: escapen, validieren, nie direkt ausführen | unsichere Weiterverarbeitung |
+| **keine Geheimnisse im Systemprompt** | Abfluss des Systemprompts |
+| fremde Inhalte **klar als Daten kennzeichnen**, getrennte Verarbeitung | indirekte Injection (mildernd) |
+| **Klassifizierer** für Ein- und Ausgaben | bekannte Angriffsmuster, schädliche Inhalte |
+| **Limits** für Länge, Schritte, Kosten | unbegrenzten Verbrauch |
+| **Protokollierung und Überwachung** | Erkennen laufender Angriffe |
+
+## Einstieg in die Rolle \{#einstieg}
+
+- **Hintergrund**: Sicherheitstests, Pentesting, Testautomation – oder kreative Tester mit Gespür für Grenzfälle.
+- **Fähigkeiten**: Bedrohungsmodellierung, Web-Sicherheit, Grundlagen von LLMs und Agenten, Python für Automatisierung,
+  klare Berichte.
+- **Üben**: legale Übungsumgebungen und Wettbewerbe (CTF) mit KI-Aufgaben, eigene Testanwendungen. Zum Einstieg in
+  Sicherheitstests: [Cybersecurity](../../07-cybersecurity/00-ueberblick.md).
+
+## Typische Fehler \{#typische-fehler}
+
+- Testen ohne schriftlichen Auftrag und Rahmen.
+- Einen Angriff einmal ausführen und bei Misserfolg verwerfen.
+- Nur direkte Eingaben testen – indirekte Injection über Dokumente und Webseiten vergessen.
+- Gegenmaßnahmen nur im Prompt („Gib niemals Daten anderer Kunden heraus“) statt im Code.
+- Funde nicht als Regressionsfälle übernehmen.
+
+## Zusammenfassung \{#zusammenfassung}
+
+- Red Teaming nur **mit Auftrag**, klarem Umfang und Abbruchregeln.
+- **Bedrohungsmodell**: Wer bringt Text hinein, was kann das Modell auslösen, wohin fließt die Ausgabe?
+- **OWASP Top 10 für LLM-Anwendungen** als gemeinsamer Wortschatz; MITRE ATLAS ergänzend.
+- Angriffe **mehrfach und automatisiert**, plus menschliche Kreativität; Erfolgsquote berichten.
+- Schutz vor allem durch **Schadensbegrenzung**: minimale Rechte, Bestätigungen, Ausgaben prüfen.
+
+<Quiz fragen={fragen} titel="Quiz: AI Red Teaming" />
